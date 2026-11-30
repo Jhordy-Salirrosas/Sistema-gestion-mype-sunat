@@ -53,7 +53,7 @@ describe('InventoryPurchaseService (Compras Nacionales - Operación 02)', () => 
 
     mockPrisma.businessPartner.findFirst.mockResolvedValue({
       id: 'partner-1',
-      doc_number: '20100000001',
+      doc_number: '20100070970',
     });
 
     mockPrisma.inventoryProduct.findFirst
@@ -104,7 +104,7 @@ describe('InventoryPurchaseService (Compras Nacionales - Operación 02)', () => 
     mockPrisma.company.findUnique.mockResolvedValue({ inventory_cost_method: 'FIFO' });
 
     const result = await service.createPurchase(companyId, {
-      supplierDocNumber: '20100000001',
+      supplierDocNumber: '20100070970',
       supplierName: 'Distribuidora Lima S.A.C.',
       documentTypeCode: '01',
       documentSerial: 'F001',
@@ -144,7 +144,7 @@ describe('InventoryPurchaseService (Compras Nacionales - Operación 02)', () => 
 
     await expect(
       service.createPurchase(companyId, {
-        supplierDocNumber: '20100000001',
+        supplierDocNumber: '20100070970',
         supplierName: 'Distribuidora Lima S.A.C.',
         documentTypeCode: '01',
         documentSerial: 'F001',
@@ -171,7 +171,7 @@ describe('InventoryPurchaseService (Compras Nacionales - Operación 02)', () => 
 
     await expect(
       service.createPurchase(companyId, {
-        supplierDocNumber: '20100000001',
+        supplierDocNumber: '20100070970',
         supplierName: 'Distribuidora Lima S.A.C.',
         documentTypeCode: '01',
         documentSerial: 'F001',
@@ -185,7 +185,7 @@ describe('InventoryPurchaseService (Compras Nacionales - Operación 02)', () => 
   it('debe rechazar la compra si se repite el mismo SKU en el detalle de la factura', async () => {
     await expect(
       service.createPurchase(companyId, {
-        supplierDocNumber: '20100000001',
+        supplierDocNumber: '20100070970',
         supplierName: 'Distribuidora Lima S.A.C.',
         documentTypeCode: '01',
         documentSerial: 'F001',
@@ -313,11 +313,11 @@ describe('InventoryPurchaseService (Compras Nacionales - Operación 02)', () => 
 
   it('consolida cuentas por pagar por proveedor', async () => {
     mockPrisma.nationalPurchase.findMany.mockResolvedValue([
-      { supplier_doc_number: '20100000001', supplier_name: 'Proveedor', total_amount: 118, paid_amount: 50, issue_date: new Date('2026-09-01') },
-      { supplier_doc_number: '20100000001', supplier_name: 'Proveedor', total_amount: 100, paid_amount: 0, issue_date: new Date('2026-11-01') },
+      { supplier_doc_number: '20100070970', supplier_name: 'Proveedor', total_amount: 118, paid_amount: 50, issue_date: new Date('2026-09-01') },
+      { supplier_doc_number: '20100070970', supplier_name: 'Proveedor', total_amount: 100, paid_amount: 0, issue_date: new Date('2026-11-01') },
     ]);
     const r = await service.listPayables(companyId);
-    expect(r).toEqual([{ supplierDocNumber: '20100000001', supplierName: 'Proveedor', total: 218, paid: 50, balance: 168, count: 2, overdue: 68, oldestDays: expect.any(Number), lastActivityAt: null, aging: { d0_30: 100, d31_60: 0, d61_90: 68, d90_plus: 0 } }]);
+    expect(r).toEqual([{ supplierDocNumber: '20100070970', supplierName: 'Proveedor', total: 218, paid: 50, balance: 168, count: 2, overdue: 68, oldestDays: expect.any(Number), lastActivityAt: null, aging: { d0_30: 100, d31_60: 0, d61_90: 68, d90_plus: 0 } }]);
   });
 
   it('arma estado de cuenta por proveedor', async () => {
@@ -327,7 +327,7 @@ describe('InventoryPurchaseService (Compras Nacionales - Operación 02)', () => 
     mockPrisma.treasuryMovement.findMany.mockResolvedValue([
       { id: 'm1', movement_date: new Date('2026-11-05'), amount: 50, payment_method: 'TRANSFERENCIA', source_reference_id: 'COM-1', concept: 'Pago' },
     ]);
-    const r = await service.supplierStatement(companyId, '20100000001');
+    const r = await service.supplierStatement(companyId, '20100070970');
     expect(r.totals).toEqual({ total: 118, paid: 50, credited: 0, balance: 68 });
     expect(r.purchases[0]).toMatchObject({ number: 'COM-1', balance: 68 });
     expect(r.payments).toHaveLength(1);

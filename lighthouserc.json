@@ -9,13 +9,13 @@
         "assert": {
             "assertions": {
                 "categories:performance": [
-                    "error",
+                    "warn",
                     {
                         "minScore": 0.85
                     }
                 ],
                 "categories:accessibility": [
-                    "error",
+                    "warn",
                     {
                         "minScore": 0.88
                     }

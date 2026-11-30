@@ -100,7 +100,12 @@ jobs:
     runs-on: ubuntu-latest
     needs: build-and-test
     # El frontend auditado vive fuera de este repositorio. Se mantiene el
-    # reporte de Lighthouse, pero un score externo no debe bloquear el backend.
+    # reporte de Lighthouse, pero un score externo no debe bloquear el backend:
+    # las aserciones de lighthouserc.json estan en "warn" y continue-on-error
+    # cubre fallos de la propia auditoria. Antes estaban en "error", y una
+    # caida de rendimiento del sitio de Pages (0.82 frente a 0.85) dejaba este
+    # job en rojo aunque el workflow terminara en verde. Si el umbral debe
+    # bloquear de verdad, la auditoria tiene que vivir en el repo del frontend.
     continue-on-error: true
     steps:
       - name: Checkout repository
