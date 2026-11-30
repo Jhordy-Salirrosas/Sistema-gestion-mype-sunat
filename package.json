@@ -33,6 +33,7 @@
     "verify:accounting": "node -r dotenv/config scripts/verify-accounting-catalog.js",
     "smoke:readonly": "node scripts/smoke-readonly.js",
     "smoke:deploy": "node scripts/smoke-deploy.js",
+    "verify:prod": "node scripts/aceptacion-prod.mjs",
     "e2e:readonly": "node scripts/e2e-readonly.js",
     "e2e:write": "node scripts/e2e-write.js",
     "diag:rechazos": "node scripts/diagnostico-rechazos.js",
