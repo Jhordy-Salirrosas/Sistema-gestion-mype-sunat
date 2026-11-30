@@ -9,6 +9,7 @@ import {
   ValidateNested,
 } from 'class-validator';
 import { Type } from 'class-transformer';
+import { IsRucValid } from '../../../invoices/application/validators/isRucValidDecorator';
 
 export class CreatePurchaseItemDto {
   @IsString()
@@ -31,6 +32,10 @@ export class CreatePurchaseItemDto {
 export class CreatePurchaseDto {
   @IsString()
   @IsNotEmpty({ message: 'El número de documento del proveedor (RUC) es obligatorio.' })
+  @IsRucValid({
+    message:
+      'El RUC del proveedor debe tener 11 dígitos numéricos con prefijo válido (10, 15, 16, 17 o 20) y superar el módulo 11 de SUNAT.',
+  })
   supplierDocNumber!: string;
 
   @IsString()

@@ -7,6 +7,7 @@ import {
   Optional,
 } from '@nestjs/common';
 import { PrismaService } from '../../../../database/prismaService';
+import { esRucValido } from '../../../../common/validators/ruc';
 import { MovingWeightedAverageEngine } from '../../../inventory/domain/rules/MovingWeightedAverageEngine';
 import { CreatePurchaseDto } from '../dto/createPurchaseDto';
 import { PayPurchaseDto } from '../dto/payPurchaseDto';
@@ -177,6 +178,14 @@ export class PurchasesService {
 
   async createPurchase(companyId: string, dto: CreatePurchaseDto) {
     const supplierDoc = dto.supplierDocNumber.trim();
+    // El DTO ya lo valida en la capa HTTP, pero también se llega aquí desde la
+    // conversión de órdenes de compra: sin esta guarda, un RUC con letras podía
+    // terminar almacenado y propagarse al PLE y a los asientos.
+    if (!esRucValido(supplierDoc)) {
+      throw new BadRequestException(
+        'El RUC del proveedor debe tener 11 dígitos numéricos con prefijo válido (10, 15, 16, 17 o 20) y superar el módulo 11 de SUNAT.',
+      );
+    }
     const supplierName = dto.supplierName.trim();
     const docTypeCode = (dto.documentTypeCode ?? '01').trim();
     const docSerial = dto.documentSerial.trim().toUpperCase();
