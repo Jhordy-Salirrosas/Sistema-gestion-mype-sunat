@@ -16,8 +16,11 @@ export class SummaryPollingCoordinator {
  private async jobs(tx: Prisma.TransactionClient, row: InvoiceAggregate) {
   const tables = await tx.$queryRaw<{ name: string | null }[]>`SELECT to_regclass('pgboss.job')::text AS name`;
   if (!tables[0]?.name) return [];
-  return tx.$queryRaw<{ id: string; state: string; attempt: number; due: Date; finished: Date | null }[]>`
-   SELECT id::text, state::text, COALESCE((data->>'sondeoIntento')::int, 1) AS attempt, start_after AS due, completed_on AS finished
+  // Las fechas se piden como epoch (ms): el $queryRaw de Prisma interpreta la hora
+  // de pared que PostgreSQL devuelve según la zona de la sesión y pierde el instante
+  // real si la base no está en UTC; EXTRACT(EPOCH) es el instante absoluto siempre.
+  return tx.$queryRaw<{ id: string; state: string; attempt: number; due: bigint; finished: bigint | null }[]>`
+   SELECT id::text, state::text, COALESCE((data->>'sondeoIntento')::int, 1) AS attempt, (EXTRACT(EPOCH FROM start_after) * 1000)::bigint AS due, (EXTRACT(EPOCH FROM completed_on) * 1000)::bigint AS finished
    FROM pgboss.job WHERE name = 'sunat-summary-queue' AND data->>'companyId' = ${row.company_id} AND data->>'identificador' = ${row.identifier}`;
  }
  private async adopt(tx: Prisma.TransactionClient, row: InvoiceAggregate): Promise<Polling> {
@@ -28,7 +31,7 @@ export class SummaryPollingCoordinator {
   if (/agotado tras 24 intentos/.test(row.error ?? '') || consumed >= MAX_SUMMARY_POLL_ATTEMPTS) return { attempts:24, nextAt:null, exhausted:true };
   if (!jobs.length) return { attempts:0, nextAt:null, historyUnknown:true };
   const latest = completed.sort((a,b)=>b.attempt-a.attempt)[0];
-  const due = alive.length ? Math.min(...alive.map(j=>j.due.getTime())) : (latest?.finished?.getTime() ?? Date.now()) + summaryPollDelay(Math.max(1,consumed));
+  const due = alive.length ? Math.min(...alive.map(j=>Number(j.due))) : (latest?.finished != null ? Number(latest.finished) : Date.now()) + summaryPollDelay(Math.max(1,consumed));
   return { attempts:consumed, nextAt:new Date(due).toISOString(), legacy:true };
  }
  async claim(id: string, automatic: boolean, attempt: number | undefined, timeoutMs: number) {

@@ -14,6 +14,8 @@ import { InvoiceSeriesService } from '../../../src/modules/invoices/application/
 import { InvoiceConfigController } from '../../../src/modules/invoices/infrastructure/controllers/invoiceConfigController';
 import { NativeJwtAdapter } from '../../../src/modules/auth/infrastructure/security/nativeJwtAdapter';
 import { TOKEN_SERVICE_PORT } from '../../../src/modules/auth/domain/ports/tokenServicePort';
+import { sessionMembershipTestProvider } from '../../fixtures/sessionMembershipProvider';
+import { defaultActionPermissionsProvider } from '../../fixtures/defaultActionPermissions';
 
 // Opt in explicitly. Refuse any other database, including remote ta13_test instances.
 const enabled = process.env.RUN_D1_DB_TESTS === '1';
@@ -71,6 +73,8 @@ const enabled = process.env.RUN_D1_DB_TESTS === '1';
           IssuerConfigEncryption,
           IssuerConfigResolver,
           CertificateService,
+          sessionMembershipTestProvider,
+          defaultActionPermissionsProvider,
           { provide: PrismaService, useValue: prisma },
           {
             provide: TOKEN_SERVICE_PORT,
