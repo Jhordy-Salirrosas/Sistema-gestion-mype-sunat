@@ -264,16 +264,20 @@ export class InvoiceSummaryService {
     const motivoDeclarado = await this.motivoPeriodoDeclarado(db, companyId, fecha);
 
     const cabecera = await this.cabecera(companyId, fecha, correlativo, 'RA', db);
-    const notas = await db.invoice.findMany({ where: { company_id: companyId, tipo_comprobante: { in: ['07', '08'] }, referenced_invoice_id: { in: filas.map(f => f.id) }, estado: { notIn: ['RECHAZADO', 'ANULADO'] } }, select: { referenced_invoice_id: true, estado: true, monto_total: true } });
+    const notas = await db.invoice.findMany({ where: { company_id: companyId, tipo_comprobante: { in: ['07', '08'] }, referenced_invoice_id: { in: filas.map(f => f.id) }, estado: { notIn: ['RECHAZADO', 'ANULADO'] } }, select: { referenced_invoice_id: true, estado: true, monto_total: true, tipo_comprobante: true } });
     const reservas = await db.invoiceAggregate?.findMany({ where: { company_id: companyId, state: { notIn: ['BLOCKED', 'REJECTED'] }, ...(excludeAggregateId ? { id: { not: excludeAggregateId } } : {}) }, select: { members: true } }) ?? [];
     const reservados = new Set(reservas.flatMap(r => (r.members as unknown as { id: string }[]).map(m => m.id)));
     const agregados = filas.map((f) => {
       const linea = this.aAgregado(f, fecha);
       const creditos = notas.filter(n => n.referenced_invoice_id && n.referenced_invoice_id === f.id);
       const asociada = creditos.some(n => ['ACEPTADO', 'OBSERVADO'].includes(n.estado));
+      const totalFactura = Number(f.monto_total ?? 0);
+      const neutralizada = totalFactura > 0 && creditos
+        .filter(n => n.tipo_comprobante === '07' && ['ACEPTADO', 'OBSERVADO'].includes(n.estado))
+        .reduce((s, n) => s + Number(n.monto_total ?? 0), 0) >= totalFactura;
       const pendiente = creditos.some(n => !['ACEPTADO', 'OBSERVADO'].includes(n.estado));
       const diasHastaHoy = diasDesdeEmision(fechaCorta(f.fecha_emision), cabecera.fechaGeneracion);
-      const motivo = !vaEnBaja(this.aComprobante(f)) ? 'La nota vinculada a boleta no admite RA; su baja corresponde al resumen diario (RC).' : motivoDeclarado ? motivoDeclarado : f.ruc_emisor && f.ruc_emisor !== cabecera.rucEmisor ? 'RUC histórico distinto al emisor efectivo.' : diasHastaHoy !== null && (diasHastaHoy < 0 || diasHastaHoy > 7) ? 'Fuera del plazo de 7 días respecto de la generación.' : asociada ? 'Tiene notas asociadas.' : pendiente ? 'Nota de crédito en proceso.' : reservados.has(f.id) ? 'Ya reservado en un agregado.' : !['ACEPTADO', 'OBSERVADO'].includes(f.estado) ? `Estado ${f.estado}: solo aceptados u observados admiten baja.` : '';
+      const motivo = !vaEnBaja(this.aComprobante(f)) ? 'La nota vinculada a boleta no admite RA; su baja corresponde al resumen diario (RC).' : motivoDeclarado ? motivoDeclarado : f.ruc_emisor && f.ruc_emisor !== cabecera.rucEmisor ? 'RUC histórico distinto al emisor efectivo.' : diasHastaHoy !== null && (diasHastaHoy < 0 || diasHastaHoy > 7) ? 'Fuera del plazo de 7 días respecto de la generación.' : neutralizada ? 'Neutralizado por nota de crédito completa.' : asociada ? 'Tiene notas asociadas.' : pendiente ? 'Nota de crédito en proceso.' : reservados.has(f.id) ? 'Ya reservado en un agregado.' : !['ACEPTADO', 'OBSERVADO'].includes(f.estado) ? `Estado ${f.estado}: solo aceptados u observados admiten baja.` : '';
       const admiteBaja = !motivo && (!seleccion || seleccion.some(l => l.id === f.id));
       return {
         ...linea,
