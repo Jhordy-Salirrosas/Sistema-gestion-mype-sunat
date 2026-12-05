@@ -44,21 +44,29 @@ export async function bootstrap() {
     : [];
 
   // =========================================================================
-  // CONFIGURACIÓN CORS PARA VERCEL (FRONTEND MULTI-TENANT)
+  // CORS: LISTA EXPLÍCITA DE ORÍGENES
   // =========================================================================
+  // Antes había `/\.vercel\.app$/` y `/\.pages\.dev$/`. Con `credentials: true`
+  // esas regex autorizaban CUALQUIER sitio alojado en esos proveedores a
+  // mandar peticiones con cookies de sesión (ver Docs/auditoria-hardcodeo.md,
+  // hallazgo 3.1). Además, al cambiar de dominio el navegador enviaba otro
+  // `Origin` y el preflight fallaba sin explicación.
+  const corsOrigins = [
+    'http://localhost:5173',
+    'http://localhost:5174',
+    'http://127.0.0.1:5173',
+    'http://127.0.0.1:5174',
+    'http://localhost:3000',
+    'https://syncsunat.tech',
+    'https://www.syncsunat.tech',
+    // Heredados: retirar cuando el dominio nuevo esté verificado (§ checklist).
+    'https://fronted-sistema-mype-sunat.vercel.app',
+    'https://sync-sunat.pages.dev',
+    ...extraOrigins,
+  ];
+
   app.enableCors({
-    origin: [
-      'http://localhost:5173',
-      'http://localhost:5174',
-      'http://127.0.0.1:5173',
-      'http://127.0.0.1:5174',
-      'http://localhost:3000',
-      'https://fronted-sistema-mype-sunat.vercel.app',
-      'https://sync-sunat.pages.dev',
-      /\.vercel\.app$/,
-      /\.pages\.dev$/,
-      ...extraOrigins,
-    ],
+    origin: corsOrigins,
     credentials: true,
     allowedHeaders: [
       'Content-Type',

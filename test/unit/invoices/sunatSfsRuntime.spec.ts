@@ -1,4 +1,4 @@
-import { execFile } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { sfsTimeoutMs } from '../../../src/modules/invoices/application/services/sunatSfsRuntime';
 import { ejecutarSfs } from '../../../src/modules/invoices/application/services/sunatSfsRunner';
@@ -21,6 +21,22 @@ function diagnostic(): () => Promise<unknown> {
   jest.isolateModules(() => { fn = require('../../../src/modules/invoices/application/services/sunatSfsDiagnostics').diagnosticarSfs; });
   return fn;
 }
+
+/**
+ * El ejecutor real necesita un intérprete con `lxml`. Sin él, la prueba no
+ * distingue «presupuesto mal aplicado» de «Python no disponible»: fallaba por
+ * el entorno y no por el código. Se omite con motivo explícito cuando el
+ * intérprete configurado no sirve.
+ */
+const INTERPRETE_SFS = original.python ?? (process.platform === 'win32' ? 'py' : 'python3');
+const sfsDisponible = (() => {
+  try {
+    execFileSync(INTERPRETE_SFS, ['-c', 'import lxml'], { stdio: 'ignore' });
+    return true;
+  } catch {
+    return false;
+  }
+})();
 it.each([undefined, '', 'invalid', '0', '-1', '1.5', 'Infinity', '2147483648'])('presupuesto inválido %s usa 20 segundos', value => {
   if (value !== undefined) process.env.SUNAT_SFS_TIMEOUT_MS = value;
   expect(sfsTimeoutMs()).toBe(20_000);
@@ -33,7 +49,10 @@ it('diagnóstico usa el mismo presupuesto configurable del ejecutor', async () =
   });
   expect(await diagnostic()()).toMatchObject({ disponible: true });
 });
-it('ejecutor real respeta presupuesto configurado sin tocar red', async () => {
+(sfsDisponible ? it : it.skip)('ejecutor real respeta presupuesto configurado sin tocar red', async () => {
+  // `beforeEach` limpia la variable para probar el valor por defecto; aquí se
+  // restaura el intérprete del desarrollador, que es el único con lxml.
+  if (original.python) process.env.SUNAT_SFS_PYTHON = original.python;
   process.env.SUNAT_SFS_TIMEOUT_MS = '35000';
   const timer = jest.spyOn(global, 'setTimeout');
   await ejecutarSfs(readFileSync('test/fixtures/sfs/factura.xml', 'utf8'), '01');

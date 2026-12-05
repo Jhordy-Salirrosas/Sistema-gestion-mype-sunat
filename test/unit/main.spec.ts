@@ -68,6 +68,18 @@ describe('bootstrap', () => {
     expect(app.listen).toHaveBeenCalledWith('3100', '0.0.0.0');
   });
 
+  it('no autoriza por regex a cualquier sitio alojado en vercel.app o pages.dev', async () => {
+    process.env.NODE_ENV = 'production';
+
+    await bootstrap();
+
+    const options = app.enableCors.mock.calls[0][0] as { origin: unknown[] };
+    // Hallazgo 3.1 de Docs/auditoria-hardcodeo.md: con `credentials: true` una
+    // regex de proveedor autoriza a cualquier inquilino de ese proveedor.
+    expect(options.origin.some((origin) => origin instanceof RegExp)).toBe(false);
+    expect(options.origin).toEqual(expect.arrayContaining(['https://syncsunat.tech']));
+  });
+
   it('does not enable the production transport middleware in development', async () => {
     process.env.NODE_ENV = 'test';
     delete process.env.CORS_ORIGIN;
