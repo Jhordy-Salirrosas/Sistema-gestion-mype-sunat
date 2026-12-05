@@ -77,6 +77,29 @@ const linea = (m) =>
       metodo: 'POST', token, cuerpo: { simulateSunatDown: true, simulateHighLatency: false },
     });
     console.log(`caída simulada: ${r.estado === 200 || r.estado === 201 ? 'ACTIVA' : 'ERROR ' + r.estado}`);
+
+    // El backend expone mttdSeconds/mttrSeconds pero los devuelve siempre en
+    // null, así que el tiempo hasta detectar la caída se mide aquí: desde que
+    // se activa hasta que el circuito deja de estar CLOSED o sube el contador
+    // de fallos. Es una medición del cliente, no del servidor, y así se reporta.
+    const baseFallos = antes.failedCalls ?? 0;
+    const tActivado = Date.now();
+    let detectado = null;
+    let estado = antes;
+    while (Date.now() - tActivado < 60_000) {
+      await dormir(2000);
+      estado = (await pedir('/api/v1/resilience/metrics', { token })).json ?? {};
+      if (estado.state !== 'CLOSED' || (estado.failedCalls ?? 0) > baseFallos) {
+        detectado = ((Date.now() - tActivado) / 1000).toFixed(1);
+        break;
+      }
+    }
+    if (detectado) {
+      console.log(`caída detectada en ${detectado} s (MTTD observado, medido desde el cliente)`);
+    } else {
+      console.log('aún no hay fallos registrados: emite comprobantes y el MTTD se medirá al detectarlos');
+    }
+
     console.log('\nAhora emite 5 comprobantes desde la pantalla (Facturación › Emitir comprobante).');
     console.log('Deberían quedar en cola. Cuando termines, ejecuta:');
     console.log('   node scripts/demo-resiliencia-prod.mjs --fase off\n');
@@ -103,12 +126,14 @@ const linea = (m) =>
     }
   }
 
-  console.log('\n| Circuito  | Fallidas | Encolados | MTTD  | MTTR  |');
+  console.log('\n| Circuito | Fallidas | Encolados | MTTD servidor | MTTR servidor |');
   console.log('|---|---:|---:|---:|---:|');
   for (const m of [durante, despues]) console.log(linea(m));
 
-  console.log(`\nrecuperación observada: ${recuperado ? recuperado + ' s' : `> ${ESPERA_MAX} s`}`);
-  console.log(`MTTD del servidor: ${despues.mttdSeconds ?? 'sin dato'} · MTTR del servidor: ${despues.mttrSeconds ?? 'sin dato'}`);
+  console.log(`\nMTTR observado desde el cliente: ${recuperado ? recuperado + ' s' : `> ${ESPERA_MAX} s`}`);
+  console.log('Los campos mttdSeconds y mttrSeconds del servidor llegan en null porque el');
+  console.log('backend todavía no los calcula; el tiempo de recuperación de arriba es la');
+  console.log('medición real, tomada desde la desactivación hasta que la cola quedó vacía.');
 
   const detecto = ['OPEN', 'HALF_OPEN'].includes(durante.state) || (durante.failedCalls ?? 0) > 0;
   const dreno = (despues.bufferedInvoicesCount ?? 0) === 0;
