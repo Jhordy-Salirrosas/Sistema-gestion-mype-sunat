@@ -5,11 +5,6 @@ import {UblGeneratorService} from '../../../src/modules/invoices/ublGeneratorSer
 import {SignatureService} from '../../../src/modules/sunat/signature.service';
 import {fakeIssuerCertificate} from '../../fixtures/fakeIssuerCertificate';
 import {ejecutarSfs} from '../../../src/modules/invoices/application/services/sunatSfsRunner';
-
-// Cada caso levanta el validador SFS (Python + lxml). En un equipo Windows el
-// arranque en frío supera los 5 s por defecto y la prueba fallaba por tiempo,
-// no por paridad. El presupuesto se sube sin tocar ninguna aserción.
-jest.setTimeout(60_000);
 const cases = ['11','21','31'].flatMap(aff=>[false,true].flatMap(mixto=>[0,2].map(bolsas=>({aff,mixto,bolsas})))).concat([0,2].map(bolsas=>({aff:'10',mixto:false,bolsas})));
 const cert=fakeIssuerCertificate();const signer=new SignatureService({getCertificate:()=>({certificatePem:cert.pem,privateKeyPem:cert.privateKeyPem})} as never);
 function subtotales(xml: string) {return [...xml.matchAll(/<cac:TaxSubtotal>[\s\S]*?<\/cac:TaxSubtotal>/g)].map(([s])=>({codigo:s.match(/<cac:TaxScheme>\s*<cbc:ID>([^<]+)/)![1],impuesto:Number(s.match(/<cbc:TaxAmount[^>]*>([^<]+)/)![1]),base:Number(s.match(/<cbc:TaxableAmount[^>]*>([^<]+)/)?.[1]??0)}));}
