@@ -13,6 +13,13 @@ export interface CircuitBreakerSnapshot {
   state: CircuitBreakerStatus;
   lastStateChange: string;
   circuitBreakerScope: 'global';
+  /** Segundos desde el primer fallo del ciclo hasta la apertura. */
+  mttdSeconds: number | null;
+  /** Segundos desde la apertura hasta el cierre. */
+  mttrSeconds: number | null;
+  /** Si el escenario de caos está activo en el servidor. */
+  chaosActive: boolean;
+  chaos: ChaosScenarioDto | null;
 }
 
 /**
@@ -140,6 +147,13 @@ export class ResilienceStateService {
           : (estado as CircuitBreakerStatus),
       lastStateChange: this.lastStateChange,
       circuitBreakerScope: 'global',
+      // Tiempos medidos por el propio circuito, no por el cliente.
+      mttdSeconds: this.breaker.getMttdSegundos(),
+      mttrSeconds: this.breaker.getMttrSegundos(),
+      // Estado real del escenario de caos: sin esto la pantalla no puede saber
+      // si la caída sigue activa después de recargar.
+      chaosActive: this.chaos !== null,
+      chaos: this.chaos,
     };
   }
 }
