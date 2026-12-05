@@ -312,9 +312,18 @@ describe('InventoryPurchaseService (Compras Nacionales - Operación 02)', () => 
   });
 
   it('consolida cuentas por pagar por proveedor', async () => {
+    // Fechas relativas a hoy: los tramos de antigüedad (aging) se calculan
+    // contra la fecha actual, así que fijarlas en el calendario hacía que la
+    // prueba caducara sola al pasar los días.
+    const haceDias = (dias: number): Date => {
+      const fecha = new Date();
+      fecha.setHours(12, 0, 0, 0);
+      fecha.setDate(fecha.getDate() - dias);
+      return fecha;
+    };
     mockPrisma.nationalPurchase.findMany.mockResolvedValue([
-      { supplier_doc_number: '20100070970', supplier_name: 'Proveedor', total_amount: 118, paid_amount: 50, issue_date: new Date('2026-09-01') },
-      { supplier_doc_number: '20100070970', supplier_name: 'Proveedor', total_amount: 100, paid_amount: 0, issue_date: new Date('2026-11-01') },
+      { supplier_doc_number: '20100070970', supplier_name: 'Proveedor', total_amount: 118, paid_amount: 50, issue_date: haceDias(75) },
+      { supplier_doc_number: '20100070970', supplier_name: 'Proveedor', total_amount: 100, paid_amount: 0, issue_date: haceDias(10) },
     ]);
     const r = await service.listPayables(companyId);
     expect(r).toEqual([{ supplierDocNumber: '20100070970', supplierName: 'Proveedor', total: 218, paid: 50, balance: 168, count: 2, overdue: 68, oldestDays: expect.any(Number), lastActivityAt: null, aging: { d0_30: 100, d31_60: 0, d61_90: 68, d90_plus: 0 } }]);

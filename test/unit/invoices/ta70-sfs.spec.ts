@@ -7,6 +7,11 @@ import { ejecutarSfs } from '../../../src/modules/invoices/application/services/
 import { sfsPythonCommand } from '../../../src/modules/invoices/application/services/sunatSfsRuntime';
 import { SunatXslValidatorService } from '../../../src/modules/invoices/application/services/sunatXslValidatorService';
 
+// La ejecución real del SFS arranca Python + lxml en cada caso. En Windows ese
+// arranque en frío supera el tiempo por defecto de Jest, así que se amplía el
+// presupuesto de la suite sin relajar ninguna comprobación.
+jest.setTimeout(60_000);
+
 describe('TA-70: ejecución real del SFS', () => {
   const itTimeoutReal = process.platform === 'win32' ? it.skip : it;
   const factura = () => readFileSync('test/fixtures/sfs/factura.xml', 'utf8');
