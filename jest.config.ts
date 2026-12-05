@@ -43,6 +43,18 @@ const config: Config = {
   },
   testEnvironment: 'node',
   setupFiles: ['<rootDir>/test/setup.ts'],
+
+  /**
+   * Presupuesto por prueba.
+   *
+   * Las suites de facturación ejecutan el validador SFS real: cada caso lanza
+   * Python, importa lxml y carga los esquemas XSD/XSL. Ese arranque en frío
+   * supera los 5 s por defecto en Windows —sobre todo en la primera corrida,
+   * con el antivirus revisando el intérprete— y la prueba fallaba por tiempo,
+   * no por el XML. En Linux tarda milisegundos, así que ampliar el presupuesto
+   * no relaja ninguna comprobación: solo evita el falso negativo del entorno.
+   */
+  testTimeout: 30_000,
 };
 
 export default config;
