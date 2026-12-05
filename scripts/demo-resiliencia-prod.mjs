@@ -78,28 +78,6 @@ const linea = (m) =>
     });
     console.log(`caída simulada: ${r.estado === 200 || r.estado === 201 ? 'ACTIVA' : 'ERROR ' + r.estado}`);
 
-    // El backend expone mttdSeconds/mttrSeconds pero los devuelve siempre en
-    // null, así que el tiempo hasta detectar la caída se mide aquí: desde que
-    // se activa hasta que el circuito deja de estar CLOSED o sube el contador
-    // de fallos. Es una medición del cliente, no del servidor, y así se reporta.
-    const baseFallos = antes.failedCalls ?? 0;
-    const tActivado = Date.now();
-    let detectado = null;
-    let estado = antes;
-    while (Date.now() - tActivado < 60_000) {
-      await dormir(2000);
-      estado = (await pedir('/api/v1/resilience/metrics', { token })).json ?? {};
-      if (estado.state !== 'CLOSED' || (estado.failedCalls ?? 0) > baseFallos) {
-        detectado = ((Date.now() - tActivado) / 1000).toFixed(1);
-        break;
-      }
-    }
-    if (detectado) {
-      console.log(`caída detectada en ${detectado} s (MTTD observado, medido desde el cliente)`);
-    } else {
-      console.log('aún no hay fallos registrados: emite comprobantes y el MTTD se medirá al detectarlos');
-    }
-
     console.log('\nAhora emite 5 comprobantes desde la pantalla (Facturación › Emitir comprobante).');
     console.log('Deberían quedar en cola. Cuando termines, ejecuta:');
     console.log('   node scripts/demo-resiliencia-prod.mjs --fase off\n');
