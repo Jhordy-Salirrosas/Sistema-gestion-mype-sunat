@@ -75,10 +75,10 @@ describe('SIRE · consulta de períodos cuando la cola de PgBoss falla', () => {
         },
         {
           provide: SireReadOnlyPeriodsClient,
-          useValue: { assertConfigured: jest.fn() },
+          useValue: { assertConfigured: jest.fn(), assertIntegrationReady: jest.fn() },
         },
         { provide: PrismaService, useValue: { sirePeriodQuery } },
-        { provide: QueueService, useValue: { enqueueSirePeriods } },
+        { provide: QueueService, useValue: { enqueueSirePeriods, registerSirePeriodsWorker: jest.fn().mockResolvedValue('sire-periods-worker-test'), registerSirePeriodsDlqWorker: jest.fn().mockResolvedValue('sire-periods-dlq-worker-test') } },
       ],
     }).compile();
 

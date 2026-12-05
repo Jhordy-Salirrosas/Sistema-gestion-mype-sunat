@@ -399,6 +399,9 @@ describe('Customs & Landed Cost Suite (E2E) - Caso 100 Laptops de Juan', () => {
       .overrideProvider(QueueService)
       .useValue({
         enqueueInvoiceInTx: jest.fn(),
+        // El consumidor de SIRE los exige al inicializar el módulo.
+        registerSirePeriodsWorker: jest.fn().mockResolvedValue('sire-periods-worker-test'),
+        registerSirePeriodsDlqWorker: jest.fn().mockResolvedValue('sire-periods-dlq-worker-test'),
       })
       .overrideProvider(CUSTOMS_SHIPMENT_REPOSITORY_PORT)
       .useValue(inMemoryShipmentRepo)
