@@ -50,6 +50,14 @@ export class CircuitBreaker {
   private fallosConsecutivos = 0;
   private abiertoEn = 0;
   private pruebaEnCurso = false;
+  /**
+   * Marcas de tiempo del ciclo actual, para reportar MTTD y MTTR.
+   * - `primerFalloEn`: primer fallo desde el último cierre (inicio del ciclo).
+   * - `abiertoEn`: instante de la apertura (ya existía).
+   * - `cerradoEn`: instante en que volvió a CLOSED tras una apertura.
+   */
+  private primerFalloEn = 0;
+  private cerradoEn = 0;
 
   private readonly umbralFallos: number;
   private readonly ventanaEnfriamientoMs: number;
@@ -138,9 +146,13 @@ export class CircuitBreaker {
 
   /** Registra un exito: en HALF-OPEN cierra el circuito y reinicia contadores. */
   registrarExito(): void {
+    const veniaDeApertura = this.estado !== CircuitState.CLOSED;
     this.fallosConsecutivos = 0;
     this.estado = CircuitState.CLOSED;
     this.pruebaEnCurso = false;
+    this.primerFalloEn = 0;
+    // Solo se marca el cierre si hubo apertura: sin caída previa no hay MTTR.
+    if (veniaDeApertura && this.abiertoEn > 0) this.cerradoEn = this.ahora();
   }
 
   /** Registra un fallo y abre el circuito al alcanzar el umbral. */
@@ -148,6 +160,7 @@ export class CircuitBreaker {
     const estabaEnSemiabierto = this.getState() === CircuitState.HALF_OPEN;
 
     this.fallosConsecutivos += 1;
+    if (this.primerFalloEn === 0) this.primerFalloEn = this.ahora();
 
     // Un fallo en HALF-OPEN reabre el circuito de inmediato (spec §2.2).
     if (estabaEnSemiabierto || this.fallosConsecutivos >= this.umbralFallos) {
@@ -162,11 +175,27 @@ export class CircuitBreaker {
     this.pruebaEnCurso = false;
   }
 
+  /** Segundos desde el primer fallo hasta la apertura (MTTD), o null. */
+  getMttdSegundos(): number | null {
+    if (!this.primerFalloEn || !this.abiertoEn) return null;
+    if (this.abiertoEn < this.primerFalloEn) return null;
+    return Number(((this.abiertoEn - this.primerFalloEn) / 1000).toFixed(1));
+  }
+
+  /** Segundos desde la apertura hasta el cierre (MTTR), o null. */
+  getMttrSegundos(): number | null {
+    if (!this.abiertoEn || !this.cerradoEn) return null;
+    if (this.cerradoEn < this.abiertoEn) return null;
+    return Number(((this.cerradoEn - this.abiertoEn) / 1000).toFixed(1));
+  }
+
   /** Reinicia el circuito a su estado inicial (utilidad para pruebas). */
   reiniciar(): void {
     this.estado = CircuitState.CLOSED;
     this.fallosConsecutivos = 0;
     this.abiertoEn = 0;
+    this.cerradoEn = 0;
+    this.primerFalloEn = 0;
     this.pruebaEnCurso = false;
   }
 }

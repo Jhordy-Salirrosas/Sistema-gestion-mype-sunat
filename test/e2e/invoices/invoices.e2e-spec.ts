@@ -58,6 +58,9 @@ describe('InvoicesController (e2e)', () => {
       )
       .useValue({
         enqueueInvoiceInTx: jest.fn(),
+        // El consumidor de SIRE los exige al inicializar el módulo.
+        registerSirePeriodsWorker: jest.fn().mockResolvedValue('sire-periods-worker-test'),
+        registerSirePeriodsDlqWorker: jest.fn().mockResolvedValue('sire-periods-dlq-worker-test'),
       })
       .compile();
 
