@@ -8,7 +8,6 @@
 import { XMLParser } from 'fast-xml-parser';
 import {
   SOAP_ENVELOPE_NAMESPACE,
-  SUNAT_SEND_BILL_SOAP_ACTION,
   SUNAT_SERVICE_NAMESPACE,
   SUNAT_SERVICE_PREFIX,
   WSSE_NAMESPACE,
@@ -205,6 +204,3 @@ export function parseSendBillResponse(xml: string): ParsedSoapResponse {
     fault: null,
   };
 }
-
-/** Valor para el encabezado HTTP SOAPAction. */
-export const SEND_BILL_SOAP_ACTION = SUNAT_SEND_BILL_SOAP_ACTION;

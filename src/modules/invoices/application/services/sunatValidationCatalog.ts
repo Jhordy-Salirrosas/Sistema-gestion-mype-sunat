@@ -139,16 +139,3 @@ const POR_CODIGO = new Map<string, ReglaSunat>(
 export function reglaPorCodigo(codigo: string): ReglaSunat | null {
   return POR_CODIGO.get(codigo) ?? null;
 }
-
-/**
- * Mensaje legible para un código, con respaldo si no está en el catálogo.
- *
- * Nunca devuelve `null`: un comprobante bloqueado siempre debe poder explicar
- * por qué, y "código 2955 no documentado" ya es una explicación útil.
- */
-export function mensajeLegible(codigo: string): string {
-  return (
-    reglaPorCodigo(codigo)?.mensaje ??
-    `El XML no cumple la regla ${codigo} de SUNAT (fuera del catálogo local)`
-  );
-}

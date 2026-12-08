@@ -25,7 +25,6 @@ import {
 /** Acciones SOAP de las dos operaciones. */
 export const SEND_SUMMARY_SOAP_ACTION =
   'urn:oasis:names:specification:ubl:dsig:enveloped:xades';
-export const GET_STATUS_SOAP_ACTION = SEND_SUMMARY_SOAP_ACTION;
 
 /** Códigos de SUNAT que significan "todavía estoy procesando". */
 export const CODIGOS_EN_PROCESO: readonly string[] = ['98', '99'];

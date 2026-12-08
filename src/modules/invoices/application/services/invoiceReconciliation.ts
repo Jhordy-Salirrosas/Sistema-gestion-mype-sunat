@@ -19,13 +19,6 @@
 import { isSunatTransportError } from '../../../sunat/soap/sunat-soap.client';
 import type { ProcessCdrResult } from '../../../sunat/soap/sunatBillTypes';
 
-/** Desenlace de mirar el intento anterior antes del siguiente. */
-export type DecisionConciliacion =
-  /** Reenviar es seguro: SUNAT no tiene constancia del comprobante. */
-  | 'REINTENTAR'
-  /** El intento anterior no fue timeout: no hay estado incierto que resolver. */
-  | 'SIN_CONCILIACION';
-
 /**
  * Motivo por el que un resultado queda en estado incierto.
  *
@@ -78,7 +71,6 @@ export function resultadoTrasConciliacion(
   if (consultado.cdr === null) return null;
   return consultado;
 }
-
 
 /** La consulta inconclusa es un resultado, nunca permiso para reenviar. */
 export type DesenlaceConciliacion =

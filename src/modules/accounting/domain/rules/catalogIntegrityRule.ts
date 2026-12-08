@@ -73,8 +73,6 @@ export const LINEAS_POR_PROCESO: Readonly<
   AJUSTE: { obligatorias: [1, 2, 3], recomendadas: [] },
 };
 
-export const PROCESOS_SOPORTADOS = Object.keys(LINEAS_POR_PROCESO);
-
 /**
  * Nivel a partir del cual una cuenta es divisionaria y sí admite asientos.
  *

@@ -29,18 +29,6 @@ export const TIPOS_UBL = ['01', '03', '07', '08'] as const;
 /** Tipos que se envían como resumen o comunicación (no llevan líneas). */
 export const TIPOS_RESUMEN = ['RA', 'RC'] as const;
 
-/** Catálogo 05: tipo de tributo. */
-export const CATALOGO_05_TRIBUTO = {
-  '1000': 'IGV - Impuesto General a las Ventas',
-  '1016': 'IVAP - Impuesto a la Venta Arancelaria',
-  '2000': 'ISC - Impuesto Selectivo al Consumo',
-  '7152': 'ICBPER - Impuesto al consumo de bolsas plásticas',
-  '9995': 'Exportación - Bienes o servicios',
-  '9996': 'Gratuito - No oneroso',
-  '9997': 'Exonerado - No gravado',
-  '9998': 'Inafecto - No gravado',
-} as const;
-
 /**
  * Códigos de afectación del IGV (Catálogo 07).
  * El primer dígito agrupa la naturaleza tributaria de la operación.
@@ -105,40 +93,6 @@ export const AFECTACIONES_INAFECTAS: readonly string[] = [
 
 /** Código de afectación de exportación: tasa 0%, tributo 9995. */
 export const AFECTACION_EXPORTACION = '40';
-
-/** Catálogo 09: motivo de la Nota de Crédito. */
-export const CATALOGO_09_NOTA_CREDITO = {
-  '01': 'Anulación de la operación',
-  '02': 'Anulación por error en el RUC',
-  '03': 'Corrección por error en la descripción',
-  '04': 'Descuento global',
-  '05': 'Descuento por ítem',
-  '06': 'Devolución total',
-  '07': 'Devolución por ítem',
-  '08': 'Bonificación',
-  '09': 'Disminución en el valor',
-  '10': 'Otros conceptos',
-  '11': 'Ajustes de operaciones de exportación',
-  '13': 'Ajustes de montos y/o fechas de pago al crédito',
-} as const;
-
-/** Catálogo 10: motivo de la Nota de Débito. */
-export const CATALOGO_10_NOTA_DEBITO = {
-  '01': 'Intereses por mora',
-  '02': 'Aumento en el valor',
-  '03': 'Penalidades / otros conceptos',
-  '11': 'Ajustes de operaciones de exportación',
-} as const;
-
-/** Catálogo 51: tipo de operación. */
-export const CATALOGO_51_TIPO_OPERACION = {
-  '0101': 'Venta interna',
-  '0200': 'Exportación de mercancías',
-  '0201': 'Exportación de servicios',
-  '0401': 'Ventas no domiciliadas',
-  '1001': 'Operación sujeta a detracción',
-  '2001': 'Operación sujeta a percepción',
-} as const;
 
 /**
  * Unidades de medida del Catálogo 03 usadas en una ferretería (TA-62).

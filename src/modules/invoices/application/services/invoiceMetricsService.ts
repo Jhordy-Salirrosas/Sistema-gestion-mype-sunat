@@ -58,20 +58,10 @@ export interface MetricasFacturacion {
   periodo: string;
 }
 
-/**
- * Estados que cuentan como "emitido sin rechazo".
- *
- * `ERROR_RED` está aquí a propósito: el comprobante salió y puede que SUNAT lo
- * tenga; lo que falló fue la comunicación. No es una venta confirmada, pero
- * tampoco un rechazo.
- */
-export const ESTADOS_VALIDOS = ['ACEPTADO', 'OBSERVADO', 'EN_COLA', 'ENVIADO', 'PENDIENTE', 'ERROR_RED'];
-
 /** Estados que cuentan como pendientes de resolución. */
 export const ESTADOS_PENDIENTES = ['EN_COLA', 'ENVIADO', 'PENDIENTE', 'ERROR_RED'];
 
 /** Redondeo monetario a céntimos. */
-
 
 /** Rango de fechas de un periodo YYYY-MM. */
 export const rangoDelPeriodo = (

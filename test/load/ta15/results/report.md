@@ -1,6 +1,6 @@
 # TA-15 · Reporte de carga, caos y MTTR
 
-- **Fecha:** 2026-12-05T04:35:38.491Z
+- **Fecha:** 2026-12-05T09:14:21.867Z
 - **Modo:** smoke
 - **Tasa objetivo:** 10 req/s
 - **Caída controlada:** 120 s
@@ -10,10 +10,10 @@
 
 | Métrica | Valor | Umbral | Estado |
 |---|---:|---:|---|
-| Latencia promedio | 0.15 ms | ≤ 500 ms | ✅ |
-| P95 | 0.70 ms | ≤ 1000 ms | ✅ |
+| Latencia promedio | 0.22 ms | ≤ 500 ms | ✅ |
+| P95 | 0.68 ms | ≤ 1000 ms | ✅ |
 | Throughput | 10.00 ops/s | ≥ 5 ops/s | ✅ |
-| MTTR | 0.51 s | ≤ 60 s | ✅ |
+| MTTR | 0.47 s | ≤ 60 s | ✅ |
 | Recuperación | 100.00% | ≥ 95% | ✅ |
 
 ## Detalle del SUT
