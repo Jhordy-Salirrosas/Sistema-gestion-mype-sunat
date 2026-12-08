@@ -57,18 +57,6 @@ const DIGEST_ALGORITHM = 'http://www.w3.org/2001/04/xmlenc#sha256';
 const TRANSFORM = 'http://www.w3.org/2000/09/xmldsig#enveloped-signature';
 
 /**
- * Quita las cabeceras y los saltos de linea del PEM para dejar solo el Base64
- * del certificado. Es lo que espera el nodo X509Certificate.
- */
-export function certificadoABase64(certificatePem: string): string {
-  return certificatePem
-    .replace(/-----BEGIN CERTIFICATE-----/, '')
-    .replace(/-----END CERTIFICATE-----/, '')
-    .replace(/[\r\n]/g, '')
-    .trim();
-}
-
-/**
  * Firma el XML y devuelve el documento completo con la firma dentro de
  * ext:ExtensionContent.
  */

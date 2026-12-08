@@ -11,7 +11,6 @@ export type TipoEnvioResumen = 'RESUMEN_DIARIO' | 'COMUNICACION_BAJA';
 export interface SummaryJobData { tipo: TipoEnvioResumen; identificador: string; zipBase64: string; fileName: string; companyId: string; }
 export interface ResultadoEnvioResumen { enviado: boolean; identificador: string; ticket: string | null; status: string | null; contenido: string | null; consultas: number; error: string | null; automaticAttempt?: number; }
 export interface OpcionesEnvio { credentials?: CredencialesSol | null; maxConsultas?: number; esperaMs?: number; ticketEsperado?: string; automatico?: boolean; sondeoIntento?: number; }
-export const SUMMARY_QUEUE = 'sunat-summary-queue';
 export const CONSULTAS_POR_DEFECTO = 30;
 export const ESPERA_POR_DEFECTO_MS = 1000;
 export const estaEnProceso = (status: string | null) => status !== null && CODIGOS_EN_PROCESO.includes(status);

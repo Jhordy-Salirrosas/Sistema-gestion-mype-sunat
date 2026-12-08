@@ -17,7 +17,6 @@ import { esRucValido } from '../../../../common/validators/ruc';
  */
 
 export const SEPARADOR_PLE = '|';
-export const FIN_DE_LINEA = '\r\n';
 
 /**
  * Deja un campo apto para el archivo: sin tuberías, sin saltos de línea y sin
