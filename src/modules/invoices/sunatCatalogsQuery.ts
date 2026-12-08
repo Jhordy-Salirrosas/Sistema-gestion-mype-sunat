@@ -59,14 +59,6 @@ export const esCodigoDetraccionVigente = (codigo: string): boolean =>
 export const esAfectacionGravada = (codigo: string): boolean =>
   codigo.startsWith('1');
 
-/** Indica si un código de afectación está exonerado del IGV. */
-export const esAfectacionExonerada = (codigo: string): boolean =>
-  codigo.startsWith('2');
-
-/** Indica si un código de afectación es inafecto. */
-export const esAfectacionInafecta = (codigo: string): boolean =>
-  codigo.startsWith('3');
-
 /** Indica si la operación es una exportación (tasa 0%). */
 export const esExportacion = (codigo: string): boolean =>
   codigo === AFECTACION_EXPORTACION;

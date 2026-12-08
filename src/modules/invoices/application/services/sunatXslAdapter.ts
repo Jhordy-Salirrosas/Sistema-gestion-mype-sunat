@@ -34,17 +34,6 @@ const DECL_MONTO_DESCUENTO =
   '<xsl:variable name="MontoDescuentoAfectoBI" ' +
   'select="sum(cac:AllowanceCharge[cbc:AllowanceChargeReasonCode[text() = \'02\']]/cbc:Amount)"/>';
 
-/**
- * Archivos de los que depende una hoja oficial y que SUNAT no publica.
- *
- * Se nombran para que el diagnóstico no se pierda: quien lea la deuda sabe
- * exactamente qué falta, no "algo de commons".
- */
-export const DEPENDENCIAS_NO_PUBLICADAS = [
-  'commons/error/validate_utils.xsl',
-  'commons/error/error_utils.xsl',
-] as const;
-
 /** TA-70: solo la respuesta verificada de una ejecución acredita conclusión.
  * Sin argumento se conserva false: configuración no equivale a validación.
  * La ruta heredada de xslt-processor nunca aporta esta evidencia.

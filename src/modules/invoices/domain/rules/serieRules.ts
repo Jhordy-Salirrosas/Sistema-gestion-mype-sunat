@@ -6,7 +6,6 @@
  * un comprobante tipo 01. Este módulo centraliza ese mapeo para que el
  * decorador de DTO y el value object compartan la misma tabla.
  */
-import { CATALOGO_01_TIPO_COMPROBANTE } from '../../sunatCatalogs';
 
 interface ReglaSerie {
   /** Expresión que debe cumplir la serie completa. */
@@ -84,7 +83,3 @@ export const serieSugerida = (tipo: string): string => {
       return '';
   }
 };
-
-/** Indica si el tipo de comprobante existe en el Catálogo 01. */
-export const tipoComprobanteExiste = (tipo: string): boolean =>
-  Object.prototype.hasOwnProperty.call(CATALOGO_01_TIPO_COMPROBANTE, tipo);

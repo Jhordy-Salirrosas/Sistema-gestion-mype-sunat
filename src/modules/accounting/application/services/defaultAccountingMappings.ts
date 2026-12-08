@@ -17,42 +17,6 @@ export type AccountingOperation =
 
 export type AccountingDirection = 'SALIDA' | 'ENTRADA';
 
-export type AccountingRole =
-  | 'CXC'
-  | 'CXP'
-  | 'IGV'
-  | 'INGRESO'
-  | 'COMPRA'
-  | 'VENTA_EXONERADA'
-  | 'VENTA_INAFECTA'
-  | 'ICBPER'
-  | 'DETRACCION'
-  | 'RETENCION'
-  | 'DESCUENTO'
-  | 'COSTO_VENTA'
-  | 'INVENTARIO'
-  | 'GASTO'
-  | 'BANCOS'
-  | 'CAJA'
-  | 'FOB_EXTERIOR'
-  | 'FLETE_INT'
-  | 'SEGURO_INT'
-  | 'AD_VALOREM'
-  | 'TDA'
-  | 'AGENCIA_ADUANA'
-  | 'IGV_IMPORTACION'
-  | 'PERCEPCION_IGV'
-  | 'CXP_EXTERIOR'
-  | 'CXP_LOCAL'
-  | 'TRANSITO'
-  | 'VARIACION_EXISTENCIAS'
-  | 'ALMACEN_FINAL'
-  | 'VENTAS'
-  | 'COMPRAS'
-  | 'BASE_VENTAS'
-  | 'BASE_COMPRAS'
-  | 'BASE';
-
 export interface DefaultAccount {
   code: string;
   name: string;

@@ -14,11 +14,6 @@ export class SireProvisionalActionDto {
   reason?: string;
 }
 
-export class AcceptSireProposalDto {
-  @IsBoolean()
-  confirmed!: boolean;
-}
-
 export class AcceptSirePeriodDto extends SirePeriodBookDto {
   @IsBoolean()
   confirmed!: boolean;

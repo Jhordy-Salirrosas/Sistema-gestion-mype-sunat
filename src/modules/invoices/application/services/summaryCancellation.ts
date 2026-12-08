@@ -1,7 +1,5 @@
 import { BadRequestException } from '@nestjs/common';
 import { fechaFiscalLima } from '../../fiscalDate';
-
-export interface CancelMember { conditionCode?: string; acceptedDate?: string; noOtorgado?: boolean; }
 export function esAnulacionRc(members: unknown): boolean {
   return Array.isArray(members) && members.length > 0 && members.every(m => m?.conditionCode === '3' && m.noOtorgado === true);
 }
