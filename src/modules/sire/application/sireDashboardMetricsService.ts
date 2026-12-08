@@ -80,8 +80,8 @@ export class SireDashboardMetricsService {
       failedCalls: summary.failedCalls,
       totalRetries: summary.totalRetries,
       recentFailedCalls: summary.recentFailedCalls,
-      mttdSeconds: null,
-      mttrSeconds: null,
+      // MTTD y MTTR llegan ya calculados en `...this.state.snapshot()`; solo
+      // se fija en null el MTBF, que no se mide.
       mtbfSeconds: null,
       activityScope: 'company',
     };

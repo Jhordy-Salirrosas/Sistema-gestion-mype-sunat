@@ -135,6 +135,9 @@ describe('AuthFlow (e2e)', () => {
       .overrideProvider(QueueService)
       .useValue({
         enqueueInvoiceInTx: jest.fn(),
+        // El consumidor de SIRE los exige al inicializar el módulo.
+        registerSirePeriodsWorker: jest.fn().mockResolvedValue('sire-periods-worker-test'),
+        registerSirePeriodsDlqWorker: jest.fn().mockResolvedValue('sire-periods-dlq-worker-test'),
       })
       .compile();
 

@@ -48,7 +48,10 @@ const cutover = '20261118000200_roles_text_cutover';
       if (name === 'migration_lock.toml') copyFileSync(join(migrationRoot, name), join(temp, 'migrations', name));
       else { mkdirSync(join(temp, 'migrations', name)); copyFileSync(join(migrationRoot, name, 'migration.sql'), join(temp, 'migrations', name, 'migration.sql')); }
     }
-    symlinkSync(resolve('node_modules'), join(temp, 'node_modules'));
+    // En Windows `symlink` exige privilegios o Modo Desarrollador y falla con
+    // EPERM; un junction es un enlace de directorio que no los necesita.
+    symlinkSync(resolve('node_modules'), join(temp, 'node_modules'),
+      process.platform === 'win32' ? 'junction' : undefined);
     writeFileSync(join(temp, 'prisma.config.ts'), `import {defineConfig} from 'prisma/config';export default defineConfig({schema:${JSON.stringify(resolve('prisma/schema'))},migrations:{path:${JSON.stringify(join(temp, 'migrations'))}},datasource:{url:process.env.DIRECT_URL}});`);
     admin = new Client({ connectionString: rootUrl }); await admin.connect();
     template = 'roles_template_' + randomUUID().replaceAll('-', '');

@@ -84,6 +84,9 @@ describe('Consulta de comprobantes (e2e) - TA-29', () => {
 
   const queueDoble = {
     enqueueInvoiceInTx: jest.fn().mockResolvedValue('job-1'),
+    // El consumidor de SIRE los exige al inicializar el módulo.
+    registerSirePeriodsWorker: jest.fn().mockResolvedValue('sire-periods-worker-test'),
+    registerSirePeriodsDlqWorker: jest.fn().mockResolvedValue('sire-periods-dlq-worker-test'),
   };
 
   beforeAll(async () => {
