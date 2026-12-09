@@ -7,6 +7,8 @@ import request from 'supertest';
 import { ConfigurationAdminInterceptor } from '../../../src/common/interceptors/configurationAdminInterceptor';
 import { AuthGuard } from '../../../src/modules/auth/infrastructure/guards/authGuard';
 import { TOKEN_SERVICE_PORT } from '../../../src/modules/auth/domain/ports/tokenServicePort';
+import { MENU_CATALOG } from '../../../src/modules/auth/domain/menuCatalog';
+import { MenuPermissionsService } from '../../../src/modules/auth/application/services/menuPermissionsService';
 @Controller('api/v1') @UseGuards(AuthGuard)
 class ConfigFixture {
  @Put('accounting/rules') rules(){return{ok:true};}
@@ -22,4 +24,22 @@ it('la configuración exige ADMIN también al invocar endpoints directos; lectur
   await auth('get','/api/v1/invoices/config').expect(200);await auth('put','/api/v1/master-data/partners/one').expect(200);
   role='ADMIN';await auth('put','/api/v1/accounting/rules').expect(200);await auth('put','/api/v1/master-data/currencies').expect(200);await auth('get','/api/v1/sire/configuracion/status').expect(200);
  } finally {await app.close();}
+});
+
+it('los menús de configuración M1 quedan reservados a ADMIN y bloquean asignación a otros roles', async () => {
+ for (const code of ['MENU_INVOICES_CONFIGURACION', 'MENU_INVOICES_CONFIGURACION_PRECIOS']) {
+  const entry = MENU_CATALOG.find((m) => m.code === code);
+  expect(entry).toMatchObject({ roles: ['ADMIN'], reservedAdmin: true });
+ }
+ const prisma = cuevaSecurityPrisma(() => ({ sub: 'admin', companyId: 'tenant', role: 'ADMIN' }), {
+  companySetting: { findUnique: async () => null },
+  roleMenuPermission: { findMany: async () => [] },
+  $transaction: async (cb: (tx: unknown) => Promise<unknown>) => cb(prisma),
+ });
+ const svc = new MenuPermissionsService(prisma as never);
+ const opMenus = await svc.forRole('tenant', 'OPERADOR_FACTURACION', [{ moduleCode: 'M1', canView: true }]);
+ expect(opMenus.find((m) => m.code === 'MENU_INVOICES_CONFIGURACION')?.canView).toBe(false);
+ expect(opMenus.find((m) => m.code === 'MENU_INVOICES_CONFIGURACION_PRECIOS')?.canView).toBe(false);
+ await expect(svc.replace('tenant', [{ role: 'OPERADOR_FACTURACION', menuCode: 'MENU_INVOICES_CONFIGURACION', canView: true }], 'admin')).rejects.toThrow('reservado a ADMIN');
+ await expect(svc.replace('tenant', [{ role: 'CONTADOR', menuCode: 'MENU_INVOICES_CONFIGURACION_PRECIOS', canView: true }], 'admin')).rejects.toThrow('reservado a ADMIN');
 });
