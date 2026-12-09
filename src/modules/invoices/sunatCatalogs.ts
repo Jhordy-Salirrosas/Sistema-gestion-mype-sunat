@@ -119,6 +119,15 @@ export const UNIDADES_FERRETERIA: readonly string[] = Object.keys(
   CATALOGO_03_UNIDADES,
 );
 
+/** Unidades de conteo discreto que exigen cantidad entera en emisión normal (01/03). */
+export const UNIDADES_ENTERO_OBLIGATORIO: readonly string[] = [
+  'NIU',
+  'BG',
+  'BX',
+  'PK',
+  'SET',
+];
+
 /** Descuentos del Catálogo 53; el nivel evita usar códigos globales en una línea. */
 export const CATALOGO_53_DESCUENTOS = {
   '00': { descripcion: 'Descuentos que afectan la base imponible del IGV/IVAP', nivel: 'ITEM' },

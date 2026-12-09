@@ -87,6 +87,18 @@ export const esRucValido = (ruc: string): boolean => {
 export const esDniValido = (dni: string): boolean =>
   /^\d{8}$/.test((dni ?? '').trim());
 
+/** Caracteres permitidos en razón social: letras, números, espacios y signos comerciales habituales. */
+export const RAZON_SOCIAL_PERMITIDA_RE = /^[\p{L}\p{N} .,\-&/()'’°º]+$/u;
+
+/** Exige al menos una letra o número para rechazar cadenas compuestas solo por signos o espacios. */
+export const RAZON_SOCIAL_ALFANUM_RE = /[\p{L}\p{N}]/u;
+
+/** Verifica que la razón social contenga solo caracteres válidos y al menos un carácter alfanumérico. */
+export const esRazonSocialValida = (razonSocial: string): boolean =>
+  typeof razonSocial === 'string' &&
+  RAZON_SOCIAL_ALFANUM_RE.test(razonSocial) &&
+  RAZON_SOCIAL_PERMITIDA_RE.test(razonSocial);
+
 /** Datos del adquirente tal como llegan de la emisión. */
 export interface Adquirente {
   tipoDoc: string;

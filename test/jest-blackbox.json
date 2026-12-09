@@ -1,0 +1,26 @@
+{
+  "moduleFileExtensions": ["js", "json", "ts"],
+  "rootDir": ".",
+  "testEnvironment": "node",
+  "testRegex": "\\.blackbox-spec\\.ts$",
+  "setupFiles": ["<rootDir>/setup.ts"],
+  "testTimeout": 30000,
+  "moduleNameMapper": {
+    "^(\\.{1,2}/.*)\\.js$": "$1"
+  },
+  "transform": {
+    "^.+\\.(t|j)s$": [
+      "ts-jest",
+      {
+        "tsconfig": {
+          "module": "commonjs",
+          "moduleResolution": "node16",
+          "resolvePackageJsonExports": false,
+          "target": "ES2021",
+          "isolatedModules": true,
+          "esModuleInterop": true
+        }
+      }
+    ]
+  }
+}
