@@ -9,10 +9,12 @@ import {
   IsOptional,
   IsString,
   Length,
+  Matches,
   MaxLength,
   Min,
 } from 'class-validator';
-import { IsPartnerDocument } from '../validators/partnerInputValidation';
+import { RAZON_SOCIAL_ALFANUM_RE, RAZON_SOCIAL_PERMITIDA_RE } from '../../../invoices/domain/rules/taxpayerIdValidator';
+import { IsPartnerDocument, TRADE_NAME_SIN_NUMEROS_RE } from '../validators/partnerInputValidation';
 
 export class UpsertCurrencyDto {
   @IsString()
@@ -84,6 +86,10 @@ class BasePartnerOptionalFieldsDto {
   @IsOptional()
   @IsString()
   @MaxLength(200)
+  @Matches(/\S/, { message: 'tradeName: el nombre comercial no puede quedar en blanco.' })
+  @Matches(TRADE_NAME_SIN_NUMEROS_RE, {
+    message: 'tradeName: el nombre comercial no debe contener números.',
+  })
   tradeName?: string;
 
   @IsOptional()
@@ -193,6 +199,13 @@ export class CreatePartnerDto extends BasePartnerOptionalFieldsDto {
   @IsString()
   @IsNotEmpty()
   @MaxLength(200)
+  @Matches(RAZON_SOCIAL_ALFANUM_RE, {
+    message: 'legalName: la razón social debe incluir letras o números.',
+  })
+  @Matches(RAZON_SOCIAL_PERMITIDA_RE, {
+    message:
+      'legalName: la razón social solo admite letras, números y signos comerciales habituales.',
+  })
   legalName!: string;
 }
 
@@ -200,6 +213,13 @@ export class UpdatePartnerDto extends BasePartnerOptionalFieldsDto {
   @IsOptional()
   @IsString()
   @MaxLength(200)
+  @Matches(RAZON_SOCIAL_ALFANUM_RE, {
+    message: 'legalName: la razón social debe incluir letras o números.',
+  })
+  @Matches(RAZON_SOCIAL_PERMITIDA_RE, {
+    message:
+      'legalName: la razón social solo admite letras, números y signos comerciales habituales.',
+  })
   legalName?: string;
 
   @IsOptional()

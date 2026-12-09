@@ -12,9 +12,42 @@ import {
   Length,
   IsNotEmpty,
   IsPositive,
+  registerDecorator,
   ValidateIf,
+  type ValidationArguments,
 } from 'class-validator';
+import { RAZON_SOCIAL_ALFANUM_RE, RAZON_SOCIAL_PERMITIDA_RE } from '../../domain/rules/taxpayerIdValidator';
+import { cantidadValidaParaUnidad } from '../../sunatCatalogsQuery';
 import { IsSerieValid } from '../validators/isSerieValidDecorator';
+
+function CantidadEnteraPorUnidadEnPayload() {
+  return (object: object, propertyName: string) =>
+    registerDecorator({
+      name: 'cantidadEnteraPorUnidadEnPayload',
+      target: object.constructor,
+      propertyName,
+      options: {
+        message: 'cantidad: la cantidad debe ser entera y positiva para esta unidad',
+      },
+      validator: {
+        validate(value: unknown, args: ValidationArguments): boolean {
+          const tipo = (args.object as { tipo_comprobante?: unknown }).tipo_comprobante;
+          if (tipo === '07' || tipo === '08' || !value || typeof value !== 'object' || Array.isArray(value)) {
+            return true;
+          }
+          const lineas = (value as { lineas?: unknown }).lineas;
+          if (!Array.isArray(lineas)) return true;
+          return lineas.every((item) => {
+            if (!item || typeof item !== 'object') return true;
+            const linea = item as { unidad?: unknown; cantidad?: unknown };
+            if (typeof linea.unidad !== 'string' || !linea.unidad.trim()) return true;
+            if (typeof linea.cantidad !== 'number') return true;
+            return cantidadValidaParaUnidad(linea.cantidad, linea.unidad);
+          });
+        },
+      },
+    });
+}
 
 export class CreateInvoiceDto {
   @IsNotEmpty()
@@ -52,6 +85,7 @@ export class CreateInvoiceDto {
 
   @IsNotEmpty()
   @IsObject()
+  @CantidadEnteraPorUnidadEnPayload()
   payload_ubl: Record<string, unknown>;
 
   /**
@@ -73,6 +107,14 @@ export class CreateInvoiceDto {
 
   @IsOptional()
   @IsString()
+  @Matches(/\S/, { message: 'customer_legal_name: la razón social no puede quedar en blanco' })
+  @Matches(RAZON_SOCIAL_ALFANUM_RE, {
+    message: 'customer_legal_name: la razón social debe incluir letras o números',
+  })
+  @Matches(RAZON_SOCIAL_PERMITIDA_RE, {
+    message:
+      'customer_legal_name: la razón social solo admite letras, números y signos comerciales habituales',
+  })
   customer_legal_name?: string;
 
   /**

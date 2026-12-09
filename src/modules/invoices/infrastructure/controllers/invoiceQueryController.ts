@@ -154,7 +154,7 @@ export class InvoiceQueryController {
     return this.resumenes.vistaResumenDiario(
       companyId,
       this.fechaDe(fecha),
-      Number(correlativo ?? 1) || 1,
+      this.correlativoDe(correlativo),
     );
   }
 
@@ -173,7 +173,7 @@ export class InvoiceQueryController {
     return this.resumenes.vistaComunicacionBaja(
       companyId,
       this.fechaDe(fecha),
-      Number(correlativo ?? 1) || 1,
+      this.correlativoDe(correlativo),
     );
   }
 
@@ -259,6 +259,24 @@ export class InvoiceQueryController {
     if (!row.ticket) throw new BadRequestException('No hay ticket para consultar; no se reenvía un intento incierto');
     const result = await this.aggregateDispatch.procesar({ companyId, identificador: identifier, tipo: row.kind === 'RA' ? 'COMUNICACION_BAJA' : 'RESUMEN_DIARIO', fileName: '', zipBase64: '' }, { maxConsultas: 0 });
     return { identificador: identifier, ticket: result.ticket, status: result.status, motivo: result.error, obtenido: result.enviado };
+  }
+
+  /** Valida que el correlativo de resumen/baja sea un entero positivo (>= 1) cuando se envía. */
+  private correlativoDe(correlativo?: string): number {
+    if (correlativo === undefined || correlativo === '') return 1;
+    const limpio = correlativo.trim();
+    if (!/^\d+$/.test(limpio)) {
+      throw new BadRequestException(
+        'correlativo: debe ser un número entero positivo (mínimo 1)',
+      );
+    }
+    const parsed = Number(limpio);
+    if (!Number.isSafeInteger(parsed) || parsed < 1) {
+      throw new BadRequestException(
+        'correlativo: debe ser un número entero positivo (mínimo 1)',
+      );
+    }
+    return parsed;
   }
 
   /** Fecha del día de hoy en hora de Perú si no se indica otra. */

@@ -39,10 +39,39 @@ import {
   Length,
   Matches,
   Min,
+  registerDecorator,
   ValidateNested,
   ValidateIf,
+  type ValidationArguments,
 } from 'class-validator';
 import { CATALOGO_59_MEDIOS_PAGO, type MedioPagoDetraccion } from '../../domain/rules/medioPagoDetraccion';
+import { RAZON_SOCIAL_ALFANUM_RE, RAZON_SOCIAL_PERMITIDA_RE } from '../../domain/rules/taxpayerIdValidator';
+import { cantidadValidaParaUnidad } from '../../sunatCatalogsQuery';
+
+function CantidadEnteraPorUnidadEnItems() {
+  return (object: object, propertyName: string) =>
+    registerDecorator({
+      name: 'cantidadEnteraPorUnidadEnItems',
+      target: object.constructor,
+      propertyName,
+      options: {
+        message: 'cantidad: la cantidad debe ser entera y positiva para esta unidad',
+      },
+      validator: {
+        validate(value: unknown, args: ValidationArguments): boolean {
+          const tipo = (args.object as { tipo_comprobante?: unknown }).tipo_comprobante;
+          if (tipo === '07' || tipo === '08' || !Array.isArray(value)) return true;
+          return value.every((item) => {
+            if (!item || typeof item !== 'object') return true;
+            const linea = item as { unidad?: unknown; cantidad?: unknown };
+            if (typeof linea.unidad !== 'string' || !linea.unidad.trim()) return true;
+            if (typeof linea.cantidad !== 'number') return true;
+            return cantidadValidaParaUnidad(linea.cantidad, linea.unidad);
+          });
+        },
+      },
+    });
+}
 
 /** Tipos que pueden emitirse desde la pantalla. */
 export const TIPOS_EMISION_PANTALLA = ['01', '03', '07', '08'] as const;
@@ -204,7 +233,14 @@ export class EmitirComprobanteDto {
 
   @IsString()
   @IsNotEmpty()
-  @Matches(/\S/, { message: 'El nombre del adquirente no puede quedar en blanco' })
+  @Matches(/\S/, { message: 'customer_legal_name: el nombre del adquirente no puede quedar en blanco' })
+  @Matches(RAZON_SOCIAL_ALFANUM_RE, {
+    message: 'customer_legal_name: la razón social debe incluir letras o números',
+  })
+  @Matches(RAZON_SOCIAL_PERMITIDA_RE, {
+    message:
+      'customer_legal_name: la razón social solo admite letras, números y signos comerciales habituales',
+  })
   customer_legal_name: string;
 
   /** Dirección editable del receptor; nunca modifica el domicilio del emisor. */
@@ -262,6 +298,7 @@ export class EmitirComprobanteDto {
   @IsArray()
   @ArrayMinSize(1, { message: 'El comprobante necesita al menos una línea' })
   @IsObject({ each: true })
+  @CantidadEnteraPorUnidadEnItems()
   @ValidateNested({ each: true })
   @Type(() => LineaEmisionDto)
   items: LineaEmisionDto[];

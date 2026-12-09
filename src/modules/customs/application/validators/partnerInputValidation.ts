@@ -1,6 +1,9 @@
 import { BadRequestException } from '@nestjs/common';
 import { isEmail, registerDecorator, type ValidationArguments } from 'class-validator';
 import { IsRucValidConstraint } from '../../../invoices/application/validators/isRucValidDecorator';
+import { esRazonSocialValida } from '../../../invoices/domain/rules/taxpayerIdValidator';
+
+export const TRADE_NAME_SIN_NUMEROS_RE = /^[^\d]*$/;
 
 export function documentoTerceroValido(tipo: unknown, numero: unknown): boolean {
   if (typeof numero !== 'string' || !numero.trim() || numero.length > 20) return false;
@@ -20,10 +23,16 @@ export function validarDatosTercero(dto: { docType?: unknown; docNumber?: unknow
   for (const campo of ['legalName', 'tradeName'] as const) {
     const valor = dto[campo];
     if (valor === undefined || (campo === 'tradeName' && valor === null)) {
-      if (crear && campo === 'legalName') throw new BadRequestException('La razón social es obligatoria.');
+      if (crear && campo === 'legalName') throw new BadRequestException('legalName: la razón social es obligatoria.');
       continue;
     }
     if (typeof valor !== 'string' || !valor.trim() || Array.from(valor).length > 200) throw new BadRequestException(`${campo}: debe contener entre 1 y 200 caracteres.`);
+    if (campo === 'legalName' && !esRazonSocialValida(valor)) {
+      throw new BadRequestException('legalName: la razón social solo admite letras, números y signos comerciales habituales.');
+    }
+    if (campo === 'tradeName' && /\d/.test(valor)) {
+      throw new BadRequestException('tradeName: el nombre comercial no debe contener números.');
+    }
   }
   if (dto.countryCode != null && (typeof dto.countryCode !== 'string' || Array.from(dto.countryCode).length !== 2)) throw new BadRequestException('El país debe tener 2 caracteres.');
   if (dto.email != null && (typeof dto.email !== 'string' || !isEmail(dto.email))) throw new BadRequestException('El email no tiene un formato válido.');

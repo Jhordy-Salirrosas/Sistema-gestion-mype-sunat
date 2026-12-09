@@ -17,6 +17,7 @@ import {
   TIPOS_RESUMEN,
   TIPOS_UBL,
   UMBRAL_DETRACCION_SOLES,
+  UNIDADES_ENTERO_OBLIGATORIO,
   UNIDADES_FERRETERIA,
 } from './sunatCatalogs';
 
@@ -95,3 +96,9 @@ export const tributoDeAfectacion = (codigo: string): string | null => {
 /** ¿Es una unidad del Catálogo 03 aceptada en una ferretería? */
 export const esUnidadFerreteria = (unidad: string): boolean =>
   UNIDADES_FERRETERIA.includes(unidad.trim().toUpperCase());
+
+/** Exige cantidad entera en unidades discretas (NIU, BG, BX, PK, SET); peso, volumen y demás admiten decimales. */
+export const cantidadValidaParaUnidad = (cantidad: number, unidad: string): boolean => {
+  if (!Number.isFinite(cantidad) || cantidad <= 0) return false;
+  return !UNIDADES_ENTERO_OBLIGATORIO.includes(unidad.trim().toUpperCase()) || Number.isSafeInteger(cantidad);
+};
