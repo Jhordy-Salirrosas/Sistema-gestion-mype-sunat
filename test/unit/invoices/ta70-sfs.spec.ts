@@ -8,15 +8,17 @@ import { sfsPythonCommand } from '../../../src/modules/invoices/application/serv
 import { SunatXslValidatorService } from '../../../src/modules/invoices/application/services/sunatXslValidatorService';
 
 describe('TA-70: ejecución real del SFS', () => {
-  const itTimeoutReal = process.platform === 'win32' ? it.skip : it;
   const factura = () => readFileSync('test/fixtures/sfs/factura.xml', 'utf8');
   const python = process.env.SUNAT_SFS_PYTHON;
+  const pythonPath = process.env.PYTHONPATH;
   const timeout = process.env.SUNAT_SFS_TIMEOUT_MS;
   afterEach(() => {
     if (timeout === undefined) delete process.env.SUNAT_SFS_TIMEOUT_MS;
     else process.env.SUNAT_SFS_TIMEOUT_MS = timeout;
     if (python === undefined) delete process.env.SUNAT_SFS_PYTHON;
     else process.env.SUNAT_SFS_PYTHON = python;
+    if (pythonPath === undefined) delete process.env.PYTHONPATH;
+    else process.env.PYTHONPATH = pythonPath;
   });
   it('extrae el primer rechazo 3088 con mensaje y nodo, sin convertir avisos en errores', async () => {
     const xml = factura().replace('>PEN</cbc:DocumentCurrencyCode>', '>BTC</cbc:DocumentCurrencyCode>');
@@ -87,15 +89,21 @@ describe('TA-70: ejecución real del SFS', () => {
     expect(result.motivoBloqueo).toContain('no disponible');
   });
 
-  itTimeoutReal('mata un ejecutor que excede el plazo y no reutiliza un éxito previo', async () => {
+  it('mata un ejecutor que excede el plazo y no reutiliza un éxito previo', async () => {
     const servicio = new SunatXslValidatorService();
     expect((await servicio.validar(factura(), '01')).valido).toBe(true);
     const dir = mkdtempSync(join(tmpdir(), 'ta70-timeout-'));
     try {
-      const slow = join(dir, 'python');
-      writeFileSync(slow, '#!/usr/bin/env python3\nimport time\ntime.sleep(30)\n');
-      chmodSync(slow, 0o700);
-      process.env.SUNAT_SFS_PYTHON = slow;
+      if (process.platform === 'win32') {
+        writeFileSync(join(dir, 'sitecustomize.py'), 'import time\ntime.sleep(30)\n');
+        process.env.SUNAT_SFS_PYTHON = python ?? sfsPythonCommand();
+        process.env.PYTHONPATH = pythonPath ? `${dir};${pythonPath}` : dir;
+      } else {
+        const slow = join(dir, 'python');
+        writeFileSync(slow, '#!/usr/bin/env python3\nimport time\ntime.sleep(30)\n');
+        chmodSync(slow, 0o700);
+        process.env.SUNAT_SFS_PYTHON = slow;
+      }
       process.env.SUNAT_SFS_TIMEOUT_MS = '100';
       const inicio = Date.now();
       expect(await servicio.validar(factura(), '01')).toMatchObject({ valido: false, bloqueado: true, validadoDeVerdad: false, motivoBloqueo: 'Ejecutor SFS excedió 100 ms' });
