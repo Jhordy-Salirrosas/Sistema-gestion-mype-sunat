@@ -24,6 +24,7 @@ export const SUNAT_OFFICIAL_UNITS = [
   { code: 'TNE', name: 'TONELADA METRICA', symbol: 't' },
   { code: 'MTK', name: 'METRO CUADRADO', symbol: 'm²' },
   { code: 'MTQ', name: 'METRO CUBICO', symbol: 'm³' },
+  { code: 'GLI', name: 'GALÓN INGLÉS (4.546 L)', symbol: 'gal' },
   { code: 'GLL', name: 'US GALON (3.785 L)', symbol: 'gal' },
   { code: 'ZZ', name: 'SERVICIO / UNIDAD MUTUA', symbol: 'srv' },
 ];
@@ -50,7 +51,7 @@ export class InventoryCatalogsService {
       orderBy: { code: 'asc' },
     });
 
-    if (dbUnits.length === 0) {
+    if (dbUnits.length === 0 || !dbUnits.some((u) => u.code === 'GLI')) {
       for (const u of SUNAT_OFFICIAL_UNITS) {
         await this.prisma.sunatUnitMeasurement.upsert({
           where: { code: u.code },

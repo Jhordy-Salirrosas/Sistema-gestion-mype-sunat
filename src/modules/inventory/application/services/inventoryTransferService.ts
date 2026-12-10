@@ -149,7 +149,9 @@ export class InventoryTransferService {
 
         const retiradas = await capas.consumir(companyId, from.id, product.id, item.quantity);
         const ingresadas = metodo === 'FIFO' ? retiradas : [{ quantity: item.quantity, unitCost: outCalc.movementUnitCost }];
-        for (const capa of ingresadas) await capas.registrarEntrada(companyId, to.id, product.id, capa.quantity, capa.unitCost);
+        for (const capa of ingresadas) {
+          await capas.registrarEntrada(companyId, to.id, product.id, capa.quantity, capa.unitCost);
+        }
         if (metodo === 'FIFO') {
           const destino = await capas.capas(companyId, to.id, product.id);
           inCalc.movementTotalCost = outCalc.movementTotalCost;
@@ -232,7 +234,7 @@ export class InventoryTransferService {
 
       const items = transfer.items ?? [];
       const valor = items.reduce((acc: number, item: { total_cost: unknown }) => acc + Number(item.total_cost), 0);
-      await this.registrarAsientoTransferencia(companyId, transfer, valor);
+      await this.registrarAsientoTransferencia(companyId, transfer, valor, tx);
       return transfer;
     });
   }
@@ -242,51 +244,46 @@ export class InventoryTransferService {
     companyId: string,
     transfer: { id: string; transfer_number: string; transfer_date: Date; from_warehouse_code: string; to_warehouse_code: string; items?: { total_cost: unknown }[] },
     valor: number,
+    tx: any = this.prisma,
   ): Promise<void> {
     if (!this.accounting || valor <= 0) return;
-    try {
-      const existente = await this.prisma.accountingEntry.findFirst({
-        where: { company_id: companyId, source_reference_id: transfer.id },
-      });
-      if (existente) return;
+    const existente = await tx.accountingEntry.findFirst({
+      where: { company_id: companyId, source_reference_id: transfer.id },
+    });
+    if (existente) return;
 
-      const mappings = (await (this.prisma as any).accountingMapping?.findMany({
-        where: { company_id: companyId, process_code: 'TRANSFERENCIA', is_active: true },
-      })) ?? [];
-      const roles = new Map<string, string>(mappings.map((m: any) => [m.role_code, m.account_code]));
-      const cuentaDestino = roles.get('ALMACEN_DESTINO') || '20111.02';
-      const cuentaOrigen = roles.get('ALMACEN_ORIGEN') || '20111.01';
+    const mappings = (await tx.accountingMapping?.findMany({
+      where: { company_id: companyId, process_code: 'TRANSFERENCIA', is_active: true },
+    })) ?? [];
+    const roles = new Map<string, string>(mappings.map((m: any) => [m.role_code, m.account_code]));
+    const cuentaDestino = roles.get('ALMACEN_DESTINO') || '20111.02';
+    const cuentaOrigen = roles.get('ALMACEN_ORIGEN') || '20111.01';
 
-      await this.accounting.execute({
-        companyId,
-        period: transfer.transfer_date.toISOString().slice(0, 7),
-        entryDate: transfer.transfer_date.toISOString().slice(0, 10),
-        glosa: `Transferencia ${transfer.transfer_number}: ${transfer.from_warehouse_code} -> ${transfer.to_warehouse_code}`,
-        sourceModule: 'INVENTORY',
-        sourceReferenceId: transfer.id,
-        idempotencyKey: `transfer:${transfer.id}`,
-        lines: [
-          {
-            lineOrder: 1,
-            accountCode: cuentaDestino,
-            accountName: `Mercaderías Almacén ${transfer.to_warehouse_code}`,
-            debitAmount: valor,
-            creditAmount: 0,
-          },
-          {
-            lineOrder: 2,
-            accountCode: cuentaOrigen,
-            accountName: `Mercaderías Almacén ${transfer.from_warehouse_code}`,
-            debitAmount: 0,
-            creditAmount: valor,
-          },
-        ],
-      });
-    } catch (error) {
-      this.logger.warn(
-        `Transferencia ${transfer.transfer_number} sin asiento: ${(error as Error).message}`,
-      );
-    }
+    await this.accounting.execute({
+      companyId,
+      period: transfer.transfer_date.toISOString().slice(0, 7),
+      entryDate: transfer.transfer_date.toISOString().slice(0, 10),
+      glosa: `Transferencia ${transfer.transfer_number}: ${transfer.from_warehouse_code} -> ${transfer.to_warehouse_code}`,
+      sourceModule: 'INVENTORY',
+      sourceReferenceId: transfer.id,
+      idempotencyKey: `transfer:${transfer.id}`,
+      lines: [
+        {
+          lineOrder: 1,
+          accountCode: cuentaDestino,
+          accountName: `Mercaderías Almacén ${transfer.to_warehouse_code}`,
+          debitAmount: valor,
+          creditAmount: 0,
+        },
+        {
+          lineOrder: 2,
+          accountCode: cuentaOrigen,
+          accountName: `Mercaderías Almacén ${transfer.from_warehouse_code}`,
+          debitAmount: 0,
+          creditAmount: valor,
+        },
+      ],
+    });
   }
 
   async createAdjustment(companyId: string, dto: CreateAdjustmentDto) {
@@ -355,17 +352,37 @@ export class InventoryTransferService {
           ? (item.unitCost != null ? Number(item.unitCost) : fallbackCost)
           : currentCost;
         if (dto.type === 'ENTRADA' && (unitCost == null || !Number.isFinite(unitCost))) throw new BadRequestException(`Ingreso ${sku} sin costo acreditado; informe costo o saldo previo valorizado.`);
-        const calc = dto.type === 'SALIDA' && metodo === 'FIFO' ? capas.calcular(await capas.capas(companyId, warehouse.id, product.id), 'SALIDA', item.quantity) : MovingWeightedAverageEngine.calculate({
-          previousStock: currentStock,
-          previousAverageCost: currentCost,
-          previousTotalValue: Number(balance?.total_inventory_value ?? 0),
-          movementDirection: dto.type,
-          quantity: item.quantity,
-          unitCost,
-        });
+        const calc =
+          metodo === 'FIFO'
+            ? (() => {
+                // Calcular usando capas FIFO tanto para ENTRADA como SALIDA
+                return { isFifoPending: true } as any;
+              })()
+            : MovingWeightedAverageEngine.calculate({
+                previousStock: currentStock,
+                previousAverageCost: currentCost,
+                previousTotalValue: Number(balance?.total_inventory_value ?? 0),
+                movementDirection: dto.type,
+                quantity: item.quantity,
+                unitCost,
+              });
 
-        if (dto.type === 'ENTRADA') await capas.registrarEntrada(companyId, warehouse.id, product.id, item.quantity, calc.movementUnitCost);
-        else await capas.consumir(companyId, warehouse.id, product.id, item.quantity);
+        if (metodo === 'FIFO') {
+          const currentCapas = await capas.capas(companyId, warehouse.id, product.id);
+          const fifoRes = capas.calcular(currentCapas, dto.type, item.quantity, unitCost);
+          calc.movementQuantity = fifoRes.movementQuantity;
+          calc.movementUnitCost = fifoRes.movementUnitCost;
+          calc.movementTotalCost = fifoRes.movementTotalCost;
+          calc.resultingStock = fifoRes.resultingStock;
+          calc.resultingAverageCost = fifoRes.resultingAverageCost;
+          calc.resultingTotalValue = fifoRes.resultingTotalValue;
+        }
+
+        if (dto.type === 'ENTRADA') {
+          await capas.registrarEntrada(companyId, warehouse.id, product.id, item.quantity, calc.movementUnitCost);
+        } else {
+          await capas.consumir(companyId, warehouse.id, product.id, item.quantity);
+        }
 
         const counted = dto.type === 'ENTRADA'
           ? currentStock + item.quantity
@@ -430,14 +447,12 @@ export class InventoryTransferService {
         await this.upsertBalance(tx, companyId, update.warehouseId, update.productId, update.calc, update.date);
       }
 
-      return {
-        adjustment,
-        totalValue: r2(movementRows.reduce((acc: number, m: any) => acc + Number(m.total_cost || 0), 0)),
-      };
+      const totalValue = r2(movementRows.reduce((acc: number, m: any) => acc + Number(m.total_cost || 0), 0));
+      await this.registrarAsientoAjuste(companyId, adjustment, totalValue, tx);
+      return adjustment;
     });
 
-    await this.registrarAsientoAjuste(companyId, result.adjustment, result.totalValue);
-    return result.adjustment;
+    return result;
   }
 
   /** Asiento por ajuste: merma/faltante (debe 659 / haber 201) o sobrante (debe 201 / haber 759). */
@@ -445,77 +460,72 @@ export class InventoryTransferService {
     companyId: string,
     adjustment: { id: string; adjustment_number: string; adjustment_date: Date; warehouse_code: string; reason?: string | null; type: 'ENTRADA' | 'SALIDA' },
     valor: number,
+    tx: any = this.prisma,
   ): Promise<void> {
     if (!this.accounting || valor <= 0) return;
-    try {
-      const existente = await this.prisma.accountingEntry.findFirst({
-        where: { company_id: companyId, source_reference_id: adjustment.id },
-      });
-      if (existente) return;
+    const existente = await tx.accountingEntry.findFirst({
+      where: { company_id: companyId, source_reference_id: adjustment.id },
+    });
+    if (existente) return;
 
-      const mappings = (await (this.prisma as any).accountingMapping?.findMany({
-        where: { company_id: companyId, process_code: 'INVENTARIO', is_active: true },
-      })) ?? [];
-      const roles = new Map<string, string>(mappings.map((m: any) => [m.role_code, m.account_code]));
-      const reglas = (await (this.prisma as any).accountingRule?.findMany({
-        where: { company_id: companyId, process_code: 'AJUSTE', is_active: true },
-        orderBy: { line_order: 'asc' },
-      })) ?? [];
-      const porOrden = new Map<number, string>(reglas.map((r: any) => [Number(r.line_order), String(r.account_code)]));
-      const cuentaExistencias = porOrden.get(2) ?? roles.get('MERCADERIAS') ?? '201';
-      const cuentaGastoMerma = porOrden.get(1) ?? roles.get('GASTO_MERMA') ?? '659';
-      const cuentaIngresoSobrante = porOrden.get(3) ?? roles.get('INGRESO_SOBRANTE') ?? '759';
+    const mappings = (await tx.accountingMapping?.findMany({
+      where: { company_id: companyId, process_code: 'INVENTARIO', is_active: true },
+    })) ?? [];
+    const roles = new Map<string, string>(mappings.map((m: any) => [m.role_code, m.account_code]));
+    const reglas = (await tx.accountingRule?.findMany({
+      where: { company_id: companyId, process_code: 'AJUSTE', is_active: true },
+      orderBy: { line_order: 'asc' },
+    })) ?? [];
+    const porOrden = new Map<number, string>(reglas.map((r: any) => [Number(r.line_order), String(r.account_code)]));
+    const cuentaExistencias = porOrden.get(2) ?? roles.get('MERCADERIAS') ?? '201';
+    const cuentaGastoMerma = porOrden.get(1) ?? roles.get('GASTO_MERMA') ?? '659';
+    const cuentaIngresoSobrante = porOrden.get(3) ?? roles.get('INGRESO_SOBRANTE') ?? '759';
 
-      const lines = adjustment.type === 'SALIDA'
-        ? [
-            {
-              lineOrder: 1,
-              accountCode: cuentaGastoMerma,
-              accountName: 'Otros gastos de gestión (Pérdidas de inventario/Merma)',
-              debitAmount: valor,
-              creditAmount: 0,
-            },
-            {
-              lineOrder: 2,
-              accountCode: cuentaExistencias,
-              accountName: `Mercaderías Almacén ${adjustment.warehouse_code}`,
-              debitAmount: 0,
-              creditAmount: valor,
-            },
-          ]
-        : [
-            {
-              lineOrder: 1,
-              accountCode: cuentaExistencias,
-              accountName: `Mercaderías Almacén ${adjustment.warehouse_code}`,
-              debitAmount: valor,
-              creditAmount: 0,
-            },
-            {
-              lineOrder: 2,
-              accountCode: cuentaIngresoSobrante,
-              accountName: 'Otros ingresos de gestión (Sobrantes de inventario)',
-              debitAmount: 0,
-              creditAmount: valor,
-            },
-          ];
+    const lines = adjustment.type === 'SALIDA'
+      ? [
+          {
+            lineOrder: 1,
+            accountCode: cuentaGastoMerma,
+            accountName: 'Otros gastos de gestión (Pérdidas de inventario/Merma)',
+            debitAmount: valor,
+            creditAmount: 0,
+          },
+          {
+            lineOrder: 2,
+            accountCode: cuentaExistencias,
+            accountName: `Mercaderías Almacén ${adjustment.warehouse_code}`,
+            debitAmount: 0,
+            creditAmount: valor,
+          },
+        ]
+      : [
+          {
+            lineOrder: 1,
+            accountCode: cuentaExistencias,
+            accountName: `Mercaderías Almacén ${adjustment.warehouse_code}`,
+            debitAmount: valor,
+            creditAmount: 0,
+          },
+          {
+            lineOrder: 2,
+            accountCode: cuentaIngresoSobrante,
+            accountName: 'Otros ingresos de gestión (Sobrantes de inventario)',
+            debitAmount: 0,
+            creditAmount: valor,
+          },
+        ];
 
-      await this.accounting.execute({
-        companyId,
-        period: adjustment.adjustment_date.toISOString().slice(0, 7),
-        entryDate: adjustment.adjustment_date.toISOString().slice(0, 10),
-        glosa: `Ajuste ${adjustment.adjustment_number} (${adjustment.reason || adjustment.type}): Almacén ${adjustment.warehouse_code}`,
-        sourceModule: 'INVENTORY',
-        journalCode: 'OPV',
-        sourceReferenceId: adjustment.id,
-        idempotencyKey: `adjustment:${adjustment.id}`,
-        lines,
-      });
-    } catch (error) {
-      this.logger.warn(
-        `Ajuste ${adjustment.adjustment_number} sin asiento: ${(error as Error).message}`,
-      );
-    }
+    await this.accounting.execute({
+      companyId,
+      period: adjustment.adjustment_date.toISOString().slice(0, 7),
+      entryDate: adjustment.adjustment_date.toISOString().slice(0, 10),
+      glosa: `Ajuste ${adjustment.adjustment_number} (${adjustment.reason || adjustment.type}): Almacén ${adjustment.warehouse_code}`,
+      sourceModule: 'INVENTORY',
+      journalCode: 'OPV',
+      sourceReferenceId: adjustment.id,
+      idempotencyKey: `adjustment:${adjustment.id}`,
+      lines,
+    });
   }
 
   private movementData(params: {

@@ -368,6 +368,152 @@ describe('InventoryTransferService', () => {
         }),
       );
     });
+
+    it('consume capas simétricamente en transferencias y ajustes SALIDA bajo método PROMEDIO', async () => {
+      mockPrisma.company.findUnique.mockResolvedValue({ inventory_cost_method: 'PROMEDIO' });
+      mockPrisma.inventoryCostLayer.findMany.mockResolvedValue([
+        { id: 'layer-1', quantity_remaining: 10, unit_cost: 50 },
+      ]);
+      mockPrisma.inventoryTransfer.findFirst.mockResolvedValue(null);
+      mockPrisma.inventoryAdjustment.findFirst.mockResolvedValue(null);
+      mockPrisma.inventoryWarehouse.findFirst
+        .mockResolvedValueOnce({ id: 'w-from', warehouse_code: 'ALM-01' })
+        .mockResolvedValueOnce({ id: 'w-to', warehouse_code: 'ALM-02' })
+        .mockResolvedValueOnce({ id: 'w-from', warehouse_code: 'ALM-01' });
+      mockPrisma.inventoryProduct.findFirst.mockResolvedValue({
+        id: 'p-1',
+        sku: 'SKU-1',
+        description: 'Producto 1',
+        is_inventory: true,
+      });
+      mockPrisma.inventoryBalance.findUnique
+        .mockResolvedValueOnce({ current_stock: 10, average_unit_cost: 50, total_inventory_value: 500 })
+        .mockResolvedValueOnce(null)
+        .mockResolvedValueOnce({ current_stock: 6, average_unit_cost: 50, total_inventory_value: 300 });
+      mockPrisma.inventoryTransfer.create.mockResolvedValue({ id: 'trf-prom', status: 'CONFIRMADA' });
+      mockPrisma.inventoryAdjustment.create.mockResolvedValue({ id: 'adj-prom', type: 'SALIDA' });
+
+      await expect(
+        service.createTransfer(companyId, {
+          fromWarehouseCode: 'ALM-01',
+          toWarehouseCode: 'ALM-02',
+          items: [{ sku: 'SKU-1', quantity: 4 }],
+        }),
+      ).resolves.toMatchObject({ id: 'trf-prom' });
+
+      await expect(
+        service.createAdjustment(companyId, {
+          warehouseCode: 'ALM-01',
+          type: 'SALIDA',
+          reason: 'Merma verificada',
+          items: [{ sku: 'SKU-1', quantity: 2 }],
+        }),
+      ).resolves.toMatchObject({ id: 'adj-prom' });
+
+      expect(mockPrisma.inventoryCostLayer.update).toHaveBeenCalledTimes(2);
+    });
+
+    it('registra capa FIFO al crear un ajuste ENTRADA bajo método FIFO', async () => {
+      mockPrisma.company.findUnique.mockResolvedValue({ inventory_cost_method: 'FIFO' });
+      mockPrisma.inventoryCostLayer.findMany.mockResolvedValue([
+        { id: 'layer-1', quantity_remaining: 5, unit_cost: 10 },
+      ]);
+      mockPrisma.inventoryAdjustment.findFirst.mockResolvedValue(null);
+      mockPrisma.inventoryWarehouse.findFirst.mockResolvedValue({ id: 'w-1', warehouse_code: 'ALM-01' });
+      mockPrisma.inventoryProduct.findFirst.mockResolvedValue({
+        id: 'p-1',
+        sku: 'SKU-1',
+        description: 'Producto 1',
+        is_inventory: true,
+      });
+      mockPrisma.inventoryBalance.findUnique.mockResolvedValue({
+        current_stock: 5,
+        average_unit_cost: 10,
+        total_inventory_value: 50,
+      });
+      mockPrisma.inventoryAdjustment.create.mockResolvedValue({ id: 'adj-fifo', type: 'ENTRADA' });
+
+      await service.createAdjustment(companyId, {
+        warehouseCode: 'ALM-01',
+        type: 'ENTRADA',
+        reason: 'Sobrante FIFO',
+        items: [{ sku: 'SKU-1', quantity: 3, unitCost: 20 }],
+      });
+
+      expect(mockPrisma.inventoryCostLayer.create).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: expect.objectContaining({
+            quantity_remaining: 3,
+            unit_cost: 20,
+          }),
+        }),
+      );
+      expect(mockPrisma.inventoryBalance.upsert).toHaveBeenCalledWith(
+        expect.objectContaining({
+          update: expect.objectContaining({
+            current_stock: 8,
+            total_inventory_value: 110,
+          }),
+        }),
+      );
+    });
+
+    it('propaga errores contables (ej. período cerrado) en transferencias y ajustes para revertir la transacción', async () => {
+      const failingAccounting = {
+        execute: jest.fn().mockRejectedValue(new BadRequestException('El período 2026-11 está cerrado')),
+      };
+      const svcFail = new InventoryTransferService(mockPrisma, failingAccounting as never);
+
+      mockPrisma.inventoryTransfer.findFirst.mockResolvedValue(null);
+      mockPrisma.inventoryAdjustment.findFirst.mockResolvedValue(null);
+      mockPrisma.inventoryWarehouse.findFirst
+        .mockResolvedValueOnce({ id: 'w-from', warehouse_code: 'ALM-01' })
+        .mockResolvedValueOnce({ id: 'w-to', warehouse_code: 'ALM-02' })
+        .mockResolvedValueOnce({ id: 'w-from', warehouse_code: 'ALM-01' });
+      mockPrisma.inventoryProduct.findFirst.mockResolvedValue({
+        id: 'p-1',
+        sku: 'SKU-1',
+        description: 'Producto 1',
+        is_inventory: true,
+      });
+      mockPrisma.inventoryBalance.findUnique
+        .mockResolvedValueOnce({ current_stock: 10, average_unit_cost: 50, total_inventory_value: 500 })
+        .mockResolvedValueOnce(null)
+        .mockResolvedValueOnce({ current_stock: 10, average_unit_cost: 50, total_inventory_value: 500 });
+      mockPrisma.inventoryTransfer.create.mockResolvedValue({
+        id: 'trf-fail',
+        transfer_number: 'TRF-ERR',
+        transfer_date: new Date('2026-11-06'),
+        from_warehouse_code: 'ALM-01',
+        to_warehouse_code: 'ALM-02',
+        items: [{ total_cost: 100 }],
+      });
+      mockPrisma.inventoryAdjustment.create.mockResolvedValue({
+        id: 'adj-fail',
+        adjustment_number: 'AJU-ERR',
+        adjustment_date: new Date('2026-11-06'),
+        warehouse_code: 'ALM-01',
+        type: 'ENTRADA',
+        reason: 'Prueba',
+      });
+
+      await expect(
+        svcFail.createTransfer(companyId, {
+          fromWarehouseCode: 'ALM-01',
+          toWarehouseCode: 'ALM-02',
+          items: [{ sku: 'SKU-1', quantity: 2 }],
+        }),
+      ).rejects.toThrow(/período 2026-11 está cerrado/i);
+
+      await expect(
+        svcFail.createAdjustment(companyId, {
+          warehouseCode: 'ALM-01',
+          type: 'ENTRADA',
+          reason: 'Prueba',
+          items: [{ sku: 'SKU-1', quantity: 2, unitCost: 25 }],
+        }),
+      ).rejects.toThrow(/período 2026-11 está cerrado/i);
+    });
   });
 });
 

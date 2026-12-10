@@ -141,4 +141,38 @@ describe('TreasuryAccountsService', () => {
       expect(r).toEqual({ code: '1043', name: 'BBVA' });
     });
   });
+
+  it('asocia opcionalmente entidad bancaria, moneda y número de cuenta sin romper llamadas existentes', async () => {
+    const prisma = crearPrisma();
+    const svc = new TreasuryAccountsService(prisma as never, new AccountingCatalogService(prisma as never));
+    const r = await svc.create('c1', {
+      code: '1041',
+      name: 'BCP Dólares',
+      kind: 'BANCO',
+      currency: 'USD',
+      bankCode: '002',
+      bankName: 'Banco de Crédito del Perú (BCP)',
+      accountNumber: '191-2345678-1-00',
+    });
+
+    expect(prisma.companyTreasuryAccount.create).toHaveBeenCalledWith({
+      data: {
+        company_id: 'c1',
+        code: '1041',
+        name: 'BCP Dólares',
+        kind: 'BANCO',
+        currency: 'USD',
+        bank_code: '002',
+        bank_name: 'Banco de Crédito del Perú (BCP)',
+        account_number: '191-2345678-1-00',
+      },
+    });
+    expect(r).toMatchObject({
+      code: '1041',
+      currency: 'USD',
+      bankCode: '002',
+      bankName: 'Banco de Crédito del Perú (BCP)',
+      accountNumber: '191-2345678-1-00',
+    });
+  });
 });

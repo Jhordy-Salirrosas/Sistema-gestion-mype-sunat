@@ -64,5 +64,31 @@ describe('CustomsSettlementController', () => {
     await expect(controller.getPendingSettlements(undefined)).rejects.toThrow(
       UnauthorizedException,
     );
+    await expect(controller.getAllSettlements(undefined)).rejects.toThrow(UnauthorizedException);
+    await expect(controller.sendSettlementToPayables('sett-1', undefined)).rejects.toThrow(
+      UnauthorizedException,
+    );
+  });
+
+  it('debe listar todas las liquidaciones y enviar a CxP cuando está inyectado', async () => {
+    mockSettlementRepo.findPendingSettlementsByCompany.mockResolvedValue([{ id: 's-pend' }]);
+    expect(await controller.getAllSettlements('comp-1')).toEqual([{ id: 's-pend' }]);
+
+    await expect(controller.sendSettlementToPayables('sett-1', 'comp-1')).rejects.toThrow(
+      'SendSettlementToPayablesUseCase no está inyectado',
+    );
+
+    const findAll = jest.fn().mockResolvedValue([{ id: 's-all' }]);
+    const sendUc = { execute: jest.fn().mockResolvedValue({ purchaseId: 'pur-1' }) };
+    const fullCtrl = new CustomsSettlementController(
+      mockPaySettlementUseCase,
+      { ...mockSettlementRepo, findAllSettlementsByCompany: findAll },
+      sendUc as any,
+    );
+
+    expect(await fullCtrl.getAllSettlements('comp-1')).toEqual([{ id: 's-all' }]);
+    expect(findAll).toHaveBeenCalledWith('comp-1');
+    expect(await fullCtrl.sendSettlementToPayables('sett-1', 'comp-1')).toEqual({ purchaseId: 'pur-1' });
+    expect(sendUc.execute).toHaveBeenCalledWith('sett-1', 'comp-1');
   });
 });

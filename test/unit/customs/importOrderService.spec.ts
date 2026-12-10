@@ -72,10 +72,10 @@ describe('ImportOrderService (Fase 3 - Órdenes de Importación, Documentos y Fl
     expect(result.estimatedFreight).toBe(2000.0);
     expect(result.estimatedInsurance).toBe(500.0);
     expect(result.totalCif).toBe(19500.0);
-    expect(result.status).toBe('APROBADA');
-    expect(result.currentStage).toBe('Aprobación / OC');
-    expect(result.currentStageIndex).toBe(1);
-    expect(result.stages.length).toBe(2); // Solicitud y Aprobación / OC
+    expect(result.status).toBe('PENDIENTE_COMPRA');
+    expect(result.currentStage).toBe('Solicitud');
+    expect(result.currentStageIndex).toBe(0);
+    expect(result.stages.length).toBe(1); // Solicitud -> enviada a Compras
   });
 
   it('debe rechazar la creación si el número de orden ya existe', async () => {
@@ -86,6 +86,93 @@ describe('ImportOrderService (Fase 3 - Órdenes de Importación, Documentos y Fl
         orderNumber: 'OC-2026-0089',
         supplierName: 'Shenzhen Tech',
         items: [{ description: 'Test', quantity: 10, unitPriceFob: 5 }],
+      }),
+    ).rejects.toThrow(ConflictException);
+  });
+
+  it('vincula quotationId aceptada en Apartado 1, hereda documento proforma y bloquea duplicados', async () => {
+    mockPrisma.importOrder.count.mockResolvedValue(1);
+    mockPrisma.importOrder.findFirst.mockResolvedValue(null);
+    mockPrisma.importQuotation = {
+      findFirst: jest.fn().mockResolvedValue({
+        id: 'q-win-1',
+        status: 'ADJUDICADA',
+        awarded_proforma_id: 'p-win-1',
+        order: null,
+        proformas: [
+          {
+            id: 'p-win-1',
+            status: 'GANADORA',
+            supplier_id: 'sup-1',
+            proforma_number: 'PI-001',
+            document_name: 'pi-silicon.pdf',
+            document_mime_type: 'application/pdf',
+            document_size_bytes: 2048,
+            items: [
+              {
+                sku: 'PIN-ANY-01',
+                description: 'Pintura',
+                quantity: 100,
+                unit_price: 3.56,
+                unit_code: 'GLI',
+                hs_code: '3208100000',
+              },
+            ],
+          },
+        ],
+      }),
+    };
+    mockPrisma.importOrder.create.mockImplementation((args: any) => ({
+      id: 'ord-from-quote',
+      ...args.data,
+      items: [],
+      stages: [],
+      documents: [],
+    }));
+
+    // Si intenta agregar una fila extra respecto a la oferta aceptada, debe rechazar
+    await expect(
+      service.createOrder(companyId, {
+        quotationId: 'q-win-1',
+        supplierName: 'Silicon Valley Components',
+        proformaNumber: 'PI-001',
+        items: [
+          { productCode: 'PIN-ANY-01', description: 'Pintura', quantity: 100, unitPriceFob: 3.56 },
+          { productCode: 'OTRO-01', description: 'Extra no cotizado', quantity: 5, unitPriceFob: 10 },
+        ],
+      }),
+    ).rejects.toThrow(BadRequestException);
+
+    const res = await service.createOrder(companyId, {
+      quotationId: 'q-win-1',
+      supplierName: 'Silicon Valley Components',
+      proformaNumber: 'PI-001',
+      // Aunque el cliente intentara variar cantidad/precio, el backend preserva los de la oferta ganadora
+      items: [{ productCode: 'PIN-ANY-01', description: 'Pintura', quantity: 1, unitPriceFob: 0.01 }],
+    });
+
+    expect(res.quotationId).toBe('q-win-1');
+    expect(res.totalFob).toBe(356);
+    expect(mockPrisma.importOrderDocument.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({
+          document_type: 'PROFORMA',
+          file_name: 'pi-silicon.pdf',
+          storage_url: '/customs/quotations/q-win-1/proformas/p-win-1/document',
+        }),
+      }),
+    );
+
+    mockPrisma.importQuotation.findFirst.mockResolvedValue({
+      id: 'q-win-1',
+      status: 'ADJUDICADA',
+      order: { id: 'ord-from-quote', order_number: 'OC-2026-0002' },
+    });
+    await expect(
+      service.createOrder(companyId, {
+        quotationId: 'q-win-1',
+        supplierName: 'Silicon Valley Components',
+        items: [{ description: 'Pintura', quantity: 100, unitPriceFob: 3.56 }],
       }),
     ).rejects.toThrow(ConflictException);
   });
@@ -313,5 +400,233 @@ describe('ImportOrderService (Fase 3 - Órdenes de Importación, Documentos y Fl
     const docs = await service.listDocuments(companyId, 'ord-1');
     expect(docs.length).toBe(1);
     expect(docs[0].documentType).toBe('FACTURA_COMERCIAL');
+  });
+
+  it('debe rechazar país PE, puertos idénticos o incoherencia entre transporte y puerto', async () => {
+    await expect(
+      service.createOrder(companyId, {
+        supplierName: 'Proveedor Nacional Test',
+        supplierCountry: 'PE',
+        transportMode: 'MARITIMO',
+        portOfOrigin: 'SHANGHAI',
+        portOfDestination: 'CALLAO',
+        items: [{ description: 'Insumo', quantity: 10, unitPriceFob: 5 }],
+      }),
+    ).rejects.toThrow(BadRequestException);
+
+    await expect(
+      service.createOrder(companyId, {
+        supplierName: 'Shenzhen Co.',
+        supplierCountry: 'CN',
+        transportMode: 'MARITIMO',
+        portOfOrigin: 'CALLAO',
+        portOfDestination: 'CALLAO',
+        items: [{ description: 'Insumo', quantity: 10, unitPriceFob: 5 }],
+      }),
+    ).rejects.toThrow(BadRequestException);
+
+    await expect(
+      service.createOrder(companyId, {
+        supplierName: 'Silicon Valley Co.',
+        supplierCountry: 'US',
+        transportMode: 'AEREO',
+        portOfOrigin: 'PUERTO DE LOS ANGELES',
+        portOfDestination: 'PUERTO DEL CALLAO (MARÍTIMO)',
+        items: [{ description: 'Insumo', quantity: 10, unitPriceFob: 5 }],
+      }),
+    ).rejects.toThrow(BadRequestException);
+  });
+
+  it('bloquea avanzar etapas y generar expediente mientras el pedido siga en PENDIENTE_COMPRA', async () => {
+    mockPrisma.importOrder.findFirst.mockResolvedValue({
+      id: 'ord-pending-1',
+      order_number: 'OC-2026-0099',
+      status: 'PENDIENTE_COMPRA',
+      current_stage_index: 0,
+      documents: [],
+    });
+
+    await expect(
+      service.advanceStage(companyId, 'ord-pending-1', {
+        nextStageIndex: 3,
+        stageName: 'Embarque',
+        userName: 'operador',
+      }),
+    ).rejects.toThrow(BadRequestException);
+
+    await expect(service.generateShipment(companyId, 'ord-pending-1')).rejects.toThrow(BadRequestException);
+  });
+
+  it('valida coherencia etapa-documento y bloquea adjuntar documentos en PENDIENTE_COMPRA', async () => {
+    mockPrisma.importOrder.findFirst.mockResolvedValueOnce({
+      id: 'ord-pending-1',
+      status: 'PENDIENTE_COMPRA',
+    });
+
+    await expect(
+      service.addDocument(companyId, 'ord-pending-1', {
+        stageIndex: 3,
+        stageName: 'Embarque',
+        documentType: 'BL_GUIA_AEREA',
+        documentNumber: 'BL-001',
+        fileName: 'bl.pdf',
+        storageUrl: 'data:application/pdf;base64,abc',
+      }),
+    ).rejects.toThrow(BadRequestException);
+
+    mockPrisma.importOrder.findFirst.mockResolvedValueOnce({
+      id: 'ord-approved-1',
+      status: 'APROBADA',
+      supplier_name: 'Shenzhen Co.',
+    });
+
+    await expect(
+      service.addDocument(companyId, 'ord-approved-1', {
+        stageIndex: 4,
+        stageName: 'Tránsito',
+        documentType: 'DAM_DUA',
+        documentNumber: 'DAM-001',
+        fileName: 'dam.pdf',
+        storageUrl: 'data:application/pdf;base64,abc',
+      }),
+    ).rejects.toThrow(BadRequestException);
+
+    // Bloqueo secuencial: orden en etapa 1 sin expediente no puede subir documentos de etapa 3+
+    mockPrisma.importOrder.findFirst.mockResolvedValueOnce({
+      id: 'ord-seq-1',
+      status: 'APROBADA',
+      current_stage: 'Aprobación / OC',
+      current_stage_index: 1,
+      shipment_id: null,
+      supplier_name: 'Shenzhen Co.',
+    });
+
+    await expect(
+      service.addDocument(companyId, 'ord-seq-1', {
+        stageIndex: 3,
+        stageName: 'Embarque',
+        documentType: 'BL_GUIA_AEREA',
+        documentNumber: 'BL-001',
+        fileName: 'bl.pdf',
+        storageUrl: 'data:application/pdf;base64,abc',
+      }),
+    ).rejects.toThrow(BadRequestException);
+
+    // Orden con shipment pero sin DAM no puede subir etapa 7+
+    mockPrisma.importOrder.findFirst.mockResolvedValueOnce({
+      id: 'ord-seq-2',
+      status: 'APROBADA',
+      current_stage: 'Arribo',
+      current_stage_index: 5,
+      shipment_id: 'ship-1',
+      declarations: [],
+      supplier_name: 'Shenzhen Co.',
+    });
+    await expect(
+      service.addDocument(companyId, 'ord-seq-2', {
+        stageIndex: 7,
+        stageName: 'DAM',
+        documentType: 'DAM_DUA',
+        documentNumber: '118-2026-10-0001',
+        fileName: 'dam.pdf',
+        storageUrl: 'data:application/pdf;base64,abc',
+      }),
+    ).rejects.toThrow(BadRequestException);
+
+    // Orden CANCELADA bloquea consulta, documento y expediente
+    mockPrisma.importOrder.findFirst.mockResolvedValue({ id: 'ord-canc', status: 'CANCELADA', items: [], stages: [], documents: [] });
+    await expect(service.getOrderById(companyId, 'ord-canc')).rejects.toThrow(BadRequestException);
+    await expect(service.generateShipment(companyId, 'ord-canc')).rejects.toThrow(BadRequestException);
+    await expect(
+      service.addDocument(companyId, 'ord-canc', {
+        stageIndex: 1,
+        stageName: 'Aprobación',
+        documentType: 'ORDEN_COMPRA',
+        documentNumber: 'OC-1',
+        fileName: 'oc.pdf',
+        storageUrl: 'data:application/pdf;base64,abc',
+      }),
+    ).rejects.toThrow(BadRequestException);
+  });
+
+  it('valida cotización adjudicada, catálogos activos y proforma al crear orden desde cotización', async () => {
+    (mockPrisma as any).incoterm = { count: jest.fn().mockResolvedValue(1), findUnique: jest.fn().mockResolvedValue({ code: 'FOB', is_active: true }) };
+    (mockPrisma as any).currency = { count: jest.fn().mockResolvedValue(1), findUnique: jest.fn().mockResolvedValue({ code: 'USD', is_active: true }) };
+    (mockPrisma as any).port = { count: jest.fn().mockResolvedValue(1), findFirst: jest.fn().mockResolvedValue({ code: 'CALLAO', status: 'ACTIVE' }) };
+    (mockPrisma as any).foreignSupplier = { findFirst: jest.fn().mockResolvedValue({ id: 'fs-1' }) };
+    (mockPrisma as any).importQuotation = { findFirst: jest.fn() };
+
+    const baseDto: any = {
+      quotationId: 'q-1',
+      supplierId: 'fs-1',
+      supplierName: 'Shenzhen Tech',
+      supplierCountry: 'CN',
+      transportMode: 'MARITIMO',
+      portOfOrigin: 'SHANGHAI',
+      portOfDestination: 'CALLAO',
+      documentUrl: '/customs/quotations/q-1/proformas/p-1/document',
+      items: [{ description: 'Micro', quantity: 10, unitPriceFob: 5, hsCode: '8542.31.00.00' }],
+    };
+
+    (mockPrisma as any).importQuotation.findFirst.mockResolvedValueOnce(null);
+    await expect(service.createOrder(companyId, baseDto)).rejects.toThrow(/no encontrada/i);
+
+    (mockPrisma as any).importQuotation.findFirst.mockResolvedValueOnce({ id: 'q-1', status: 'BORRADOR', proformas: [] });
+    await expect(service.createOrder(companyId, baseDto)).rejects.toThrow(/aceptada/i);
+
+    (mockPrisma as any).importQuotation.findFirst.mockResolvedValueOnce({ id: 'q-1', status: 'ADJUDICADA', order: { order_number: 'OC-1' }, proformas: [] });
+    await expect(service.createOrder(companyId, baseDto)).rejects.toThrow(/ya tiene un pedido/i);
+
+    (mockPrisma as any).importQuotation.findFirst.mockResolvedValueOnce({
+      id: 'q-1',
+      status: 'ADJUDICADA',
+      awarded_proforma_id: 'p-1',
+      proformas: [{ id: 'p-1', status: 'GANADORA', items: [{ description: 'A', quantity: 1, unit_price: 2 }, { description: 'B', quantity: 1, unit_price: 2 }] }],
+    });
+    await expect(service.createOrder(companyId, baseDto)).rejects.toThrow(/coincidir exactamente/i);
+
+    // Éxito desde cotización adjudicada con proforma ganadora y documento adjunto
+    (mockPrisma as any).importQuotation.findFirst.mockResolvedValueOnce({
+      id: 'q-1',
+      status: 'ADJUDICADA',
+      awarded_proforma_id: 'p-1',
+      proformas: [
+        {
+          id: 'p-1',
+          status: 'GANADORA',
+          proforma_number: 'PI-99',
+          document_name: 'pi.pdf',
+          document_mime_type: 'application/pdf',
+          document_size_bytes: 1024,
+          items: [{ sku: 'MIC-1', description: 'Micro', hs_code: '8542.31.00.00', quantity: 10, unit_price: 5, unit_code: 'NIU' }],
+        },
+      ],
+    });
+    mockPrisma.importOrder.findFirst.mockResolvedValue(null);
+    mockPrisma.importOrder.count.mockResolvedValue(0);
+    mockPrisma.importOrder.create.mockResolvedValue({ id: 'ord-q', order_number: 'OC-2026-0001', items: [], stages: [], documents: [] });
+
+    const created = await service.createOrder(companyId, baseDto);
+    expect(created.orderNumber).toBe('OC-2026-0001');
+    expect(mockPrisma.importOrderDocument.create).toHaveBeenCalled();
+
+    // Incoterm inactivo y puerto marítimo inválido
+    (mockPrisma as any).incoterm.findUnique.mockResolvedValueOnce({ code: 'ZZZ', is_active: false });
+    await expect(service.createOrder(companyId, { ...baseDto, quotationId: undefined, incoterm: 'ZZZ' })).rejects.toThrow(/Incoterm/i);
+
+    (mockPrisma as any).currency.findUnique.mockResolvedValueOnce({ code: 'ZZZ', is_active: false });
+    await expect(service.createOrder(companyId, { ...baseDto, quotationId: undefined, currencyCode: 'ZZZ' })).rejects.toThrow(/moneda/i);
+
+    (mockPrisma as any).port.findFirst.mockResolvedValueOnce(null);
+    await expect(service.createOrder(companyId, { ...baseDto, quotationId: undefined })).rejects.toThrow(/puerto de origen/i);
+
+    await expect(
+      service.createOrder(companyId, {
+        ...baseDto,
+        quotationId: undefined,
+        transportMode: 'MARITIMO',
+        portOfOrigin: 'AEROPUERTO JORGE CHAVEZ',
+      }),
+    ).rejects.toThrow(/Incoherencia logística/i);
   });
 });

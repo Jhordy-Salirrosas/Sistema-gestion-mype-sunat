@@ -282,4 +282,57 @@ describe('CustomsController', () => {
     expect(await prismaCtrl.getCatalogsBanks()).toEqual([{ code: '002' }]);
     expect(await prismaCtrl.getCatalogsVuceEntities()).toEqual([{ code: 'DIGESA' }]);
   });
+
+  it('asigna canal y otorga levante con validación de companyId e inyección opcional', async () => {
+    const assignUc = { execute: jest.fn().mockResolvedValue({ channel: 'NARANJA' }) };
+    const releaseUc = { execute: jest.fn().mockResolvedValue({ status: 'CON_LEVANTE' }) };
+
+    await expect(controller.assignDeclarationChannel('d-1', undefined, { channel: 'VERDE' } as any)).rejects.toThrow(
+      UnauthorizedException,
+    );
+    await expect(controller.assignDeclarationChannel('d-1', 'comp-001', { channel: 'VERDE' } as any)).rejects.toThrow(
+      'AssignDeclarationChannelUseCase no está inyectado',
+    );
+    await expect(controller.grantDeclarationRelease('d-1', undefined, {} as any)).rejects.toThrow(
+      UnauthorizedException,
+    );
+    await expect(controller.grantDeclarationRelease('d-1', 'comp-001', {} as any)).rejects.toThrow(
+      'GrantDeclarationReleaseUseCase no está inyectado',
+    );
+
+    const mockPrisma = {
+      customsBroker: {
+        count: jest.fn().mockResolvedValue(150),
+        upsert: jest.fn().mockResolvedValue({}),
+        deleteMany: jest.fn().mockResolvedValue({ count: 140 }),
+        findMany: jest.fn().mockResolvedValue([{ broker_code: '0014' }]),
+      },
+    };
+    const fullCtrl = new CustomsController(
+      calculateDuaUseCase,
+      registerDuaUseCase,
+      getCustomsDeclarationByIdUseCase,
+      listCustomsDeclarationsUseCase,
+      registerDuaWizardUseCase,
+      simulateDamTaxesUseCase,
+      mockPrisma as any,
+      assignUc as any,
+      releaseUc as any,
+    );
+
+    expect(await fullCtrl.assignDeclarationChannel('d-1', 'comp-001', { channel: 'NARANJA' } as any)).toEqual({
+      channel: 'NARANJA',
+    });
+    expect(assignUc.execute).toHaveBeenCalledWith('d-1', { channel: 'NARANJA' }, 'comp-001');
+
+    expect(
+      await fullCtrl.grantDeclarationRelease('d-1', 'comp-001', { inspection_notes: 'Conforme' } as any),
+    ).toEqual({ status: 'CON_LEVANTE' });
+    expect(releaseUc.execute).toHaveBeenCalledWith('d-1', 'comp-001', 'Conforme');
+
+    const brokers = await fullCtrl.getCatalogsBrokers('  ');
+    expect(brokers).toEqual([{ broker_code: '0014' }]);
+    expect(mockPrisma.customsBroker.upsert).toHaveBeenCalledTimes(10);
+    expect(mockPrisma.customsBroker.deleteMany).toHaveBeenCalled();
+  });
 });

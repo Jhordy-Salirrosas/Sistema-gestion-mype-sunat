@@ -274,5 +274,69 @@ describe('InventoryOpeningService', () => {
     expect(warnSpy).toHaveBeenCalled();
     warnSpy.mockRestore();
   });
+
+  it('incluye el warehouseCode en sourceReferenceId y movement_number para evitar colisiones entre almacenes', async () => {
+    mockPrisma.inventoryWarehouse.findFirst.mockResolvedValue({ id: 'w-2', warehouse_code: 'ALM-02' });
+    mockPrisma.inventoryProduct.findFirst.mockResolvedValue({
+      id: 'p-1',
+      sku: 'SKU-1',
+      description: 'Producto Test',
+      is_inventory: true,
+    });
+    mockPrisma.inventoryMovement.findFirst.mockResolvedValue(null);
+    mockPrisma.inventoryBalance.findUnique.mockResolvedValue(null);
+
+    await service.create(companyId, {
+      warehouseCode: 'ALM-02',
+      openingDate: '2026-01-15T10:00:00.000Z',
+      generateAccountingEntry: false,
+      items: [{ sku: 'sku-1', quantity: 5, unitCost: 20 }],
+    });
+
+    expect(mockPrisma.inventoryMovement.findFirst).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: expect.objectContaining({
+          warehouse_id: 'w-2',
+        }),
+      }),
+    );
+    expect(mockPrisma.inventoryMovement.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({
+          movement_number: 'OPEN-ALM-02-2026-01-15-SKU-1',
+          source_reference_id: 'OPENING-ALM-02-2026-01-15-SKU-1',
+        }),
+      }),
+    );
+  });
+
+  it('genera asiento con cuenta 5911 cuando openingReason es REGULARIZACION', async () => {
+    mockPrisma.inventoryWarehouse.findFirst.mockResolvedValue({ id: 'w-1', warehouse_code: 'ALM-01' });
+    mockPrisma.inventoryProduct.findFirst.mockResolvedValue({
+      id: 'p-1',
+      sku: 'SKU-1',
+      description: 'Producto Test',
+      is_inventory: true,
+    });
+    mockPrisma.inventoryMovement.findFirst.mockResolvedValue(null);
+    mockPrisma.inventoryBalance.findUnique.mockResolvedValue(null);
+
+    await service.create(companyId, {
+      openingReason: 'REGULARIZACION',
+      items: [{ sku: 'SKU-1', quantity: 3, unitCost: 100 }],
+    });
+
+    expect(mockPrisma.accountingEntry.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({
+          lines: {
+            create: expect.arrayContaining([
+              expect.objectContaining({ account_code: '5911', credit_amount: 300 }),
+            ]),
+          },
+        }),
+      }),
+    );
+  });
 });
 

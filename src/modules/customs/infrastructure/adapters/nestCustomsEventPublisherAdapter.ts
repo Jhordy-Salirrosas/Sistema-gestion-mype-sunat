@@ -17,14 +17,18 @@ export class NestCustomsEventPublisherAdapter
     this.logger.log(
       `[DOMAIN_EVENT] Publicando ${event.eventName} para Empresa: ${event.payload.companyId}, Acta: ${event.payload.receiptNumber}`,
     );
-    this.emit(event.eventName, event);
+    for (const listener of this.listeners(event.eventName)) {
+      await Promise.resolve(listener(event));
+    }
   }
 
   async publishCostApproved(event: ImportCostApprovedEvent): Promise<void> {
     this.logger.log(
       `[DOMAIN_EVENT] Publicando ${event.eventName} para Empresa: ${event.payload.companyId}, Expediente: ${event.payload.shipmentId}, Total Cost: S/ ${event.payload.totalInventoryCostPen}`,
     );
-    this.emit(event.eventName, event);
+    for (const listener of this.listeners(event.eventName)) {
+      await Promise.resolve(listener(event));
+    }
   }
 }
 

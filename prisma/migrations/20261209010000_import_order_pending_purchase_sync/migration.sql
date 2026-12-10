@@ -1,0 +1,2 @@
+-- AlterEnum
+ALTER TYPE "ImportOrderStatus" ADD VALUE IF NOT EXISTS 'PENDIENTE_COMPRA';

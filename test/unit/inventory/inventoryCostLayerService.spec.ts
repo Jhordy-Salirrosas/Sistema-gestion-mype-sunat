@@ -207,4 +207,87 @@ describe('InventoryCostLayerService', () => {
     expect(prisma.inventoryCostLayer.deleteMany).toHaveBeenCalled();
     expect(prisma.inventoryCostLayer.create).toHaveBeenCalled();
   });
+
+  it('propaga costo recalculado de salida (22) hacia entrada (21) en transferencias y bloquea períodos cerrados', async () => {
+    const txPrisma: any = {
+      ...prisma,
+      accountingPeriod: {
+        findMany: jest.fn().mockResolvedValue([{ period: '2026-10' }]),
+      },
+      $transaction: jest.fn(async (cb: any) => cb(txPrisma)),
+    };
+    const svcTx = new InventoryCostLayerService(txPrisma);
+
+    txPrisma.inventoryBalance.findMany.mockResolvedValue([{ total_inventory_value: 100 }]);
+    txPrisma.inventoryMovement.findMany.mockResolvedValue([
+      {
+        id: 'm-closed',
+        warehouse_id: 'w1',
+        product_id: 'p1',
+        direction: 'ENTRADA',
+        quantity: 5,
+        unit_cost: 10,
+        total_cost: 50,
+        movement_date: new Date('2026-10-15T12:00:00Z'),
+      },
+    ]);
+
+    await expect(svcTx.recalculateCosting('c1', 'FIFO')).rejects.toThrow(/período contable cerrado 2026-10/i);
+
+    txPrisma.accountingPeriod.findMany.mockResolvedValue([]);
+    txPrisma.company.update.mockResolvedValue({});
+    txPrisma.inventoryCostLayer.deleteMany.mockResolvedValue({});
+    txPrisma.inventoryCostLayer.create.mockResolvedValue({});
+    txPrisma.inventoryBalance.findMany
+      .mockResolvedValueOnce([{ total_inventory_value: 200 }])
+      .mockResolvedValueOnce([{ total_inventory_value: 200 }]);
+    txPrisma.inventoryMovement.findMany.mockResolvedValue([
+      {
+        id: 'in-1',
+        warehouse_id: 'w1',
+        product_id: 'p1',
+        direction: 'ENTRADA',
+        operation_type_code: '02',
+        quantity: 10,
+        unit_cost: 20,
+        total_cost: 200,
+        movement_date: new Date('2026-11-01T10:00:00Z'),
+      },
+      {
+        id: 'trf-out',
+        warehouse_id: 'w1',
+        product_id: 'p1',
+        direction: 'SALIDA',
+        operation_type_code: '22',
+        source_reference_id: 'trf-1',
+        quantity: 4,
+        unit_cost: 0,
+        total_cost: 0,
+        movement_date: new Date('2026-11-02T10:00:00Z'),
+      },
+      {
+        id: 'trf-in',
+        warehouse_id: 'w2',
+        product_id: 'p1',
+        direction: 'ENTRADA',
+        operation_type_code: '21',
+        source_reference_id: 'trf-1',
+        quantity: 4,
+        unit_cost: 0,
+        total_cost: 0,
+        movement_date: new Date('2026-11-02T10:00:00Z'),
+      },
+    ]);
+    txPrisma.inventoryMovement.update.mockResolvedValue({});
+    txPrisma.inventoryBalance.upsert.mockResolvedValue({});
+
+    const res = await svcTx.recalculateCosting('c1', 'FIFO');
+    expect(res.movementsCount).toBe(3);
+    expect(txPrisma.inventoryMovement.update).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { id: 'trf-in' },
+        data: expect.objectContaining({ unit_cost: 20, total_cost: 80 }),
+      }),
+    );
+  });
 });

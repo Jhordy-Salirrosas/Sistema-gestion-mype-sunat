@@ -49,13 +49,36 @@ export class RegisterDuaWizardUseCase {
       );
     }
 
-    // 2. Validar cada Subpartida Nacional (SPN) usando Value Object
+    if (!dto.exchange_rate || dto.exchange_rate < 1 || dto.exchange_rate > 20) {
+      throw new BadRequestException(
+        'El Tipo de Cambio SBS debe estar entre 1.000 y 20.000 PEN/USD.',
+      );
+    }
+
+    const parsedNumerationDate = new Date(dto.numeration_date);
+    if (
+      Number.isNaN(parsedNumerationDate.getTime()) ||
+      parsedNumerationDate.getTime() > Date.now() + 24 * 60 * 60 * 1000
+    ) {
+      throw new BadRequestException('La fecha de numeración es inválida o no puede ser futura.');
+    }
+
+    // 2. Validar cada Subpartida Nacional (SPN) y consistencia de pesos
     for (const item of dto.items) {
       try {
         new HsCodeVO(item.hs_code);
       } catch (error) {
         throw new BadRequestException(
           `Ítem orden ${item.item_order}: ${error instanceof Error ? error.message : 'SPN inválida'}`,
+        );
+      }
+      if (
+        item.gross_weight_kg !== undefined &&
+        item.net_weight_kg !== undefined &&
+        item.gross_weight_kg < item.net_weight_kg
+      ) {
+        throw new BadRequestException(
+          `Ítem orden ${item.item_order}: el peso bruto (${item.gross_weight_kg} kg) debe ser mayor o igual al peso neto (${item.net_weight_kg} kg).`,
         );
       }
     }
@@ -74,12 +97,33 @@ export class RegisterDuaWizardUseCase {
       );
     }
 
-    // 4. Si se especificó expediente de embarque, validar que exista
+    // 4. Si se especificó expediente de embarque, validar que exista y sea elegible
+    let linkedShipment: any = null;
     if (dto.shipment_id) {
-      const shipment = await this.shipmentRepository.findShipmentById(dto.shipment_id, companyId);
-      if (!shipment) {
+      linkedShipment = await this.shipmentRepository.findShipmentById(dto.shipment_id, companyId);
+      if (!linkedShipment) {
         throw new NotFoundException(
           `El expediente con ID '${dto.shipment_id}' no existe o no pertenece a su empresa`,
+        );
+      }
+      if (
+        linkedShipment.status &&
+        ['BORRADOR', 'EN_TRANSITO', 'CANCELADO', 'COSTEADO', 'CERRADO'].includes(
+          linkedShipment.status,
+        )
+      ) {
+        throw new BadRequestException(
+          `El expediente ${linkedShipment.shipment_number || dto.shipment_id} está en estado '${linkedShipment.status}'. Confirma el arribo antes de numerar la DAM.`,
+        );
+      }
+      if ('customs_broker_id' in linkedShipment && !linkedShipment.customs_broker_id && !linkedShipment.customs_broker) {
+        throw new BadRequestException(
+          `Debes asignar un Agente de Aduanas al expediente ${linkedShipment.shipment_number || dto.shipment_id} antes de numerar la DAM.`,
+        );
+      }
+      if (Array.isArray(linkedShipment.declarations) && linkedShipment.declarations.length > 0) {
+        throw new BadRequestException(
+          `El expediente ${linkedShipment.shipment_number || dto.shipment_id} ya cuenta con una DAM numerada.`,
         );
       }
     }
@@ -189,22 +233,45 @@ export class RegisterDuaWizardUseCase {
 
     const savedSettlements = await this.settlementRepository.createSettlements(settlementsToCreate);
 
-    // 10. Si está asociado a un expediente, actualizar estado y registrar hito
-    if (dto.shipment_id) {
+    // 10. Si está asociado a un expediente, actualizar estado, registrar hito y sincronizar orden
+    const resolvedShipmentId = linkedShipment?.id || dto.shipment_id;
+    if (resolvedShipmentId) {
       await this.shipmentRepository.updateShipmentStatus(
-        dto.shipment_id,
+        resolvedShipmentId,
         companyId,
         ShipmentStatus.EN_DESPACHO,
       );
 
       await this.shipmentRepository.addEvent({
-        shipmentId: dto.shipment_id,
+        shipmentId: resolvedShipmentId,
         eventType: 'NUMERACION',
         eventTimestamp: numerationDate,
         registeredBy: 'AGENTE_ADUANAS',
         referenceCode: dto.dua_number,
         eventValue: `Canal: ${dto.channel ?? 'PENDIENTE'} | CDA: ${taxResult.settlements[0]?.cdaNumber ?? 'N/A'}`,
       });
+
+      if (this.shipmentRepository.syncLinkedOrderFromShipment) {
+        await this.shipmentRepository.syncLinkedOrderFromShipment(resolvedShipmentId, companyId, {
+          stageIndex: 7,
+          stageName: 'DAM',
+          documentType: 'DAM_DUA',
+          documentNumber: dto.dua_number,
+          fileName: `DAM_${dto.dua_number}.pdf`,
+          registeredBy: 'DESPACHO_SUNAT',
+        });
+
+        if (dto.channel && dto.channel !== 'PENDIENTE') {
+          await this.shipmentRepository.syncLinkedOrderFromShipment(resolvedShipmentId, companyId, {
+            stageIndex: 8,
+            stageName: 'Canal',
+            documentType: 'ASIGNACION_CANAL',
+            documentNumber: `CANAL-${dto.channel}-${dto.dua_number}`,
+            fileName: `CANAL_${dto.channel}_${dto.dua_number}.pdf`,
+            registeredBy: 'DESPACHO_SUNAT',
+          });
+        }
+      }
     }
 
     return {

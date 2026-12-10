@@ -1,78 +1,84 @@
-import * as fs from 'node:fs';
-import * as path from 'node:path';
 import type { PrismaClient } from '../../src/generated/client/client';
 
 export async function seedCustoms(prisma: PrismaClient) {
   console.log('--- Iniciando Seeding de Módulo 3 (Aduanas e Importaciones) ---');
 
-  // 1. Ingesta de Agencias de Aduana Habilitadas desde Agente.txt
-  const agentesPath = path.join(
-    __dirname,
-    '../../docs/importaciones/archivosTxT/Agente.txt',
-  );
+  // 1. Ingesta curada de las 10 Agencias de Aduanas principales habilitadas por SUNAT
+  const principalBrokers = [
+    {
+      broker_code: '0014',
+      business_name: 'DHL EXPRESS ADUANAS PERU S.A.C.',
+      jurisdiction: 'MARITIMA / AEREA DEL CALLAO',
+      mandate_active: true,
+    },
+    {
+      broker_code: '0091',
+      business_name: 'AGENCIAS RANSA S.A.',
+      jurisdiction: 'MARITIMA / AEREA DEL CALLAO',
+      mandate_active: true,
+    },
+    {
+      broker_code: '0546',
+      business_name: 'CLI ADUANAS S.A.',
+      jurisdiction: 'MARITIMA / AEREA DEL CALLAO',
+      mandate_active: true,
+    },
+    {
+      broker_code: '1009',
+      business_name: 'AUSA ADUANAS S.A.',
+      jurisdiction: 'MARITIMA / AEREA DEL CALLAO',
+      mandate_active: true,
+    },
+    {
+      broker_code: '2224',
+      business_name: 'SAVAR AGENTES DE ADUANA S.A.',
+      jurisdiction: 'MARITIMA / AEREA DEL CALLAO',
+      mandate_active: true,
+    },
+    {
+      broker_code: '6388',
+      business_name: 'CEVA PERU ADUANAS S.A.C.',
+      jurisdiction: 'MARITIMA / AEREA DEL CALLAO',
+      mandate_active: true,
+    },
+    {
+      broker_code: '6739',
+      business_name: 'KUEHNE + NAGEL S.A.',
+      jurisdiction: 'MARITIMA / AEREA DEL CALLAO',
+      mandate_active: true,
+    },
+    {
+      broker_code: '6900',
+      business_name: 'SAVAR CORPORACION LOGISTICA S.A.',
+      jurisdiction: 'MARITIMA / AEREA DEL CALLAO',
+      mandate_active: true,
+    },
+    {
+      broker_code: '7053',
+      business_name: 'SCHARFF LOGISTICA INTEGRADA S.A.',
+      jurisdiction: 'MARITIMA / AEREA DEL CALLAO',
+      mandate_active: true,
+    },
+    {
+      broker_code: '7341',
+      business_name: 'EXPEDITORS ADUANAS PERU S.A.C.',
+      jurisdiction: 'LIMA METROPOLITANA / CALLAO',
+      mandate_active: true,
+    },
+  ];
 
-  if (fs.existsSync(agentesPath)) {
-    const rawContent = fs.readFileSync(agentesPath, 'utf-8');
-    const lines = rawContent.split(/\r?\n/);
-
-    const brokerMap = new Map<
-      string,
-      { broker_code: string; business_name: string; jurisdiction: string; mandate_active: boolean }
-    >();
-
-    for (let i = 1; i < lines.length; i++) {
-      const line = lines[i].trim();
-      if (!line) continue;
-
-      const parts = line.split('\t');
-      if (parts.length >= 4) {
-        const codigo = parts[0].trim();
-        const agencia = parts[1].trim();
-        const jurisdiccion = parts[2].trim();
-        const estado = parts[3].trim();
-
-        if (estado.toUpperCase().includes('HABILITADO') && codigo.length > 0) {
-          // Si ya existe, priorizar Marítima del Callao o Lima
-          if (!brokerMap.has(codigo)) {
-            brokerMap.set(codigo, {
-              broker_code: codigo,
-              business_name: agencia,
-              jurisdiction: jurisdiccion,
-              mandate_active: true,
-            });
-          } else if (
-            jurisdiccion.toUpperCase().includes('CALLAO') ||
-            jurisdiccion.toUpperCase().includes('LIMA')
-          ) {
-            brokerMap.set(codigo, {
-              broker_code: codigo,
-              business_name: agencia,
-              jurisdiction: jurisdiccion,
-              mandate_active: true,
-            });
-          }
-        }
-      }
-    }
-
-    const brokersToInsert = Array.from(brokerMap.values());
-    console.log(
-      `Agentes de aduana habilitados identificados en Agente.txt: ${brokersToInsert.length}`,
-    );
-
-    // Inserción en bloques de 100 para optimizar Supabase Free Tier
-    const chunkSize = 100;
-    for (let i = 0; i < brokersToInsert.length; i += chunkSize) {
-      const chunk = brokersToInsert.slice(i, i + chunkSize);
-      await prisma.customsBroker.createMany({
-        data: chunk,
-        skipDuplicates: true,
-      });
-    }
-    console.log(`✓ Agencias de aduanas persistidas exitosamente en customs_brokers.`);
-  } else {
-    console.warn(`Archivo Agente.txt no encontrado en ruta: ${agentesPath}`);
+  for (const broker of principalBrokers) {
+    await prisma.customsBroker.upsert({
+      where: { broker_code: broker.broker_code },
+      update: {
+        business_name: broker.business_name,
+        jurisdiction: broker.jurisdiction,
+        mandate_active: true,
+      },
+      create: broker,
+    });
   }
+  console.log(`✓ ${principalBrokers.length} agencias de aduanas principales persistidas en customs_brokers.`);
 
   // 2. Ingesta de Países y Puertos para Comercio Exterior
   const demoCountries = [

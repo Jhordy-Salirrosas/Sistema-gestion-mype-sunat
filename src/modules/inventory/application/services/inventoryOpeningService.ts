@@ -65,10 +65,11 @@ export class InventoryOpeningService {
           throw new BadRequestException(`El producto ${sku} es un servicio y no mueve stock.`);
         }
 
-        const sourceReferenceId = `OPENING-${dateKey}-${sku}`;
+        const sourceReferenceId = `OPENING-${warehouseCode}-${dateKey}-${sku}`;
         const duplicate = await tx.inventoryMovement.findFirst({
           where: {
             company_id: companyId,
+            warehouse_id: warehouse.id,
             product_id: product.id,
             operation_type_code: '16',
             source_reference_id: sourceReferenceId,
@@ -76,7 +77,7 @@ export class InventoryOpeningService {
         });
         if (duplicate) {
           throw new ConflictException(
-            `Ya existe un saldo inicial para ${sku} con fecha ${dateKey}.`,
+            `Ya existe un saldo inicial para ${sku} en ${warehouseCode} con fecha ${dateKey}.`,
           );
         }
 
@@ -109,7 +110,7 @@ export class InventoryOpeningService {
             company_id: companyId,
             warehouse_id: warehouse.id,
             product_id: product.id,
-            movement_number: `OPEN-${dateKey}-${sku}`,
+            movement_number: `OPEN-${warehouseCode}-${dateKey}-${sku}`,
             movement_date: openingDate,
             accounting_date: openingDate,
             operation_type_code: '16',
@@ -201,9 +202,12 @@ export class InventoryOpeningService {
           if (dto.openingReason === 'LIQUIDACION_QUIEBRA') {
             contraAccount = '4699';
             contraAccountName = 'Otras cuentas por pagar diversas (Liquidación/Quiebra)';
-          } else if (dto.openingReason === 'EJERCICIO_ANTERIOR') {
+          } else if (dto.openingReason === 'EJERCICIO_ANTERIOR' || dto.openingReason === 'REGULARIZACION') {
             contraAccount = '5911';
-            contraAccountName = 'Utilidades no distribuidas (Arrastre de balance)';
+            contraAccountName =
+              dto.openingReason === 'REGULARIZACION'
+                ? 'Resultados acumulados - Regularización de inventario'
+                : 'Utilidades no distribuidas (Arrastre de balance)';
           }
 
           const glosa = `Por el inventario inicial del período ${period} según Doc ${docType} ${docSerial}-${docNumber}${

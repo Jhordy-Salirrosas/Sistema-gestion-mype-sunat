@@ -1,8 +1,11 @@
-import { IsNotEmpty, IsOptional, IsString } from 'class-validator';
+import { IsNotEmpty, IsOptional, IsString, MaxLength } from 'class-validator';
 
 export class AddEventDto {
-  @IsNotEmpty({ message: 'El tipo de evento es obligatorio (ZARPE, ARRIBO, NUMERACION, CANAL, LEVANTE, RETIRO)' })
+  @IsNotEmpty({
+    message: 'El tipo de evento es obligatorio (EMBARQUE, LLEGADA_MEDIO_TRANSPORTE, TERMINO_DESCARGA)',
+  })
   @IsString()
+  @MaxLength(40)
   event_type: string;
 
   @IsNotEmpty({ message: 'La fecha y hora del evento es obligatoria' })
@@ -10,13 +13,16 @@ export class AddEventDto {
 
   @IsOptional()
   @IsString()
+  @MaxLength(150, { message: 'El detalle u observación no puede exceder 150 caracteres' })
   event_value?: string;
 
   @IsOptional()
   @IsString()
+  @MaxLength(30, { message: 'El código de referencia o manifiesto no puede exceder 30 caracteres' })
   reference_code?: string;
 
-  @IsNotEmpty({ message: 'El usuario o entidad que registra el evento es obligatorio' })
+  @IsOptional()
   @IsString()
-  registered_by: string;
+  @MaxLength(100)
+  registered_by?: string;
 }

@@ -1,5 +1,8 @@
 import { UnauthorizedException } from '@nestjs/common';
+import { plainToInstance } from 'class-transformer';
+import { validate } from 'class-validator';
 import { ImportOrderController } from '../../../src/modules/customs/infrastructure/controllers/importOrderController';
+import { CreateImportOrderDto } from '../../../src/modules/customs/application/dto/importOrderDto';
 
 describe('ImportOrderController', () => {
   let controller: ImportOrderController;
@@ -51,6 +54,48 @@ describe('ImportOrderController', () => {
     expect(mockService.listDocuments).toHaveBeenCalledWith(comp, '1');
     expect(mockService.getChecklist).toHaveBeenCalledWith(comp, '1');
     expect(mockService.generateShipment).toHaveBeenCalledWith(comp, '1', {});
+  });
+
+  it('valida CreateImportOrderDto contra correo inválido, país PE, transporte inválido y SPN errónea', async () => {
+    const invalidDto = plainToInstance(CreateImportOrderDto, {
+      supplierName: 'ACME EXPORT CORP',
+      supplierCountry: 'PE',
+      supplierEmail: 'no-es-correo',
+      transportMode: 'ESPACIAL',
+      items: [
+        {
+          description: 'Producto prueba',
+          hsCode: '1234',
+          quantity: 10,
+          unitPriceFob: 5,
+        },
+      ],
+    });
+
+    const invalidErrors = await validate(invalidDto);
+    const props = invalidErrors.map((e) => e.property);
+    expect(props).toEqual(expect.arrayContaining(['supplierCountry', 'supplierEmail', 'transportMode', 'items']));
+
+    const validDto = plainToInstance(CreateImportOrderDto, {
+      supplierName: 'ACME EXPORT CORP',
+      supplierCountry: 'US',
+      supplierEmail: 'orders@acme.us',
+      supplierPhone: '+1 305 555 0199',
+      transportMode: 'MARITIMO',
+      portOfOrigin: 'LOS ANGELES',
+      portOfDestination: 'CALLAO',
+      proformaNumber: 'PI-2026-01',
+      items: [
+        {
+          description: 'Producto prueba',
+          hsCode: '3208100000',
+          quantity: 10,
+          unitPriceFob: 5,
+        },
+      ],
+    });
+    const validErrors = await validate(validDto);
+    expect(validErrors).toHaveLength(0);
   });
 });
 

@@ -105,6 +105,7 @@ describe('GeneratePleBookUseCase', () => {
           direction: 'SALIDA',
         }),
       ]),
+      '05',
     );
     expect(res.fileName).toBe('LE20601012341202600130100001111.txt');
   });
@@ -127,7 +128,89 @@ describe('GeneratePleBookUseCase', () => {
           direction: 'ENTRADA',
         }),
       ]),
+      '00',
     );
     expect(res.fileName).toBe('LE20601012341202600120100001111.txt');
+  });
+
+  it('ordena cronológicamente ascendente, usa código FIFO (1) y atributos reales de almacén/producto', async () => {
+    movementRepoMock.findAllByCompany.mockResolvedValueOnce([
+      {
+        id: 'mov-late',
+        sku: 'PIN-01',
+        movementDate: new Date('2026-06-20'),
+        createdAt: new Date('2026-06-20T12:00:00Z'),
+        operationTypeCode: '01',
+        productDescription: 'Pintura Galón',
+        sunatTypeCode: '01',
+        sunatUnitCode: 'GLI',
+        sunatEstablishmentCode: '0002',
+        direction: 'SALIDA',
+        quantity: 2,
+        unitCost: 30,
+        totalCost: 60,
+        resultingStock: 8,
+        resultingUnitCost: 30,
+        resultingTotalValue: 240,
+      },
+      {
+        id: 'mov-early',
+        sku: 'PIN-01',
+        movementDate: new Date('2026-06-05'),
+        createdAt: new Date('2026-06-05T09:00:00Z'),
+        operationTypeCode: '02',
+        productDescription: 'Pintura Galón',
+        sunatTypeCode: '01',
+        sunatUnitCode: 'GLI',
+        sunatEstablishmentCode: '0002',
+        direction: 'ENTRADA',
+        quantity: 10,
+        unitCost: 30,
+        totalCost: 300,
+        resultingStock: 10,
+        resultingUnitCost: 30,
+        resultingTotalValue: 300,
+      },
+    ]);
+
+    const prismaMock = {
+      company: { findUnique: jest.fn().mockResolvedValue({ inventory_cost_method: 'FIFO' }) },
+    };
+    const fifoUseCase = new GeneratePleBookUseCase(
+      movementRepoMock,
+      ple13AdapterMock,
+      ple12AdapterMock,
+      prismaMock as never,
+    );
+
+    await fifoUseCase.execute(
+      { book_type: '13.1', fiscal_year: 2026, month: '06' },
+      'comp-1',
+      '20601012341',
+    );
+
+    const passedInputs = ple13AdapterMock.generate.mock.calls[0][2];
+    expect(passedInputs[0]).toMatchObject({
+      operationTypeCode: '02',
+      valuationMethodCode: '1',
+      unitCode: 'GLI',
+      establishmentCode: '0002',
+    });
+    expect(passedInputs[1]).toMatchObject({
+      operationTypeCode: '01',
+      valuationMethodCode: '1',
+    });
+    expect(ple13AdapterMock.generate).toHaveBeenCalledWith(
+      '20601012341',
+      2026,
+      expect.any(Array),
+      '06',
+    );
+  });
+
+  it('rechaza mes inválido fuera de 00 o 01-12', async () => {
+    await expect(
+      useCase.execute({ book_type: '13.1', fiscal_year: 2026, month: '13' }, 'comp-1', '20601012341'),
+    ).rejects.toThrow(BadRequestException);
   });
 });

@@ -7,5 +7,5 @@ export class CalculateLandedCostDto {
 
   @IsOptional()
   @IsBoolean()
-  approved_by_accountant?: boolean = true;
+  approved_by_accountant?: boolean = false;
 }
