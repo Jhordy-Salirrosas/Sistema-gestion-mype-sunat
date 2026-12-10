@@ -3,7 +3,7 @@
         "collect": {
             "numberOfRuns": 3,
             "url": [
-                "https://sync-sunat.pages.dev/"
+                "https://syncsunat.tech/"
             ]
         },
         "assert": {
