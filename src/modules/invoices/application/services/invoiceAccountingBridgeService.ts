@@ -477,11 +477,13 @@ export class InvoiceAccountingBridgeService {
     }
 
     try {
+      const observacionPago = this.observacionPagoDe(factura);
       const asiento = await this.generadorAsientos.execute({
         companyId: factura.companyId,
         period: periodoDe(factura.fechaEmision),
         entryDate: new Date(`${factura.fechaEmision}T00:00:00Z`).toISOString(),
         glosa: this.glosaDe(factura, numero),
+        ...(observacionPago ? { observation: observacionPago } : {}),
         sourceModule: MODULO_ORIGEN,
         journalCode: 'VEN',
         sourceReferenceId: factura.id,
@@ -650,6 +652,16 @@ export class InvoiceAccountingBridgeService {
 
     if (movimiento?.quantity != null && Number(movimiento.quantity) !== cantidad) return 'INCONSISTENTE';
     return movimiento !== null;
+  }
+
+  /** Detalle comercial de forma/medio de pago para trazabilidad contable. */
+  private observacionPagoDe(factura: FacturaParaPuente): string | undefined {
+    const forma = factura.pago?.forma;
+    if (!forma) return undefined;
+    if (forma === 'Credito') return 'Forma de pago: Crédito';
+    return factura.pago?.medio
+      ? `Forma de pago: Contado · Medio: ${factura.pago.medio}`
+      : 'Forma de pago: Contado';
   }
 
   /** Glosa del asiento: describe el documento sin superar el largo de columna. */
