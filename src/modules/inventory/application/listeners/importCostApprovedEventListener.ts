@@ -48,12 +48,20 @@ export class ImportCostApprovedEventListener implements OnModuleInit {
                 destinationType: i.destinationType,
               })),
             });
-            await this.registrarAsientoImportacion(event);
+            try {
+              await this.registrarAsientoImportacion(event);
+            } catch (accErr: any) {
+              this.logger.error(
+                `Error al registrar asiento contable de importación ${event.payload.shipmentId}: ${accErr.message}`,
+                accErr.stack,
+              );
+            }
           } catch (err: any) {
             this.logger.error(
               `Error al procesar ImportCostApprovedEvent: ${err.message}`,
               err.stack,
             );
+            throw err;
           }
         },
       );

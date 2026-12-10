@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../../database/prismaService';
 import { SunatTable12VO } from '../../domain/value-objects/sunatTable12Vo';
 
@@ -21,9 +21,30 @@ const r2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
 export class InventoryKardexService {
   constructor(private readonly prisma: PrismaService) {}
 
+  private parseDateRange(startDate?: string, endDate?: string) {
+    const start = startDate ? new Date(startDate) : undefined;
+    const end = endDate
+      ? new Date(
+          /^\d{4}-\d{2}-\d{2}$/.test(endDate.trim())
+            ? `${endDate.trim()}T23:59:59.999Z`
+            : endDate,
+        )
+      : undefined;
+
+    if (start && Number.isNaN(start.getTime())) {
+      throw new BadRequestException('La fecha inicial (start_date) no es válida.');
+    }
+    if (end && Number.isNaN(end.getTime())) {
+      throw new BadRequestException('La fecha final (end_date) no es válida.');
+    }
+    if (start && end && start.getTime() > end.getTime()) {
+      throw new BadRequestException('La fecha inicial no puede ser mayor a la fecha final.');
+    }
+    return { start, end };
+  }
+
   async getKardex(companyId: string, filters: KardexFilters) {
-    const start = filters.startDate ? new Date(filters.startDate) : undefined;
-    const end = filters.endDate ? new Date(filters.endDate) : undefined;
+    const { start, end } = this.parseDateRange(filters.startDate, filters.endDate);
 
     // Resolver el SKU y el almacén a IDs evita diferencias entre el filtro de
     // movimientos y el de saldo inicial, y funciona igual con relaciones nulas.
@@ -118,7 +139,10 @@ export class InventoryKardexService {
         ...dateRange,
       },
       select: {
+        product_id: true,
         warehouse_id: true,
+        quantity: true,
+        total_cost: true,
         resulting_stock: true,
         resulting_total_value: true,
       },
@@ -126,11 +150,15 @@ export class InventoryKardexService {
     });
 
     for (const row of openingInPeriod) {
-      addOpening(
-        row.warehouse_id,
-        Number(row.resulting_stock),
-        Number(row.resulting_total_value),
-      );
+      const qtyDelta =
+        row.quantity !== undefined && row.total_cost !== undefined
+          ? Number(row.quantity)
+          : Number(row.resulting_stock);
+      const valDelta =
+        row.quantity !== undefined && row.total_cost !== undefined
+          ? Number(row.total_cost)
+          : Number(row.resulting_total_value);
+      addOpening(row.warehouse_id, qtyDelta, valDelta);
     }
 
     let openingStock = 0;
@@ -154,7 +182,7 @@ export class InventoryKardexService {
       where: movementWhere,
       include: { product: true, warehouse: true },
       orderBy: [{ movement_date: 'asc' }, { created_at: 'asc' }],
-      take: 500,
+      take: 2000,
     });
 
     const isConsolidated = !filters.warehouse;
@@ -272,6 +300,8 @@ export class InventoryKardexService {
 
     return {
       mode: isConsolidated ? 'CONSOLIDATED' : 'WAREHOUSE',
+      truncated: total > rows.length,
+      isFilteredByOperationOrDocument: Boolean(filters.operation || filters.document),
       filters: {
         sku: filters.sku ?? null,
         warehouse: filters.warehouse ?? null,
@@ -350,12 +380,17 @@ export class InventoryKardexService {
     companyId: string,
     filters: { startDate?: string; endDate?: string; direction?: string },
   ) {
+    if (filters.direction && filters.direction !== 'INGRESO' && filters.direction !== 'EGRESO') {
+      throw new BadRequestException('El sentido de flujo debe ser INGRESO o EGRESO.');
+    }
+    const { start, end } = this.parseDateRange(filters.startDate, filters.endDate);
+
     const where: any = { company_id: companyId };
     if (filters.direction) where.direction = filters.direction;
-    if (filters.startDate || filters.endDate) {
+    if (start || end) {
       where.movement_date = {
-        ...(filters.startDate ? { gte: new Date(filters.startDate) } : {}),
-        ...(filters.endDate ? { lte: new Date(filters.endDate) } : {}),
+        ...(start ? { gte: start } : {}),
+        ...(end ? { lte: end } : {}),
       };
     }
 
@@ -364,78 +399,83 @@ export class InventoryKardexService {
       orderBy: { movement_date: 'asc' },
     });
 
-    // Si aún no hay movimientos directos de tesorería, sincronizar a partir de
-    // facturas de venta aceptadas, compras nacionales y liquidaciones aduaneras.
-    if (records.length === 0) {
-      const sales = await this.prisma.invoice.findMany({
-        where: { company_id: companyId, estado: { in: ['ACEPTADO', 'OBSERVADO'] } },
-        take: 20,
-      });
-
-      const purchases = await this.prisma.nationalPurchase.findMany({
+    const isUnfiltered = !(filters.startDate || filters.endDate || filters.direction);
+    // Sincronizar inicialmente solo cuando la empresa aún no tiene movimientos y la consulta no está filtrada.
+    if (records.length === 0 && isUnfiltered) {
+      const existingCompanyCount = await (this.prisma.treasuryMovement as any).count?.({
         where: { company_id: companyId },
-        take: 20,
       });
-
-      const customs = await this.prisma.customsDeclaration.findMany({
-        where: { company_id: companyId },
-        take: 20,
-      });
-
-      const autoMovements = [
-        ...sales.map((s) => ({
-          company_id: companyId,
-          movement_date: s.fecha_emision,
-          direction: 'INGRESO',
-          document_reference: `${s.serie}-${String(s.correlativo).padStart(8, '0')}`,
-          counterpart_name: s.customer_legal_name || 'CLIENTE LOCAL',
-          concept: `Cobro de Factura Electrónica ${s.serie}-${s.correlativo}`,
-          amount: s.monto_total,
-          currency_code: s.currency_code || 'PEN',
-          source_module: 'INVOICES',
-          source_reference_id: s.id,
-          payment_method: 'TRANSFERENCIA',
-          bank_name: 'BCP',
-        })),
-        ...purchases.map((p) => ({
-          company_id: companyId,
-          movement_date: p.issue_date,
-          direction: 'EGRESO',
-          document_reference: `${p.document_serial}-${p.document_number}`,
-          counterpart_name: p.supplier_name,
-          concept: `Pago a Proveedor Nacional por Compra ${p.purchase_number}`,
-          amount: p.total_amount,
-          currency_code: p.currency_code,
-          source_module: 'PURCHASES',
-          source_reference_id: p.id,
-          payment_method: 'TRANSFERENCIA',
-          bank_name: 'BBVA',
-        })),
-        ...customs.map((c) => ({
-          company_id: companyId,
-          movement_date: c.created_at,
-          direction: 'EGRESO',
-          document_reference: `DAM ${c.customs_code}-${c.declaration_year}-${c.regime_code}-${c.dua_number}`,
-          counterpart_name: 'SUNAT - ADUANAS CALLAO',
-          concept: 'Pago de Tributos de Importación (Ad-Valorem, IGV, IPM, Percepción) con CDA',
-          amount: c.total_customs_taxes_pen,
-          currency_code: 'PEN',
-          source_module: 'CUSTOMS',
-          source_reference_id: c.id,
-          payment_method: 'DEPOSITO',
-          bank_name: 'BANCO DE LA NACION',
-        })),
-      ];
-
-      if (autoMovements.length > 0) {
-        await this.prisma.treasuryMovement.createMany({
-          data: autoMovements,
-          skipDuplicates: true,
+      if (!existingCompanyCount) {
+        const sales = await this.prisma.invoice.findMany({
+          where: { company_id: companyId, estado: { in: ['ACEPTADO', 'OBSERVADO'] } },
+          take: 20,
         });
-        records = await this.prisma.treasuryMovement.findMany({
-          where,
-          orderBy: { movement_date: 'asc' },
+
+        const purchases = await this.prisma.nationalPurchase.findMany({
+          where: { company_id: companyId, status: { not: 'ANULADA' } },
+          take: 20,
         });
+
+        const customs = await this.prisma.customsDeclaration.findMany({
+          where: { company_id: companyId },
+          take: 20,
+        });
+
+        const autoMovements = [
+          ...sales.map((s) => ({
+            company_id: companyId,
+            movement_date: s.fecha_emision,
+            direction: 'INGRESO',
+            document_reference: `${s.serie}-${String(s.correlativo).padStart(8, '0')}`,
+            counterpart_name: s.customer_legal_name || 'CLIENTE LOCAL',
+            concept: `Cobro de Factura Electrónica ${s.serie}-${s.correlativo}`,
+            amount: s.monto_total,
+            currency_code: s.currency_code || 'PEN',
+            source_module: 'INVOICES',
+            source_reference_id: s.id,
+            payment_method: 'TRANSFERENCIA',
+            bank_name: 'CUENTA EMPRESARIAL',
+          })),
+          ...purchases.map((p) => ({
+            company_id: companyId,
+            movement_date: p.issue_date,
+            direction: 'EGRESO',
+            document_reference: `${p.document_serial}-${p.document_number}`,
+            counterpart_name: p.supplier_name,
+            concept: `Pago a Proveedor Nacional por Compra ${p.purchase_number}`,
+            amount: p.total_amount,
+            currency_code: p.currency_code,
+            source_module: 'PURCHASES',
+            source_reference_id: p.id,
+            payment_method: 'TRANSFERENCIA',
+            bank_name: 'CUENTA EMPRESARIAL',
+          })),
+          ...customs.map((c) => ({
+            company_id: companyId,
+            movement_date: c.created_at,
+            direction: 'EGRESO',
+            document_reference: `DAM ${c.customs_code}-${c.declaration_year}-${c.regime_code}-${c.dua_number}`,
+            counterpart_name: 'SUNAT - ADUANAS CALLAO',
+            concept: 'Pago de Tributos de Importación (Ad-Valorem, IGV, IPM, Percepción) con CDA',
+            amount: c.total_customs_taxes_pen,
+            currency_code: 'PEN',
+            source_module: 'CUSTOMS',
+            source_reference_id: c.id,
+            payment_method: 'DEPOSITO',
+            bank_name: 'BANCO DE LA NACION',
+          })),
+        ];
+
+        if (autoMovements.length > 0) {
+          await this.prisma.treasuryMovement.createMany({
+            data: autoMovements,
+            skipDuplicates: true,
+          });
+          records = await this.prisma.treasuryMovement.findMany({
+            where,
+            orderBy: { movement_date: 'asc' },
+          });
+        }
       }
     }
 

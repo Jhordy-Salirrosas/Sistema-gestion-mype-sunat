@@ -34,9 +34,17 @@ export class PrismaInventoryProductRepository implements IInventoryProductReposi
   }
 
   async findBySku(sku: string, companyId: string): Promise<InventoryProductEntity | null> {
-    const row = await this.prisma.inventoryProduct.findFirst({
-      where: { sku: sku.trim(), company_id: companyId },
-    });
+    const clean = sku.trim();
+    const upper = clean.toUpperCase();
+    const row =
+      (await this.prisma.inventoryProduct.findFirst({
+        where: { sku: clean, company_id: companyId },
+      })) ||
+      (upper !== clean
+        ? await this.prisma.inventoryProduct.findFirst({
+            where: { sku: upper, company_id: companyId },
+          })
+        : null);
     return row ? this.toDomain(row) : null;
   }
 
@@ -77,6 +85,8 @@ export class PrismaInventoryProductRepository implements IInventoryProductReposi
     sunat_type_code: string;
     sunat_unit_code: string;
     min_stock_alert: unknown;
+    is_inventory?: boolean;
+    is_service?: boolean;
     is_active: boolean;
     created_at: Date;
     updated_at: Date;
@@ -89,6 +99,8 @@ export class PrismaInventoryProductRepository implements IInventoryProductReposi
       sunatTypeCode: row.sunat_type_code,
       sunatUnitCode: row.sunat_unit_code,
       minStockAlert: Number(row.min_stock_alert),
+      isInventory: row.is_inventory,
+      isService: row.is_service,
       isActive: row.is_active,
       createdAt: row.created_at,
       updatedAt: row.updated_at,

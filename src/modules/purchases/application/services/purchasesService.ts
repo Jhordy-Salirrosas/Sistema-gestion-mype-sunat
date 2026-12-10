@@ -10,6 +10,7 @@ import * as crypto from 'crypto';
 import { PrismaService } from '../../../../database/prismaService';
 import { esRucValido } from '../../../../common/validators/ruc';
 import { MovingWeightedAverageEngine } from '../../../inventory/domain/rules/MovingWeightedAverageEngine';
+import { FifoCostEngine } from '../../../inventory/domain/rules/FifoCostEngine';
 import { CreatePurchaseDto } from '../dto/createPurchaseDto';
 import { ConfirmImportPurchaseDto, PayPurchaseDto } from '../dto/payPurchaseDto';
 import { mapPurchaseRecord } from '../mappers/purchaseResponseMapper';
@@ -535,14 +536,43 @@ export class PurchasesService {
         const prevStock = Number(balance?.current_stock ?? 0);
         const prevAvgCost = Number(balance?.average_unit_cost ?? 0);
         const prevTotalVal = Number(balance?.total_inventory_value ?? 0);
-        const calc = MovingWeightedAverageEngine.calculate({
-          previousStock: prevStock,
-          previousAverageCost: prevAvgCost,
-          previousTotalValue: prevTotalVal,
-          movementDirection: 'ENTRADA',
-          quantity: cantidad,
-          unitCost: Number(fila.item.unit_cost),
+        const companyCfg = await (tx as any).company?.findUnique?.({
+          where: { id: companyId },
+          select: { inventory_cost_method: true },
         });
+        let calc;
+        if (companyCfg?.inventory_cost_method === 'FIFO' && (tx as any).inventoryCostLayer?.findMany) {
+          const existingLayers = await (tx as any).inventoryCostLayer.findMany({
+            where: { company_id: companyId, warehouse_id: warehouse.id, product_id: product.id, quantity_remaining: { gt: 0 } },
+            orderBy: [{ entry_order: 'asc' }],
+          });
+          const fifoCalc = FifoCostEngine.calculate({
+            layers: existingLayers.map((l: any) => ({
+              quantity: Number(l.quantity_remaining),
+              unitCost: Number(l.unit_cost),
+            })),
+            movementDirection: 'ENTRADA',
+            quantity: cantidad,
+            unitCost: Number(fila.item.unit_cost),
+          });
+          calc = {
+            movementQuantity: cantidad,
+            movementUnitCost: fifoCalc.movementUnitCost,
+            movementTotalCost: fifoCalc.movementTotalCost,
+            resultingStock: fifoCalc.resultingStock,
+            resultingAverageCost: fifoCalc.resultingAverageCost,
+            resultingTotalValue: fifoCalc.resultingTotalValue,
+          };
+        } else {
+          calc = MovingWeightedAverageEngine.calculate({
+            previousStock: prevStock,
+            previousAverageCost: prevAvgCost,
+            previousTotalValue: prevTotalVal,
+            movementDirection: 'ENTRADA',
+            quantity: cantidad,
+            unitCost: Number(fila.item.unit_cost),
+          });
+        }
         if (cantidad > 0) await tx.inventoryBalance.upsert({
           where: {
             company_id_warehouse_id_product_id: {

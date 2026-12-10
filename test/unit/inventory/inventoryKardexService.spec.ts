@@ -310,5 +310,41 @@ describe('InventoryKardexService', () => {
       expect(res.products[0].warehouses.length).toBe(2);
     });
   });
+
+  describe('validaciones y no-duplicación Bloque B', () => {
+    it('rechaza rangos de fecha invertidos en getKardex y getCashAndBanks', async () => {
+      await expect(
+        service.getKardex('comp-1', { startDate: '2026-10-20', endDate: '2026-10-01' }),
+      ).rejects.toThrow();
+
+      await expect(
+        service.getCashAndBanks('comp-1', { startDate: '2026-10-20', endDate: '2026-10-01' }),
+      ).rejects.toThrow();
+    });
+
+    it('no duplica stock en apertura tipo 16 cuando trae quantity y total_cost explícitos', async () => {
+      mockPrisma.inventoryWarehouse.findMany.mockResolvedValue([{ id: 'w-1', warehouse_code: 'ALM-01' }]);
+      mockPrisma.inventoryMovement.findMany
+        .mockResolvedValueOnce([
+          { product_id: 'p-1', warehouse_id: 'w-1', resulting_stock: 10, resulting_total_value: 200 },
+        ])
+        .mockResolvedValueOnce([
+          { product_id: 'p-1', warehouse_id: 'w-1', quantity: 5, total_cost: 100, resulting_stock: 15, resulting_total_value: 300 },
+        ])
+        .mockResolvedValueOnce([]);
+      mockPrisma.inventoryMovement.count.mockResolvedValue(0);
+
+      const res = await service.getKardex('comp-1', { startDate: '2026-10-01', endDate: '2026-10-31' });
+      expect(res.opening.stock).toBe(15);
+      expect(res.opening.totalValue).toBe(300);
+    });
+
+    it('no ejecuta createMany en getCashAndBanks cuando hay filtros activos', async () => {
+      mockPrisma.treasuryMovement.findMany.mockResolvedValue([]);
+      const res = await service.getCashAndBanks('comp-1', { direction: 'INGRESO' });
+      expect(res.items).toEqual([]);
+      expect(mockPrisma.treasuryMovement.createMany).not.toHaveBeenCalled();
+    });
+  });
 });
 

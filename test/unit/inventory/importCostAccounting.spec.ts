@@ -1,4 +1,5 @@
 import { ImportCostApprovedEventListener } from '../../../src/modules/inventory/application/listeners/importCostApprovedEventListener';
+import { SunatTable6VO } from '../../../src/modules/inventory/domain/value-objects/sunatTable6Vo';
 
 describe('ImportCostApprovedEventListener - asiento de importación', () => {
   it('procesa el evento y registra el asiento 201/421', async () => {
@@ -87,5 +88,30 @@ describe('ImportCostApprovedEventListener - asiento de importación', () => {
         expect.objectContaining({ accountCode: '40151', creditAmount: 100 }),
       ]),
     }));
+  });
+
+  it('SunatTable6VO acepta GLI y GLL y el listener propaga fallos críticos de Kardex sin silenciarlos', async () => {
+    expect(new SunatTable6VO('GLI').code).toBe('GLI');
+    expect(SunatTable6VO.isValid('GLL')).toBe(true);
+
+    let handler: ((event: any) => Promise<void>) | undefined;
+    const publisher = { on: jest.fn((_n: string, cb: any) => { handler = cb; }) };
+    const listener = new ImportCostApprovedEventListener(
+      { execute: jest.fn().mockRejectedValue(new Error('Fallo en Kardex')) } as any,
+      publisher as any,
+    );
+    listener.onModuleInit();
+
+    await expect(
+      handler!({
+        payload: {
+          companyId: 'c1',
+          shipmentId: 's1',
+          declarationId: 'd1',
+          approvedAt: new Date(),
+          costItems: [],
+        },
+      }),
+    ).rejects.toThrow('Fallo en Kardex');
   });
 });

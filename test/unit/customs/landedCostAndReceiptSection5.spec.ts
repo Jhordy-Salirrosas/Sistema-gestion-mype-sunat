@@ -544,4 +544,50 @@ describe('Sección 5 — Acta de Recepción, Landed Cost NIC 2 y Sincronización
       }),
     );
   });
+
+  it('ApproveLandedCostSheetUseCase no marca DEFINITIVO ni COSTEADO si falla el ingreso a Inventario/Kardex', async () => {
+    const landedCostRepo: any = {
+      findLandedCostSheetByShipmentId: jest.fn().mockResolvedValue({
+        id: 'sheet-err',
+        shipment_id: 'ship-err',
+        total_cif_pen: 2055.16,
+        total_duties_pen: 0,
+        total_local_expenses_pen: 0,
+        total_inventory_cost_pen: 2055.16,
+        approved_by_accountant: false,
+        status: 'PROVISIONAL',
+        shipment: {
+          shipment_number: 'EXP-ERR',
+          declarations: [{ id: 'decl-err', dua_number: '118-2026-10-999999', items: [] }],
+        },
+      }),
+      saveLandedCostSheet: jest.fn(),
+    };
+    const publisher: any = {
+      publishCostApproved: jest.fn().mockRejectedValue(new Error('Kardex rechazado')),
+    };
+    const shipmentRepo: any = {
+      updateShipmentStatus: jest.fn(),
+      addEvent: jest.fn(),
+      syncLinkedOrderFromShipment: jest.fn(),
+    };
+    const goodsReceiptRepo: any = {
+      listByCompany: jest.fn().mockResolvedValue([{ receiptNumber: 'REC-ERR', warehouseCode: 'ALM-01', items: [] }]),
+    };
+
+    const uc = new ApproveLandedCostSheetUseCase(
+      landedCostRepo,
+      publisher,
+      undefined,
+      shipmentRepo,
+      goodsReceiptRepo,
+    );
+
+    await expect(uc.execute({ shipmentId: 'ship-err' }, 'comp-1')).rejects.toThrow(
+      'Kardex rechazado',
+    );
+    expect(landedCostRepo.saveLandedCostSheet).not.toHaveBeenCalled();
+    expect(shipmentRepo.updateShipmentStatus).not.toHaveBeenCalled();
+    expect(shipmentRepo.syncLinkedOrderFromShipment).not.toHaveBeenCalled();
+  });
 });

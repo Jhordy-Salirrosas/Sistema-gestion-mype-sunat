@@ -1,4 +1,4 @@
-import { IsOptional, IsString } from 'class-validator';
+import { IsDateString, IsIn, IsOptional, IsString } from 'class-validator';
 
 export class QueryKardexLedgerDto {
   @IsString()
@@ -13,15 +13,15 @@ export class QueryKardexLedgerDto {
   @IsOptional()
   warehouse_code?: string;
 
-  @IsString()
+  @IsDateString({}, { message: 'start_date debe tener formato de fecha ISO válido.' })
   @IsOptional()
   start_date?: string;
 
-  @IsString()
+  @IsDateString({}, { message: 'end_date debe tener formato de fecha ISO válido.' })
   @IsOptional()
   end_date?: string;
 
-  @IsString()
+  @IsIn(['PROMEDIO', 'FIFO'], { message: 'El método debe ser PROMEDIO o FIFO.' })
   @IsOptional()
   metodo?: 'PROMEDIO' | 'FIFO';
 }

@@ -25,6 +25,9 @@ export interface IInventoryMovementRepositoryPort {
       sku: string;
       productDescription: string;
       warehouseCode: string;
+      sunatTypeCode?: string;
+      sunatUnitCode?: string;
+      sunatEstablishmentCode?: string;
     })[]
   >;
 }

@@ -134,26 +134,8 @@ export class ApproveLandedCostSheetUseCase {
       }
     }
 
-    // 4. Persistir actualización de aprobación
+    // 4. Publicar y esperar confirmación real de Inventario/Kardex antes de sellar estado DEFINITIVO/COSTEADO
     const targetShipmentId = sheet.shipment_id || sheet.shipment?.id || dto.shipmentId;
-    const updatedSheet = await this.landedCostRepository.saveLandedCostSheet({
-      shipmentId: targetShipmentId,
-      totalCifPen: Number(sheet.total_cif_pen),
-      totalDutiesPen: Number(sheet.total_duties_pen),
-      totalLocalExpensesPen: Number(sheet.total_local_expenses_pen),
-      totalInventoryCostPen: Number(sheet.total_inventory_cost_pen),
-      status: LandedCostStatus.DEFINITIVO,
-      approvedByAccountant: true,
-      itemsProration: (costItems || [])
-        .filter((ci: any) => Boolean(ci.itemId))
-        .map((ci: any) => ({
-          itemId: ci.itemId,
-          allocatedLocalCostPen: ci.allocatedLocalCostPen,
-          finalLandedCostUnitPen: ci.unitLandedCostPen,
-        })),
-    });
-
-    // 5. Publicar evento hacia Inventario/Kardex + Contabilidad (esperando su ejecución)
     const positiveStockItems = costItems
       .filter((ci) => ci.quantity > 0 || ci.destinationType === 'ACTIVO_FIJO')
       .map(({ itemId: _id, allocatedLocalCostPen: _loc, ...rest }) => rest);
@@ -175,6 +157,24 @@ export class ApproveLandedCostSheetUseCase {
         costItems: positiveStockItems,
       }),
     );
+
+    // 5. Persistir actualización de aprobación definitiva solo tras ingreso exitoso en Kardex
+    const updatedSheet = await this.landedCostRepository.saveLandedCostSheet({
+      shipmentId: targetShipmentId,
+      totalCifPen: Number(sheet.total_cif_pen),
+      totalDutiesPen: Number(sheet.total_duties_pen),
+      totalLocalExpensesPen: Number(sheet.total_local_expenses_pen),
+      totalInventoryCostPen: Number(sheet.total_inventory_cost_pen),
+      status: LandedCostStatus.DEFINITIVO,
+      approvedByAccountant: true,
+      itemsProration: (costItems || [])
+        .filter((ci: any) => Boolean(ci.itemId))
+        .map((ci: any) => ({
+          itemId: ci.itemId,
+          allocatedLocalCostPen: ci.allocatedLocalCostPen,
+          finalLandedCostUnitPen: ci.unitLandedCostPen,
+        })),
+    });
 
     // 6. Marcar expediente como COSTEADO y sincronizar Etapa 13 (Costeo) en Apartado 2
     if (this.shipmentRepository) {
