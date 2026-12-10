@@ -13,9 +13,18 @@ import {
   CUSTOMS_EVENT_PUBLISHER_PORT,
   type ICustomsEventPublisherPort,
 } from '../../domain/ports/customsEventPublisherPort';
+import {
+  CUSTOMS_SHIPMENT_REPOSITORY_PORT,
+  type ICustomsShipmentRepositoryPort,
+} from '../../domain/ports/customsShipmentRepositoryPort';
+import {
+  GOODS_RECEIPT_REPOSITORY_PORT,
+  type IGoodsReceiptRepositoryPort,
+} from '../../domain/ports/goodsReceiptRepositoryPort';
 import { ApproveLandedCostDto } from '../dto/approveLandedCostDto';
 import { ImportCostApprovedEvent } from '../../domain/events/ImportCostApprovedEvent';
 import { LandedCostStatus } from '../../domain/enums/landedCostStatus.enum';
+import { ShipmentStatus } from '../../domain/enums/shipmentStatus.enum';
 import { CalculateLandedCostUseCase } from './calculateLandedCostUseCase';
 
 @Injectable()
@@ -27,6 +36,12 @@ export class ApproveLandedCostSheetUseCase {
     private readonly eventPublisher: ICustomsEventPublisherPort,
     @Optional()
     private readonly calculateLandedCostUseCase?: CalculateLandedCostUseCase,
+    @Optional()
+    @Inject(CUSTOMS_SHIPMENT_REPOSITORY_PORT)
+    private readonly shipmentRepository?: ICustomsShipmentRepositoryPort,
+    @Optional()
+    @Inject(GOODS_RECEIPT_REPOSITORY_PORT)
+    private readonly goodsReceiptRepository?: IGoodsReceiptRepositoryPort,
   ) {}
 
   async execute(dto: ApproveLandedCostDto, companyId: string): Promise<any> {
@@ -63,22 +78,55 @@ export class ApproveLandedCostSheetUseCase {
       );
     }
 
-    // 2. Extraer ítems para valorización con su destino contable
+    // 2. Verificar Acta de Recepción en Rampa (obligatoria para ingresar stock real conforme y almacén)
     const declarations = sheet.shipment?.declarations || [];
+    const primaryDeclId = dto.declarationId ?? declarations[0]?.id;
+    let confirmedReceipt: any = null;
+    if (this.goodsReceiptRepository && primaryDeclId) {
+      const receipts = await this.goodsReceiptRepository.listByCompany(companyId, {
+        declarationId: primaryDeclId,
+      });
+      if (!receipts || receipts.length === 0) {
+        throw new BadRequestException(
+          'Debes firmar primero el Acta de Recepción en Rampa (Paso 5.1) antes de aprobar el costeo e ingresar el stock al Kardex.',
+        );
+      }
+      confirmedReceipt = receipts[0];
+    }
+
+    const receiptItems: any[] = confirmedReceipt?.items || [];
+    const warehouseCode: string | undefined =
+      confirmedReceipt?.warehouseCode || confirmedReceipt?.warehouse_code || undefined;
+
+    // 3. Extraer ítems para valorización con su destino contable y cantidad conforme (descontando mermas)
     const costItems: any[] = [];
 
     for (const decl of declarations) {
       for (const item of decl.items || []) {
-        const qty = Number(item.quantity);
+        const declaredQty = Number(item.quantity);
+        const sku = item.product_code ?? item.hs_code;
+        const matchedReceipt = receiptItems.find(
+          (ri: any) =>
+            (ri.productCode || ri.product_code) === sku ||
+            (ri.commercialDescription || ri.commercial_description) === item.commercial_description,
+        );
+        const conformingQty = matchedReceipt
+          ? Math.max(
+              0,
+              Number(matchedReceipt.receivedQuantity ?? matchedReceipt.received_quantity ?? declaredQty) -
+                Number(matchedReceipt.damagedQuantity ?? matchedReceipt.damaged_quantity ?? 0),
+            )
+          : declaredQty;
+
         const unitCost = Number(item.final_landed_cost_unit_pen || item.landed_cost_unit_pen);
-        const totalCost = Number((qty * unitCost).toFixed(2));
+        const totalCost = Number((conformingQty * unitCost).toFixed(2));
 
         costItems.push({
           itemId: item.id,
           allocatedLocalCostPen: Number(item.allocated_local_cost_pen ?? 0),
-          productCode: item.product_code ?? item.hs_code,
+          productCode: sku,
           commercialDescription: item.commercial_description,
-          quantity: qty,
+          quantity: conformingQty,
           unitLandedCostPen: unitCost,
           totalLandedCostPen: totalCost,
           destinationType: item.destination_type ?? 'MERCADERIA',
@@ -86,7 +134,7 @@ export class ApproveLandedCostSheetUseCase {
       }
     }
 
-    // 3. Persistir actualización de aprobación
+    // 4. Persistir actualización de aprobación
     const targetShipmentId = sheet.shipment_id || sheet.shipment?.id || dto.shipmentId;
     const updatedSheet = await this.landedCostRepository.saveLandedCostSheet({
       shipmentId: targetShipmentId,
@@ -105,27 +153,63 @@ export class ApproveLandedCostSheetUseCase {
         })),
     });
 
-    // 4. Publicar evento de dominio hacia Inventario
+    // 5. Publicar evento hacia Inventario/Kardex + Contabilidad (esperando su ejecución)
+    const positiveStockItems = costItems
+      .filter((ci) => ci.quantity > 0 || ci.destinationType === 'ACTIVO_FIJO')
+      .map(({ itemId: _id, allocatedLocalCostPen: _loc, ...rest }) => rest);
+
     await this.eventPublisher.publishCostApproved(
       new ImportCostApprovedEvent({
         companyId,
         landedCostSheetId: sheet.id ?? `sheet-${dto.shipmentId}`,
         version: sheet.version ?? 1,
         shipmentId: sheet.shipment?.shipment_number ?? sheet.shipment_id ?? dto.shipmentId,
-        declarationId: dto.declarationId ?? (declarations[0]?.id || null),
+        declarationId: primaryDeclId || null,
         duaNumber: declarations[0]?.dua_number ?? null,
+        warehouseCode,
         approvedAt: new Date(),
         totalCifPen: Number(sheet.total_cif_pen),
         totalDutiesPen: Number(sheet.total_duties_pen),
         totalLocalExpensesPen: Number(sheet.total_local_expenses_pen),
         totalInventoryCostPen: Number(sheet.total_inventory_cost_pen),
-        costItems: costItems.map(({ itemId: _id, allocatedLocalCostPen: _loc, ...rest }) => rest),
+        costItems: positiveStockItems,
       }),
     );
 
+    // 6. Marcar expediente como COSTEADO y sincronizar Etapa 13 (Costeo) en Apartado 2
+    if (this.shipmentRepository) {
+      await this.shipmentRepository.updateShipmentStatus(
+        targetShipmentId,
+        companyId,
+        ShipmentStatus.COSTEADO,
+      );
+
+      await this.shipmentRepository.addEvent({
+        shipmentId: targetShipmentId,
+        eventType: 'COSTEO_APROBADO',
+        eventTimestamp: new Date(),
+        registeredBy: 'CONTABILIDAD_ALMACEN',
+        referenceCode: declarations[0]?.dua_number || targetShipmentId,
+        eventValue: `Landed Cost definitivo aprobado e ingresado a Kardex (${warehouseCode || 'ALM-01'}). Costo total: S/ ${Number(sheet.total_inventory_cost_pen).toFixed(2)}`,
+      });
+
+      if (this.shipmentRepository.syncLinkedOrderFromShipment) {
+        const duaRef = declarations[0]?.dua_number || targetShipmentId;
+        await this.shipmentRepository.syncLinkedOrderFromShipment(targetShipmentId, companyId, {
+          stageIndex: 13,
+          stageName: 'Costeo',
+          documentType: 'HOJA_COSTEO',
+          documentNumber: `HOJA-${duaRef}`,
+          fileName: `LANDED_COST_${duaRef}.pdf`,
+          registeredBy: 'CONTABILIDAD_ALMACEN',
+        });
+      }
+    }
+
     return {
-      message: 'Hoja de liquidación de costos aprobada exitosamente y evento emitido a Inventario.',
+      message: `Hoja de liquidación aprobada e ingreso valorizado registrado en Kardex (${warehouseCode || 'ALM-01'}).`,
       sheet: updatedSheet,
+      warehouseCode: warehouseCode || 'ALM-01',
       costItemsCount: costItems.length,
       commercialItemsCount: costItems.filter((ci) => ci.destinationType === 'MERCADERIA').length,
       fixedAssetItemsCount: costItems.filter((ci) => ci.destinationType === 'ACTIVO_FIJO').length,

@@ -39,6 +39,7 @@ export class ImportCostApprovedEventListener implements OnModuleInit {
               companyId: event.payload.companyId,
               shipmentId: event.payload.shipmentId,
               damNumber: event.payload.duaNumber || event.payload.declarationId || 'DAM-IMPORT',
+              warehouseCode: event.payload.warehouseCode,
               items: event.payload.costItems.map((i) => ({
                 sku: i.productCode,
                 description: i.commercialDescription,

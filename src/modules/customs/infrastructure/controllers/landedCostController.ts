@@ -136,6 +136,8 @@ export class LandedCostController {
         where: {
           company_id: companyId,
           document_type_code: '01',
+          status: { not: 'ANULADA' },
+          supplier_doc_number: { not: '20131312955' },
         },
         select: {
           id: true,
@@ -165,6 +167,12 @@ export class LandedCostController {
       return this.prisma.customsShipment.findMany({
         where: {
           company_id: companyId,
+          status: {
+            in: ['CON_LEVANTE', 'COSTEADO', 'CERRADO'],
+          },
+          declarations: {
+            some: {},
+          },
         },
         select: {
           id: true,
@@ -177,6 +185,30 @@ export class LandedCostController {
             select: {
               business_name: true,
               country_code: true,
+            },
+          },
+          orders: {
+            select: {
+              order_number: true,
+              supplier_name: true,
+            },
+            take: 1,
+          },
+          goods_receipts: {
+            select: {
+              id: true,
+              receipt_number: true,
+              warehouse_code: true,
+              status: true,
+            },
+            orderBy: { created_at: 'desc' },
+            take: 1,
+          },
+          landed_cost_sheet: {
+            select: {
+              id: true,
+              status: true,
+              approved_by_accountant: true,
             },
           },
           declarations: {

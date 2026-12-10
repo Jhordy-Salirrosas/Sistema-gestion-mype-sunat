@@ -15,6 +15,10 @@ import { CurrentCompany } from '../../../../common/decorators';
 import { AuthGuard } from '../../../auth/infrastructure/guards/authGuard';
 import { PrismaService } from '../../../../database/prismaService';
 import { AddDeclarationDocumentDto } from '../../application/dto/addDeclarationDocumentDto';
+import {
+  AssignDeclarationChannelDto,
+  GrantDeclarationReleaseDto,
+} from '../../application/dto/assignDeclarationChannelDto';
 import { CalculateDuaDto } from '../../application/dto/calculateDuaDto';
 import { RegisterDuaDto } from '../../application/dto/registerDuaDto';
 import { RegisterDuaWizardDto } from '../../application/dto/registerDuaWizardDto';
@@ -34,6 +38,8 @@ import {
 } from '../../application/use-cases/getCustomsDeclarationByIdUseCase';
 import { ListCustomsDeclarationsUseCase } from '../../application/use-cases/listCustomsDeclarationsUseCase';
 import { SimulateDamTaxesUseCase } from '../../application/use-cases/simulateDamTaxesUseCase';
+import { AssignDeclarationChannelUseCase } from '../../application/use-cases/assignDeclarationChannelUseCase';
+import { GrantDeclarationReleaseUseCase } from '../../application/use-cases/grantDeclarationReleaseUseCase';
 import type { CustomsDeclarationSummary } from '../../domain/ports/customsRepositoryPort';
 
 @Controller('api/v1/customs')
@@ -46,6 +52,8 @@ export class CustomsController {
     @Optional() private readonly registerDuaWizardUseCase?: RegisterDuaWizardUseCase,
     @Optional() private readonly simulateDamTaxesUseCase?: SimulateDamTaxesUseCase,
     @Optional() private readonly prisma?: PrismaService,
+    @Optional() private readonly assignDeclarationChannelUseCase?: AssignDeclarationChannelUseCase,
+    @Optional() private readonly grantDeclarationReleaseUseCase?: GrantDeclarationReleaseUseCase,
   ) {}
 
   @Post('calculate')
@@ -105,6 +113,40 @@ export class CustomsController {
       throw new UnauthorizedException('Identificador de empresa (company_id) requerido.');
     }
     return this.getCustomsDeclarationByIdUseCase.execute(id, companyId);
+  }
+
+  @Post('declarations/:id/channel')
+  @UseGuards(AuthGuard)
+  @HttpCode(HttpStatus.OK)
+  async assignDeclarationChannel(
+    @Param('id') id: string,
+    @CurrentCompany() companyId: string | undefined,
+    @Body() dto: AssignDeclarationChannelDto,
+  ) {
+    if (!companyId) {
+      throw new UnauthorizedException('Identificador de empresa (company_id) requerido.');
+    }
+    if (!this.assignDeclarationChannelUseCase) {
+      throw new Error('AssignDeclarationChannelUseCase no está inyectado');
+    }
+    return this.assignDeclarationChannelUseCase.execute(id, dto, companyId);
+  }
+
+  @Post('declarations/:id/release')
+  @UseGuards(AuthGuard)
+  @HttpCode(HttpStatus.OK)
+  async grantDeclarationRelease(
+    @Param('id') id: string,
+    @CurrentCompany() companyId: string | undefined,
+    @Body() dto: GrantDeclarationReleaseDto,
+  ) {
+    if (!companyId) {
+      throw new UnauthorizedException('Identificador de empresa (company_id) requerido.');
+    }
+    if (!this.grantDeclarationReleaseUseCase) {
+      throw new Error('GrantDeclarationReleaseUseCase no está inyectado');
+    }
+    return this.grantDeclarationReleaseUseCase.execute(id, companyId, dto?.inspection_notes);
   }
 
   @Get('declarations')
@@ -208,13 +250,56 @@ export class CustomsController {
   @HttpCode(HttpStatus.OK)
   async getCatalogsBrokers(@Query('q') query?: string) {
     if (this.prisma) {
+      const brokerModel = this.prisma.customsBroker as any;
+      if (
+        typeof brokerModel.count === 'function' &&
+        typeof brokerModel.deleteMany === 'function' &&
+        typeof brokerModel.upsert === 'function'
+      ) {
+        const total = await brokerModel.count();
+        if (total > 100) {
+          const keep = ['0014', '0091', '0546', '1009', '2224', '6388', '6739', '6900', '7053', '7341'];
+          const principals = [
+            { broker_code: '0014', business_name: 'DHL EXPRESS ADUANAS PERU S.A.C.', jurisdiction: 'MARITIMA / AEREA DEL CALLAO' },
+            { broker_code: '0091', business_name: 'AGENCIAS RANSA S.A.', jurisdiction: 'MARITIMA / AEREA DEL CALLAO' },
+            { broker_code: '0546', business_name: 'CLI ADUANAS S.A.', jurisdiction: 'MARITIMA / AEREA DEL CALLAO' },
+            { broker_code: '1009', business_name: 'AUSA ADUANAS S.A.', jurisdiction: 'MARITIMA / AEREA DEL CALLAO' },
+            { broker_code: '2224', business_name: 'SAVAR AGENTES DE ADUANA S.A.', jurisdiction: 'MARITIMA / AEREA DEL CALLAO' },
+            { broker_code: '6388', business_name: 'CEVA PERU ADUANAS S.A.C.', jurisdiction: 'MARITIMA / AEREA DEL CALLAO' },
+            { broker_code: '6739', business_name: 'KUEHNE + NAGEL S.A.', jurisdiction: 'MARITIMA / AEREA DEL CALLAO' },
+            { broker_code: '6900', business_name: 'SAVAR CORPORACION LOGISTICA S.A.', jurisdiction: 'MARITIMA / AEREA DEL CALLAO' },
+            { broker_code: '7053', business_name: 'SCHARFF LOGISTICA INTEGRADA S.A.', jurisdiction: 'MARITIMA / AEREA DEL CALLAO' },
+            { broker_code: '7341', business_name: 'EXPEDITORS ADUANAS PERU S.A.C.', jurisdiction: 'LIMA METROPOLITANA / CALLAO' },
+          ];
+          for (const b of principals) {
+            await brokerModel.upsert({
+              where: { broker_code: b.broker_code },
+              update: { business_name: b.business_name, jurisdiction: b.jurisdiction, mandate_active: true },
+              create: { ...b, mandate_active: true },
+            });
+          }
+          await brokerModel.deleteMany({
+            where: { broker_code: { notIn: keep }, shipments: { none: {} } },
+          });
+        }
+      }
+
+      const cleanQuery = query?.trim();
       return this.prisma.customsBroker.findMany({
         where: {
           mandate_active: true,
-          ...(query ? { business_name: { contains: query, mode: 'insensitive' } } : {}),
+          ...(cleanQuery
+            ? {
+                OR: [
+                  { business_name: { contains: cleanQuery, mode: 'insensitive' } },
+                  { broker_code: { contains: cleanQuery, mode: 'insensitive' } },
+                  { jurisdiction: { contains: cleanQuery, mode: 'insensitive' } },
+                ],
+              }
+            : {}),
         },
         orderBy: { business_name: 'asc' },
-        take: 100,
+        take: 200,
       });
     }
     return [];

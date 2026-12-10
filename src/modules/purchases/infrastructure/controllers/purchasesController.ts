@@ -16,7 +16,7 @@ import { WarehouseAccessService } from '../../../auth/application/services/wareh
 import { AuthGuard } from '../../../auth/infrastructure/guards/authGuard';
 import { PurchasesService } from '../../application/services/purchasesService';
 import { CreatePurchaseDto } from '../../application/dto/createPurchaseDto';
-import { PayPurchaseDto } from '../../application/dto/payPurchaseDto';
+import { ConfirmImportPurchaseDto, PayPurchaseDto } from '../../application/dto/payPurchaseDto';
 import { CreateManualPayableDto } from '../../application/dto/createManualPayableDto';
 import { ReceivePurchaseDto } from '../../application/dto/receivePurchaseDto';
 import { CreateSupplierCreditNoteDto } from '../../application/dto/supplierCreditNoteDto';
@@ -78,8 +78,22 @@ export class PurchasesController {
     @Param('id') id: string,
     @Body() dto: PayPurchaseDto,
     @CurrentCompany() companyId?: string,
+    @CurrentUser() user?: TokenPayload,
   ) {
-    return this.purchasesService.payPurchase(requirePurchaseCompanyId(companyId), id, dto);
+    const actor = (user as any)?.fullName || (user as any)?.email || user?.sub;
+    return this.purchasesService.payPurchase(requirePurchaseCompanyId(companyId), id, dto, actor);
+  }
+
+  @Post(':id/confirm-import')
+  @HttpCode(HttpStatus.OK)
+  async confirmImportPurchase(
+    @Param('id') id: string,
+    @Body() dto: ConfirmImportPurchaseDto,
+    @CurrentCompany() companyId?: string,
+    @CurrentUser() user?: TokenPayload,
+  ) {
+    const actor = (user as any)?.fullName || (user as any)?.email || user?.sub;
+    return this.purchasesService.confirmImportPurchase(requirePurchaseCompanyId(companyId), id, dto, actor);
   }
 
   @Get('suppliers/:doc/statement')

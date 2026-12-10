@@ -26,5 +26,11 @@ export interface ICustomsSettlementRepositoryPort {
   findSettlementById(id: string, companyId?: string): Promise<any | null>;
   findSettlementsByDeclarationId(declarationId: string, companyId?: string): Promise<any[]>;
   findPendingSettlementsByCompany(companyId: string): Promise<any[]>;
+  findAllSettlementsByCompany?(companyId: string): Promise<any[]>;
   registerSettlementPayment(data: PaySettlementData): Promise<any>;
+  markSettlementSentToPayables?(data: {
+    settlementId: string;
+    payableId: string;
+    payableNumber: string;
+  }): Promise<any>;
 }

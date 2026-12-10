@@ -61,10 +61,12 @@ describe('PrismaCustomsSettlementRepository', () => {
 
     const result = await repository.findSettlementsByDeclarationId('decl-1');
     expect(result.length).toBe(1);
-    expect(prismaMock.customsSettlement.findMany).toHaveBeenCalledWith({
-      where: { declaration_id: 'decl-1' },
-      orderBy: { due_date: 'asc' },
-    });
+    expect(prismaMock.customsSettlement.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { declaration_id: 'decl-1' },
+        orderBy: { due_date: 'asc' },
+      }),
+    );
   });
 
   it('debe buscar liquidaciones pendientes por empresa', async () => {

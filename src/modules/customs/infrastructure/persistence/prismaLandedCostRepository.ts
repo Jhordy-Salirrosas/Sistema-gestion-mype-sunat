@@ -52,6 +52,12 @@ export class PrismaLandedCostRepository implements ILandedCostRepositoryPort {
   }
 
   async saveLandedCostSheet(data: SaveLandedCostSheetData): Promise<any> {
+    const isApproved = Boolean(data.approvedByAccountant);
+    const nextStatus =
+      data.status ?? (isApproved ? LandedCostStatus.DEFINITIVO : LandedCostStatus.PROVISIONAL);
+    const isFinalApproval = isApproved && nextStatus === LandedCostStatus.DEFINITIVO;
+    const approvedAt = isFinalApproval ? new Date() : null;
+
     return this.prisma.$transaction(async (tx) => {
       // 1. Crear o actualizar la hoja de liquidación
       const sheet = await tx.landedCostSheet.upsert({
@@ -62,18 +68,18 @@ export class PrismaLandedCostRepository implements ILandedCostRepositoryPort {
           total_duties_pen: data.totalDutiesPen,
           total_local_expenses_pen: data.totalLocalExpensesPen,
           total_inventory_cost_pen: data.totalInventoryCostPen,
-          status: (data.status ?? LandedCostStatus.DEFINITIVO) as any,
-          approved_by_accountant: data.approvedByAccountant ?? true,
-          approved_at: new Date(),
+          status: nextStatus as any,
+          approved_by_accountant: isApproved,
+          approved_at: approvedAt,
         },
         update: {
           total_cif_pen: data.totalCifPen,
           total_duties_pen: data.totalDutiesPen,
           total_local_expenses_pen: data.totalLocalExpensesPen,
           total_inventory_cost_pen: data.totalInventoryCostPen,
-          status: (data.status ?? LandedCostStatus.DEFINITIVO) as any,
-          approved_by_accountant: data.approvedByAccountant ?? true,
-          approved_at: new Date(),
+          status: nextStatus as any,
+          approved_by_accountant: isApproved,
+          approved_at: approvedAt,
         },
       });
 
@@ -88,11 +94,13 @@ export class PrismaLandedCostRepository implements ILandedCostRepositoryPort {
         });
       }
 
-      // 3. Actualizar estado del embarque a COSTEADO
-      await tx.customsShipment.update({
-        where: { id: data.shipmentId },
-        data: { status: ShipmentStatus.COSTEADO as any },
-      });
+      // 3. Actualizar estado del embarque a COSTEADO únicamente tras aprobación definitiva
+      if (isFinalApproval) {
+        await tx.customsShipment.update({
+          where: { id: data.shipmentId },
+          data: { status: ShipmentStatus.COSTEADO as any },
+        });
+      }
 
       return sheet;
     });

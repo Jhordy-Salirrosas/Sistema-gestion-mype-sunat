@@ -257,6 +257,7 @@ export class InventoryStocksController {
       unitCode: p.sunat_unit_code || 'NIU',
       costPrice: p.cost_price ? Number(p.cost_price) : undefined,
       salePrice: p.sale_price ? Number(p.sale_price) : undefined,
+      hsCode: p.hs_code || undefined,
       hasDetraction: Boolean(p.has_detraction),
       detractionCode: p.detraction_code || undefined,
       detractionRate: p.detraction_rate ? Number(p.detraction_rate) : undefined,

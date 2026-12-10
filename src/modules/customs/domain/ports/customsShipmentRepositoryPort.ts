@@ -54,4 +54,45 @@ export interface ICustomsShipmentRepositoryPort {
   addEvent(data: AddEventData): Promise<any>;
   getShipmentEvents(shipmentId: string): Promise<any[]>;
   getShipmentDocuments(shipmentId: string): Promise<any[]>;
+  updateShipmentDetails?(
+    id: string,
+    companyId: string,
+    data: {
+      customsBrokerId?: string | null;
+      destinationCustoms?: string;
+      etdDate?: Date | null;
+      etaDate?: Date | null;
+      blNumber?: string;
+      issuerName?: string;
+      issueDate?: Date;
+    },
+  ): Promise<any>;
+  findDuplicateBlNumber?(
+    blNumber: string,
+    excludeShipmentId: string,
+    companyId: string,
+  ): Promise<string | null>;
+  findBrokerById?(
+    brokerId: string,
+  ): Promise<{
+    id: string;
+    broker_code: string;
+    business_name: string;
+    jurisdiction?: string;
+    mandate_active: boolean;
+  } | null>;
+  syncLinkedOrderFromShipment?(
+    shipmentId: string,
+    companyId: string,
+    payload: {
+      stageIndex?: number;
+      stageName?: string;
+      documentType?: string;
+      documentNumber?: string;
+      fileName?: string;
+      storageUrl?: string;
+      notes?: string;
+      registeredBy?: string;
+    },
+  ): Promise<void>;
 }

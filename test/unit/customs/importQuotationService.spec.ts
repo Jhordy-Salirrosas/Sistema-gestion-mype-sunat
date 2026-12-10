@@ -69,6 +69,56 @@ describe('ImportQuotationService', () => {
       expect(result.items[0].id).toBe('q1');
       expect(result.items[0].quotationNumber).toBe('COT-2026-0001');
     });
+
+    it('enriquece hsCode en proformas al listar cotizaciones desde inventario', async () => {
+      (prisma as any).inventoryProduct = {
+        findMany: jest.fn().mockResolvedValue([
+          { id: 'prod-pin', sku: 'PIN-ANY-01', hs_code: '3208100000' },
+        ]),
+      };
+      prisma.importQuotation.findMany.mockResolvedValue([
+        {
+          id: 'q-3',
+          company_id: 'c1',
+          quotation_number: 'COT-2026-0003',
+          title: 'Pintura',
+          status: 'ADJUDICADA',
+          items: [{ sku: 'PIN-ANY-01', description: 'Pintura', quantity: 100, targetPrice: 3.58 }],
+          proformas: [
+            {
+              id: 'p-3',
+              supplier_name: 'Silicon',
+              supplier_country: 'US',
+              proforma_number: 'PIN-001-02',
+              incoterm: 'FOB',
+              currency_code: 'USD',
+              total_fob: 356,
+              status: 'GANADORA',
+              items: [
+                {
+                  id: 'pi-3',
+                  sku: 'PIN-ANY-01',
+                  description: 'Pintura',
+                  quantity: 100,
+                  unit_price: 3.56,
+                  total_fob: 356,
+                  unit_code: 'GLI',
+                  hs_code: null,
+                },
+              ],
+            },
+          ],
+        },
+      ]);
+
+      try {
+        const result = await service.listQuotations('c1', { status: 'ADJUDICADA' });
+        expect(result.items[0].items[0].hsCode).toBe('3208100000');
+        expect(result.items[0].proformas[0].items[0].hsCode).toBe('3208100000');
+      } finally {
+        delete (prisma as any).inventoryProduct;
+      }
+    });
   });
 
   describe('getQuotationById', () => {
@@ -158,6 +208,67 @@ describe('ImportQuotationService', () => {
       expect(res.targetIncoterm).toBe('CIF');
       expect(res.title).toBe('Mesa de cotización laptops');
     });
+
+    it('rechaza Incoterm inexistente o inactivo cuando el maestro de BD tiene registros', async () => {
+      prisma.incoterm = {
+        count: jest.fn().mockResolvedValue(11),
+        findUnique: jest.fn().mockResolvedValue({ code: 'FAS', is_active: false }),
+      };
+
+      await expect(
+        service.createQuotation('c1', {
+          title: 'Lote prueba',
+          targetIncoterm: 'FAS',
+          targetCurrency: 'USD',
+          notes: 'Nota',
+          items: [{ description: 'Item', quantity: 10, targetPrice: 50 }],
+        }),
+      ).rejects.toThrow(BadRequestException);
+    });
+
+    it('enriquece automáticamente hsCode desde inventoryProduct al crear y consultar cotización', async () => {
+      (prisma as any).inventoryProduct = {
+        findMany: jest.fn().mockResolvedValue([
+          { id: 'prod-1', sku: 'PIN-ANY-01', hs_code: '3208.10.00.00' },
+        ]),
+      };
+      prisma.importQuotation.count.mockResolvedValue(0);
+      prisma.importQuotation.create.mockImplementation(({ data }: any) => ({
+        id: 'q-hs',
+        ...data,
+        proformas: [],
+      }));
+
+      try {
+        const created = await service.createQuotation('c1', {
+          title: 'Pintura con partida',
+          targetIncoterm: 'FOB',
+          targetCurrency: 'USD',
+          notes: 'Nota técnica',
+          items: [{ productId: 'prod-1', sku: 'PIN-ANY-01', description: 'Pintura', quantity: 100, targetPrice: 3.58 }],
+        });
+
+        expect(created.items[0].hsCode).toBe('3208100000');
+
+        prisma.importQuotation.findFirst.mockResolvedValueOnce({
+          id: 'q-old',
+          company_id: 'c1',
+          quotation_number: 'COT-2026-0001',
+          title: 'Cotización previa',
+          target_incoterm: 'FOB',
+          target_currency: 'USD',
+          status: 'EN_NEGOCIACION',
+          notes: 'Nota',
+          items: [{ productId: 'prod-1', sku: 'PIN-ANY-01', description: 'Pintura', quantity: 100, targetPrice: 3.58 }],
+          proformas: [],
+          order: null,
+        });
+        const fetched = await service.getQuotationById('c1', 'q-old');
+        expect(fetched.items[0].hsCode).toBe('3208100000');
+      } finally {
+        delete (prisma as any).inventoryProduct;
+      }
+    });
   });
 
   describe('updateQuotation', () => {
@@ -246,6 +357,41 @@ describe('ImportQuotationService', () => {
         } as any),
       ).rejects.toThrow(BadRequestException);
     });
+
+    it('rechaza proforma duplicada y puerto de origen no activo en catálogo', async () => {
+      prisma.importQuotation.findFirst.mockResolvedValue({
+        id: 'q1',
+        company_id: 'c1',
+        status: 'EN_NEGOCIACION',
+      });
+      prisma.importProforma.findFirst.mockResolvedValueOnce({ id: 'dup-1', proforma_number: 'PI-2026-88' });
+
+      await expect(
+        service.addProforma('c1', 'q1', {
+          supplierName: 'Foshan Ceramics Co.',
+          proformaNumber: 'PI-2026-88',
+          totalFob: 100,
+        } as any),
+      ).rejects.toMatchObject({ status: 409 });
+
+      prisma.importProforma.findFirst.mockResolvedValueOnce(null);
+      (prisma as any).port = {
+        count: jest.fn().mockResolvedValue(1),
+        findFirst: jest.fn().mockResolvedValue(null),
+      };
+      try {
+        await expect(
+          service.addProforma('c1', 'q1', {
+            supplierName: 'Foshan Ceramics Co.',
+            proformaNumber: 'PI-2026-89',
+            originPort: 'Puerto Inventado',
+            totalFob: 100,
+          } as any),
+        ).rejects.toThrow(BadRequestException);
+      } finally {
+        delete (prisma as any).port;
+      }
+    });
   });
 
   describe('updateProforma', () => {
@@ -256,6 +402,50 @@ describe('ImportQuotationService', () => {
 
       const res = await service.updateProforma('c1', 'q1', 'p1', { totalFob: 1500, leadTimeDays: 25 });
       expect(res.total_fob).toBe(1500);
+    });
+
+    it('actualiza ítems y recalcula FOB/CIF de una proforma en evaluación', async () => {
+      prisma.importQuotation.findFirst.mockResolvedValue({
+        id: 'q1',
+        company_id: 'c1',
+        status: 'EN_NEGOCIACION',
+        items: [{ productId: 'prod-1', sku: 'PIN-01', hsCode: '3208100000' }],
+      });
+      prisma.importProforma.findFirst
+        .mockResolvedValueOnce({
+          id: 'p1',
+          quotation_id: 'q1',
+          status: 'EN_EVALUACION',
+          total_fob: 400,
+          estimated_freight: 50,
+          estimated_insurance: 10,
+        })
+        .mockResolvedValueOnce(null);
+      prisma.importProforma.update.mockImplementation(({ data }: any) => ({
+        id: 'p1',
+        total_fob: data.total_fob,
+        total_cif: data.total_cif,
+      }));
+
+      const res = await service.updateProforma('c1', 'q1', 'p1', {
+        proformaNumber: 'PI-2026-EDIT',
+        estimatedFreight: 100,
+        estimatedInsurance: 20,
+        items: [{ productId: 'prod-1', description: 'Pintura', quantity: 80, unitPrice: 5 }],
+      });
+
+      expect(res.total_fob).toBe(400);
+      expect(res.total_cif).toBe(520);
+      expect(prisma.importProforma.update).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: expect.objectContaining({
+            proforma_number: 'PI-2026-EDIT',
+            total_fob: 400,
+            total_cif: 520,
+            items: expect.objectContaining({ deleteMany: {} }),
+          }),
+        }),
+      );
     });
 
     it('lanza NotFoundException si la proforma o cotización no existe', async () => {
@@ -346,7 +536,12 @@ describe('ImportQuotationService', () => {
         supplier_name: 'Foshan Ceramics',
       });
 
-      const res = await service.awardProforma('c1', 'q1', 'p-winner');
+      const res = await service.awardProforma(
+        'c1',
+        'q1',
+        'p-winner',
+        'Entrega inmediata y mejores condiciones de pago',
+      );
 
       expect(prisma.$transaction).toHaveBeenCalled();
       expect(prisma.importProforma.update).toHaveBeenCalledWith(
@@ -364,22 +559,27 @@ describe('ImportQuotationService', () => {
       expect(prisma.importQuotation.update).toHaveBeenCalledWith(
         expect.objectContaining({
           where: { id: 'q1' },
-          data: { status: 'ADJUDICADA', awarded_proforma_id: 'p-winner' },
+          data: {
+            status: 'ADJUDICADA',
+            awarded_proforma_id: 'p-winner',
+            award_reason: 'Entrega inmediata y mejores condiciones de pago',
+          },
         }),
       );
-      expect(prisma.importOrder.create).toHaveBeenCalledWith(
-        expect.objectContaining({
-          data: expect.objectContaining({
-            company_id: 'c1',
-            order_number: 'OC-2026-0006',
-            total_fob: 7000,
-            status: 'APROBADA',
-            quotation_id: 'q1',
-          }),
-        }),
-      );
+      expect(prisma.importOrder.create).not.toHaveBeenCalled();
       expect(res.awardedProformaId).toBe('p-winner');
-      expect(res.generatedOrder.orderNumber).toBe('OC-2026-0006');
+      expect(res.awardReason).toBe('Entrega inmediata y mejores condiciones de pago');
+      expect(res.pendingOrderRegistration).toBe(true);
+      expect(res.generatedOrder).toBeNull();
+    });
+
+    it('rechaza si falta motivo de elección o supera 250 caracteres', async () => {
+      await expect(service.awardProforma('c1', 'q1', 'p1', '   ')).rejects.toThrow(
+        BadRequestException,
+      );
+      await expect(service.awardProforma('c1', 'q1', 'p1', 'X'.repeat(251))).rejects.toThrow(
+        BadRequestException,
+      );
     });
 
     it('rechaza si ya fue adjudicada previamente', async () => {
@@ -389,7 +589,9 @@ describe('ImportQuotationService', () => {
         status: 'ADJUDICADA',
         proformas: [],
       });
-      await expect(service.awardProforma('c1', 'q1', 'p1')).rejects.toThrow(ConflictException);
+      await expect(service.awardProforma('c1', 'q1', 'p1', 'Motivo válido')).rejects.toThrow(
+        ConflictException,
+      );
     });
 
     it('rechaza si la proforma indicada no pertenece a la cotización', async () => {
@@ -399,7 +601,26 @@ describe('ImportQuotationService', () => {
         status: 'EN_NEGOCIACION',
         proformas: [{ id: 'otra-proforma' }],
       });
-      await expect(service.awardProforma('c1', 'q1', 'p-no-existe')).rejects.toThrow(NotFoundException);
+      await expect(
+        service.awardProforma('c1', 'q1', 'p-no-existe', 'Motivo válido'),
+      ).rejects.toThrow(NotFoundException);
+    });
+  });
+
+  describe('getProformaDocument', () => {
+    it('decodifica el archivo base64 de la proforma para descarga', async () => {
+      prisma.importQuotation.findFirst.mockResolvedValue({ id: 'q1' });
+      prisma.importProforma.findFirst.mockResolvedValue({
+        id: 'p1',
+        document_name: 'pi-demo.pdf',
+        document_mime_type: 'application/pdf',
+        document_data: 'data:application/pdf;base64,SG9sYQ==',
+      });
+
+      const doc = await service.getProformaDocument('c1', 'q1', 'p1');
+      expect(doc.fileName).toBe('pi-demo.pdf');
+      expect(doc.mimeType).toBe('application/pdf');
+      expect(doc.buffer.toString('utf8')).toBe('Hola');
     });
   });
 });

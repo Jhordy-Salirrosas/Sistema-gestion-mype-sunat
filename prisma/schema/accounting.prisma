@@ -241,9 +241,12 @@ model CompanyTreasuryAccount {
   /// Nombre operativo que ve el usuario (ej. "BCP cuenta corriente").
   name       String
   /// CAJA | BANCO. Determina el filtro por medio de pago en tesorería.
-  kind       String   @default("BANCO")
-  currency   String   @default("PEN")
-  is_active  Boolean  @default(true)
+  kind           String   @default("BANCO")
+  currency       String   @default("PEN")
+  bank_code      String?
+  bank_name      String?
+  account_number String?
+  is_active      Boolean  @default(true)
   created_at DateTime @default(now())
 
   @@unique([company_id, code])

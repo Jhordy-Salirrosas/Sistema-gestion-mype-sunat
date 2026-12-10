@@ -4,7 +4,9 @@ import {
   Get,
   HttpCode,
   HttpStatus,
+  Optional,
   Param,
+  Patch,
   Post,
   Query,
   UnauthorizedException,
@@ -12,9 +14,15 @@ import {
 } from '@nestjs/common';
 import { CurrentCompany } from '../../../../common/decorators';
 import { AuthGuard } from '../../../auth/infrastructure/guards/authGuard';
-import { CreateShipmentDto, AddDocumentDto, AddEventDto } from '../../application/dto';
+import {
+  CreateShipmentDto,
+  UpdateShipmentDto,
+  AddDocumentDto,
+  AddEventDto,
+} from '../../application/dto';
 import {
   CreateShipmentUseCase,
+  UpdateShipmentUseCase,
   ListShipmentsUseCase,
   GetShipmentByIdUseCase,
   AddShipmentDocumentUseCase,
@@ -30,6 +38,7 @@ export class CustomsShipmentController {
     private readonly getShipmentByIdUseCase: GetShipmentByIdUseCase,
     private readonly addShipmentDocumentUseCase: AddShipmentDocumentUseCase,
     private readonly addShipmentEventUseCase: AddShipmentEventUseCase,
+    @Optional() private readonly updateShipmentUseCase?: UpdateShipmentUseCase,
   ) {}
 
   @Post()
@@ -87,6 +96,22 @@ export class CustomsShipmentController {
       throw new UnauthorizedException('Identificador de empresa (company_id) requerido.');
     }
     return this.addShipmentDocumentUseCase.execute(id, dto, companyId);
+  }
+
+  @Patch(':id')
+  @HttpCode(HttpStatus.OK)
+  async updateShipment(
+    @Param('id') id: string,
+    @CurrentCompany() companyId: string | undefined,
+    @Body() dto: UpdateShipmentDto,
+  ) {
+    if (!companyId) {
+      throw new UnauthorizedException('Identificador de empresa (company_id) requerido.');
+    }
+    if (!this.updateShipmentUseCase) {
+      return this.getShipmentByIdUseCase.execute(id, companyId);
+    }
+    return this.updateShipmentUseCase.execute(id, dto, companyId);
   }
 
   @Post(':id/events')

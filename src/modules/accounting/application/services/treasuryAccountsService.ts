@@ -45,6 +45,10 @@ export class TreasuryAccountsService {
       );
     }
 
+    const bankCode = dto.bankCode?.trim() || undefined;
+    const bankName = dto.bankName?.trim() || undefined;
+    const accountNumber = dto.accountNumber?.trim() || undefined;
+
     const creada = await this.prisma.companyTreasuryAccount.create({
       data: {
         company_id: companyId,
@@ -52,6 +56,9 @@ export class TreasuryAccountsService {
         name: nombre,
         kind: dto.kind ?? 'BANCO',
         currency: dto.currency ?? 'PEN',
+        ...(bankCode ? { bank_code: bankCode } : {}),
+        ...(bankName ? { bank_name: bankName } : {}),
+        ...(accountNumber ? { account_number: accountNumber } : {}),
       },
     });
     return this.mapear(creada);
@@ -68,6 +75,10 @@ export class TreasuryAccountsService {
       data: {
         ...(dto.name !== undefined ? { name: dto.name.trim() } : {}),
         ...(dto.kind !== undefined ? { kind: dto.kind } : {}),
+        ...(dto.currency !== undefined ? { currency: dto.currency.trim().toUpperCase() } : {}),
+        ...(dto.bankCode !== undefined ? { bank_code: dto.bankCode.trim() || null } : {}),
+        ...(dto.bankName !== undefined ? { bank_name: dto.bankName.trim() || null } : {}),
+        ...(dto.accountNumber !== undefined ? { account_number: dto.accountNumber.trim() || null } : {}),
         ...(dto.isActive !== undefined ? { is_active: dto.isActive } : {}),
       },
     });
@@ -113,6 +124,9 @@ export class TreasuryAccountsService {
     name: string;
     kind: string;
     currency: string;
+    bank_code?: string | null;
+    bank_name?: string | null;
+    account_number?: string | null;
     is_active: boolean;
   }) {
     return {
@@ -121,6 +135,9 @@ export class TreasuryAccountsService {
       name: cuenta.name,
       kind: cuenta.kind,
       currency: cuenta.currency,
+      ...(cuenta.bank_code ? { bankCode: cuenta.bank_code } : {}),
+      ...(cuenta.bank_name ? { bankName: cuenta.bank_name } : {}),
+      ...(cuenta.account_number ? { accountNumber: cuenta.account_number } : {}),
       isActive: cuenta.is_active,
     };
   }
