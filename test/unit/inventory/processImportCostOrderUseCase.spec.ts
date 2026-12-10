@@ -135,5 +135,51 @@ describe('ProcessImportCostOrderUseCase', () => {
     expect(movementRepoMock.create).not.toHaveBeenCalled();
     expect(balanceRepoMock.upsertBalance).not.toHaveBeenCalled();
   });
+
+  it('usa capas FIFO para actualizar el saldo valorizado en importaciones cuando el método es FIFO', async () => {
+    const costLayersMock = {
+      metodo: jest.fn().mockResolvedValue('FIFO'),
+      bloquear: jest.fn(),
+      capas: jest.fn().mockResolvedValue([{ quantity: 10, unitCost: 20 }]),
+      calcular: jest.fn().mockReturnValue({
+        movementUnitCost: 30,
+        movementTotalCost: 150,
+        resultingStock: 15,
+        resultingAverageCost: 23.3333,
+        resultingTotalValue: 350,
+      }),
+      registrarEntrada: jest.fn().mockResolvedValue({ id: 'layer-imp-1' }),
+    };
+    const ucFifo = new ProcessImportCostOrderUseCase(
+      warehouseRepoMock,
+      productRepoMock,
+      balanceRepoMock,
+      movementRepoMock,
+      costLayersMock as never,
+    );
+
+    const res = await ucFifo.execute({
+      companyId: 'comp-100',
+      shipmentId: 'ship-fifo-1',
+      damNumber: '118-2026-10-000999',
+      items: [
+        {
+          sku: 'LAP-001',
+          description: 'Laptop Gamer 16GB',
+          receivedQuantity: 5,
+          unitLandedCostPen: 30,
+          destinationType: 'MERCADERIA',
+        },
+      ],
+    });
+
+    expect(costLayersMock.calcular).toHaveBeenCalledWith(
+      [{ quantity: 10, unitCost: 20 }],
+      'ENTRADA',
+      5,
+      30,
+    );
+    expect(res.itemsSummary[0].resultingStock).toBe(15);
+  });
 });
 

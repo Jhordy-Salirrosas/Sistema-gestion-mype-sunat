@@ -66,7 +66,28 @@ export class PrismaCustomsRepository implements ICustomsRepositoryPort {
       where: { company_id: companyId },
       orderBy: { numeration_date: 'desc' },
       include: {
-        items: true,
+        items: {
+          orderBy: { item_order: 'asc' },
+        },
+        settlements: true,
+        shipment: {
+          include: {
+            supplier: true,
+            customs_broker: true,
+            documents: {
+              select: { document_type: true, document_number: true },
+            },
+            orders: {
+              select: {
+                order_number: true,
+                supplier_name: true,
+                supplier_tax_id: true,
+                supplier_country: true,
+              },
+              take: 1,
+            },
+          },
+        },
         _count: {
           select: { items: true },
         },
@@ -92,5 +113,16 @@ export class PrismaCustomsRepository implements ICustomsRepositoryPort {
     _declarationId?: string,
   ): Promise<void> {
     // Kardex se gestiona de manera autónoma en el módulo de Inventario
+  }
+
+  async updateDeclarationChannel(
+    id: string,
+    companyId: string,
+    channel: string,
+  ): Promise<void> {
+    await this.prisma.customsDeclaration.updateMany({
+      where: { id, company_id: companyId },
+      data: { channel: channel as any },
+    });
   }
 }

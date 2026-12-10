@@ -4,9 +4,14 @@ import type { ICustomsRepositoryPort } from '../../domain/ports/customsRepositor
 
 export interface CustomsDeclarationDetailResponse {
   id?: string;
+  shipment_id?: string | null;
   dua_number: string;
   customs_agency_code: string;
   regime_code: string;
+  dispatch_mode?: string;
+  channel?: string;
+  transport_doc_number?: string | null;
+  manifest_number?: string | null;
   numeration_date: Date;
   fob_value_usd: number;
   freight_value_usd: number;
@@ -26,16 +31,24 @@ export interface CustomsDeclarationDetailResponse {
   items: {
     id?: string;
     item_order: number;
+    series_order?: number;
+    product_code?: string | null;
     item_code?: string;
     hs_code: string;
     commercial_description: string;
+    destination_type?: string;
     quantity: number;
     unit_code: string;
+    net_weight_kg?: number | null;
+    gross_weight_kg?: number | null;
     fob_unit_usd: number;
     fob_total_usd: number;
+    ad_valorem_rate: number;
     allocated_cif_pen: number;
     allocated_duties_pen: number;
+    allocated_local_cost_pen: number;
     landed_cost_unit_pen: number;
+    final_landed_cost_unit_pen: number;
   }[];
   created_at?: Date;
 }
@@ -56,9 +69,14 @@ export class GetCustomsDeclarationByIdUseCase {
 
     return {
       id: declaration.id,
+      shipment_id: declaration.shipmentId ?? null,
       dua_number: declaration.duaNumber,
       customs_agency_code: declaration.customsAgencyCode,
       regime_code: declaration.regimeCode,
+      dispatch_mode: declaration.dispatchMode,
+      channel: declaration.channel,
+      transport_doc_number: declaration.transportDocNumber ?? null,
+      manifest_number: declaration.manifestNumber ?? null,
       numeration_date: declaration.numerationDate,
       fob_value_usd: declaration.fobValueUsd,
       freight_value_usd: declaration.freightValueUsd,
@@ -78,16 +96,24 @@ export class GetCustomsDeclarationByIdUseCase {
       items: declaration.items.map((item) => ({
         id: item.id,
         item_order: item.itemOrder,
-        item_code: item.itemCode,
+        series_order: item.seriesOrder ?? item.itemOrder,
+        product_code: item.productCode ?? item.itemCode ?? null,
+        item_code: item.itemCode ?? item.productCode ?? undefined,
         hs_code: item.hsCode,
         commercial_description: item.commercialDescription,
+        destination_type: item.destinationType,
         quantity: item.quantity,
         unit_code: item.unitCode,
+        net_weight_kg: item.netWeightKg ?? null,
+        gross_weight_kg: item.grossWeightKg ?? null,
         fob_unit_usd: item.fobUnitUsd,
         fob_total_usd: item.fobTotalUsd,
+        ad_valorem_rate: declaration.adValoremRate,
         allocated_cif_pen: item.allocatedCifPen,
         allocated_duties_pen: item.allocatedDutiesPen,
+        allocated_local_cost_pen: item.allocatedLocalCostPen,
         landed_cost_unit_pen: item.landedCostUnitPen,
+        final_landed_cost_unit_pen: item.finalLandedCostUnitPen,
       })),
       created_at: declaration.createdAt,
     };

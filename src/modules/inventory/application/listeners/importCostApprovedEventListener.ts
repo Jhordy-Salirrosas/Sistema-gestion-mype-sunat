@@ -39,6 +39,7 @@ export class ImportCostApprovedEventListener implements OnModuleInit {
               companyId: event.payload.companyId,
               shipmentId: event.payload.shipmentId,
               damNumber: event.payload.duaNumber || event.payload.declarationId || 'DAM-IMPORT',
+              warehouseCode: event.payload.warehouseCode,
               items: event.payload.costItems.map((i) => ({
                 sku: i.productCode,
                 description: i.commercialDescription,
@@ -47,12 +48,20 @@ export class ImportCostApprovedEventListener implements OnModuleInit {
                 destinationType: i.destinationType,
               })),
             });
-            await this.registrarAsientoImportacion(event);
+            try {
+              await this.registrarAsientoImportacion(event);
+            } catch (accErr: any) {
+              this.logger.error(
+                `Error al registrar asiento contable de importación ${event.payload.shipmentId}: ${accErr.message}`,
+                accErr.stack,
+              );
+            }
           } catch (err: any) {
             this.logger.error(
               `Error al procesar ImportCostApprovedEvent: ${err.message}`,
               err.stack,
             );
+            throw err;
           }
         },
       );

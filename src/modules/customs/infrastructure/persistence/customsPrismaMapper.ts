@@ -88,6 +88,8 @@ export class CustomsPrismaMapper {
     id: string;
     dua_number: string;
     customs_agency_code: string;
+    regime_code?: string;
+    dispatch_mode?: string;
     numeration_date: Date;
     cif_value_usd: unknown;
     cif_value_pen: unknown;
@@ -97,23 +99,84 @@ export class CustomsPrismaMapper {
     created_at: Date;
     shipment_id?: string | null;
     channel?: string | null;
+    transport_doc_number?: string | null;
+    manifest_number?: string | null;
     fob_value_usd?: unknown;
+    freight_value_usd?: unknown;
+    insurance_value_usd?: unknown;
+    exchange_rate?: unknown;
+    ad_valorem_amount_pen?: unknown;
+    igv_ipm_amount_pen?: unknown;
+    perception_amount_pen?: unknown;
     items?: PrismaCustomsItemRow[];
+    shipment?: any;
+    settlements?: any[];
   }): CustomsDeclarationSummary {
+    const firstOrder =
+      Array.isArray(row.shipment?.orders) && row.shipment.orders.length > 0
+        ? row.shipment.orders[0]
+        : null;
+    const blDoc = Array.isArray(row.shipment?.documents)
+      ? row.shipment.documents.find((d: any) => d.document_type === 'TRA')
+      : null;
+    const facDoc = Array.isArray(row.shipment?.documents)
+      ? row.shipment.documents.find((d: any) => d.document_type === 'FAC')
+      : null;
+    const mappedSettlements = Array.isArray(row.settlements)
+      ? row.settlements.map((s: any) => ({
+          id: s.id,
+          settlement_type: s.settlement_type,
+          settlement_number: s.settlement_number,
+          tax_code: s.tax_code,
+          amount_usd: Number(s.amount_usd ?? 0),
+          amount_pen: Number(s.amount_pen ?? 0),
+          cda_number: s.cda_number ?? null,
+          status: s.status,
+          due_date: s.due_date,
+          paid_at: s.paid_at ?? null,
+        }))
+      : undefined;
+    const totalTaxes = Number(row.total_customs_taxes_pen ?? 0);
+    const pendingDebtPen = mappedSettlements
+      ? mappedSettlements
+          .filter((s) => s.status !== 'PAGADA' && s.status !== 'ANULADA')
+          .reduce((acc, s) => acc + s.amount_pen, 0)
+      : totalTaxes;
+
     return {
       id: row.id,
       shipmentId: row.shipment_id ?? null,
+      shipmentNumber: row.shipment?.shipment_number ?? null,
+      shipmentStatus: row.shipment?.status ?? null,
       duaNumber: row.dua_number,
       customsAgencyCode: row.customs_agency_code,
+      regimeCode: row.regime_code ?? '10',
+      dispatchMode: row.dispatch_mode ?? '10',
+      correlativeNumber: row.dua_number?.split('-')[3] ?? '',
       channel: row.channel ?? null,
+      transportDocNumber: row.transport_doc_number || blDoc?.document_number || null,
+      manifestNumber: row.manifest_number ?? null,
       numerationDate: row.numeration_date,
       fobValueUsd: Number(row.fob_value_usd ?? 0),
+      freightValueUsd: Number(row.freight_value_usd ?? 0),
+      insuranceValueUsd: Number(row.insurance_value_usd ?? 0),
       cifValueUsd: Number(row.cif_value_usd),
+      exchangeRate: Number(row.exchange_rate ?? 3.82),
       cifValuePen: Number(row.cif_value_pen),
-      totalCustomsTaxesPen: Number(row.total_customs_taxes_pen),
+      adValoremAmountPen: Number(row.ad_valorem_amount_pen ?? 0),
+      igvIpmAmountPen: Number(row.igv_ipm_amount_pen ?? 0),
+      perceptionAmountPen: Number(row.perception_amount_pen ?? 0),
+      totalCustomsTaxesPen: totalTaxes,
+      pendingDebtPen: Number(pendingDebtPen.toFixed(2)),
+      supplierName: row.shipment?.supplier?.business_name || firstOrder?.supplier_name || null,
+      supplierTaxId: row.shipment?.supplier?.tax_id || firstOrder?.supplier_tax_id || null,
+      supplierCountry: row.shipment?.supplier?.country_code || firstOrder?.supplier_country || null,
+      commercialInvoiceNumber: facDoc?.document_number || null,
+      incoterm: row.shipment?.incoterm || null,
       status: row.status,
       itemsCount: row._count?.items ?? row.items?.length ?? 0,
       items: row.items ? row.items.map((it) => this.toDomainItem(it)) : [],
+      settlements: mappedSettlements,
       createdAt: row.created_at,
     };
   }

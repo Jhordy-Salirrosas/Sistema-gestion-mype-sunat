@@ -1,4 +1,4 @@
-import { IsEnum, IsNotEmpty, IsNumber, IsOptional, IsString, Min } from 'class-validator';
+import { IsDateString, IsEnum, IsNotEmpty, IsNumber, IsOptional, IsString, Min } from 'class-validator';
 
 export class RegisterManualMovementDto {
   @IsString()
@@ -41,7 +41,7 @@ export class RegisterManualMovementDto {
   @IsOptional()
   notes?: string;
 
-  @IsString()
+  @IsDateString({}, { message: 'La fecha del movimiento debe tener formato válido (YYYY-MM-DD).' })
   @IsOptional()
   movement_date?: string;
 

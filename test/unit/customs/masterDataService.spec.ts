@@ -487,6 +487,12 @@ describe('MasterDataService', () => {
       expect(mockPrisma.port.findMany).toHaveBeenCalledWith(
         expect.objectContaining({ where: { OR: [{ type: 'MARITIMO' }, { type: 'AMBOS' }] } }),
       );
+      await service.listPorts('ORIGIN');
+      expect(mockPrisma.port.findMany).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: { OR: [{ type: 'ORIGEN' }, { type: 'ORIGIN' }, { type: 'AMBOS' }, { type: 'BOTH' }] },
+        }),
+      );
       await service.listPorts('TODOS');
       expect(mockPrisma.port.findMany).toHaveBeenLastCalledWith(
         expect.objectContaining({ where: undefined }),

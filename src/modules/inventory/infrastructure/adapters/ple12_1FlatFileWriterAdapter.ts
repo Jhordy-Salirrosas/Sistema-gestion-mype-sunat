@@ -32,9 +32,10 @@ export class Ple12_1FlatFileWriterAdapter {
     ruc: string,
     year: number,
     movements: Ple12_1MovementInput[],
+    month = '00',
   ): { fileName: string; content: string; recordsCount: number } {
     const hasInformation = movements.length > 0;
-    const fileName = this.validator.generateOfficialFileName(ruc, year, '00', '120100', hasInformation);
+    const fileName = this.validator.generateOfficialFileName(ruc, year, month || '00', '120100', hasInformation);
 
     if (!hasInformation) {
       return { fileName, content: '', recordsCount: 0 };

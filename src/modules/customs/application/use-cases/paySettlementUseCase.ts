@@ -37,6 +37,11 @@ export class PaySettlementUseCase {
         `La liquidación ${settlement.cda_number || settlement.id} ya se encuentra registrada como PAGADA`,
       );
     }
+    if (settlement.status === SettlementStatus.ANULADA) {
+      throw new BadRequestException(
+        `La liquidación ${settlement.cda_number || settlement.id} se encuentra ANULADA`,
+      );
+    }
 
     // 1. Asentar pago bancario y actualizar estado a PAGADA
     const paidAt = dto.paid_at ? new Date(dto.paid_at) : new Date();
@@ -61,23 +66,61 @@ export class PaySettlementUseCase {
         eventValue: `Banco: ${dto.bank_code} | OP: ${dto.bank_operation_number} | Monto: S/ ${Number(settlement.amount_pen).toFixed(2)}`,
       });
 
-      // 3. Verificar si todas las liquidaciones de la DAM están pagadas para autorizar levante (Canal Verde)
+      // 3. Verificar si todas las liquidaciones de la DAM están pagadas
       const allSettlements = await this.settlementRepository.findSettlementsByDeclarationId(
         settlement.declaration_id,
         companyId,
       );
       const allPaid = allSettlements.every((s) => s.status === SettlementStatus.PAGADA);
+      const targetCompanyId = companyId || settlement.declaration?.company_id;
+      const cdaRef = settlement.cda_number ?? settlement.settlement_number ?? settlement.id;
 
-      if (allPaid && settlement.declaration?.channel === 'VERDE') {
-        const targetCompanyId = companyId || settlement.declaration?.company_id;
-        if (targetCompanyId) {
-          await this.shipmentRepository.updateShipmentStatus(
-            shipmentId,
-            targetCompanyId,
-            ShipmentStatus.CON_LEVANTE,
-          );
+      if (allPaid && targetCompanyId && this.shipmentRepository.syncLinkedOrderFromShipment) {
+        await this.shipmentRepository.syncLinkedOrderFromShipment(shipmentId, targetCompanyId, {
+          stageIndex: 9,
+          stageName: 'Tributos',
+          documentType: 'LIQUIDACION_TRIBUTOS',
+          documentNumber: cdaRef,
+          fileName: `CDA_${cdaRef}.pdf`,
+          registeredBy: 'TESORERIA',
+        });
+      }
+
+      const levanteGranted = allPaid && settlement.declaration?.channel === 'VERDE';
+      if (levanteGranted && targetCompanyId) {
+        await this.shipmentRepository.updateShipmentStatus(
+          shipmentId,
+          targetCompanyId,
+          ShipmentStatus.CON_LEVANTE,
+        );
+
+        await this.shipmentRepository.addEvent({
+          shipmentId,
+          eventType: 'LEVANTE',
+          eventTimestamp: paidAt,
+          registeredBy: 'DESPACHO_SUNAT',
+          referenceCode: settlement.declaration?.dua_number || cdaRef,
+          eventValue: 'Levante Automático Autorizado SUNAT (Canal VERDE y CDA cancelado)',
+        });
+
+        if (this.shipmentRepository.syncLinkedOrderFromShipment) {
+          const duaRef = settlement.declaration?.dua_number || cdaRef;
+          await this.shipmentRepository.syncLinkedOrderFromShipment(shipmentId, targetCompanyId, {
+            stageIndex: 10,
+            stageName: 'Levante',
+            documentType: 'LEVANTE_AUTORIZADO',
+            documentNumber: `LEVANTE-${duaRef}`,
+            fileName: `LEVANTE_${duaRef}.pdf`,
+            registeredBy: 'DESPACHO_SUNAT',
+          });
         }
       }
+
+      return {
+        ...updatedSettlement,
+        all_paid: allPaid,
+        levante_granted: levanteGranted,
+      };
     }
 
     return updatedSettlement;

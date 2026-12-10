@@ -1,5 +1,6 @@
-import { UnauthorizedException } from '@nestjs/common';
+import { BadRequestException, ConflictException, UnauthorizedException } from '@nestjs/common';
 import { InventoryStocksController } from '../../../src/modules/inventory/infrastructure/controllers/inventoryStocksController';
+import { SunatTable6VO } from '../../../src/modules/inventory/domain/value-objects/sunatTable6Vo';
 
 describe('InventoryStocksController - listAllProducts', () => {
   let controller: InventoryStocksController;
@@ -94,5 +95,66 @@ describe('InventoryStocksController - listAllProducts', () => {
       },
       orderBy: { sku: 'asc' },
     });
+  });
+
+  it('SunatTable6VO acepta todas las unidades del catálogo incluyendo BAL, BLS, CIL, BOT, FDO, ROL y GLI', () => {
+    for (const code of ['BAL', 'BLS', 'CIL', 'BOT', 'FDO', 'ROL', 'GLI', 'NIU']) {
+      expect(SunatTable6VO.isValid(code)).toBe(true);
+    }
+  });
+
+  it('registerProduct valida SKU duplicado, unidad SUNAT, SPN 10 dígitos, precios coherentes y detracción SPOT', async () => {
+    prismaMock.inventoryProduct.findFirst = jest.fn().mockResolvedValueOnce({ id: 'existing-1' });
+    await expect(
+      controller.registerProduct(
+        { sku: 'PIN-ANY-01', description: 'Pintura Galón', sunat_unit_code: 'GLI' } as any,
+        'c-1',
+      ),
+    ).rejects.toThrow(ConflictException);
+
+    await expect(
+      controller.registerProduct(
+        { sku: 'NEW-01', description: 'Producto', sunat_unit_code: 'NO_EXISTE' } as any,
+        'c-1',
+      ),
+    ).rejects.toThrow(BadRequestException);
+
+    await expect(
+      controller.registerProduct(
+        {
+          sku: 'IMP-01',
+          description: 'Producto Importado',
+          origin_type: 'IMPORTADO',
+          hs_code: '1234',
+          sunat_unit_code: 'NIU',
+        } as any,
+        'c-1',
+      ),
+    ).rejects.toThrow(/10 dígitos/i);
+
+    await expect(
+      controller.registerProduct(
+        {
+          sku: 'PRC-01',
+          description: 'Precio Incoherente',
+          sunat_unit_code: 'NIU',
+          sale_price: 50,
+          min_price: 80,
+        } as any,
+        'c-1',
+      ),
+    ).rejects.toThrow(/precio mínimo/i);
+
+    await expect(
+      controller.registerProduct(
+        {
+          sku: 'DET-01',
+          description: 'Con Detracción Incompleta',
+          sunat_unit_code: 'NIU',
+          has_detraction: true,
+        } as any,
+        'c-1',
+      ),
+    ).rejects.toThrow(/Catálogo 54/i);
   });
 });

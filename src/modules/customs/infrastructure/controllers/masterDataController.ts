@@ -33,6 +33,7 @@ import {
   UpsertCustomsOfficeDto,
   UpsertAuthorizedBankDto,
   UpsertVuceEntityDto,
+  UpsertCustomsBrokerDto,
 } from '../../application/dto/masterDataDto';
 
 /**
@@ -339,6 +340,22 @@ export class MasterDataController {
   @Delete('vuce-entities/:code')
   deleteVuceEntity(@Param('code') code: string) {
     return this.masterData.deleteVuceEntity(code);
+  }
+
+  // Agentes de Aduanas SUNAT
+  @Get('customs-brokers')
+  listCustomsBrokers() {
+    return this.masterData.listCustomsBrokers();
+  }
+
+  @Put('customs-brokers')
+  upsertCustomsBroker(@Body() dto: UpsertCustomsBrokerDto) {
+    return this.masterData.upsertCustomsBroker(dto);
+  }
+
+  @Delete('customs-brokers/:code')
+  deleteCustomsBroker(@Param('code') code: string) {
+    return this.masterData.deleteCustomsBroker(code);
   }
 
   private requireCompany(companyId?: string): string {

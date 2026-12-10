@@ -1,4 +1,5 @@
 export * from './createShipmentDto';
+export * from './updateShipmentDto';
 export * from './addDocumentDto';
 export * from './addEventDto';
 export * from './calculateDuaDto';
@@ -12,3 +13,4 @@ export * from './approveLandedCostDto';
 export * from './adjustLateImportCostDto';
 export * from './simulateDamTaxesDto';
 export * from './addDeclarationDocumentDto';
+export * from './assignDeclarationChannelDto';

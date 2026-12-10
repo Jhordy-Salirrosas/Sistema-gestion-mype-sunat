@@ -25,6 +25,7 @@ import {
   GetCustomsDeclarationByIdUseCase,
   ListCustomsDeclarationsUseCase,
   CreateShipmentUseCase,
+  UpdateShipmentUseCase,
   ListShipmentsUseCase,
   GetShipmentByIdUseCase,
   AddShipmentDocumentUseCase,
@@ -37,6 +38,9 @@ import {
   ApproveLandedCostSheetUseCase,
   AdjustLateImportCostUseCase,
   SimulateDamTaxesUseCase,
+  AssignDeclarationChannelUseCase,
+  GrantDeclarationReleaseUseCase,
+  SendSettlementToPayablesUseCase,
 } from './application/use-cases';
 
 // Ports & Repositories
@@ -81,6 +85,7 @@ import { NestCustomsEventPublisherAdapter } from './infrastructure/adapters/nest
     GetCustomsDeclarationByIdUseCase,
     ListCustomsDeclarationsUseCase,
     CreateShipmentUseCase,
+    UpdateShipmentUseCase,
     ListShipmentsUseCase,
     GetShipmentByIdUseCase,
     AddShipmentDocumentUseCase,
@@ -93,6 +98,9 @@ import { NestCustomsEventPublisherAdapter } from './infrastructure/adapters/nest
     ApproveLandedCostSheetUseCase,
     AdjustLateImportCostUseCase,
     SimulateDamTaxesUseCase,
+    AssignDeclarationChannelUseCase,
+    GrantDeclarationReleaseUseCase,
+    SendSettlementToPayablesUseCase,
 
     // Repositories & Ports
     PrismaCustomsRepository,
@@ -136,6 +144,7 @@ import { NestCustomsEventPublisherAdapter } from './infrastructure/adapters/nest
     GOODS_RECEIPT_REPOSITORY_PORT,
     CUSTOMS_EVENT_PUBLISHER_PORT,
     CreateShipmentUseCase,
+    UpdateShipmentUseCase,
     ListShipmentsUseCase,
     GetShipmentByIdUseCase,
     AddShipmentDocumentUseCase,
@@ -152,6 +161,9 @@ import { NestCustomsEventPublisherAdapter } from './infrastructure/adapters/nest
     ApproveLandedCostSheetUseCase,
     AdjustLateImportCostUseCase,
     SimulateDamTaxesUseCase,
+    AssignDeclarationChannelUseCase,
+    GrantDeclarationReleaseUseCase,
+    SendSettlementToPayablesUseCase,
   ],
 })
 export class CustomsModule {}

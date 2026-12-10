@@ -16,6 +16,7 @@ export interface ImportCostApprovedEventPayload {
   shipmentId: string;
   declarationId?: string | null;
   duaNumber?: string | null;
+  warehouseCode?: string;
   approvedAt: Date;
   totalCifPen: number;
   totalDutiesPen: number;

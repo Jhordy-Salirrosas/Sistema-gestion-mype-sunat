@@ -1,4 +1,5 @@
-import { IsBoolean, IsIn, IsOptional, IsString, Matches, MinLength } from 'class-validator';
+import { IsBoolean, IsIn, IsOptional, IsString, Matches, MaxLength, MinLength } from 'class-validator';
+import { AUndefinedSiVacio } from '../../../../common/validators/emptyStringTransform';
 
 /**
  * Alta de una cuenta de tesorería.
@@ -26,6 +27,24 @@ export class CreateTreasuryAccountDto {
   @IsString()
   @Matches(/^[A-Z]{3}$/, { message: 'La moneda debe ser un código ISO de 3 letras.' })
   currency?: string;
+
+  @AUndefinedSiVacio()
+  @IsOptional()
+  @IsString()
+  @MaxLength(20)
+  bankCode?: string;
+
+  @AUndefinedSiVacio()
+  @IsOptional()
+  @IsString()
+  @MaxLength(120)
+  bankName?: string;
+
+  @AUndefinedSiVacio()
+  @IsOptional()
+  @IsString()
+  @MaxLength(40)
+  accountNumber?: string;
 }
 
 export class UpdateTreasuryAccountDto {
@@ -37,6 +56,29 @@ export class UpdateTreasuryAccountDto {
   @IsOptional()
   @IsIn(['CAJA', 'BANCO'])
   kind?: 'CAJA' | 'BANCO';
+
+  @IsOptional()
+  @IsString()
+  @Matches(/^[A-Z]{3}$/, { message: 'La moneda debe ser un código ISO de 3 letras.' })
+  currency?: string;
+
+  @AUndefinedSiVacio()
+  @IsOptional()
+  @IsString()
+  @MaxLength(20)
+  bankCode?: string;
+
+  @AUndefinedSiVacio()
+  @IsOptional()
+  @IsString()
+  @MaxLength(120)
+  bankName?: string;
+
+  @AUndefinedSiVacio()
+  @IsOptional()
+  @IsString()
+  @MaxLength(40)
+  accountNumber?: string;
 
   @IsOptional()
   @IsBoolean()

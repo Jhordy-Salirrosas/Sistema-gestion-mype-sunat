@@ -1,4 +1,4 @@
-import { NotFoundException } from '@nestjs/common';
+import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { PurchasesService } from '../../../src/modules/purchases/application/services/purchasesService';
 
 describe('PurchasesService - Import Orders Integration', () => {
@@ -139,7 +139,8 @@ describe('PurchasesService - Import Orders Integration', () => {
 
       const res = await service.getPurchaseById('c-1', 'imp-1');
       expect(res.purchase_number).toBe('OC-2026-001');
-      expect(res.status).toBe('REGISTRADA');
+      expect(res.status).toBe('PENDIENTE');
+      expect(res.is_import_order).toBe(true);
       expect(res.reception_status).toBe('RECIBIDA');
       expect(res.documents).toHaveLength(1);
       expect(res.items[0].received_quantity).toBe(200);
@@ -152,6 +153,128 @@ describe('PurchasesService - Import Orders Integration', () => {
       await expect(service.getPurchaseById('c-1', 'missing-id')).rejects.toThrow(
         NotFoundException,
       );
+    });
+  });
+
+  describe('confirmImportPurchase y acciones sobre pedidos al exterior', () => {
+    it('confirma compra exterior en PENDIENTE_COMPRA, registra pago en tesorería y la promueve a APROBADA', async () => {
+      const pendingOrder = {
+        id: 'imp-pending-1',
+        company_id: 'c-1',
+        order_number: 'OC-2026-0010',
+        supplier_name: 'Silicon Valley Components Inc.',
+        currency_code: 'USD',
+        total_fob: 356,
+        total_cif: 538,
+        paid_amount: 0,
+        status: 'PENDIENTE_COMPRA',
+        current_stage_index: 0,
+        proforma_number: 'PIN-001',
+        items: [],
+        documents: [],
+      };
+
+      const txMock = {
+        treasuryMovement: { create: jest.fn().mockResolvedValue({ id: 'mov-ext-1' }) },
+        importOrder: {
+          update: jest.fn().mockResolvedValue({ ...pendingOrder, status: 'APROBADA', paid_amount: 538 }),
+        },
+        importOrderStageHistory: { create: jest.fn().mockResolvedValue({ id: 'hist-1' }) },
+        importOrderDocument: { create: jest.fn().mockResolvedValue({ id: 'doc-1' }) },
+      };
+
+      prismaMock.importOrder.findFirst.mockResolvedValue(pendingOrder);
+      prismaMock.$transaction = jest.fn(async (cb: any) => cb(txMock));
+
+      const res = await service.confirmImportPurchase(
+        'c-1',
+        'imp-pending-1',
+        {
+          purchaseDocNumber: 'SWIFT-2026-88',
+          paidAmount: 538,
+          paymentMethod: 'TRANSFERENCIA',
+          bankName: 'BCP USD',
+          purchaseDocUrl: 'https://storage/swift.pdf',
+          documentFileName: 'swift.pdf',
+        },
+        'encargado.compras',
+      );
+
+      expect(txMock.treasuryMovement.create).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: expect.objectContaining({
+            direction: 'EGRESO',
+            source_reference_id: 'OC-2026-0010',
+            amount: 538,
+          }),
+        }),
+      );
+      expect(txMock.importOrder.update).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: { id: 'imp-pending-1' },
+          data: expect.objectContaining({
+            status: 'APROBADA',
+            current_stage_index: 1,
+            paid_amount: 538,
+            purchase_doc_number: 'SWIFT-2026-88',
+          }),
+        }),
+      );
+      expect(txMock.importOrderStageHistory.create).toHaveBeenCalled();
+      expect(txMock.importOrderDocument.create).toHaveBeenCalled();
+      expect(res.importOrderStatus).toBe('APROBADA');
+      expect(res.status).toBe('PAGADA');
+      expect(res.balance).toBe(0);
+    });
+
+    it('rechaza receivePurchase nacional sobre un pedido al exterior con mensaje claro', async () => {
+      prismaMock.nationalPurchase.findFirst.mockResolvedValue(null);
+      prismaMock.importOrder.findFirst.mockResolvedValue({ id: 'imp-1' });
+
+      await expect(service.receivePurchase('c-1', 'imp-1', {})).rejects.toThrow(BadRequestException);
+    });
+
+    it('enriquece la cuenta bancaria destino del proveedor internacional en listPurchases y getPurchaseById', async () => {
+      prismaMock.nationalPurchase.findMany.mockResolvedValue([]);
+      prismaMock.importOrder.findMany.mockResolvedValue([
+        {
+          id: 'imp-bank-1',
+          company_id: 'c-1',
+          order_number: 'OC-2026-0055',
+          issue_date: new Date('2026-12-09'),
+          total_fob: 356,
+          total_cif: 538,
+          incoterm: 'FOB',
+          status: 'PENDIENTE_COMPRA',
+          current_stage_index: 0,
+          supplier_tax_id: 'US942857193',
+          supplier_name: 'Silicon Valley Components Inc.',
+          items: [],
+          documents: [],
+        },
+      ]);
+      prismaMock.businessPartner = {
+        findMany: jest.fn().mockResolvedValue([
+          {
+            id: 'bp-1',
+            doc_number: 'US942857193',
+            legal_name: 'Silicon Valley Components Inc.',
+            bank_accounts: [
+              {
+                bank_name: 'JPMorgan Chase Bank',
+                swift: 'CHASUS33',
+                account_number: 'CHASE-US-123456789',
+                currency_code: 'USD',
+              },
+            ],
+          },
+        ]),
+      };
+
+      const rows = await service.listPurchases('c-1');
+      expect(rows[0].supplier_bank_name).toBe('JPMorgan Chase Bank');
+      expect(rows[0].supplier_bank_swift).toBe('CHASUS33');
+      expect(rows[0].supplier_bank_account).toBe('CHASE-US-123456789');
     });
   });
 });

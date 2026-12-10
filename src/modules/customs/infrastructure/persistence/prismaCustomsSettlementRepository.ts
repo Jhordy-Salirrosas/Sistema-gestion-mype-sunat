@@ -57,6 +57,17 @@ export class PrismaCustomsSettlementRepository implements ICustomsSettlementRepo
         declaration_id: declarationId,
         ...(companyId ? { declaration: { company_id: companyId } } : {}),
       },
+      include: {
+        declaration: {
+          select: {
+            id: true,
+            dua_number: true,
+            numeration_date: true,
+            channel: true,
+            shipment_id: true,
+          },
+        },
+      },
       orderBy: { due_date: 'asc' },
     });
   }
@@ -72,9 +83,33 @@ export class PrismaCustomsSettlementRepository implements ICustomsSettlementRepo
       include: {
         declaration: {
           select: {
+            id: true,
             dua_number: true,
             numeration_date: true,
             channel: true,
+            shipment_id: true,
+          },
+        },
+      },
+      orderBy: { due_date: 'asc' },
+    });
+  }
+
+  async findAllSettlementsByCompany(companyId: string): Promise<any[]> {
+    return this.prisma.customsSettlement.findMany({
+      where: {
+        declaration: {
+          company_id: companyId,
+        },
+      },
+      include: {
+        declaration: {
+          select: {
+            id: true,
+            dua_number: true,
+            numeration_date: true,
+            channel: true,
+            shipment_id: true,
           },
         },
       },
@@ -91,6 +126,22 @@ export class PrismaCustomsSettlementRepository implements ICustomsSettlementRepo
         bank_operation_number: data.bankOperationNumber,
         paid_at: data.paidAt,
         voucher_storage_url: data.voucherStorageUrl,
+      },
+    });
+  }
+
+  async markSettlementSentToPayables(data: {
+    settlementId: string;
+    payableId: string;
+    payableNumber: string;
+  }): Promise<any> {
+    return this.prisma.customsSettlement.update({
+      where: { id: data.settlementId },
+      data: {
+        status: SettlementStatus.GARANTIZADA as any,
+        bank_code: 'CXP',
+        bank_operation_number: data.payableNumber,
+        voucher_storage_url: `payable:${data.payableId}`,
       },
     });
   }

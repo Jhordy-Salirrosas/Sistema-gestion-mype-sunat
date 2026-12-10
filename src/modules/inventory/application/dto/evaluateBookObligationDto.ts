@@ -1,4 +1,4 @@
-import { IsInt, IsNotEmpty, IsNumber, IsString, Max, Min } from 'class-validator';
+import { IsIn, IsInt, IsNotEmpty, IsNumber, IsString, Max, Min } from 'class-validator';
 
 export class EvaluateBookObligationDto {
   @IsInt()
@@ -12,6 +12,9 @@ export class EvaluateBookObligationDto {
 
   @IsString()
   @IsNotEmpty({ message: 'El régimen tributario es obligatorio (RER, MYPE_TRIBUTARIO, GENERAL).' })
+  @IsIn(['RER', 'MYPE_TRIBUTARIO', 'GENERAL'], {
+    message: 'El régimen tributario debe ser RER, MYPE_TRIBUTARIO o GENERAL.',
+  })
   tax_regime!: string;
 }
 
