@@ -564,6 +564,48 @@ describe('MasterDataService', () => {
       );
       expect(await service.deleteVuceEntity(' DIGESA ')).toEqual({ code: 'DIGESA', is_active: false });
     });
+
+    it('gestiona CRUD y curación de agentes de aduanas autorizados SUNAT', async () => {
+      mockPrisma.customsBroker = {
+        count: jest.fn().mockResolvedValueOnce(150).mockResolvedValueOnce(10),
+        upsert: jest.fn().mockResolvedValue({ broker_code: '0014', business_name: 'DHL', mandate_active: true }),
+        deleteMany: jest.fn().mockResolvedValue({ count: 140 }),
+        findMany: jest.fn().mockResolvedValue([{ broker_code: '0014' }]),
+        findUnique: jest.fn().mockResolvedValueOnce(null).mockResolvedValueOnce({ broker_code: '0014' }),
+        update: jest.fn().mockResolvedValue({ broker_code: '0014', mandate_active: false }),
+      };
+
+      const brokers = await service.listCustomsBrokers();
+      expect(brokers).toEqual([{ broker_code: '0014' }]);
+      expect(mockPrisma.customsBroker.upsert).toHaveBeenCalledTimes(10);
+      expect(mockPrisma.customsBroker.deleteMany).toHaveBeenCalled();
+
+      // Con <= 100 no vuelve a depurar
+      await service.listCustomsBrokers();
+      expect(mockPrisma.customsBroker.deleteMany).toHaveBeenCalledTimes(1);
+
+      await expect(
+        service.upsertCustomsBroker({ brokerCode: '0099', businessName: 'AB', jurisdiction: 'CALLAO' }),
+      ).rejects.toThrow(ConflictException);
+      await expect(
+        service.upsertCustomsBroker({ brokerCode: '0099', businessName: '12345', jurisdiction: 'CALLAO' }),
+      ).rejects.toThrow(ConflictException);
+
+      await service.upsertCustomsBroker({
+        brokerCode: ' 0099 ',
+        businessName: ' Agencia Nueva SAC ',
+        jurisdiction: ' callao ',
+      });
+      expect(mockPrisma.customsBroker.upsert).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          where: { broker_code: '0099' },
+          create: expect.objectContaining({ broker_code: '0099', jurisdiction: 'CALLAO', mandate_active: true }),
+        }),
+      );
+
+      await expect(service.deleteCustomsBroker('9999')).rejects.toThrow(NotFoundException);
+      expect(await service.deleteCustomsBroker(' 0014 ')).toEqual({ broker_code: '0014', mandate_active: false });
+    });
   });
 });
 

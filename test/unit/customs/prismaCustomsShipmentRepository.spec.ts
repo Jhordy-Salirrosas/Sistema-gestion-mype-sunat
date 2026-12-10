@@ -181,4 +181,54 @@ describe('PrismaCustomsShipmentRepository', () => {
       orderBy: { issue_date: 'desc' },
     });
   });
+
+  it('actualiza detalles de travesía, valida B/L duplicado, consulta agente y sincroniza orden vinculada', async () => {
+    prismaMock.customsShipment.updateMany = jest.fn().mockResolvedValue({ count: 1 });
+    prismaMock.customsShipment.findFirst.mockResolvedValue({ id: 'ship-1', shipment_number: 'EXP-1' });
+    prismaMock.customsDocument.findFirst = jest
+      .fn()
+      .mockResolvedValueOnce(null)
+      .mockResolvedValueOnce({ id: 'doc-bl', issuer_name: 'Maersk' })
+      .mockResolvedValueOnce({ shipment: { shipment_number: 'EXP-2' } });
+    prismaMock.customsDocument.update = jest.fn().mockResolvedValue({ id: 'doc-bl' });
+
+    await repository.updateShipmentDetails('ship-1', 'comp-1', {
+      customsBrokerId: 'b-1',
+      destinationCustoms: '118',
+      etdDate: new Date('2026-12-01'),
+      etaDate: new Date('2026-12-20'),
+      blNumber: 'BL-NEW',
+      issuerName: 'Maersk',
+    });
+    expect(prismaMock.customsDocument.create).toHaveBeenCalled();
+
+    await repository.updateShipmentDetails('ship-1', 'comp-1', { blNumber: 'BL-UPD' });
+    expect(prismaMock.customsDocument.update).toHaveBeenCalled();
+
+    expect(await repository.findDuplicateBlNumber('BL-UPD', 'ship-1', 'comp-1')).toBe('EXP-2');
+
+    expect(await repository.findBrokerById('b-1')).toBeNull();
+    prismaMock.customsBroker = { findUnique: jest.fn().mockResolvedValue({ id: 'b-1', broker_code: '0014' }) };
+    expect(await repository.findBrokerById('b-1')).toEqual({ id: 'b-1', broker_code: '0014' });
+
+    await repository.syncLinkedOrderFromShipment('ship-1', 'comp-1', { stageIndex: 5 });
+    prismaMock.importOrder = {
+      findFirst: jest.fn().mockResolvedValue({ id: 'ord-1', current_stage_index: 2, status: 'APROBADA' }),
+      update: jest.fn().mockResolvedValue({}),
+    };
+    prismaMock.importOrderDocument = {
+      findFirst: jest.fn().mockResolvedValue(null),
+      create: jest.fn().mockResolvedValue({}),
+    };
+    await repository.syncLinkedOrderFromShipment('ship-1', 'comp-1', {
+      stageIndex: 13,
+      stageName: 'Costeo',
+      documentType: 'HOJA_COSTEO',
+      documentNumber: 'LC-1',
+    });
+    expect(prismaMock.importOrder.update).toHaveBeenCalledWith(
+      expect.objectContaining({ data: expect.objectContaining({ status: 'COSTEADA', current_stage_index: 13 }) }),
+    );
+    expect(prismaMock.importOrderDocument.create).toHaveBeenCalled();
+  });
 });

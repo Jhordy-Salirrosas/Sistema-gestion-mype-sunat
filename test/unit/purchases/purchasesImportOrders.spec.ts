@@ -276,5 +276,165 @@ describe('PurchasesService - Import Orders Integration', () => {
       expect(rows[0].supplier_bank_swift).toBe('CHASUS33');
       expect(rows[0].supplier_bank_account).toBe('CHASE-US-123456789');
     });
+
+    it('enriquece cuenta desde foreignSupplier, cubre estados de pedido, listPayments, cancelPurchase y sync aduanero al pagar CxP', async () => {
+      prismaMock.nationalPurchase.findMany.mockResolvedValue([]);
+      prismaMock.importOrder.findMany.mockResolvedValue([
+        {
+          id: 'imp-fs',
+          company_id: 'c-1',
+          order_number: 'OC-FS-1',
+          issue_date: new Date('2026-12-09'),
+          total_fob: 1000,
+          total_cif: 0,
+          paid_amount: 400,
+          status: 'APROBADA',
+          supplier_id: 'fs-1',
+          supplier_name: 'FS Co',
+          items: [],
+          documents: [],
+        },
+        {
+          id: 'imp-canc',
+          company_id: 'c-1',
+          order_number: 'OC-CANC',
+          issue_date: new Date('2026-12-08'),
+          total_fob: 1000,
+          total_cif: 1000,
+          paid_amount: 1000,
+          status: 'CANCELADA',
+          supplier_name: 'Canc Co',
+          items: [],
+          documents: [],
+        },
+      ]);
+      prismaMock.foreignSupplier = {
+        findMany: jest.fn().mockResolvedValue([
+          { id: 'fs-1', bank_name: 'HSBC HK', swift_code: 'HSBCHKHH', bank_account: 'HK-999', default_currency: 'USD' },
+        ]),
+      };
+
+      const rows = await service.listPurchases('c-1');
+      expect(rows[0].status).toBe('PAGO_PARCIAL');
+      expect(rows[0].supplier_bank_name).toBe('HSBC HK');
+      expect(rows[1].status).toBe('ANULADA');
+
+      // listPayments en importOrder
+      prismaMock.nationalPurchase.findFirst.mockResolvedValueOnce(null);
+      prismaMock.importOrder.findFirst.mockResolvedValueOnce({ order_number: 'OC-FS-1' });
+      prismaMock.treasuryMovement = { findMany: jest.fn().mockResolvedValue([{ id: 'tm-1', movement_date: new Date(), amount: 400, payment_method: 'TRANSFERENCIA' }]) };
+      expect(await service.listPayments('c-1', 'imp-fs')).toHaveLength(1);
+
+      prismaMock.nationalPurchase.findFirst.mockResolvedValueOnce(null);
+      prismaMock.importOrder.findFirst.mockResolvedValueOnce(null);
+      await expect(service.listPayments('c-1', 'missing')).rejects.toThrow(NotFoundException);
+
+      // cancelPurchase en importOrder (validaciones y éxito)
+      prismaMock.nationalPurchase.findFirst.mockResolvedValue(null);
+      prismaMock.importOrder.findFirst.mockResolvedValueOnce(null);
+      await expect(service.cancelPurchase('c-1', 'missing')).rejects.toThrow(NotFoundException);
+
+      prismaMock.importOrder.findFirst.mockResolvedValueOnce({ id: 'imp-c', status: 'CANCELADA' });
+      await expect(service.cancelPurchase('c-1', 'imp-c')).rejects.toThrow(BadRequestException);
+
+      prismaMock.importOrder.findFirst.mockResolvedValueOnce({ id: 'imp-p', status: 'APROBADA', paid_amount: 10 });
+      await expect(service.cancelPurchase('c-1', 'imp-p')).rejects.toThrow(BadRequestException);
+
+      prismaMock.importOrder.findFirst.mockResolvedValueOnce({ id: 'imp-s', status: 'APROBADA', paid_amount: 0, shipment_id: 'sh-1' });
+      await expect(service.cancelPurchase('c-1', 'imp-s')).rejects.toThrow(BadRequestException);
+
+      prismaMock.importOrder.findFirst.mockResolvedValueOnce({ id: 'imp-ok', order_number: 'OC-OK', status: 'APROBADA', paid_amount: 0, current_stage_index: 1, items: [], documents: [] });
+      prismaMock.importOrder.update = jest.fn().mockResolvedValue({ id: 'imp-ok', order_number: 'OC-OK', status: 'CANCELADA', total_fob: 100, total_cif: 100, items: [], documents: [] });
+      const cancelled = await service.cancelPurchase('c-1', 'imp-ok');
+      expect(cancelled.status).toBe('ANULADA');
+
+      // confirmImportPurchase validaciones y fallo contable no bloqueante
+      prismaMock.importOrder.findFirst.mockResolvedValueOnce(null);
+      await expect(service.confirmImportPurchase('c-1', 'missing', {})).rejects.toThrow(NotFoundException);
+      prismaMock.importOrder.findFirst.mockResolvedValueOnce({ id: 'imp-c', status: 'CANCELADA' });
+      await expect(service.confirmImportPurchase('c-1', 'imp-c', {})).rejects.toThrow(BadRequestException);
+      prismaMock.importOrder.findFirst.mockResolvedValueOnce({ id: 'imp-ok', status: 'APROBADA', total_fob: 100, total_cif: 100, paid_amount: 0 });
+      await expect(service.confirmImportPurchase('c-1', 'imp-ok', { paidAmount: 500 })).rejects.toThrow(BadRequestException);
+
+      // payPurchase sobre compra nacional vinculada a liquidación aduanera (Canal VERDE)
+      const purchaseRec = {
+        id: 'nat-cda-1',
+        purchase_number: 'COM-CDA-1',
+        document_serial: 'CDA',
+        document_number: '118260010',
+        supplier_name: 'SUNAT',
+        total_amount: 500,
+        paid_amount: 0,
+        credit_amount: 0,
+        status: 'PENDIENTE',
+      };
+      prismaMock.nationalPurchase.findFirst.mockResolvedValueOnce(purchaseRec);
+      prismaMock.purchaseInstallment = { findMany: jest.fn().mockResolvedValue([]) };
+      prismaMock.customsSettlement = {
+        findMany: jest
+          .fn()
+          .mockResolvedValueOnce([
+            {
+              id: 'sett-1',
+              declaration_id: 'decl-1',
+              cda_number: '118260010',
+              amount_pen: 500,
+              declaration: { shipment_id: 'ship-1', dua_number: '118-2026-10-0001', channel: 'VERDE' },
+            },
+          ])
+          .mockResolvedValueOnce([{ id: 'sett-1', status: 'PAGADA' }]),
+        update: jest.fn().mockResolvedValue({}),
+      };
+      prismaMock.customsShipmentEvent = { create: jest.fn().mockResolvedValue({}) };
+      prismaMock.customsShipment = { updateMany: jest.fn().mockResolvedValue({}) };
+      prismaMock.importOrder.findFirst.mockResolvedValue({ id: 'ord-1', current_stage_index: 8 });
+      prismaMock.importOrderDocument = { findFirst: jest.fn().mockResolvedValue(null), create: jest.fn().mockResolvedValue({}) };
+      prismaMock.$transaction = jest.fn(async (cb) =>
+        cb({
+          treasuryMovement: { create: jest.fn().mockResolvedValue({ id: 'tm-cda' }) },
+          nationalPurchase: { update: jest.fn().mockResolvedValue({}) },
+        }),
+      );
+
+      const paidRes = await service.payPurchase('c-1', 'nat-cda-1', { amount: 500, bankName: '002', referenceNumber: 'OP-1' });
+      expect(paidRes.customsSync).toEqual({ syncedCount: 1, levanteGranted: true });
+      expect(prismaMock.customsShipment.updateMany).toHaveBeenCalled();
+
+      // payPurchase sobre importOrder directamente (monto <= 0 rechazado y luego pago con asiento no bloqueante fallido)
+      const accountingMock = { execute: jest.fn().mockRejectedValue(new Error('período cerrado')) };
+      const svcWithAcc = new PurchasesService(prismaMock as any, accountingMock as any);
+      prismaMock.nationalPurchase.findFirst.mockResolvedValue(null);
+      prismaMock.importOrder.findFirst.mockResolvedValueOnce(null);
+      await expect(svcWithAcc.payPurchase('c-1', 'missing', { amount: 10 })).rejects.toThrow(NotFoundException);
+
+      prismaMock.importOrder.findFirst.mockResolvedValue({
+        id: 'imp-pay-1',
+        order_number: 'OC-PAY-1',
+        status: 'APROBADA',
+        current_stage_index: 1,
+        total_fob: 100,
+        total_cif: 100,
+        paid_amount: 0,
+        currency_code: 'USD',
+        supplier_name: 'Supplier',
+        items: [],
+        documents: [],
+      });
+      await expect(svcWithAcc.payPurchase('c-1', 'imp-pay-1', { amount: 0 })).rejects.toThrow(BadRequestException);
+
+      prismaMock.accountingRule.findMany.mockResolvedValueOnce([
+        { line_order: 1, account_code: '4212' },
+        { line_order: 2, account_code: '1041' },
+      ]);
+      prismaMock.$transaction = jest.fn(async (cb) =>
+        cb({
+          treasuryMovement: { create: jest.fn().mockResolvedValue({ id: 'tm-err' }) },
+          importOrder: { update: jest.fn().mockResolvedValue({ id: 'imp-pay-1', status: 'APROBADA', items: [], documents: [] }) },
+        }),
+      );
+      const paidImp = await svcWithAcc.payPurchase('c-1', 'imp-pay-1', { amount: 100, paymentMethod: 'TRANSFERENCIA' });
+      expect(paidImp.status).toBe('PAGADA');
+      expect(accountingMock.execute).toHaveBeenCalled();
+    });
   });
 });

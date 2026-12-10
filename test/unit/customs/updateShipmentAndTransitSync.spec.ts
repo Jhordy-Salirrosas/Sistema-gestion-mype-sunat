@@ -627,4 +627,167 @@ describe('Customs Transit & Arrival Section 3 Sync', () => {
       expect.objectContaining({ stageIndex: 7, stageName: 'DAM', documentType: 'DAM_DUA', documentNumber: '118-2026-10-004200' }),
     );
   });
+
+  it('UpdateShipmentUseCase cubre validaciones adicionales de estado, jurisdicción, vía aérea y fechas', async () => {
+    const repo = makeRepoMock(ShipmentStatus.EN_TRANSITO);
+    repo.findBrokerById = jest.fn().mockResolvedValue({
+      id: 'b-nac',
+      broker_code: '0014',
+      business_name: 'DHL Aduanas',
+      jurisdiction: 'NACIONAL',
+      mandate_active: true,
+    });
+    const uc = new UpdateShipmentUseCase(repo);
+
+    (repo.findShipmentById as jest.Mock).mockResolvedValueOnce(null);
+    await expect(uc.execute('ship-missing', { destination_customs: '118' }, companyId)).rejects.toThrow(/no encontrado/i);
+
+    (repo.findShipmentById as jest.Mock).mockResolvedValueOnce({ id: 'ship-1', status: ShipmentStatus.COSTEADO });
+    await expect(uc.execute('ship-1', { destination_customs: '118' }, companyId)).rejects.toThrow(/COSTEADO/i);
+
+    await expect(uc.execute('ship-1', {}, companyId)).rejects.toThrow(/al menos un dato/i);
+
+    // Jurisdicciones 235, 019, 172 y NACIONAL
+    await expect(uc.execute('ship-1', { customs_broker_id: 'b-nac', destination_customs: '118' }, companyId)).resolves.toBeDefined();
+    (repo.findBrokerById as jest.Mock).mockResolvedValueOnce({ id: 'b2', business_name: 'Ag', jurisdiction: 'TACNA', mandate_active: true });
+    await expect(uc.execute('ship-1', { customs_broker_id: 'b2', destination_customs: '235', etd_date: '2026-12-01' }, companyId)).rejects.toThrow(/235/);
+
+    // Vía marítima rechaza formato AWB
+    (repo.findShipmentById as jest.Mock).mockResolvedValueOnce({
+      id: 'ship-mar',
+      status: ShipmentStatus.EN_TRANSITO,
+      transport_mode: 'MARITIMO',
+      destination_customs: '118',
+    });
+    await expect(
+      uc.execute('ship-mar', { bl_number: '074-12345678', issuer_name: 'Maersk Line', etd_date: '2026-12-01', eta_date: '2026-12-05' }, companyId),
+    ).rejects.toThrow(/formato AWB/i);
+
+    // Vía aérea: rechaza 118, AWB corto, naviera marítima, fecha inválida y ETD muy antiguo
+    (repo.findShipmentById as jest.Mock).mockResolvedValue({
+      id: 'ship-air',
+      shipment_number: 'EXP-AIR',
+      status: ShipmentStatus.EN_TRANSITO,
+      transport_mode: 'AEREO',
+      destination_customs: '235',
+      orders: [{ issue_date: '2026-12-01' }],
+    });
+    await expect(uc.execute('ship-air', { destination_customs: '118' }, companyId)).rejects.toThrow(/118/);
+    await expect(uc.execute('ship-air', { bl_number: 'AWB123', issuer_name: 'LATAM Cargo', etd_date: '2026-12-01', eta_date: '2026-12-05' }, companyId)).rejects.toThrow(/mínimo 8 caracteres/i);
+    await expect(uc.execute('ship-air', { bl_number: '074-12345678', issuer_name: 'Maersk Line', etd_date: '2026-12-01', eta_date: '2026-12-05' }, companyId)).rejects.toThrow(/naviera marítima/i);
+    await expect(uc.execute('ship-air', { etd_date: 'not-a-date' }, companyId)).rejects.toThrow(/formato válido/i);
+    await expect(uc.execute('ship-air', { etd_date: '2020-01-01', eta_date: '2026-12-05' }, companyId)).rejects.toThrow(/coherente/i);
+
+    // Expediente ARRIBADO bloquea cambio de naviera y ETD
+    (repo.findShipmentById as jest.Mock).mockResolvedValue({
+      id: 'ship-arr',
+      status: ShipmentStatus.ARRIBADO,
+      transport_mode: 'MARITIMO',
+      etd_date: new Date('2026-12-01'),
+      documents: [{ document_type: 'TRA', document_number: 'COSU6349123450', issuer_name: 'Maersk' }],
+    });
+    await expect(uc.execute('ship-arr', { issuer_name: 'MSC' }, companyId)).rejects.toThrow(/naviera o aerolínea/i);
+    await expect(uc.execute('ship-arr', { etd_date: '2026-12-02' }, companyId)).rejects.toThrow(/ETD/i);
+
+    // Agentes Tumbes (019) y Tacna (172)
+    (repo.findShipmentById as jest.Mock).mockResolvedValue({
+      id: 'ship-land',
+      status: ShipmentStatus.EN_TRANSITO,
+      transport_mode: 'TERRESTRE',
+    });
+    (repo.findBrokerById as jest.Mock).mockResolvedValueOnce({ id: 'b-t', business_name: 'Ag', jurisdiction: 'LIMA', mandate_active: true });
+    await expect(uc.execute('ship-land', { customs_broker_id: 'b-t', destination_customs: '019' }, companyId)).rejects.toThrow(/019/);
+    (repo.findBrokerById as jest.Mock).mockResolvedValueOnce({ id: 'b-tac', business_name: 'Ag', jurisdiction: 'LIMA', mandate_active: true });
+    await expect(uc.execute('ship-land', { customs_broker_id: 'b-tac', destination_customs: '172' }, companyId)).rejects.toThrow(/172/);
+  });
+
+  it('AddShipmentEventUseCase cubre hitos restantes, duplicados y validaciones de secuencia', async () => {
+    const repo = makeRepoMock(ShipmentStatus.BORRADOR);
+    const uc = new AddShipmentEventUseCase(repo);
+
+    await expect(
+      uc.execute('ship-1', { event_type: 'ZARPE', event_timestamp: 'fecha-mala' as any }, companyId),
+    ).rejects.toThrow(/no es válida/i);
+
+    // ZARPE -> EN_TRANSITO + Etapa 3
+    await uc.execute('ship-1', { event_type: 'ZARPE', event_timestamp: '2026-12-02T10:00:00Z' }, companyId);
+    expect(repo.updateShipmentStatus).toHaveBeenCalledWith('ship-1', companyId, ShipmentStatus.EN_TRANSITO);
+
+    // NUMERACION -> EN_DESPACHO + Etapa 7, CANAL_ASIGNADO -> 8, PAGO_TRIBUTOS -> 9, LEVANTE -> CON_LEVANTE + 10, RETIRO_MERCANCIA -> 11
+    for (const [ev, idx] of [
+      ['NUMERACION', 7],
+      ['CANAL_ASIGNADO', 8],
+      ['PAGO_TRIBUTOS', 9],
+      ['LEVANTE', 10],
+      ['RETIRO_MERCANCIA', 11],
+    ] as const) {
+      (repo.findShipmentById as jest.Mock).mockResolvedValueOnce({
+        id: 'ship-1',
+        shipment_number: 'EXP-2026-0004',
+        status: ShipmentStatus.ARRIBADO,
+        events: [],
+        documents: [{ document_type: 'TRA' }],
+      });
+      await uc.execute('ship-1', { event_type: ev, event_timestamp: '2026-12-09T10:00:00Z' }, companyId);
+      expect(repo.syncLinkedOrderFromShipment).toHaveBeenCalledWith('ship-1', companyId, expect.objectContaining({ stageIndex: idx }));
+    }
+
+    // TERMINO_DESCARGA válido y duplicados
+    (repo.findShipmentById as jest.Mock).mockResolvedValueOnce({
+      id: 'ship-1',
+      shipment_number: 'EXP-2026-0004',
+      status: ShipmentStatus.ARRIBADO,
+      events: [{ event_type: 'LLEGADA_MEDIO_TRANSPORTE', event_timestamp: '2026-12-08T08:00:00Z' }],
+      documents: [{ document_type: 'TRA' }],
+    });
+    await uc.execute(
+      'ship-1',
+      {
+        event_type: 'TERMINO_DESCARGA',
+        event_timestamp: '2026-12-08T12:00:00Z',
+        event_value: 'Descarga completada sin daños',
+        reference_code: 'MAN-2026-4581',
+      },
+      companyId,
+    );
+    expect(repo.syncLinkedOrderFromShipment).toHaveBeenCalledWith(
+      'ship-1',
+      companyId,
+      expect.objectContaining({ stageIndex: 6, documentType: 'OTRO' }),
+    );
+
+    // Estado cerrado rechaza hitos distintos a REGULARIZACION
+    (repo.findShipmentById as jest.Mock).mockResolvedValueOnce({ id: 'ship-1', status: ShipmentStatus.COSTEADO, events: [] });
+    await expect(uc.execute('ship-1', { event_type: 'ZARPE', event_timestamp: '2026-12-08T10:00:00Z' }, companyId)).rejects.toThrow(/COSTEADO/);
+
+    // LLEGADA_MEDIO_TRANSPORTE sin documento TRA
+    (repo.findShipmentById as jest.Mock).mockResolvedValueOnce({ id: 'ship-1', status: ShipmentStatus.EN_TRANSITO, events: [], documents: [] });
+    await expect(
+      uc.execute('ship-1', { event_type: 'LLEGADA_MEDIO_TRANSPORTE', event_timestamp: '2026-12-08T10:00:00Z', event_value: 'Arribo nave Callao', reference_code: 'MAN-2026-1' }, companyId),
+    ).rejects.toThrow(/B\/L o Guía Aérea/i);
+
+    // TERMINO_DESCARGA anterior a arribo
+    (repo.findShipmentById as jest.Mock).mockResolvedValueOnce({
+      id: 'ship-1',
+      status: ShipmentStatus.ARRIBADO,
+      events: [{ event_type: 'ARRIBO', event_timestamp: '2026-12-08T10:00:00Z' }],
+      documents: [{ document_type: 'TRA' }],
+    });
+    await expect(
+      uc.execute('ship-1', { event_type: 'TERMINO_DESCARGA', event_timestamp: '2026-12-08T08:00:00Z', event_value: 'Descarga en terminal Callao', reference_code: 'MAN-2026-1' }, companyId),
+    ).rejects.toThrow(/anterior a la Llegada/i);
+
+    // Duplicados de EMBARQUE, ARRIBO, TERMINO_DESCARGA y código de referencia inválido
+    (repo.findShipmentById as jest.Mock).mockResolvedValueOnce({ id: 'ship-1', status: ShipmentStatus.EN_TRANSITO, events: [{ event_type: 'EMBARQUE' }] });
+    await expect(uc.execute('ship-1', { event_type: 'ZARPE', event_timestamp: '2026-12-08T10:00:00Z' }, companyId)).rejects.toThrow(/ya fue registrado/i);
+
+    (repo.findShipmentById as jest.Mock).mockResolvedValueOnce({ id: 'ship-1', status: ShipmentStatus.ARRIBADO, events: [{ event_type: 'ARRIBO' }] });
+    await expect(uc.execute('ship-1', { event_type: 'ARRIBO', event_timestamp: '2026-12-08T10:00:00Z' }, companyId)).rejects.toThrow(/ya fue registrado/i);
+
+    (repo.findShipmentById as jest.Mock).mockResolvedValueOnce({ id: 'ship-1', status: ShipmentStatus.ARRIBADO, events: [{ event_type: 'TERMINO_DESCARGA' }] });
+    await expect(uc.execute('ship-1', { event_type: 'TERMINO_DESCARGA', event_timestamp: '2026-12-08T10:00:00Z' }, companyId)).rejects.toThrow(/ya fue registrado/i);
+
+    (repo.findShipmentById as jest.Mock).mockResolvedValueOnce({ id: 'ship-1', status: ShipmentStatus.ARRIBADO, events: [] });
+    await expect(uc.execute('ship-1', { event_type: 'NOTA', event_timestamp: '2026-12-08T10:00:00Z', reference_code: 'x' }, companyId)).rejects.toThrow(/código de referencia/i);
+  });
 });

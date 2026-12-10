@@ -281,5 +281,68 @@ describe('RegisterManualMovementUseCase', () => {
     );
     expect(accounting.execute).not.toHaveBeenCalled();
   });
+
+  it('resuelve cuentas contables según operación SUNAT y rechaza fechas o códigos incompatibles', async () => {
+    const accounting = { execute: jest.fn().mockResolvedValue({ id: 'entry-op' }) };
+    const uc = new RegisterManualMovementUseCase(
+      warehouseRepoMock,
+      productRepoMock,
+      balanceRepoMock,
+      movementRepoMock,
+      undefined,
+      undefined,
+      accounting as never,
+    );
+
+    await expect(
+      uc.execute({ sku: 'MON-27', direction: 'ENTRADA', operation_type_code: '01', quantity: 1, unit_cost: 10 }, 'comp-100'),
+    ).rejects.toThrow(/corresponde a una SALIDA/i);
+
+    await expect(
+      uc.execute(
+        { sku: 'MON-27', direction: 'ENTRADA', operation_type_code: '02', quantity: 1, unit_cost: 10, movement_date: 'fecha-invalida' },
+        'comp-100',
+      ),
+    ).rejects.toThrow(/fecha del movimiento no es válida/i);
+
+    for (const [opCode, creditAccount] of [
+      ['19', '711'],
+      ['02', '4212'],
+      ['16', '5011'],
+      ['99', '759'],
+    ] as const) {
+      accounting.execute.mockClear();
+      await uc.execute(
+        { sku: 'MON-27', direction: 'ENTRADA', operation_type_code: opCode, quantity: 1, unit_cost: 20, notes: 'Nota' },
+        'comp-100',
+      );
+      expect(accounting.execute).toHaveBeenCalledWith(
+        expect.objectContaining({
+          lines: expect.arrayContaining([expect.objectContaining({ creditAmount: 20, accountCode: creditAccount })]),
+        }),
+      );
+    }
+
+    balanceRepoMock.findByWarehouseAndProduct.mockResolvedValue({
+      currentStock: 10,
+      averageUnitCost: 20,
+      totalInventoryValue: 200,
+      id: 'b-op',
+    });
+
+    for (const [opCode, debitAccount] of [
+      ['10', '6111'],
+      ['25', '4212'],
+      ['01', '69111'],
+    ] as const) {
+      accounting.execute.mockClear();
+      await uc.execute({ sku: 'MON-27', direction: 'SALIDA', operation_type_code: opCode, quantity: 1 }, 'comp-100');
+      expect(accounting.execute).toHaveBeenCalledWith(
+        expect.objectContaining({
+          lines: expect.arrayContaining([expect.objectContaining({ debitAmount: 20, accountCode: debitAccount })]),
+        }),
+      );
+    }
+  });
 });
 
