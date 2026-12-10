@@ -13,10 +13,12 @@ function setup() {
 it.each([['EFECTIVO','1011'],['YAPE','1041'],['PLIN','1041'],['TARJETA','1041'],['TRANSFERENCIA','1041']])('puente %s asienta %s y reprocesa sin duplicar cobro/asiento',async(medio,account)=>{
  const h=setup();h.invoice.pago={version:1,forma:'Contado',medio};
  expect((await h.bridge.registrar(h.invoice)).completo).toBe(true);expect((await h.bridge.registrar(h.invoice)).completo).toBe(true);
- expect(h.execute).toHaveBeenCalledTimes(1);expect(h.execute.mock.calls[0][0]).toMatchObject({lines:expect.arrayContaining([expect.objectContaining({accountCode:account,debitAmount:118})])});expect(h.receipts.size).toBe(1);expect(h.receipts.get('m1-cash:invoice')).toMatchObject({amount:118,payment_method:medio,invoice_id:'invoice'});
+ expect(h.execute).toHaveBeenCalledTimes(1);expect(h.execute.mock.calls[0][0]).toMatchObject({observation:`Forma de pago: Contado · Medio: ${medio}`,lines:expect.arrayContaining([expect.objectContaining({accountCode:account,debitAmount:118})])});expect(h.receipts.size).toBe(1);expect(h.receipts.get('m1-cash:invoice')).toMatchObject({amount:118,payment_method:medio,invoice_id:'invoice'});
 });
 it.each([undefined,{version:1,forma:'Credito',medio:'YAPE'}])('histórico y crédito conservan CXC y no generan cobro automático',async pago=>{
- const h=setup();h.invoice.pago=pago;await h.bridge.registrar(h.invoice);expect(h.execute.mock.calls[0][0]).toMatchObject({lines:expect.arrayContaining([expect.objectContaining({accountCode:'12121'})])});expect(h.receipts.size).toBe(0);
+ const h=setup();h.invoice.pago=pago;await h.bridge.registrar(h.invoice);
+ const esperado=pago?{observation:'Forma de pago: Crédito',lines:expect.arrayContaining([expect.objectContaining({accountCode:'12121'})])}:{lines:expect.arrayContaining([expect.objectContaining({accountCode:'12121'})])};
+ expect(h.execute.mock.calls[0][0]).toMatchObject(esperado);if(!pago)expect(h.execute.mock.calls[0][0].observation).toBeUndefined();expect(h.receipts.size).toBe(0);
 });
 it('recupera cobro fallido aunque el asiento ya exista',async()=>{const h=setup();h.invoice.pago={version:1,forma:'Contado',medio:'EFECTIVO'};h.db.collection.upsert.mockRejectedValueOnce(new Error('local'));expect((await h.bridge.registrar(h.invoice)).completo).toBe(false);expect((await h.bridge.registrar(h.invoice)).completo).toBe(true);expect(h.execute).toHaveBeenCalledTimes(1);expect(h.receipts.size).toBe(1);});
 it('el cobro automático solo se cancela tras anulación fiscal, sin reverso contable duplicado',async()=>{

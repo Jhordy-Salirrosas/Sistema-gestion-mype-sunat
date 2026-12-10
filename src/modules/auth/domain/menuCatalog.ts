@@ -132,7 +132,7 @@ export const MENU_CATALOG: readonly MenuDefinition[] = [
     ],
     "parentCode": null,
     "sourceLine": 211,
-    "reservedAdmin": false
+    "reservedAdmin": true
   },
   {
     "code": "MENU_INVOICES_CONFIGURACION_PRECIOS",
@@ -143,7 +143,7 @@ export const MENU_CATALOG: readonly MenuDefinition[] = [
     ],
     "parentCode": "MENU_INVOICES_CONFIGURACION",
     "sourceLine": 217,
-    "reservedAdmin": false
+    "reservedAdmin": true
   },
   {
     "code": "MENU_USUARIOS_ALMACENES",

@@ -38,7 +38,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { PrismaService } from '../../../../database/prismaService';
-import type { EmitirComprobanteDto } from '../dto/emitirComprobanteDto';
+import type { EmitirComprobanteDto, MedioPagoVenta } from '../dto/emitirComprobanteDto';
 import type { CreateInvoiceDto } from '../dto/createInvoiceDto';
 import { InvoiceSeriesService, SerieNoDisponibleError } from './invoiceSeriesService';
 import { StockValidationService, type ItemAValidar } from './stockValidationService';
@@ -72,6 +72,8 @@ export interface ResultadoEmision {
   serie: string;
   correlativo: number;
   tipo_comprobante: string;
+  forma_pago?: 'Contado' | 'Credito';
+  medio_pago?: MedioPagoVenta | null;
   monto_total: number;
   importes: ComprobanteTraducido['importes'];
   /** Avisos no bloqueantes, para mostrarlos junto al resultado. */
@@ -204,6 +206,9 @@ export class EmitirComprobanteService {
       serie: traducido.dto.serie,
       correlativo,
       tipo_comprobante: dto.tipo_comprobante,
+      forma_pago: dto.forma_pago,
+      medio_pago:
+        dto.forma_pago !== 'Credito' ? (dto.medio_pago ?? null) : null,
       monto_total: traducido.importes.total,
       importes: traducido.importes,
       avisos: traducido.avisos,
