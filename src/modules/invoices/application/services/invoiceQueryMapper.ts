@@ -28,6 +28,10 @@ import type {
   CuotaEnviadaDto,
   HistorialEstadoDto,
 } from '../dto/invoiceQueryDto';
+import {
+  MEDIOS_PAGO_VENTA,
+  type MedioPagoVenta,
+} from '../dto/emitirComprobanteDto';
 import type { InvoiceStatus } from '../../../../generated/client/enums';
 
 /** Fila del listado (lo que se le pide a Prisma con `select`). */
@@ -308,20 +312,29 @@ export function ultimoErrorDelHistorial(
  * pago desconocida) en vez de inventar "Contado", que afirmaría un dato fiscal
  * que no se comprobó.
  */
+const MEDIOS_PAGO_VALIDOS = new Set<string>(MEDIOS_PAGO_VENTA);
+
 export function condicionesDePago(payload: unknown): {
   forma_pago: 'Contado' | 'Credito' | null;
+  medio_pago: MedioPagoVenta | null;
   cuotas: CuotaEnviadaDto[];
 } {
   if (!payload || typeof payload !== 'object') {
-    return { forma_pago: null, cuotas: [] };
+    return { forma_pago: null, medio_pago: null, cuotas: [] };
   }
 
   const datos = payload as Record<string, unknown>;
   const formaPago = datos.formaPago;
   const forma_pago =
     formaPago === 'Credito' || formaPago === 'Contado' ? formaPago : null;
+  const rawMedio =
+    typeof datos.medioPago === 'string' ? datos.medioPago.trim().toUpperCase() : '';
+  const medio_pago =
+    forma_pago === 'Contado' && MEDIOS_PAGO_VALIDOS.has(rawMedio)
+      ? (rawMedio as MedioPagoVenta)
+      : null;
 
-  if (!Array.isArray(datos.cuotas)) return { forma_pago, cuotas: [] };
+  if (!Array.isArray(datos.cuotas)) return { forma_pago, medio_pago, cuotas: [] };
 
   const cuotas: CuotaEnviadaDto[] = [];
   for (const crudo of datos.cuotas) {
@@ -336,7 +349,7 @@ export function condicionesDePago(payload: unknown): {
     });
   }
 
-  return { forma_pago, cuotas };
+  return { forma_pago, medio_pago, cuotas };
 }
 
 export function lineasDelPayload(payload: unknown): ComprobanteDetalleDto['lineas_origen'] {

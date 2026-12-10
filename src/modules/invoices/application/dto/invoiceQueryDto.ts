@@ -13,6 +13,7 @@ import type { ResultadoPresentacion } from '../services/invoiceResultPresentatio
  * añade ceremonia.
  */
 import type { InvoiceStatus } from '../../../../generated/client/enums';
+import type { MedioPagoVenta } from './emitirComprobanteDto';
 
 /** Estado tal como lo pinta la tabla del frontend. */
 export type EstadoComprobante = InvoiceStatus;
@@ -70,6 +71,8 @@ export interface ComprobanteListadoDto {
   cdr_descripcion?: string | null;
   /** Forma de pago real del payload UBL (`null` si no se registró). */
   forma_pago?: 'Contado' | 'Credito' | null;
+  /** Medio de pago detallado en operaciones al contado (`null` si no aplica o no se registró). */
+  medio_pago?: MedioPagoVenta | null;
   /** Cronograma de pago al crédito del payload UBL. */
   cuotas?: CuotaEnviadaDto[];
 }
@@ -152,6 +155,7 @@ export interface ComprobanteDetalleDto extends ComprobanteListadoDto {
    * campo: se desconoce, y decirlo así es mejor que suponer "Contado".
    */
   forma_pago: 'Contado' | 'Credito' | null;
+  medio_pago?: MedioPagoVenta | null;
   cuotas: CuotaEnviadaDto[];
   cdr: CdrDto | null;
   historial: HistorialEstadoDto[];
