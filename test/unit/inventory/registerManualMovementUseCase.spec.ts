@@ -156,13 +156,13 @@ describe('RegisterManualMovementUseCase', () => {
     expect(costLayers.consumir).toHaveBeenCalled();
   });
 
-  it('no llama costLayers.consumir en SALIDA bajo PROMEDIO y valida almacén inexistente, servicio y coherencia Tabla 12', async () => {
+  it('consume capas simétricamente en SALIDA bajo PROMEDIO y valida almacén inexistente, servicio y coherencia Tabla 12', async () => {
     const costLayers = {
       bloquear: jest.fn(),
       metodo: jest.fn().mockResolvedValue('PROMEDIO'),
       capas: jest.fn(),
       calcular: jest.fn(),
-      consumir: jest.fn(),
+      consumir: jest.fn().mockResolvedValue([{ quantity: 3, unitCost: 50 }]),
       registrarEntrada: jest.fn(),
     };
     const promUseCase = new RegisterManualMovementUseCase(
@@ -179,11 +179,12 @@ describe('RegisterManualMovementUseCase', () => {
       id: 'b-prom',
     });
 
-    await promUseCase.execute(
+    const res = await promUseCase.execute(
       { sku: 'MON-27', direction: 'SALIDA', operation_type_code: '01', quantity: 3 },
       'comp-100',
     );
-    expect(costLayers.consumir).not.toHaveBeenCalled();
+    expect(res.totalCost).toBe(150);
+    expect(costLayers.consumir).toHaveBeenCalledWith('comp-100', 'wh-1', 'prod-1', 3);
 
     warehouseRepoMock.findByCode.mockResolvedValueOnce(null);
     await expect(

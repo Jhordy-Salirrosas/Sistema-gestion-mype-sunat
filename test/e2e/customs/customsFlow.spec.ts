@@ -454,6 +454,19 @@ describe('Customs & Landed Cost Suite (E2E) - Caso 100 Laptops de Juan', () => {
     expect(createShipmentRes.body.status).toBe(ShipmentStatus.BORRADOR);
     const shipmentId = createShipmentRes.body.id;
 
+    // Confirmar arribo del embarque antes de numerar la DAM
+    await request(app.getHttpServer())
+      .post(`/api/v1/customs/shipments/${shipmentId}/events`)
+      .set('Authorization', `Bearer ${accessToken}`)
+      .send({
+        event_type: 'ARRIBO',
+        event_timestamp: '2026-03-19T15:00:00.000Z',
+        event_value: 'Arribo de motonave al Puerto del Callao',
+        reference_code: 'MAN-2026-00420',
+        registered_by: 'AGENCIA_MARITIMA',
+      })
+      .expect(201);
+
     // -------------------------------------------------------------------------
     // PASO 2: Registro de DAM con Asistente (Cálculo CIF, TPPS supletorio y Liquidaciones CDA)
     // -------------------------------------------------------------------------

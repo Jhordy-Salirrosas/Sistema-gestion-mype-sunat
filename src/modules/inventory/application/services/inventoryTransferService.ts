@@ -147,17 +147,16 @@ export class InventoryTransferService {
           unitCost: outCalc.movementUnitCost,
         });
 
+        const retiradas = await capas.consumir(companyId, from.id, product.id, item.quantity);
+        const ingresadas = metodo === 'FIFO' ? retiradas : [{ quantity: item.quantity, unitCost: outCalc.movementUnitCost }];
+        for (const capa of ingresadas) {
+          await capas.registrarEntrada(companyId, to.id, product.id, capa.quantity, capa.unitCost);
+        }
         if (metodo === 'FIFO') {
-          const retiradas = await capas.consumir(companyId, from.id, product.id, item.quantity);
-          for (const capa of retiradas) {
-            await capas.registrarEntrada(companyId, to.id, product.id, capa.quantity, capa.unitCost);
-          }
           const destino = await capas.capas(companyId, to.id, product.id);
           inCalc.movementTotalCost = outCalc.movementTotalCost;
           inCalc.resultingTotalValue = r2(destino.reduce((sum, c) => sum + c.quantity * c.unitCost, 0));
           inCalc.resultingAverageCost = inCalc.resultingStock > 0 ? r4(inCalc.resultingTotalValue / inCalc.resultingStock) : 0;
-        } else {
-          await capas.registrarEntrada(companyId, to.id, product.id, item.quantity, outCalc.movementUnitCost);
         }
 
         itemRows.push({
@@ -381,7 +380,7 @@ export class InventoryTransferService {
 
         if (dto.type === 'ENTRADA') {
           await capas.registrarEntrada(companyId, warehouse.id, product.id, item.quantity, calc.movementUnitCost);
-        } else if (metodo === 'FIFO') {
+        } else {
           await capas.consumir(companyId, warehouse.id, product.id, item.quantity);
         }
 

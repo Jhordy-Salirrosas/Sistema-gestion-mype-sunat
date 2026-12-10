@@ -178,7 +178,7 @@ export class RegisterManualMovementUseCase {
     if (this.costLayers) {
       if (dto.direction === 'ENTRADA') {
         await this.costLayers.registrarEntrada(companyId, warehouse.id!, product.id!, dto.quantity, calculation.movementUnitCost, savedMovement.id);
-      } else if (metodo === 'FIFO') {
+      } else {
         await this.costLayers.consumir(companyId, warehouse.id!, product.id!, dto.quantity);
       }
     }

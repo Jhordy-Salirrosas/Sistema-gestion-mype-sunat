@@ -369,9 +369,11 @@ describe('InventoryTransferService', () => {
       );
     });
 
-    it('no exige ni consume capas FIFO en transferencias ni ajustes SALIDA bajo método PROMEDIO', async () => {
+    it('consume capas simétricamente en transferencias y ajustes SALIDA bajo método PROMEDIO', async () => {
       mockPrisma.company.findUnique.mockResolvedValue({ inventory_cost_method: 'PROMEDIO' });
-      mockPrisma.inventoryCostLayer.findMany.mockResolvedValue([]);
+      mockPrisma.inventoryCostLayer.findMany.mockResolvedValue([
+        { id: 'layer-1', quantity_remaining: 10, unit_cost: 50 },
+      ]);
       mockPrisma.inventoryTransfer.findFirst.mockResolvedValue(null);
       mockPrisma.inventoryAdjustment.findFirst.mockResolvedValue(null);
       mockPrisma.inventoryWarehouse.findFirst
@@ -408,7 +410,7 @@ describe('InventoryTransferService', () => {
         }),
       ).resolves.toMatchObject({ id: 'adj-prom' });
 
-      expect(mockPrisma.inventoryCostLayer.update).not.toHaveBeenCalled();
+      expect(mockPrisma.inventoryCostLayer.update).toHaveBeenCalledTimes(2);
     });
 
     it('registra capa FIFO al crear un ajuste ENTRADA bajo método FIFO', async () => {
