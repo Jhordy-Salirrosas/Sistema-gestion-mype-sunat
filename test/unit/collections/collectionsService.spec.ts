@@ -57,14 +57,15 @@ describe('CollectionsService', () => {
   });
 
   it('arma estado de cuenta por cliente', async () => {
+    const reciente = new Date(Date.now() - 5 * 86400000);
     const prisma = {
       invoice: {
-        findMany: jest.fn().mockResolvedValue([{ id: 'i1', serie: 'F001', correlativo: 1, monto_total: 118, fecha_emision: new Date('2026-11-10') }]),
+        findMany: jest.fn().mockResolvedValue([{ id: 'i1', serie: 'F001', correlativo: 1, monto_total: 118, fecha_emision: reciente }]),
         aggregate: jest.fn().mockResolvedValue({ _sum: { monto_total: 18 } }),
       },
       collection: {
         aggregate: jest.fn().mockResolvedValue({ _sum: { amount: 50 } }),
-        findMany: jest.fn().mockResolvedValue([{ id: 'c1', collection_date: new Date('2026-11-10'), invoice_number: 'F001-00000001', amount: 50, payment_method: 'TRANSFERENCIA' }]),
+        findMany: jest.fn().mockResolvedValue([{ id: 'c1', collection_date: reciente, invoice_number: 'F001-00000001', amount: 50, payment_method: 'TRANSFERENCIA' }]),
       },
     };
     const service = new CollectionsService(prisma as never, { execute: jest.fn() } as never);
