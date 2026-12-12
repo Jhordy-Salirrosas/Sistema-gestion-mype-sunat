@@ -1,0 +1,46 @@
+{
+  "codigo": "PC-INV-06",
+  "parametros": {
+    "usuarios": 10,
+    "spawn_rate": 5,
+    "duracion": "20s",
+    "wait_time": "constant(0.5)"
+  },
+  "resumen": {
+    "requests": 79,
+    "failures": 0,
+    "rps": 4.36,
+    "avg_ms": 1437.4,
+    "min_ms": 647.7,
+    "max_ms": 3188.9,
+    "p50_ms": 1000,
+    "p95_ms": 3100,
+    "p99_ms": 3200
+  },
+  "endpoints": [
+    {
+      "nombre": "[PC-INV-06] GET kardex/config",
+      "reqs": 30,
+      "fails": 0,
+      "avg_ms": 1616.2,
+      "p95_ms": 3200,
+      "rps": 1.66
+    },
+    {
+      "nombre": "[PC-INV-06] GET purchases",
+      "reqs": 29,
+      "fails": 0,
+      "avg_ms": 1785.2,
+      "p95_ms": 1900,
+      "rps": 1.6
+    },
+    {
+      "nombre": "[PC-INV-06] GET purchases/payables",
+      "reqs": 20,
+      "fails": 0,
+      "avg_ms": 664.8,
+      "p95_ms": 680,
+      "rps": 1.1
+    }
+  ]
+}

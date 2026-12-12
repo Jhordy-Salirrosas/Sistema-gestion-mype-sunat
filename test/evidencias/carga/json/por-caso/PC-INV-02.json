@@ -1,0 +1,38 @@
+{
+  "codigo": "PC-INV-02",
+  "parametros": {
+    "usuarios": 10,
+    "spawn_rate": 5,
+    "duracion": "20s",
+    "wait_time": "constant(0.5)"
+  },
+  "resumen": {
+    "requests": 92,
+    "failures": 0,
+    "rps": 4.85,
+    "avg_ms": 1200.9,
+    "min_ms": 774.8,
+    "max_ms": 3683.1,
+    "p50_ms": 930,
+    "p95_ms": 3600,
+    "p99_ms": 3700
+  },
+  "endpoints": [
+    {
+      "nombre": "[PC-INV-02] GET movements",
+      "reqs": 42,
+      "fails": 0,
+      "avg_ms": 913.9,
+      "p95_ms": 1000,
+      "rps": 2.21
+    },
+    {
+      "nombre": "[PC-INV-02] GET movements (Op. 16)",
+      "reqs": 50,
+      "fails": 0,
+      "avg_ms": 1442.0,
+      "p95_ms": 3600,
+      "rps": 2.64
+    }
+  ]
+}

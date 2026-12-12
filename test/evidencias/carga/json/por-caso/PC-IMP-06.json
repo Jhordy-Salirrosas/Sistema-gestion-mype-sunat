@@ -1,0 +1,46 @@
+{
+  "codigo": "PC-IMP-06",
+  "parametros": {
+    "usuarios": 10,
+    "spawn_rate": 5,
+    "duracion": "20s",
+    "wait_time": "constant(0.5)"
+  },
+  "resumen": {
+    "requests": 80,
+    "failures": 0,
+    "rps": 4.24,
+    "avg_ms": 1499.6,
+    "min_ms": 884.7,
+    "max_ms": 3078.5,
+    "p50_ms": 1300,
+    "p95_ms": 3100,
+    "p99_ms": 3100
+  },
+  "endpoints": [
+    {
+      "nombre": "[PC-IMP-06] GET accounting/rules",
+      "reqs": 30,
+      "fails": 0,
+      "avg_ms": 1643.4,
+      "p95_ms": 3100,
+      "rps": 1.59
+    },
+    {
+      "nombre": "[PC-IMP-06] GET sire-purchases/reconciliation",
+      "reqs": 20,
+      "fails": 0,
+      "avg_ms": 1729.0,
+      "p95_ms": 1900,
+      "rps": 1.06
+    },
+    {
+      "nombre": "[PC-IMP-06] GET sire-purchases/records",
+      "reqs": 30,
+      "fails": 0,
+      "avg_ms": 1202.8,
+      "p95_ms": 1500,
+      "rps": 1.59
+    }
+  ]
+}
