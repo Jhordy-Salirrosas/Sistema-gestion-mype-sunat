@@ -1,0 +1,72 @@
+{
+  "codigo": "PC-CON-01",
+  "parametros": {
+    "usuarios": 10,
+    "spawn_rate": 5,
+    "duracion": "20s",
+    "wait_time": "constant(0.5)"
+  },
+  "resumen": {
+    "requests": 163,
+    "failures": 0,
+    "rps": 8.69,
+    "avg_ms": 597.5,
+    "min_ms": 186.3,
+    "max_ms": 2432.3,
+    "p50_ms": 390,
+    "p95_ms": 1600,
+    "p99_ms": 2000
+  },
+  "endpoints": [
+    {
+      "nombre": "[PC-CON-01] GET accounts",
+      "metodo": "GET",
+      "reqs": 39,
+      "fails": 0,
+      "avg_ms": 843.5,
+      "p95_ms": 2000,
+      "max_ms": 2432.3,
+      "rps": 2.08
+    },
+    {
+      "nombre": "[PC-CON-01] GET accounts?includeInactive",
+      "metodo": "GET",
+      "reqs": 34,
+      "fails": 0,
+      "avg_ms": 826.5,
+      "p95_ms": 1800,
+      "max_ms": 1810.0,
+      "rps": 1.81
+    },
+    {
+      "nombre": "[PC-CON-01] GET mappings",
+      "metodo": "GET",
+      "reqs": 30,
+      "fails": 0,
+      "avg_ms": 273.8,
+      "p95_ms": 600,
+      "max_ms": 1372.2,
+      "rps": 1.6
+    },
+    {
+      "nombre": "[PC-CON-01] GET rules",
+      "metodo": "GET",
+      "reqs": 30,
+      "fails": 0,
+      "avg_ms": 282.6,
+      "p95_ms": 970,
+      "max_ms": 1173.9,
+      "rps": 1.6
+    },
+    {
+      "nombre": "[PC-CON-01] GET treasury-accounts",
+      "metodo": "GET",
+      "reqs": 30,
+      "fails": 0,
+      "avg_ms": 656.7,
+      "p95_ms": 1500,
+      "max_ms": 1688.1,
+      "rps": 1.6
+    }
+  ]
+}

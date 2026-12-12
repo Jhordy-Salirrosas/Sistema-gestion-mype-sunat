@@ -74,3 +74,31 @@
 ```powershell
 .\test\load\.venv\Scripts\python.exe test/load/generar_resumenes.py
 ```
+
+---
+
+## 3. Carga — Contabilidad (`PC-CON-01` a `PC-CON-06`)
+
+* **Script:** `test/load/locust_accounting.py` (6 escenarios, 22 pasos sobre los 14 endpoints de consulta del módulo)
+* **Generador de resúmenes:** `test/load/generar_resumenes_accounting.py`
+* **Ejecución:**
+  ```powershell
+  cd Sistema-gestion-mype-sunat
+  .\test\load\.venv\Scripts\Activate.ps1
+  locust -f test/load/locust_accounting.py Usuario_PC_CON_01 --headless -u 10 -r 5 -t 20s `
+    --host http://localhost:3000 --html test/evidencias/carga/html/PC-CON-01.html `
+    --csv test/evidencias/carga/csv/PC-CON-01
+  ```
+* **Capturas:** `html/PC-CON-*.html` (6 reportes)
+* **CSV:** `csv/PC-CON-*` (24 archivos)
+* **JSON:** `json/accounting-carga.json` y `json/por-caso/PC-CON-*.json` (6 archivos)
+* **Logs:** `logs/PC-CON-*.log` (6 archivos)
+* **Resultado:** 874 peticiones, 0 fallos
+* **Entorno de esta corrida:** despliegue en Render (`https://sistema-mype-sunat-back.onrender.com`) sobre la misma base PostgreSQL; el backend local no estaba disponible por falta de `.env`.
+
+* `PC-CON-01` · Catálogo de cuentas, tesorería, reglas y mapeos: `locust -f test/load/locust_accounting.py Usuario_PC_CON_01 --headless -u 10 -r 5 -t 20s` → `html/PC-CON-01.html` · `json/por-caso/PC-CON-01.json` (163 reqs, 0 fallos, p95 1600 ms)
+* `PC-CON-02` · Libro Diario por período (219, 43 y 1 asiento): `locust -f test/load/locust_accounting.py Usuario_PC_CON_02 --headless -u 10 -r 5 -t 20s` → `html/PC-CON-02.html` · `json/por-caso/PC-CON-02.json` (180 reqs, 0 fallos, p95 1500 ms)
+* `PC-CON-03` · Libro Mayor por cuenta, con y sin consolidado: `locust -f test/load/locust_accounting.py Usuario_PC_CON_03 --headless -u 10 -r 5 -t 20s` → `html/PC-CON-03.html` · `json/por-caso/PC-CON-03.json` (93 reqs, 0 fallos, p95 2500 ms)
+* `PC-CON-04` · Balance de comprobación, resultados y balance general: `locust -f test/load/locust_accounting.py Usuario_PC_CON_04 --headless -u 10 -r 5 -t 20s` → `html/PC-CON-04.html` · `json/por-caso/PC-CON-04.json` (156 reqs, 0 fallos, p95 1600 ms)
+* `PC-CON-05` · Períodos, vista previa del cierre y auditoría: `locust -f test/load/locust_accounting.py Usuario_PC_CON_05 --headless -u 10 -r 5 -t 20s` → `html/PC-CON-05.html` · `json/por-caso/PC-CON-05.json` (112 reqs, 0 fallos, p95 2500 ms)
+* `PC-CON-06` · Conciliación de IGV, mapeos y validación del PLE: `locust -f test/load/locust_accounting.py Usuario_PC_CON_06 --headless -u 10 -r 5 -t 20s` → `html/PC-CON-06.html` · `json/por-caso/PC-CON-06.json` (170 reqs, 0 fallos, p95 1500 ms)

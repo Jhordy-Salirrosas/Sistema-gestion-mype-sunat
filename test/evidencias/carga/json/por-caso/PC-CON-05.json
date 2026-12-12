@@ -1,0 +1,52 @@
+{
+  "codigo": "PC-CON-05",
+  "parametros": {
+    "usuarios": 10,
+    "spawn_rate": 5,
+    "duracion": "20s",
+    "wait_time": "constant(0.5)"
+  },
+  "resumen": {
+    "requests": 112,
+    "failures": 0,
+    "rps": 5.74,
+    "avg_ms": 1128.4,
+    "min_ms": 204.5,
+    "max_ms": 2788.9,
+    "p50_ms": 920,
+    "p95_ms": 2500,
+    "p99_ms": 2700
+  },
+  "endpoints": [
+    {
+      "nombre": "[PC-CON-05] GET audit",
+      "metodo": "GET",
+      "reqs": 34,
+      "fails": 0,
+      "avg_ms": 1692.6,
+      "p95_ms": 2700,
+      "max_ms": 2788.9,
+      "rps": 1.74
+    },
+    {
+      "nombre": "[PC-CON-05] GET closing-preview/2026",
+      "metodo": "GET",
+      "reqs": 38,
+      "fails": 0,
+      "avg_ms": 938.7,
+      "p95_ms": 1600,
+      "max_ms": 1682.7,
+      "rps": 1.95
+    },
+    {
+      "nombre": "[PC-CON-05] GET periods",
+      "metodo": "GET",
+      "reqs": 40,
+      "fails": 0,
+      "avg_ms": 829.0,
+      "p95_ms": 2600,
+      "max_ms": 2641.9,
+      "rps": 2.05
+    }
+  ]
+}

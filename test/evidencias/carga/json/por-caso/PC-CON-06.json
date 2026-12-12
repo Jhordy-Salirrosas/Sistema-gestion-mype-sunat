@@ -1,0 +1,52 @@
+{
+  "codigo": "PC-CON-06",
+  "parametros": {
+    "usuarios": 10,
+    "spawn_rate": 5,
+    "duracion": "20s",
+    "wait_time": "constant(0.5)"
+  },
+  "resumen": {
+    "requests": 170,
+    "failures": 0,
+    "rps": 9.07,
+    "avg_ms": 557.8,
+    "min_ms": 186.2,
+    "max_ms": 1709.5,
+    "p50_ms": 290,
+    "p95_ms": 1500,
+    "p99_ms": 1700
+  },
+  "endpoints": [
+    {
+      "nombre": "[PC-CON-06] GET mappings",
+      "metodo": "GET",
+      "reqs": 59,
+      "fails": 0,
+      "avg_ms": 227.7,
+      "p95_ms": 290,
+      "max_ms": 1579.1,
+      "rps": 3.15
+    },
+    {
+      "nombre": "[PC-CON-06] GET reconciliation/igv",
+      "metodo": "GET",
+      "reqs": 60,
+      "fails": 0,
+      "avg_ms": 593.8,
+      "p95_ms": 1300,
+      "max_ms": 1384.3,
+      "rps": 3.2
+    },
+    {
+      "nombre": "[PC-CON-06] POST ple/tax-validate",
+      "metodo": "POST",
+      "reqs": 51,
+      "fails": 0,
+      "avg_ms": 897.3,
+      "p95_ms": 1600,
+      "max_ms": 1709.5,
+      "rps": 2.72
+    }
+  ]
+}
