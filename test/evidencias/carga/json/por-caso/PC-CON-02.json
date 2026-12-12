@@ -1,0 +1,62 @@
+{
+  "codigo": "PC-CON-02",
+  "parametros": {
+    "usuarios": 10,
+    "spawn_rate": 5,
+    "duracion": "20s",
+    "wait_time": "constant(0.5)"
+  },
+  "resumen": {
+    "requests": 180,
+    "failures": 0,
+    "rps": 9.09,
+    "avg_ms": 555.6,
+    "min_ms": 188.8,
+    "max_ms": 1792.8,
+    "p50_ms": 380,
+    "p95_ms": 1500,
+    "p99_ms": 1700
+  },
+  "endpoints": [
+    {
+      "nombre": "[PC-CON-02] GET entries (actual)",
+      "metodo": "GET",
+      "reqs": 40,
+      "fails": 0,
+      "avg_ms": 468.6,
+      "p95_ms": 1294,
+      "max_ms": 1294.0,
+      "rps": 2.02
+    },
+    {
+      "nombre": "[PC-CON-02] GET entries?period",
+      "metodo": "GET",
+      "reqs": 50,
+      "fails": 0,
+      "avg_ms": 528.1,
+      "p95_ms": 1500,
+      "max_ms": 1592.6,
+      "rps": 2.53
+    },
+    {
+      "nombre": "[PC-CON-02] GET entries?period=2026-10",
+      "metodo": "GET",
+      "reqs": 42,
+      "fails": 0,
+      "avg_ms": 579.3,
+      "p95_ms": 1400,
+      "max_ms": 1665.5,
+      "rps": 2.12
+    },
+    {
+      "nombre": "[PC-CON-02] GET entries?period=2026-11",
+      "metodo": "GET",
+      "reqs": 48,
+      "fails": 0,
+      "avg_ms": 635.9,
+      "p95_ms": 1500,
+      "max_ms": 1792.8,
+      "rps": 2.42
+    }
+  ]
+}

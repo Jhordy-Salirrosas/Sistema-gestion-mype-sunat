@@ -1,0 +1,52 @@
+{
+  "codigo": "PC-CON-04",
+  "parametros": {
+    "usuarios": 10,
+    "spawn_rate": 5,
+    "duracion": "20s",
+    "wait_time": "constant(0.5)"
+  },
+  "resumen": {
+    "requests": 156,
+    "failures": 0,
+    "rps": 7.88,
+    "avg_ms": 726.4,
+    "min_ms": 206.2,
+    "max_ms": 1709.6,
+    "p50_ms": 470,
+    "p95_ms": 1600,
+    "p99_ms": 1700
+  },
+  "endpoints": [
+    {
+      "nombre": "[PC-CON-04] GET balance-sheet",
+      "metodo": "GET",
+      "reqs": 49,
+      "fails": 0,
+      "avg_ms": 856.0,
+      "p95_ms": 1500,
+      "max_ms": 1588.5,
+      "rps": 2.48
+    },
+    {
+      "nombre": "[PC-CON-04] GET income-statement",
+      "metodo": "GET",
+      "reqs": 50,
+      "fails": 0,
+      "avg_ms": 489.6,
+      "p95_ms": 1400,
+      "max_ms": 1698.7,
+      "rps": 2.53
+    },
+    {
+      "nombre": "[PC-CON-04] GET trial-balance",
+      "metodo": "GET",
+      "reqs": 57,
+      "fails": 0,
+      "avg_ms": 822.7,
+      "p95_ms": 1600,
+      "max_ms": 1709.6,
+      "rps": 2.88
+    }
+  ]
+}
