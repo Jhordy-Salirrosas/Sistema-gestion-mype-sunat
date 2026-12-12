@@ -11,6 +11,8 @@ import {
   IsString,
   Length,
   Matches,
+  Max,
+  MaxLength,
   Min,
   ValidateNested,
 } from 'class-validator';
@@ -36,6 +38,7 @@ export class RegisterDuaWizardItemDto {
 
   @IsString()
   @IsNotEmpty({ message: 'La descripción comercial es obligatoria' })
+  @MaxLength(250, { message: 'La descripción comercial no puede exceder 250 caracteres' })
   commercial_description: string;
 
   @IsOptional()
@@ -107,23 +110,29 @@ export class RegisterDuaWizardDto {
 
   @IsNumber()
   @IsPositive({ message: 'El tipo de cambio debe ser mayor a 0' })
+  @Min(1, { message: 'El tipo de cambio SBS debe ser mayor o igual a 1.000' })
+  @Max(20, { message: 'El tipo de cambio SBS no puede superar 20.000' })
   exchange_rate: number;
 
   @IsNumber()
   @Min(0, { message: 'La tasa Ad-Valorem no puede ser negativa' })
+  @Max(100, { message: 'La tasa Ad-Valorem no puede superar 100%' })
   ad_valorem_rate: number;
 
   @IsOptional()
   @IsNumber()
   @IsPositive({ message: 'La tasa de percepción debe ser mayor a 0' })
+  @Max(20, { message: 'La tasa de percepción no puede superar 20%' })
   perception_rate?: number = 3.5;
 
   @IsOptional()
   @IsString()
+  @MaxLength(40, { message: 'El N° de documento de transporte no puede superar 40 caracteres' })
   transport_doc_number?: string;
 
   @IsOptional()
   @IsString()
+  @MaxLength(30, { message: 'El N° de manifiesto no puede superar 30 caracteres' })
   manifest_number?: string;
 
   @IsOptional()

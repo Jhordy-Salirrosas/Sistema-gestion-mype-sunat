@@ -1,7 +1,9 @@
 import { bloquearClasificacionProductos } from '../../../../common/productClassificationLock';
 import { asegurarSinPendientesM1 } from '../../application/services/m1ProductClassificationGuard';
 import {
+  BadRequestException,
   Body,
+  ConflictException,
   Controller,
   Delete,
   Get,
@@ -33,6 +35,7 @@ import {
   INVENTORY_PRODUCT_REPOSITORY_PORT,
   type IInventoryProductRepositoryPort,
 } from '../../domain/ports/IInventoryProductRepositoryPort';
+import { SunatTable6VO } from '../../domain/value-objects/sunatTable6Vo';
 import { PrismaService } from '../../../../database/prismaService';
 
 @Controller('api/v1/inventory/stocks')
@@ -64,6 +67,86 @@ export class InventoryStocksController {
     return this.listStockUseCase.execute(companyId);
   }
 
+  private validateProductBusinessRules(dto: Partial<RegisterProductDto>) {
+    if (dto.sunat_unit_code !== undefined) {
+      const unitCode = dto.sunat_unit_code.trim().toUpperCase();
+      if (!unitCode || !SunatTable6VO.isValid(unitCode)) {
+        throw new BadRequestException(
+          `El código de unidad de medida "${dto.sunat_unit_code}" no es válido según la Tabla 6 SUNAT.`,
+        );
+      }
+    }
+
+    if (dto.origin_type === 'IMPORTADO' && dto.hs_code && dto.hs_code.trim().length > 0) {
+      const digits = dto.hs_code.replace(/\D/g, '');
+      if (digits.length !== 10) {
+        throw new BadRequestException(
+          'La Partida Arancelaria (SPN) debe contener exactamente 10 dígitos numéricos (ej. 3208.10.00.00).',
+        );
+      }
+    }
+
+    const numericChecks: Array<[string, number | undefined]> = [
+      ['El stock mínimo', dto.min_stock_alert],
+      ['El peso unitario', dto.weight_kg],
+      ['El volumen unitario', dto.volume_m3],
+      ['El costo referencial', dto.cost_price],
+      ['El precio de venta', dto.sale_price],
+      ['El precio mayorista', dto.wholesale_price],
+      ['El precio promocional', dto.promo_price],
+      ['El precio mínimo', dto.min_price],
+    ];
+    for (const [label, value] of numericChecks) {
+      if (value !== undefined && (!Number.isFinite(value) || value < 0)) {
+        throw new BadRequestException(`${label} debe ser un número mayor o igual a 0.`);
+      }
+    }
+
+    const rateChecks: Array<[string, number | undefined]> = [
+      ['La comisión de vendedor', dto.commission_rate],
+      ['El descuento comercial', dto.discount_rate],
+      ['La tasa de detracción', dto.detraction_rate],
+    ];
+    for (const [label, value] of rateChecks) {
+      if (value !== undefined && (!Number.isFinite(value) || value < 0 || value > 100)) {
+        throw new BadRequestException(`${label} debe estar entre 0% y 100%.`);
+      }
+    }
+
+    if (
+      dto.sale_price !== undefined &&
+      dto.min_price !== undefined &&
+      dto.min_price > dto.sale_price
+    ) {
+      throw new BadRequestException(
+        'El precio mínimo de descuento no puede ser mayor al precio de venta normal.',
+      );
+    }
+
+    if (
+      dto.sale_price !== undefined &&
+      dto.promo_price !== undefined &&
+      dto.promo_price > dto.sale_price
+    ) {
+      throw new BadRequestException(
+        'El precio promocional no puede superar el precio de venta normal.',
+      );
+    }
+
+    if (dto.has_detraction) {
+      if (!dto.detraction_code?.trim()) {
+        throw new BadRequestException(
+          'Si el producto está sujeto a detracción SPOT, selecciona el código de Catálogo 54.',
+        );
+      }
+      if (dto.detraction_rate === undefined || dto.detraction_rate <= 0) {
+        throw new BadRequestException(
+          'Si el producto está sujeto a detracción SPOT, indica una tasa mayor a 0%.',
+        );
+      }
+    }
+  }
+
   @Post('products')
   @HttpCode(HttpStatus.CREATED)
   async registerProduct(
@@ -73,7 +156,22 @@ export class InventoryStocksController {
     if (!companyId) throw new UnauthorizedException('Identificador de empresa requerido.');
 
     const sku = dto.sku.trim().toUpperCase();
-    const unitCode = dto.sunat_unit_code?.trim() || 'NIU';
+    if (!/^[A-Za-z0-9._-]{2,40}$/.test(sku)) {
+      throw new BadRequestException(
+        'El SKU debe tener entre 2 y 40 caracteres alfanuméricos sin espacios.',
+      );
+    }
+    this.validateProductBusinessRules(dto);
+
+    const duplicated = await this.prisma.inventoryProduct.findFirst?.({
+      where: { company_id: companyId, sku },
+      select: { id: true },
+    });
+    if (duplicated) {
+      throw new ConflictException(`El SKU "${sku}" ya se encuentra registrado en el catálogo.`);
+    }
+
+    const unitCode = (dto.sunat_unit_code?.trim() || 'NIU').toUpperCase();
     const isService = dto.is_service ?? (dto.is_inventory !== undefined ? !dto.is_inventory : false);
 
     const created = await this.prisma.inventoryProduct.create({
@@ -257,6 +355,7 @@ export class InventoryStocksController {
       unitCode: p.sunat_unit_code || 'NIU',
       costPrice: p.cost_price ? Number(p.cost_price) : undefined,
       salePrice: p.sale_price ? Number(p.sale_price) : undefined,
+      hsCode: p.hs_code || undefined,
       hasDetraction: Boolean(p.has_detraction),
       detractionCode: p.detraction_code || undefined,
       detractionRate: p.detraction_rate ? Number(p.detraction_rate) : undefined,
@@ -299,6 +398,7 @@ export class InventoryStocksController {
     @CurrentCompany() companyId?: string,
   ) {
     if (!companyId) throw new UnauthorizedException('Identificador de empresa requerido.');
+    this.validateProductBusinessRules(dto);
     const existing = await this.prisma.inventoryProduct.findFirst({
       where: { sku: sku.trim(), company_id: companyId },
     });
@@ -576,10 +676,20 @@ export class InventoryStocksController {
     @Query('end_date') endDate?: string,
     @CurrentCompany() companyId?: string,
     @Query('metodo') metodo?: 'PROMEDIO' | 'FIFO',
+    @Query('warehouse_code') warehouseCode?: string,
   ) {
     if (!companyId) throw new UnauthorizedException('Identificador de empresa requerido.');
+    if (metodo && metodo !== 'PROMEDIO' && metodo !== 'FIFO') {
+      throw new BadRequestException('El método de costeo debe ser PROMEDIO o FIFO.');
+    }
     return this.getKardexUseCase.execute(
-      { sku, start_date: startDate, end_date: endDate, metodo },
+      {
+        sku,
+        start_date: startDate,
+        end_date: endDate,
+        metodo,
+        warehouse_code: warehouseCode,
+      },
       companyId,
     );
   }

@@ -516,3 +516,24 @@ export class UpsertVuceEntityDto {
   isActive?: boolean;
 }
 
+export class UpsertCustomsBrokerDto {
+  @IsString()
+  @IsNotEmpty({ message: 'El código SUNAT de la agencia es obligatorio' })
+  @Matches(/^[A-Za-z0-9]{2,10}$/, {
+    message: 'El código SUNAT debe tener entre 2 y 10 caracteres alfanuméricos (ej. 0014)',
+  })
+  brokerCode!: string;
+
+  @IsString()
+  @IsNotEmpty({ message: 'La razón social de la agencia de aduanas es obligatoria' })
+  businessName!: string;
+
+  @IsString()
+  @IsNotEmpty({ message: 'La jurisdicción aduanera es obligatoria' })
+  jurisdiction!: string;
+
+  @IsOptional()
+  @IsBoolean()
+  mandateActive?: boolean;
+}
+

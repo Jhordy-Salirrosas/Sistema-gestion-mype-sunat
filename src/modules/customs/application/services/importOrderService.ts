@@ -114,6 +114,15 @@ export class ImportOrderService {
       throw new NotFoundException(`Orden de importación con ID "${id}" no encontrada.`);
     }
 
+    if (order.status === 'PENDIENTE_COMPRA') {
+      throw new BadRequestException(
+        'Este pedido está pendiente de revisión y compra en el Módulo de Compras. Debe confirmarse en Compras antes de iniciar la trazabilidad aduanera.',
+      );
+    }
+    if (order.status === 'CANCELADA') {
+      throw new BadRequestException('No se puede avanzar un pedido al exterior anulado.');
+    }
+
     return this.mapOrderResponse(order);
   }
 
@@ -136,27 +145,123 @@ export class ImportOrderService {
       throw new ConflictException(`Ya existe la orden de importación "${orderNumber}".`);
     }
 
-    // Calcular valores monetarios FOB y CIF estimado
+    const supplierCountry = (dto.supplierCountry ?? 'CN').trim().toUpperCase();
+    if (supplierCountry === 'PE') {
+      throw new BadRequestException(
+        'El país de origen del proveedor del exterior debe ser distinto a Perú (PE).',
+      );
+    }
+
+    const incotermCode = (dto.incoterm ?? 'FOB').trim().toUpperCase();
+    const currencyCode = (dto.currencyCode ?? 'USD').trim().toUpperCase();
+    const transportMode = (dto.transportMode ?? 'MARITIMO').trim().toUpperCase();
+    const portOrigin = dto.portOfOrigin?.trim() || undefined;
+    const portDest = dto.portOfDestination?.trim() || 'CALLAO';
+
+    await this.ensureActiveIncoterm(incotermCode);
+    await this.ensureActiveCurrency(currencyCode);
+    if (portOrigin) {
+      await this.ensureActivePort(portOrigin, 'ORIGIN');
+    }
+    if (portDest) {
+      await this.ensureActivePort(portDest, 'DESTINATION');
+    }
+    if (portOrigin && portDest && portOrigin.toUpperCase() === portDest.toUpperCase()) {
+      throw new BadRequestException('El puerto de origen y el puerto de destino no pueden ser iguales.');
+    }
+    this.validateTransportPortCoherence(transportMode, portOrigin, portDest);
+
+    let linkedQuotation: any = null;
+    let winningProforma: any = null;
+    if (dto.quotationId) {
+      const quotationDelegate = (this.prisma as any).importQuotation;
+      if (quotationDelegate?.findFirst) {
+        linkedQuotation = await quotationDelegate.findFirst({
+          where: { id: dto.quotationId, company_id: companyId },
+          include: {
+            order: { select: { id: true, order_number: true } },
+            proformas: { include: { items: true } },
+          },
+        });
+        if (!linkedQuotation) {
+          throw new NotFoundException(`Cotización "${dto.quotationId}" no encontrada.`);
+        }
+        if (linkedQuotation.status !== 'ADJUDICADA') {
+          throw new BadRequestException(
+            'Solo se puede registrar un pedido desde una cotización cuya oferta ya fue aceptada.',
+          );
+        }
+        if (linkedQuotation.order) {
+          throw new ConflictException(
+            `Esta cotización ya tiene un pedido registrado (${linkedQuotation.order.order_number}).`,
+          );
+        }
+        winningProforma =
+          (linkedQuotation.proformas || []).find(
+            (p: any) => p.status === 'GANADORA' || p.id === linkedQuotation.awarded_proforma_id,
+          ) || null;
+      }
+    }
+
+    // Si proviene de una oferta aceptada en Apartado 1, bloquear modificación o añadido de ítems
     let totalFob = 0;
-    const itemsData = dto.items.map((it) => {
-      const lineFob = r2(it.quantity * it.unitPriceFob);
-      totalFob += lineFob;
-      return {
-        product_code: it.productCode?.trim().toUpperCase(),
-        description: it.description.trim(),
-        hs_code: it.hsCode?.trim(),
-        quantity: it.quantity,
-        unit_price_fob: r4(it.unitPriceFob),
-        total_fob: lineFob,
-        unit_code: it.unitCode ?? 'NIU',
-      };
-    });
+    let itemsData: Array<{
+      product_code: string | undefined;
+      description: string;
+      hs_code: string | undefined;
+      quantity: number;
+      unit_price_fob: number;
+      total_fob: number;
+      unit_code: string;
+    }>;
+
+    if (winningProforma?.items && winningProforma.items.length > 0) {
+      if (dto.items.length !== winningProforma.items.length) {
+        throw new BadRequestException(
+          'Los productos del pedido deben coincidir exactamente con la oferta aceptada en Cotizaciones.',
+        );
+      }
+      itemsData = winningProforma.items.map((winIt: any, idx: number) => {
+        const q = Number(winIt.quantity);
+        const p = r4(Number(winIt.unit_price));
+        const lineFob = r2(q * p);
+        totalFob += lineFob;
+        const incomingHs = dto.items[idx]?.hsCode?.replace(/[.\-\s]/g, '').trim();
+        const existingHs = winIt.hs_code ? String(winIt.hs_code).replace(/[.\-\s]/g, '').trim() : undefined;
+        return {
+          product_code: winIt.sku?.trim().toUpperCase() || dto.items[idx]?.productCode?.trim().toUpperCase(),
+          description: String(winIt.description).trim(),
+          hs_code: existingHs || incomingHs || undefined,
+          quantity: q,
+          unit_price_fob: p,
+          total_fob: lineFob,
+          unit_code: winIt.unit_code ?? 'NIU',
+        };
+      });
+    } else {
+      itemsData = dto.items.map((it) => {
+        const lineFob = r2(it.quantity * it.unitPriceFob);
+        totalFob += lineFob;
+        return {
+          product_code: it.productCode?.trim().toUpperCase(),
+          description: it.description.trim(),
+          hs_code: it.hsCode?.trim(),
+          quantity: it.quantity,
+          unit_price_fob: r4(it.unitPriceFob),
+          total_fob: lineFob,
+          unit_code: it.unitCode ?? 'NIU',
+        };
+      });
+    }
 
     const freight = r2(dto.estimatedFreight ?? 0);
     const insurance = r2(dto.estimatedInsurance ?? 0);
     const totalCif = r2(totalFob + freight + insurance);
 
-    const initialStageIndex = 1; // Aprobación / OC
+    const candidateSupplierId = dto.supplierId || winningProforma?.supplier_id || undefined;
+    const resolvedSupplierId = await this.resolveForeignSupplierId(companyId, candidateSupplierId);
+
+    const initialStageIndex = 0; // Solicitud -> enviada al Módulo de Compras
     const initialStageName = STAGE_NAMES[initialStageIndex];
 
     const order = await this.prisma.importOrder.create({
@@ -164,28 +269,29 @@ export class ImportOrderService {
         company_id: companyId,
         order_number: orderNumber,
         supplier_name: dto.supplierName.trim(),
-        supplier_country: (dto.supplierCountry ?? 'CN').trim().toUpperCase(),
-        supplier_tax_id: dto.supplierTaxId?.trim(),
-        supplier_address: dto.supplierAddress?.trim(),
+        supplier_country: supplierCountry,
+        supplier_tax_id: dto.supplierTaxId?.trim().toUpperCase() || undefined,
+        supplier_address: dto.supplierAddress?.trim() || undefined,
         supplier_condition: dto.supplierCondition?.trim() || 'FABRICANTE',
         is_related: Boolean(dto.isRelated),
-        supplier_email: dto.supplierEmail?.trim(),
-        supplier_phone: dto.supplierPhone?.trim(),
-        supplier_id: dto.supplierId,
-        incoterm: (dto.incoterm ?? 'FOB').trim().toUpperCase(),
-        currency_code: (dto.currencyCode ?? 'USD').trim().toUpperCase(),
+        supplier_email: dto.supplierEmail?.trim() || undefined,
+        supplier_phone: dto.supplierPhone?.trim() || undefined,
+        supplier_id: resolvedSupplierId,
+        quotation_id: linkedQuotation?.id ?? (dto.quotationId || undefined),
+        incoterm: incotermCode,
+        currency_code: currencyCode,
         issue_date: issueDate,
         expected_arrival_date: dto.expectedArrivalDate ? new Date(dto.expectedArrivalDate) : undefined,
-        port_of_origin: dto.portOfOrigin?.trim(),
-        port_of_destination: dto.portOfDestination?.trim() ?? 'CALLAO',
-        transport_mode: dto.transportMode?.trim().toUpperCase() ?? 'MARITIMO',
+        port_of_origin: portOrigin,
+        port_of_destination: portDest,
+        transport_mode: transportMode,
         total_fob: r2(totalFob),
         estimated_freight: freight,
         estimated_insurance: insurance,
         total_cif: totalCif,
         current_stage: initialStageName,
         current_stage_index: initialStageIndex,
-        status: 'APROBADA',
+        status: 'PENDIENTE_COMPRA',
         proforma_number: dto.proformaNumber?.trim(),
         notes: dto.notes,
         responsible: dto.responsible,
@@ -196,17 +302,10 @@ export class ImportOrderService {
           create: [
             {
               stage_index: 0,
-              stage_name: 'Solicitud',
-              status: 'COMPLETADO',
-              user_name: dto.responsible ?? 'Operador Comercio Exterior',
-              evidence_notes: 'Solicitud aprobada y generada.',
-            },
-            {
-              stage_index: 1,
               stage_name: initialStageName,
               status: 'COMPLETADO',
               user_name: dto.responsible ?? 'Operador Comercio Exterior',
-              evidence_notes: `Orden de compra emitida a ${dto.supplierName}.`,
+              evidence_notes: `Pedido registrado y enviado al Módulo de Compras para compra a ${dto.supplierName.trim()}.`,
             },
           ],
         },
@@ -218,7 +317,29 @@ export class ImportOrderService {
       },
     });
 
-    if (dto.documentUrl) {
+    if (winningProforma?.document_name && (!dto.documentUrl || dto.documentUrl.startsWith('/customs/quotations/'))) {
+      await this.prisma.importOrderDocument.create({
+        data: {
+          order_id: order.id,
+          stage_index: 2,
+          stage_name: STAGE_NAMES[2] || 'Proforma',
+          document_type: 'PROFORMA',
+          document_number: dto.proformaNumber || winningProforma.proforma_number || orderNumber,
+          storage_url:
+            dto.documentUrl ||
+            `/customs/quotations/${linkedQuotation.id}/proformas/${winningProforma.id}/document`,
+          file_name: dto.documentFileName || winningProforma.document_name,
+          mime_type: winningProforma.document_mime_type || 'application/pdf',
+          file_size_bytes: winningProforma.document_size_bytes ?? null,
+          is_verified: true,
+          file_hash: crypto
+            .createHash('sha256')
+            .update(`${order.id}-${winningProforma.id}-${Date.now()}`)
+            .digest('hex'),
+          uploaded_by: dto.responsible ?? 'Operador Comercio Exterior',
+        },
+      });
+    } else if (dto.documentUrl) {
       const docName = dto.documentFileName || `Proforma_${dto.proformaNumber || orderNumber}.pdf`;
       await this.prisma.importOrderDocument.create({
         data: {
@@ -241,10 +362,60 @@ export class ImportOrderService {
   async addDocument(companyId: string, orderId: string, dto: AddOrderDocumentDto) {
     const order = await this.prisma.importOrder.findFirst({
       where: { id: orderId, company_id: companyId },
+      include: {
+        declarations: { select: { id: true } },
+      },
     });
 
     if (!order) {
       throw new NotFoundException(`Orden de importación con ID "${orderId}" no encontrada.`);
+    }
+
+    if (order.status === 'PENDIENTE_COMPRA') {
+      throw new BadRequestException(
+        'Este pedido está pendiente de confirmación en el Módulo de Compras. Confirma la compra antes de adjuntar documentos de trazabilidad.',
+      );
+    }
+    if (order.status === 'CANCELADA') {
+      throw new BadRequestException('No se pueden adjuntar documentos a un pedido al exterior anulado.');
+    }
+
+    const stageReq = STAGE_CHECKLIST.find((s) => s.stageIndex === dto.stageIndex);
+    if (!stageReq) {
+      throw new BadRequestException(`Índice de etapa inválido (${dto.stageIndex}).`);
+    }
+
+    if (typeof order.current_stage_index === 'number') {
+      const hasDeclaration =
+        Array.isArray((order as any).declarations) && (order as any).declarations.length > 0;
+      const maxAllowedStage = order.shipment_id
+        ? hasDeclaration
+          ? Math.min(13, Math.max(3, order.current_stage_index + 1))
+          : Math.min(6, Math.max(3, order.current_stage_index + 1))
+        : Math.min(2, order.current_stage_index + 1);
+
+      if (dto.stageIndex > maxAllowedStage) {
+        if (!order.shipment_id && dto.stageIndex > 2) {
+          throw new BadRequestException(
+            'En Pedidos y Órdenes solo se adjuntan documentos hasta la Etapa 2 (Proforma). Genera el Expediente de Tránsito (Paso 3) para habilitar Embarque y las etapas siguientes.',
+          );
+        }
+        if (order.shipment_id && !hasDeclaration && dto.stageIndex >= 7) {
+          throw new BadRequestException(
+            'Las etapas de DAM, Canal, Tributos y Levante se habilitan después de numerar la DAM en el Apartado 4 (Despacho Aduanero).',
+          );
+        }
+        throw new BadRequestException(
+          `Validación secuencial: la orden se encuentra en la etapa ${order.current_stage_index} (${order.current_stage}). Completa las etapas previas antes de adjuntar documentos en la etapa ${dto.stageIndex} (${stageReq.stageName}).`,
+        );
+      }
+    }
+
+    const docType = dto.documentType.trim().toUpperCase();
+    if (!stageReq.allowedDocTypes.includes(docType)) {
+      throw new BadRequestException(
+        `El tipo de documento "${docType}" no corresponde a la etapa "${stageReq.stageName}". Permitidos: ${stageReq.allowedDocTypes.join(', ')}.`,
+      );
     }
 
     const fileHash =
@@ -254,9 +425,9 @@ export class ImportOrderService {
     const document = await this.prisma.importOrderDocument.create({
       data: {
         order_id: order.id,
-        stage_index: dto.stageIndex,
-        stage_name: dto.stageName,
-        document_type: dto.documentType.trim().toUpperCase(),
+        stage_index: stageReq.stageIndex,
+        stage_name: stageReq.stageName,
+        document_type: docType,
         document_number: dto.documentNumber.trim(),
         file_name: dto.fileName.trim(),
         storage_url: dto.storageUrl.trim(),
@@ -328,6 +499,15 @@ export class ImportOrderService {
       throw new NotFoundException(`Orden de importación con ID "${orderId}" no encontrada.`);
     }
 
+    if (order.status === 'PENDIENTE_COMPRA') {
+      throw new BadRequestException(
+        'Este pedido aún está pendiente de confirmación en el Módulo de Compras. Confirma la compra antes de generar el expediente aduanero.',
+      );
+    }
+    if (order.status === 'CANCELADA') {
+      throw new BadRequestException('No se puede generar un expediente aduanero para un pedido anulado.');
+    }
+
     return order.documents.map((d) => ({
       id: d.id,
       orderId: d.order_id,
@@ -357,6 +537,15 @@ export class ImportOrderService {
 
     if (!order) {
       throw new NotFoundException(`Orden de importación con ID "${orderId}" no encontrada.`);
+    }
+
+    if (order.status === 'PENDIENTE_COMPRA') {
+      throw new BadRequestException(
+        'Este pedido aún está pendiente de confirmación en el Módulo de Compras. Confirma la compra antes de generar el expediente aduanero.',
+      );
+    }
+    if (order.status === 'CANCELADA') {
+      throw new BadRequestException('No se puede generar un expediente aduanero para un pedido anulado.');
     }
 
     return STAGE_CHECKLIST.map((req) => {
@@ -394,6 +583,15 @@ export class ImportOrderService {
 
     if (!order) {
       throw new NotFoundException(`Orden de importación con ID "${id}" no encontrada.`);
+    }
+
+    if (order.status === 'PENDIENTE_COMPRA') {
+      throw new BadRequestException(
+        'Este pedido está pendiente de revisión y compra en el Módulo de Compras. Debe confirmarse en Compras antes de iniciar la trazabilidad aduanera.',
+      );
+    }
+    if (order.status === 'CANCELADA') {
+      throw new BadRequestException('No se puede avanzar un pedido al exterior anulado.');
     }
 
     if (dto.nextStageIndex < 0 || dto.nextStageIndex >= STAGE_NAMES.length) {
@@ -533,6 +731,15 @@ export class ImportOrderService {
       throw new NotFoundException(`Orden de importación con ID "${orderId}" no encontrada.`);
     }
 
+    if (order.status === 'PENDIENTE_COMPRA') {
+      throw new BadRequestException(
+        'Este pedido aún está pendiente de confirmación en el Módulo de Compras. Confirma la compra antes de generar el expediente aduanero.',
+      );
+    }
+    if (order.status === 'CANCELADA') {
+      throw new BadRequestException('No se puede generar un expediente aduanero para un pedido anulado.');
+    }
+
     if (order.shipment_id && order.shipment) {
       return order.shipment;
     }
@@ -578,10 +785,108 @@ export class ImportOrderService {
     return shipment;
   }
 
+  private async resolveForeignSupplierId(
+    companyId: string,
+    candidateId?: string,
+  ): Promise<string | undefined> {
+    if (!candidateId) return undefined;
+    const fsDelegate = (this.prisma as any).foreignSupplier;
+    if (!fsDelegate?.findFirst) return candidateId;
+
+    const existingFs = await fsDelegate.findFirst({
+      where: { id: candidateId, company_id: companyId },
+      select: { id: true },
+    });
+    if (existingFs) return existingFs.id;
+    return undefined;
+  }
+
+  private async ensureActiveIncoterm(code: string): Promise<void> {
+    const delegate = (this.prisma as any).incoterm;
+    if (!delegate?.findUnique || !delegate?.count) return;
+    if ((await delegate.count()) === 0) return;
+
+    const record = await delegate.findUnique({ where: { code } });
+    if (!record || record.is_active === false) {
+      throw new BadRequestException(
+        `El Incoterm "${code}" no existe o está inactivo en el maestro de Configuración Aduanera.`,
+      );
+    }
+  }
+
+  private async ensureActiveCurrency(code: string): Promise<void> {
+    const delegate = (this.prisma as any).currency;
+    if (!delegate?.findUnique || !delegate?.count) return;
+    if ((await delegate.count()) === 0) return;
+
+    const record = await delegate.findUnique({ where: { code } });
+    if (!record || record.is_active === false) {
+      throw new BadRequestException(
+        `La moneda "${code}" no existe o está inactiva en el maestro de Configuración Aduanera.`,
+      );
+    }
+  }
+
+  private async ensureActivePort(
+    portNameOrCode: string,
+    role: 'ORIGIN' | 'DESTINATION',
+  ): Promise<void> {
+    const delegate = (this.prisma as any).port;
+    if (!delegate?.findFirst || !delegate?.count) return;
+
+    const activeStatuses = ['ACTIVE', 'ACTIVO'];
+    const allowedTypes =
+      role === 'ORIGIN'
+        ? ['ORIGIN', 'ORIGEN', 'BOTH', 'AMBOS']
+        : ['DESTINATION', 'DESTINO', 'BOTH', 'AMBOS'];
+
+    const count = await delegate.count({
+      where: { status: { in: activeStatuses }, type: { in: allowedTypes } },
+    });
+    if (count === 0) return;
+
+    const match = await delegate.findFirst({
+      where: {
+        status: { in: activeStatuses },
+        type: { in: allowedTypes },
+        OR: [
+          { name: { equals: portNameOrCode, mode: 'insensitive' } },
+          { code: { equals: portNameOrCode.toUpperCase() } },
+        ],
+      },
+    });
+    if (!match) {
+      throw new BadRequestException(
+        `El puerto de ${role === 'ORIGIN' ? 'origen' : 'destino'} "${portNameOrCode}" no existe o no está activo.`,
+      );
+    }
+  }
+
+  private validateTransportPortCoherence(
+    transportMode: string,
+    portOrigin?: string,
+    portDest?: string,
+  ): void {
+    const isAirPort = (name?: string) => Boolean(name && /AÉREO|AEREO|AEROPUERTO|PELIM/i.test(name));
+    const isSeaPort = (name?: string) => Boolean(name && /MARÍTIMO|MARITIMO|CHANCAY|CALLAO|PAITA|MATARANI|SHANGHAI|NINGBO|BUSAN|HAMBURGO/i.test(name));
+
+    if (transportMode === 'AEREO' && (isSeaPort(portOrigin) || isSeaPort(portDest))) {
+      throw new BadRequestException(
+        'Incoherencia logística: seleccionaste transporte Aéreo pero indicaste un puerto marítimo.',
+      );
+    }
+    if (transportMode === 'MARITIMO' && (isAirPort(portOrigin) || isAirPort(portDest))) {
+      throw new BadRequestException(
+        'Incoherencia logística: seleccionaste transporte Marítimo pero indicaste un aeropuerto.',
+      );
+    }
+  }
+
   private mapOrderResponse(order: any) {
     return {
       id: order.id,
       orderNumber: order.order_number,
+      quotationId: order.quotation_id ?? null,
       supplierName: order.supplier_name,
       supplierCountry: order.supplier_country,
       supplierTaxId: order.supplier_tax_id,
@@ -606,6 +911,11 @@ export class ImportOrderService {
       currentStageIndex: order.current_stage_index,
       status: order.status,
       proformaNumber: order.proforma_number,
+      purchaseDocNumber: order.purchase_doc_number ?? null,
+      purchaseDocUrl: order.purchase_doc_url ?? null,
+      paidAmount: Number(order.paid_amount ?? 0),
+      purchaseConfirmedAt: order.purchase_confirmed_at ?? null,
+      purchaseConfirmedBy: order.purchase_confirmed_by ?? null,
       notes: order.notes,
       responsible: order.responsible,
       shipment: order.shipment,

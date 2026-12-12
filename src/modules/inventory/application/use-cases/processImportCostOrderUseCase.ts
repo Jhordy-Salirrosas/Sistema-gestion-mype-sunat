@@ -137,15 +137,29 @@ export class ProcessImportCostOrderUseCase {
       const prevTotalVal = balance?.totalInventoryValue ?? 0;
 
       if (item.unitLandedCostPen == null || !Number.isFinite(item.unitLandedCostPen)) throw new BadRequestException(`Ingreso ${item.sku} sin costo nacionalizado acreditado.`);
-      // 5. Calcular CPP Perpetuo Móvil
-      const calculation = MovingWeightedAverageEngine.calculate({
-        previousStock: prevStock,
-        previousAverageCost: prevAvgCost,
-        previousTotalValue: prevTotalVal,
-        movementDirection: 'ENTRADA',
-        quantity: item.receivedQuantity,
-        unitCost: item.unitLandedCostPen,
-      });
+      // 5. Calcular saldo según método activo (FIFO o CPP Promedio Ponderado Móvil)
+      let calculation;
+      if (_metodo === 'FIFO' && this.costLayers) {
+        const layers = await this.costLayers.capas(companyId, warehouse.id!, product.id!);
+        const r = this.costLayers.calcular(layers, 'ENTRADA', item.receivedQuantity, item.unitLandedCostPen);
+        calculation = {
+          movementQuantity: item.receivedQuantity,
+          movementUnitCost: r.movementUnitCost,
+          movementTotalCost: r.movementTotalCost,
+          resultingStock: r.resultingStock,
+          resultingAverageCost: r.resultingAverageCost,
+          resultingTotalValue: r.resultingTotalValue,
+        };
+      } else {
+        calculation = MovingWeightedAverageEngine.calculate({
+          previousStock: prevStock,
+          previousAverageCost: prevAvgCost,
+          previousTotalValue: prevTotalVal,
+          movementDirection: 'ENTRADA',
+          quantity: item.receivedQuantity,
+          unitCost: item.unitLandedCostPen,
+        });
+      }
 
       // 6. Generar número correlativo
       const movementNumber = `IMP-${Date.now().toString().slice(-6)}-${item.sku.replace(/\s+/g, '')}`;

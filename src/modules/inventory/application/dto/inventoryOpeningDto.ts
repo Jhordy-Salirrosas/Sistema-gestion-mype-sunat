@@ -3,10 +3,13 @@ import {
   ArrayMinSize,
   IsArray,
   IsBoolean,
+  IsDateString,
+  IsIn,
   IsNotEmpty,
   IsNumber,
   IsOptional,
   IsString,
+  Matches,
   Min,
   ValidateNested,
 } from 'class-validator';
@@ -27,7 +30,7 @@ export class OpeningItemDto {
 
 export class CreateOpeningDto {
   @IsOptional()
-  @IsString()
+  @IsDateString({}, { message: 'La fecha de apertura debe tener formato válido (YYYY-MM-DD).' })
   openingDate?: string;
 
   @IsOptional()
@@ -35,7 +38,9 @@ export class CreateOpeningDto {
   warehouseCode?: string;
 
   @IsOptional()
-  @IsString()
+  @Matches(/^\d{4}-(0[1-9]|1[0-2])$/, {
+    message: 'El período contable debe tener formato YYYY-MM.',
+  })
   period?: string;
 
   @IsOptional()
@@ -51,7 +56,9 @@ export class CreateOpeningDto {
   documentNumber?: string;
 
   @IsOptional()
-  @IsString()
+  @IsIn(['APORTE_CAPITAL', 'LIQUIDACION_QUIEBRA', 'EJERCICIO_ANTERIOR', 'REGULARIZACION'], {
+    message: 'Motivo de apertura no válido.',
+  })
   openingReason?: string;
 
   @IsOptional()

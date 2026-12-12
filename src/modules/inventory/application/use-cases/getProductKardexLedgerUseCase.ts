@@ -42,14 +42,35 @@ export class GetProductKardexLedgerUseCase {
     }
 
     const startDate = query.start_date ? new Date(query.start_date) : undefined;
-    const endDate = query.end_date ? new Date(query.end_date) : undefined;
+    const endDate = query.end_date
+      ? new Date(
+          /^\d{4}-\d{2}-\d{2}$/.test(query.end_date.trim())
+            ? `${query.end_date.trim()}T23:59:59.999Z`
+            : query.end_date,
+        )
+      : undefined;
 
-    const movements = await this.movementRepository.findMovementsByProduct(
+    if (startDate && Number.isNaN(startDate.getTime())) {
+      throw new BadRequestException('start_date no es una fecha válida.');
+    }
+    if (endDate && Number.isNaN(endDate.getTime())) {
+      throw new BadRequestException('end_date no es una fecha válida.');
+    }
+    if (startDate && endDate && startDate.getTime() > endDate.getTime()) {
+      throw new BadRequestException('La fecha inicial (start_date) no puede ser mayor a la fecha final (end_date).');
+    }
+
+    const rawMovements = await this.movementRepository.findMovementsByProduct(
       product.id!,
       companyId,
       startDate,
       endDate,
     );
+
+    const warehouseFilter = query.warehouse_code?.trim().toUpperCase();
+    const movements = warehouseFilter
+      ? rawMovements.filter((m: any) => (m.warehouseCode ?? 'ALM-01').toUpperCase() === warehouseFilter)
+      : rawMovements;
 
     const balanceRows = await this.prisma.inventoryBalance.findMany({
       where: {
@@ -61,8 +82,12 @@ export class GetProductKardexLedgerUseCase {
       },
     });
 
-    const totalStock = balanceRows.reduce((acc, b) => acc + Number(b.current_stock), 0);
-    const totalValuation = balanceRows.reduce((acc, b) => acc + Number(b.total_inventory_value), 0);
+    const filteredBalanceRows = warehouseFilter
+      ? balanceRows.filter((b) => (b.warehouse?.warehouse_code ?? 'ALM-01').toUpperCase() === warehouseFilter)
+      : balanceRows;
+
+    const totalStock = filteredBalanceRows.reduce((acc, b) => acc + Number(b.current_stock), 0);
+    const totalValuation = filteredBalanceRows.reduce((acc, b) => acc + Number(b.total_inventory_value), 0);
     const averageCost = totalStock > 0 ? totalValuation / totalStock : 0;
 
     const warehouseBalances = balanceRows.map((b) => ({
@@ -73,17 +98,30 @@ export class GetProductKardexLedgerUseCase {
       totalValue: Number(b.total_inventory_value),
     }));
 
-    const metodo = query.metodo === 'FIFO' ? 'FIFO' : 'PROMEDIO';
-    let capas: CostLayer[] = [];
+    let metodo: 'PROMEDIO' | 'FIFO';
+    if (query.metodo === 'FIFO' || query.metodo === 'PROMEDIO') {
+      metodo = query.metodo;
+    } else {
+      const company = await (this.prisma as any).company?.findUnique?.({
+        where: { id: companyId },
+        select: { inventory_cost_method: true },
+      });
+      metodo = company?.inventory_cost_method === 'FIFO' ? 'FIFO' : 'PROMEDIO';
+    }
+
+    // Separar las capas FIFO por almacén para no mezclar costos ni stock entre almacenes.
+    const layersByWarehouse = new Map<string, CostLayer[]>();
     const movimientosCalculados = movements.map((m: any) => {
       if (metodo !== 'FIFO') return m;
+      const whKey = (m.warehouseCode ?? 'ALM-01').toUpperCase();
+      const currentLayers = layersByWarehouse.get(whKey) ?? [];
       const resultado = FifoCostEngine.calculate({
-        layers: capas,
+        layers: currentLayers,
         movementDirection: m.direction,
         quantity: Number(m.quantity),
         unitCost: Number(m.unitCost),
       });
-      capas = resultado.layers;
+      layersByWarehouse.set(whKey, resultado.layers);
       return {
         ...m,
         unitCost: resultado.movementUnitCost,
@@ -93,8 +131,15 @@ export class GetProductKardexLedgerUseCase {
         resultingTotalValue: resultado.resultingTotalValue,
       };
     });
-    const fifoStock = capas.reduce((acc, c) => acc + c.quantity, 0);
-    const fifoValue = capas.reduce((acc, c) => acc + c.quantity * c.unitCost, 0);
+
+    let fifoStock = 0;
+    let fifoValue = 0;
+    for (const whLayers of layersByWarehouse.values()) {
+      for (const c of whLayers) {
+        fifoStock += c.quantity;
+        fifoValue += c.quantity * c.unitCost;
+      }
+    }
     const resumen = metodo === 'FIFO'
       ? { totalStock: fifoStock, averageCost: fifoStock > 0 ? fifoValue / fifoStock : 0, totalValuation: fifoValue, warehouseBalances }
       : { totalStock, averageCost, totalValuation, warehouseBalances };

@@ -2,6 +2,7 @@ import { Type } from 'class-transformer';
 import {
   ArrayMinSize,
   IsArray,
+  IsDateString,
   IsIn,
   IsNotEmpty,
   IsNumber,
@@ -35,7 +36,7 @@ export class CreateTransferDto {
   toWarehouseCode!: string;
 
   @IsOptional()
-  @IsString()
+  @IsDateString({}, { message: 'La fecha de transferencia debe tener formato válido (YYYY-MM-DD).' })
   transferDate?: string;
 
   @IsOptional()
@@ -85,7 +86,7 @@ export class CreateAdjustmentDto {
   reason!: string;
 
   @IsOptional()
-  @IsString()
+  @IsDateString({}, { message: 'La fecha de ajuste debe tener formato válido (YYYY-MM-DD).' })
   adjustmentDate?: string;
 
   @IsOptional()

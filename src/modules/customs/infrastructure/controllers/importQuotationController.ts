@@ -9,9 +9,11 @@ import {
   Post,
   Put,
   Query,
+  Res,
   UnauthorizedException,
   UseGuards,
 } from '@nestjs/common';
+import type { Response } from 'express';
 import { CurrentCompany } from '../../../../common/decorators';
 import { AuthGuard } from '../../../auth/infrastructure/guards/authGuard';
 import { ImportQuotationService } from '../../application/services/importQuotationService';
@@ -20,6 +22,7 @@ import {
   UpdateImportQuotationDto,
   AddProformaDto,
   UpdateProformaDto,
+  AwardProformaDto,
 } from '../../application/dto/importQuotationDto';
 
 @Controller('api/v1/customs/quotations')
@@ -91,14 +94,41 @@ export class ImportQuotationController {
     return this.quotationService.deleteProforma(this.requireCompany(companyId), id, proformaId);
   }
 
+  @Get(':id/proformas/:proformaId/document')
+  async downloadProformaDocument(
+    @Param('id') id: string,
+    @Param('proformaId') proformaId: string,
+    @CurrentCompany() companyId: string | undefined,
+    @Res() res: Response,
+  ) {
+    const doc = await this.quotationService.getProformaDocument(
+      this.requireCompany(companyId),
+      id,
+      proformaId,
+    );
+    res.setHeader('Content-Type', doc.mimeType);
+    res.setHeader(
+      'Content-Disposition',
+      `inline; filename="${doc.fileName.replace(/"/g, '')}"`,
+    );
+    res.setHeader('Content-Length', String(doc.buffer.length));
+    res.send(doc.buffer);
+  }
+
   @Post(':id/proformas/:proformaId/award')
   @HttpCode(HttpStatus.OK)
   async awardProforma(
     @Param('id') id: string,
     @Param('proformaId') proformaId: string,
     @CurrentCompany() companyId: string | undefined,
+    @Body() dto: AwardProformaDto,
   ) {
-    return this.quotationService.awardProforma(this.requireCompany(companyId), id, proformaId);
+    return this.quotationService.awardProforma(
+      this.requireCompany(companyId),
+      id,
+      proformaId,
+      dto.reason,
+    );
   }
 
   private requireCompany(companyId?: string): string {

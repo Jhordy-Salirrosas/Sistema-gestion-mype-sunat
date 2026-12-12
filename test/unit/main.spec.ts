@@ -11,6 +11,7 @@ describe('bootstrap', () => {
     port: process.env.PORT,
   };
   let app: {
+    useBodyParser: jest.Mock;
     getHttpAdapter: jest.Mock;
     use: jest.Mock;
     enableCors: jest.Mock;
@@ -25,6 +26,7 @@ describe('bootstrap', () => {
     jest.spyOn(console, 'log').mockImplementation();
     setProxyTrust = jest.fn();
     app = {
+      useBodyParser: jest.fn(),
       getHttpAdapter: jest.fn().mockReturnValue({
         getInstance: jest.fn().mockReturnValue({ set: setProxyTrust }),
       }),

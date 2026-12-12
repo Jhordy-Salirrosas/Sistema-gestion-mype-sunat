@@ -1,216 +1,238 @@
+import { CustomsPrismaMapper } from '../../../src/modules/customs/infrastructure/persistence/customsPrismaMapper';
 import { CustomsDeclarationEntity } from '../../../src/modules/customs/domain/entities/customsDeclarationEntity';
 import { CustomsItemEntity } from '../../../src/modules/customs/domain/entities/customsItemEntity';
-import type { KardexMovementRecord } from '../../../src/modules/customs/domain/ports/customsRepositoryPort';
-import { CustomsPrismaMapper } from '../../../src/modules/customs/infrastructure/persistence/customsPrismaMapper';
 
 describe('CustomsPrismaMapper', () => {
-  const dummyDate = new Date('2026-10-15T12:00:00Z');
+  const baseDeclRow = {
+    id: 'd1',
+    company_id: 'c1',
+    shipment_id: 's1',
+    dua_number: '118-2026-10-000123',
+    customs_agency_code: '118',
+    regime_code: '10',
+    dispatch_mode: '10',
+    channel: 'VERDE',
+    transport_doc_number: 'BL-001',
+    manifest_number: 'MAN-001',
+    numeration_date: new Date('2026-10-01'),
+    fob_value_usd: 1000,
+    freight_value_usd: 100,
+    insurance_value_usd: 20,
+    cif_value_usd: 1120,
+    exchange_rate: 3.8,
+    cif_value_pen: 4256,
+    ad_valorem_rate: 0.06,
+    ad_valorem_amount_pen: 255.36,
+    igv_rate: 0.16,
+    ipm_rate: 0.02,
+    igv_ipm_amount_pen: 812.04,
+    perception_rate: 0.035,
+    perception_amount_pen: 186.32,
+    total_customs_taxes_pen: 1253.72,
+    status: 'NUMERADA',
+    dua_pdf_storage_url: 'https://cdn.example/dua.pdf',
+    created_at: new Date('2026-10-01'),
+    updated_at: new Date('2026-10-02'),
+  };
 
-  describe('toDomainDeclaration', () => {
-    it('debe mapear correctamente una fila de base de datos a CustomsDeclarationEntity', () => {
-      const row = {
-        id: 'decl-123',
-        company_id: 'comp-1',
-        dua_number: '118-2026-10-001234',
-        customs_agency_code: '118',
-        regime_code: '10',
-        numeration_date: dummyDate,
-        fob_value_usd: '10000.00',
-        freight_value_usd: '500.00',
-        insurance_value_usd: '150.00',
-        cif_value_usd: '10650.00',
-        exchange_rate: '3.7500',
-        cif_value_pen: '39937.50',
-        ad_valorem_rate: '6.00',
-        ad_valorem_amount_pen: '2396.25',
-        igv_rate: '16.00',
-        ipm_rate: '2.00',
-        igv_ipm_amount_pen: '7620.08',
-        perception_rate: '3.50',
-        perception_amount_pen: '1748.38',
-        total_customs_taxes_pen: '11764.71',
-        status: 'LIQUIDADO',
-        dua_pdf_storage_url: null,
-        created_at: dummyDate,
-        updated_at: dummyDate,
-      };
+  const baseItemRow = {
+    id: 'it1',
+    declaration_id: 'd1',
+    item_order: 1,
+    series_order: 1,
+    product_code: 'P001',
+    hs_code: '8471300000',
+    commercial_description: 'Laptop',
+    goods_state: 'NUEVO',
+    quantity: 2,
+    unit_code: 'NIU',
+    net_weight_kg: 3.5,
+    gross_weight_kg: 4.2,
+    fob_unit_usd: 500,
+    fob_total_usd: 1000,
+    allocated_cif_pen: 4256,
+    allocated_duties_pen: 255.36,
+    allocated_local_cost_pen: 150,
+    landed_cost_unit_pen: 2330.68,
+    final_landed_cost_unit_pen: 2400,
+  };
 
-      const entity = CustomsPrismaMapper.toDomainDeclaration(row);
+  it('mapea declaración e ítems con campos completos y opcionales nulos', () => {
+    const item = CustomsPrismaMapper.toDomainItem(baseItemRow as never, 'ITEM-1');
+    expect(item.itemCode).toBe('ITEM-1');
+    expect(item.netWeightKg).toBe(3.5);
+    expect(item.finalLandedCostUnitPen).toBe(2400);
 
-      expect(entity).toBeInstanceOf(CustomsDeclarationEntity);
-      expect(entity.id).toBe('decl-123');
-      expect(entity.fobValueUsd).toBe(10000);
-      expect(entity.exchangeRate).toBe(3.75);
-      expect(entity.status).toBe('LIQUIDADO');
-    });
+    const itemNulos = CustomsPrismaMapper.toDomainItem({
+      ...baseItemRow,
+      net_weight_kg: null,
+      gross_weight_kg: null,
+      allocated_local_cost_pen: null,
+      final_landed_cost_unit_pen: null,
+    } as never);
+    expect(itemNulos.netWeightKg).toBeNull();
+    expect(itemNulos.grossWeightKg).toBeNull();
+    expect(itemNulos.allocatedLocalCostPen).toBe(0);
+    expect(itemNulos.finalLandedCostUnitPen).toBe(2330.68);
+
+    const decl = CustomsPrismaMapper.toDomainDeclaration(baseDeclRow as never, [item]);
+    expect(decl.duaNumber).toBe('118-2026-10-000123');
+    expect(decl.items).toHaveLength(1);
+
+    const declDefaultItems = CustomsPrismaMapper.toDomainDeclaration(baseDeclRow as never);
+    expect(declDefaultItems.items).toEqual([]);
   });
 
-  describe('toDomainItem', () => {
-    it('debe mapear correctamente una fila de ítem a CustomsItemEntity', () => {
-      const row = {
-        id: 'item-1',
-        declaration_id: 'decl-123',
-        item_order: 1,
-        hs_code: '8471300000',
-        commercial_description: 'Laptop Gamer',
-        quantity: '5.0000',
-        unit_code: 'NIU',
-        fob_unit_usd: '2000.0000',
-        fob_total_usd: '10000.00',
-        allocated_cif_pen: '39937.50',
-        allocated_duties_pen: '2396.25',
-        landed_cost_unit_pen: '8466.7500',
-      };
-
-      const entity = CustomsPrismaMapper.toDomainItem(row, 'LAP-001');
-
-      expect(entity).toBeInstanceOf(CustomsItemEntity);
-      expect(entity.itemCode).toBe('LAP-001');
-      expect(entity.quantity).toBe(5);
-      expect(entity.landedCostUnitPen).toBe(8466.75);
+  it('mapea summary con shipment, settlements y defaults', () => {
+    const summaryFull = CustomsPrismaMapper.toDomainSummary({
+      ...baseDeclRow,
+      _count: { items: 2 },
+      items: [baseItemRow as never],
+      shipment: {
+        shipment_number: 'IMP-001',
+        status: 'EN_ADUANA',
+        incoterm: 'FOB',
+        supplier: { business_name: 'Acme', tax_id: 'TAX-1', country_code: 'CN' },
+        orders: [{ supplier_name: 'Fallback', supplier_tax_id: 'FTAX', supplier_country: 'US' }],
+        documents: [
+          { document_type: 'TRA', document_number: 'BL-DOC' },
+          { document_type: 'FAC', document_number: 'INV-DOC' },
+        ],
+      },
+      settlements: [
+        { id: 'st1', settlement_type: 'TRIBUTO', settlement_number: 'S1', tax_code: '1011', amount_usd: 100, amount_pen: 380, cda_number: 'CDA1', status: 'PENDIENTE', due_date: new Date('2026-10-10'), paid_at: null },
+        { id: 'st2', settlement_type: 'PERCEPCION', settlement_number: 'S2', tax_code: '1012', amount_usd: null, amount_pen: null, cda_number: null, status: 'PAGADA', due_date: new Date('2026-10-10'), paid_at: new Date('2026-10-05') },
+      ],
     });
+    expect(summaryFull.pendingDebtPen).toBe(380);
+    expect(summaryFull.commercialInvoiceNumber).toBe('INV-DOC');
+    expect(summaryFull.supplierName).toBe('Acme');
+    expect(summaryFull.correlativeNumber).toBe('000123');
+
+    const summaryMin = CustomsPrismaMapper.toDomainSummary({
+      id: 'd2',
+      dua_number: '',
+      customs_agency_code: '118',
+      numeration_date: new Date('2026-10-01'),
+      cif_value_usd: 100,
+      cif_value_pen: 380,
+      total_customs_taxes_pen: null,
+      status: 'BORRADOR',
+      created_at: new Date('2026-10-01'),
+      transport_doc_number: null,
+      shipment: {
+        orders: [{ supplier_name: 'OrderSup', supplier_tax_id: 'OTAX', supplier_country: 'US' }],
+        documents: [{ document_type: 'TRA', document_number: 'BL-FALLBACK' }],
+      },
+    });
+    expect(summaryMin.regimeCode).toBe('10');
+    expect(summaryMin.transportDocNumber).toBe('BL-FALLBACK');
+    expect(summaryMin.supplierName).toBe('OrderSup');
+    expect(summaryMin.pendingDebtPen).toBe(0);
+    expect(summaryMin.itemsCount).toBe(0);
+
+    const summaryEmpty = CustomsPrismaMapper.toDomainSummary({
+      id: 'd3',
+      dua_number: '118-2026-10-1',
+      customs_agency_code: '118',
+      numeration_date: new Date('2026-10-01'),
+      cif_value_usd: 100,
+      cif_value_pen: 380,
+      total_customs_taxes_pen: 50,
+      status: 'BORRADOR',
+      created_at: new Date('2026-10-01'),
+      items: [baseItemRow as never],
+    });
+    expect(summaryEmpty.itemsCount).toBe(1);
+    expect(summaryEmpty.pendingDebtPen).toBe(50);
+    expect(summaryEmpty.transportDocNumber).toBeNull();
   });
 
-  describe('toDomainSummary', () => {
-    it('debe mapear un resumen de declaración para el Dashboard', () => {
-      const summaryRow = {
-        id: 'decl-123',
-        dua_number: '118-2026-10-001234',
-        customs_agency_code: '118',
-        numeration_date: dummyDate,
-        cif_value_usd: '10650.00',
-        cif_value_pen: '39937.50',
-        total_customs_taxes_pen: '11764.71',
-        status: 'LIQUIDADO',
-        _count: { items: 2 },
-        created_at: dummyDate,
-      };
+  it('mapea kardex y payloads toPrisma*', () => {
+    const kardex = CustomsPrismaMapper.toDomainKardex({
+      id: 'k1',
+      company_id: 'c1',
+      movement_date: new Date('2026-10-01'),
+      movement_type: 'INGRESO_IMPORTACION',
+      item_code: 'P001',
+      description: 'Laptop',
+      source_reference_id: 'd1',
+      quantity_in: 2,
+      unit_cost_in: 100,
+      total_cost_in: 200,
+      quantity_out: 0,
+      unit_cost_out: 0,
+      total_cost_out: 0,
+      final_stock_quantity: 2,
+      final_average_unit_cost: 100,
+      final_total_inventory_value: 200,
+      created_at: new Date('2026-10-01'),
+    } as never);
+    expect(kardex.totalCostIn).toBe(200);
 
-      const summary = CustomsPrismaMapper.toDomainSummary(summaryRow);
+    const prismaKardex = CustomsPrismaMapper.toPrismaKardexCreate(kardex, 'd1');
+    expect(prismaKardex.source_reference_id).toBe('d1');
 
-      expect(summary.duaNumber).toBe('118-2026-10-001234');
-      expect(summary.itemsCount).toBe(2);
-      expect(summary.totalCustomsTaxesPen).toBe(11764.71);
+    const declEntity = new CustomsDeclarationEntity({
+      id: 'd1',
+      companyId: 'c1',
+      shipmentId: undefined as never,
+      duaNumber: '118-2026-10-000123',
+      customsAgencyCode: '118',
+      regimeCode: '10',
+      dispatchMode: undefined as never,
+      channel: undefined as never,
+      transportDocNumber: undefined as never,
+      manifestNumber: undefined as never,
+      numerationDate: new Date('2026-10-01'),
+      fobValueUsd: 1000,
+      freightValueUsd: 100,
+      insuranceValueUsd: 20,
+      cifValueUsd: 1120,
+      exchangeRate: 3.8,
+      cifValuePen: 4256,
+      adValoremRate: 0.06,
+      adValoremAmountPen: 255.36,
+      igvRate: 0.16,
+      ipmRate: 0.02,
+      igvIpmAmountPen: 812.04,
+      perceptionRate: 0.035,
+      perceptionAmountPen: 186.32,
+      totalCustomsTaxesPen: 1253.72,
+      status: 'NUMERADA' as never,
+      duaPdfStorageUrl: null,
+      items: [],
+      createdAt: new Date(),
+      updatedAt: new Date(),
     });
-  });
+    const declCreate = CustomsPrismaMapper.toPrismaDeclarationCreate(declEntity);
+    expect(declCreate.channel).toBe('PENDIENTE');
+    expect(declCreate.dispatch_mode).toBe('10');
 
-  describe('toDomainKardex', () => {
-    it('debe mapear una fila de Kardex a KardexMovementRecord', () => {
-      const kardexRow = {
-        id: 'kardex-1',
-        company_id: 'comp-1',
-        movement_date: dummyDate,
-        movement_type: 'INGRESO_IMPORTACION',
-        item_code: 'LAP-001',
-        description: 'Laptop Gamer',
-        source_reference_id: 'decl-123',
-        quantity_in: '5.0000',
-        unit_cost_in: '8466.7500',
-        total_cost_in: '42333.75',
-        quantity_out: '0.0000',
-        unit_cost_out: '0.0000',
-        total_cost_out: '0.00',
-        final_stock_quantity: '15.0000',
-        final_average_unit_cost: '8300.0000',
-        final_total_inventory_value: '124500.00',
-        created_at: dummyDate,
-      };
-
-      const record = CustomsPrismaMapper.toDomainKardex(kardexRow);
-
-      expect(record.itemCode).toBe('LAP-001');
-      expect(record.quantityIn).toBe(5);
-      expect(record.finalStockQuantity).toBe(15);
-      expect(record.movementType).toBe('INGRESO_IMPORTACION');
+    const itemEntity = new CustomsItemEntity({
+      id: 'it1',
+      declarationId: 'd1',
+      itemOrder: 1,
+      seriesOrder: undefined as never,
+      productCode: undefined as never,
+      hsCode: '8471300000',
+      commercialDescription: 'Laptop',
+      goodsState: undefined as never,
+      quantity: 2,
+      unitCode: 'NIU',
+      netWeightKg: null,
+      grossWeightKg: null,
+      fobUnitUsd: 500,
+      fobTotalUsd: 1000,
+      allocatedCifPen: 4256,
+      allocatedDutiesPen: 255.36,
+      allocatedLocalCostPen: undefined as never,
+      landedCostUnitPen: 2330.68,
+      finalLandedCostUnitPen: undefined as never,
     });
-  });
-
-  describe('toPrismaDeclarationCreate', () => {
-    it('debe convertir una entidad de dominio en el objeto de inserción para Prisma', () => {
-      const entity = new CustomsDeclarationEntity({
-        companyId: 'comp-1',
-        duaNumber: '118-2026-10-001234',
-        customsAgencyCode: '118',
-        regimeCode: '10',
-        numerationDate: dummyDate,
-        fobValueUsd: 10000,
-        freightValueUsd: 500,
-        insuranceValueUsd: 150,
-        cifValueUsd: 10650,
-        exchangeRate: 3.75,
-        cifValuePen: 39937.5,
-        adValoremRate: 6,
-        adValoremAmountPen: 2396.25,
-        igvRate: 16,
-        ipmRate: 2,
-        igvIpmAmountPen: 7620.08,
-        perceptionRate: 3.5,
-        perceptionAmountPen: 1748.38,
-        totalCustomsTaxesPen: 11764.71,
-        status: 'LIQUIDADO',
-      });
-
-      const prismaData = CustomsPrismaMapper.toPrismaDeclarationCreate(entity);
-
-      expect(prismaData.company_id).toBe('comp-1');
-      expect(prismaData.dua_number).toBe('118-2026-10-001234');
-      expect(prismaData.regime_code).toBe('10');
-      expect(prismaData.cif_value_pen).toBe(39937.5);
-      expect(prismaData.status).toBe('LIQUIDADO');
-    });
-  });
-
-  describe('toPrismaItemCreate', () => {
-    it('debe convertir una entidad de ítem en el objeto de inserción para Prisma', () => {
-      const item = new CustomsItemEntity({
-        declarationId: 'decl-123',
-        itemOrder: 1,
-        itemCode: 'LAP-001',
-        hsCode: '8471300000',
-        commercialDescription: 'Laptop Gamer',
-        quantity: 5,
-        unitCode: 'NIU',
-        fobUnitUsd: 2000,
-        fobTotalUsd: 10000,
-        allocatedCifPen: 39937.5,
-        allocatedDutiesPen: 2396.25,
-        landedCostUnitPen: 8466.75,
-      });
-
-      const prismaItem = CustomsPrismaMapper.toPrismaItemCreate(item, 'decl-123');
-
-      expect(prismaItem.declaration_id).toBe('decl-123');
-      expect(prismaItem.item_order).toBe(1);
-      expect(prismaItem.fob_total_usd).toBe(10000);
-      expect(prismaItem.landed_cost_unit_pen).toBe(8466.75);
-    });
-  });
-
-  describe('toPrismaKardexCreate', () => {
-    it('debe convertir un registro de Kardex en el objeto de inserción para Prisma', () => {
-      const movement: KardexMovementRecord = {
-        companyId: 'comp-1',
-        movementDate: dummyDate,
-        movementType: 'INGRESO_IMPORTACION',
-        itemCode: 'LAP-001',
-        description: 'Laptop Gamer',
-        quantityIn: 5,
-        unitCostIn: 8466.75,
-        totalCostIn: 42333.75,
-        quantityOut: 0,
-        unitCostOut: 0,
-        totalCostOut: 0,
-        finalStockQuantity: 15,
-        finalAverageUnitCost: 8300,
-        finalTotalInventoryValue: 124500,
-      };
-
-      const prismaData = CustomsPrismaMapper.toPrismaKardexCreate(movement, 'decl-123');
-
-      expect(prismaData.company_id).toBe('comp-1');
-      expect(prismaData.source_reference_id).toBe('decl-123');
-      expect(prismaData.final_stock_quantity).toBe(15);
-      expect(prismaData.movement_type).toBe('INGRESO_IMPORTACION');
-    });
+    const itemCreate = CustomsPrismaMapper.toPrismaItemCreate(itemEntity, 'd1');
+    expect(itemCreate.goods_state).toBe('NUEVO');
+    expect(itemCreate.allocated_local_cost_pen).toBe(0);
+    expect(itemCreate.final_landed_cost_unit_pen).toBe(2330.68);
   });
 });

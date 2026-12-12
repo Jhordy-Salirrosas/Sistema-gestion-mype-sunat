@@ -25,6 +25,7 @@ import {
   UpsertCustomsOfficeDto,
   UpsertAuthorizedBankDto,
   UpsertVuceEntityDto,
+  UpsertCustomsBrokerDto,
 } from '../dto/masterDataDto';
 
 /**
@@ -750,13 +751,25 @@ export class MasterDataService {
   // -------------------------------------------------------------------------
   listPorts(type?: string) {
     const filterType = type?.trim().toUpperCase();
+    const buildWhere = () => {
+      if (!filterType || filterType === 'TODOS' || filterType === 'ALL') return undefined;
+      if (filterType === 'ORIGIN' || filterType === 'ORIGEN') {
+        return {
+          OR: [{ type: 'ORIGEN' }, { type: 'ORIGIN' }, { type: 'AMBOS' }, { type: 'BOTH' }],
+        };
+      }
+      if (filterType === 'DESTINATION' || filterType === 'DESTINO') {
+        return {
+          OR: [{ type: 'DESTINO' }, { type: 'DESTINATION' }, { type: 'AMBOS' }, { type: 'BOTH' }],
+        };
+      }
+      return {
+        OR: [{ type: filterType }, { type: 'AMBOS' }],
+      };
+    };
+
     return this.prisma.port.findMany({
-      where: filterType && filterType !== 'TODOS' ? {
-        OR: [
-          { type: filterType },
-          { type: 'AMBOS' },
-        ],
-      } : undefined,
+      where: buildWhere(),
       orderBy: { name: 'asc' },
     });
   }
@@ -1047,6 +1060,99 @@ export class MasterDataService {
     return this.prisma.vuceEntity.update({
       where: { code: code.trim() },
       data: { is_active: false },
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // Agentes de Aduanas Autorizados SUNAT
+  // -------------------------------------------------------------------------
+  async curatePrincipalBrokersIfBulk() {
+    const brokerModel = (this.prisma as any).customsBroker;
+    if (
+      !brokerModel ||
+      typeof brokerModel.count !== 'function' ||
+      typeof brokerModel.deleteMany !== 'function' ||
+      typeof brokerModel.upsert !== 'function'
+    ) {
+      return;
+    }
+
+    const total = await brokerModel.count();
+    if (total <= 100) return;
+
+    const principals = [
+      { broker_code: '0014', business_name: 'DHL EXPRESS ADUANAS PERU S.A.C.', jurisdiction: 'MARITIMA / AEREA DEL CALLAO' },
+      { broker_code: '0091', business_name: 'AGENCIAS RANSA S.A.', jurisdiction: 'MARITIMA / AEREA DEL CALLAO' },
+      { broker_code: '0546', business_name: 'CLI ADUANAS S.A.', jurisdiction: 'MARITIMA / AEREA DEL CALLAO' },
+      { broker_code: '1009', business_name: 'AUSA ADUANAS S.A.', jurisdiction: 'MARITIMA / AEREA DEL CALLAO' },
+      { broker_code: '2224', business_name: 'SAVAR AGENTES DE ADUANA S.A.', jurisdiction: 'MARITIMA / AEREA DEL CALLAO' },
+      { broker_code: '6388', business_name: 'CEVA PERU ADUANAS S.A.C.', jurisdiction: 'MARITIMA / AEREA DEL CALLAO' },
+      { broker_code: '6739', business_name: 'KUEHNE + NAGEL S.A.', jurisdiction: 'MARITIMA / AEREA DEL CALLAO' },
+      { broker_code: '6900', business_name: 'SAVAR CORPORACION LOGISTICA S.A.', jurisdiction: 'MARITIMA / AEREA DEL CALLAO' },
+      { broker_code: '7053', business_name: 'SCHARFF LOGISTICA INTEGRADA S.A.', jurisdiction: 'MARITIMA / AEREA DEL CALLAO' },
+      { broker_code: '7341', business_name: 'EXPEDITORS ADUANAS PERU S.A.C.', jurisdiction: 'LIMA METROPOLITANA / CALLAO' },
+    ];
+    const keepCodes = principals.map((b) => b.broker_code);
+
+    for (const b of principals) {
+      await brokerModel.upsert({
+        where: { broker_code: b.broker_code },
+        update: { business_name: b.business_name, jurisdiction: b.jurisdiction, mandate_active: true },
+        create: { ...b, mandate_active: true },
+      });
+    }
+
+    await brokerModel.deleteMany({
+      where: { broker_code: { notIn: keepCodes }, shipments: { none: {} } },
+    });
+  }
+
+  async listCustomsBrokers() {
+    await this.curatePrincipalBrokersIfBulk();
+    return this.prisma.customsBroker.findMany({
+      orderBy: [{ mandate_active: 'desc' }, { business_name: 'asc' }],
+    });
+  }
+
+  async upsertCustomsBroker(dto: UpsertCustomsBrokerDto) {
+    const brokerCode = dto.brokerCode.trim().toUpperCase();
+    const businessName = dto.businessName.trim();
+    const jurisdiction = dto.jurisdiction.trim().toUpperCase();
+
+    if (businessName.length < 3 || businessName.length > 150) {
+      throw new ConflictException('La razón social debe tener entre 3 y 150 caracteres.');
+    }
+    if (!/[A-Za-zÁÉÍÓÚáéíóúÑñ]/.test(businessName)) {
+      throw new ConflictException('La razón social debe contener letras válidas.');
+    }
+
+    return this.prisma.customsBroker.upsert({
+      where: { broker_code: brokerCode },
+      update: {
+        business_name: businessName,
+        jurisdiction,
+        mandate_active: dto.mandateActive ?? true,
+      },
+      create: {
+        broker_code: brokerCode,
+        business_name: businessName,
+        jurisdiction,
+        mandate_active: dto.mandateActive ?? true,
+      },
+    });
+  }
+
+  async deleteCustomsBroker(code: string) {
+    const brokerCode = code.trim().toUpperCase();
+    const existing = await this.prisma.customsBroker.findUnique({
+      where: { broker_code: brokerCode },
+    });
+    if (!existing) {
+      throw new NotFoundException(`Agente de aduanas con código ${brokerCode} no encontrado.`);
+    }
+    return this.prisma.customsBroker.update({
+      where: { broker_code: brokerCode },
+      data: { mandate_active: false },
     });
   }
 }

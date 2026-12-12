@@ -437,6 +437,7 @@ model LandedCostItem {
 // ---------------------------------------------------------------------------
 
 enum ImportOrderStatus {
+  PENDIENTE_COMPRA
   BORRADOR
   APROBADA
   EN_TRANSITO
@@ -478,9 +479,9 @@ model ImportOrder {
   estimated_insurance   Decimal?                  @default(0.00) @db.Decimal(14, 2)
   total_cif             Decimal?                  @default(0.00) @db.Decimal(14, 2)
 
-  current_stage         String                    @default("APROBACION_OC")
-  current_stage_index   Int                       @default(1)
-  status                ImportOrderStatus         @default(APROBADA)
+  current_stage         String                    @default("SOLICITUD")
+  current_stage_index   Int                       @default(0)
+  status                ImportOrderStatus         @default(PENDIENTE_COMPRA)
   proforma_number       String?
   notes                 String?
   responsible           String?
@@ -490,6 +491,9 @@ model ImportOrder {
   purchase_id           String?
   purchase_doc_number   String?
   purchase_doc_url      String?
+  paid_amount           Decimal                   @default(0.00) @db.Decimal(14, 2)
+  purchase_confirmed_at DateTime?
+  purchase_confirmed_by String?
 
   shipment_id           String?
   shipment              CustomsShipment?          @relation(fields: [shipment_id], references: [id], onDelete: SetNull)
@@ -575,6 +579,7 @@ model ImportQuotation {
   target_currency       String?           @default("USD")
   status                String            @default("EN_NEGOCIACION") // EN_NEGOCIACION, ADJUDICADA, CANCELADA
   awarded_proforma_id   String?
+  award_reason          String?
   items                 Json?             @default("[]")
   notes                 String?
   created_at            DateTime          @default(now())
@@ -609,6 +614,10 @@ model ImportProforma {
   status                String               @default("EN_EVALUACION") // EN_EVALUACION, GANADORA, DESCARTADA_EN_CARTERA
   rejection_reason      String?
   notes                 String?
+  document_name         String?
+  document_mime_type    String?
+  document_size_bytes   Int?
+  document_data         String?
   created_at            DateTime             @default(now())
   updated_at            DateTime             @updatedAt
 

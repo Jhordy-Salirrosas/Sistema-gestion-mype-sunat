@@ -123,6 +123,9 @@ export class PrismaInventoryMovementRepository implements IInventoryMovementRepo
         sku: r.product.sku,
         productDescription: r.product.description,
         warehouseCode: r.warehouse.warehouse_code,
+        sunatTypeCode: r.product.sunat_type_code,
+        sunatUnitCode: r.product.sunat_unit_code,
+        sunatEstablishmentCode: r.warehouse.sunat_establishment_code ?? '0000',
       });
     });
   }

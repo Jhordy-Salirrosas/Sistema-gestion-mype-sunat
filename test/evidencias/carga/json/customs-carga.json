@@ -1,0 +1,305 @@
+{
+  "modulo": "Importaciones",
+  "escenarios": [
+    {
+      "codigo": "PC-IMP-01",
+      "parametros": {
+        "usuarios": 10,
+        "spawn_rate": 5,
+        "duracion": "20s",
+        "wait_time": "constant(0.5)"
+      },
+      "resumen": {
+        "requests": 121,
+        "failures": 0,
+        "rps": 6.29,
+        "avg_ms": 803.2,
+        "min_ms": 440.1,
+        "max_ms": 4020.2,
+        "p50_ms": 460,
+        "p95_ms": 3800,
+        "p99_ms": 4000
+      },
+      "endpoints": [
+        {
+          "nombre": "[PC-IMP-01] GET authorized-banks",
+          "reqs": 10,
+          "fails": 0,
+          "avg_ms": 454.8,
+          "p95_ms": 470,
+          "rps": 0.52
+        },
+        {
+          "nombre": "[PC-IMP-01] GET countries",
+          "reqs": 20,
+          "fails": 0,
+          "avg_ms": 452.5,
+          "p95_ms": 460,
+          "rps": 1.04
+        },
+        {
+          "nombre": "[PC-IMP-01] GET currencies",
+          "reqs": 20,
+          "fails": 0,
+          "avg_ms": 477.9,
+          "p95_ms": 760,
+          "rps": 1.04
+        },
+        {
+          "nombre": "[PC-IMP-01] GET customs-brokers",
+          "reqs": 10,
+          "fails": 0,
+          "avg_ms": 571.3,
+          "p95_ms": 590,
+          "rps": 0.52
+        },
+        {
+          "nombre": "[PC-IMP-01] GET customs-offices",
+          "reqs": 10,
+          "fails": 0,
+          "avg_ms": 454.5,
+          "p95_ms": 470,
+          "rps": 0.52
+        },
+        {
+          "nombre": "[PC-IMP-01] GET declarations",
+          "reqs": 20,
+          "fails": 0,
+          "avg_ms": 2474.8,
+          "p95_ms": 4000,
+          "rps": 1.04
+        },
+        {
+          "nombre": "[PC-IMP-01] GET incoterms",
+          "reqs": 11,
+          "fails": 0,
+          "avg_ms": 476.5,
+          "p95_ms": 710,
+          "rps": 0.57
+        },
+        {
+          "nombre": "[PC-IMP-01] GET ports",
+          "reqs": 20,
+          "fails": 0,
+          "avg_ms": 451.9,
+          "p95_ms": 460,
+          "rps": 1.04
+        }
+      ]
+    },
+    {
+      "codigo": "PC-IMP-02",
+      "parametros": {
+        "usuarios": 10,
+        "spawn_rate": 5,
+        "duracion": "20s",
+        "wait_time": "constant(0.5)"
+      },
+      "resumen": {
+        "requests": 100,
+        "failures": 0,
+        "rps": 5.22,
+        "avg_ms": 1139.0,
+        "min_ms": 656.5,
+        "max_ms": 3190.1,
+        "p50_ms": 1100,
+        "p95_ms": 2700,
+        "p99_ms": 3200
+      },
+      "endpoints": [
+        {
+          "nombre": "[PC-IMP-02] GET quotations",
+          "reqs": 50,
+          "fails": 0,
+          "avg_ms": 1157.4,
+          "p95_ms": 1200,
+          "rps": 2.61
+        },
+        {
+          "nombre": "[PC-IMP-02] GET suppliers",
+          "reqs": 50,
+          "fails": 0,
+          "avg_ms": 1120.6,
+          "p95_ms": 3200,
+          "rps": 2.61
+        }
+      ]
+    },
+    {
+      "codigo": "PC-IMP-03",
+      "parametros": {
+        "usuarios": 10,
+        "spawn_rate": 5,
+        "duracion": "20s",
+        "wait_time": "constant(0.5)"
+      },
+      "resumen": {
+        "requests": 94,
+        "failures": 0,
+        "rps": 4.9,
+        "avg_ms": 1220.7,
+        "min_ms": 790.0,
+        "max_ms": 3856.7,
+        "p50_ms": 960,
+        "p95_ms": 3500,
+        "p99_ms": 3900
+      },
+      "endpoints": [
+        {
+          "nombre": "[PC-IMP-03] GET orders",
+          "reqs": 50,
+          "fails": 0,
+          "avg_ms": 1472.7,
+          "p95_ms": 3700,
+          "rps": 2.6
+        },
+        {
+          "nombre": "[PC-IMP-03] GET shipments",
+          "reqs": 44,
+          "fails": 0,
+          "avg_ms": 934.4,
+          "p95_ms": 1100,
+          "rps": 2.29
+        }
+      ]
+    },
+    {
+      "codigo": "PC-IMP-04",
+      "parametros": {
+        "usuarios": 10,
+        "spawn_rate": 5,
+        "duracion": "20s",
+        "wait_time": "constant(0.5)"
+      },
+      "resumen": {
+        "requests": 96,
+        "failures": 0,
+        "rps": 5.06,
+        "avg_ms": 1153.4,
+        "min_ms": 765.9,
+        "max_ms": 3531.0,
+        "p50_ms": 800,
+        "p95_ms": 3400,
+        "p99_ms": 3500
+      },
+      "endpoints": [
+        {
+          "nombre": "[PC-IMP-04] GET declarations",
+          "reqs": 36,
+          "fails": 0,
+          "avg_ms": 1757.0,
+          "p95_ms": 3500,
+          "rps": 1.9
+        },
+        {
+          "nombre": "[PC-IMP-04] GET settlements",
+          "reqs": 30,
+          "fails": 0,
+          "avg_ms": 796.9,
+          "p95_ms": 860,
+          "rps": 1.58
+        },
+        {
+          "nombre": "[PC-IMP-04] GET settlements/pending",
+          "reqs": 30,
+          "fails": 0,
+          "avg_ms": 785.6,
+          "p95_ms": 800,
+          "rps": 1.58
+        }
+      ]
+    },
+    {
+      "codigo": "PC-IMP-05",
+      "parametros": {
+        "usuarios": 10,
+        "spawn_rate": 5,
+        "duracion": "20s",
+        "wait_time": "constant(0.5)"
+      },
+      "resumen": {
+        "requests": 107,
+        "failures": 0,
+        "rps": 5.56,
+        "avg_ms": 1014.7,
+        "min_ms": 659.2,
+        "max_ms": 2868.1,
+        "p50_ms": 800,
+        "p95_ms": 2900,
+        "p99_ms": 2900
+      },
+      "endpoints": [
+        {
+          "nombre": "[PC-IMP-05] GET eligible-invoices",
+          "reqs": 30,
+          "fails": 0,
+          "avg_ms": 683.3,
+          "p95_ms": 720,
+          "rps": 1.56
+        },
+        {
+          "nombre": "[PC-IMP-05] GET eligible-shipments",
+          "reqs": 37,
+          "fails": 0,
+          "avg_ms": 971.9,
+          "p95_ms": 1200,
+          "rps": 1.92
+        },
+        {
+          "nombre": "[PC-IMP-05] GET goods-receipt",
+          "reqs": 40,
+          "fails": 0,
+          "avg_ms": 1303.0,
+          "p95_ms": 2900,
+          "rps": 2.08
+        }
+      ]
+    },
+    {
+      "codigo": "PC-IMP-06",
+      "parametros": {
+        "usuarios": 10,
+        "spawn_rate": 5,
+        "duracion": "20s",
+        "wait_time": "constant(0.5)"
+      },
+      "resumen": {
+        "requests": 80,
+        "failures": 0,
+        "rps": 4.24,
+        "avg_ms": 1499.6,
+        "min_ms": 884.7,
+        "max_ms": 3078.5,
+        "p50_ms": 1300,
+        "p95_ms": 3100,
+        "p99_ms": 3100
+      },
+      "endpoints": [
+        {
+          "nombre": "[PC-IMP-06] GET accounting/rules",
+          "reqs": 30,
+          "fails": 0,
+          "avg_ms": 1643.4,
+          "p95_ms": 3100,
+          "rps": 1.59
+        },
+        {
+          "nombre": "[PC-IMP-06] GET sire-purchases/reconciliation",
+          "reqs": 20,
+          "fails": 0,
+          "avg_ms": 1729.0,
+          "p95_ms": 1900,
+          "rps": 1.06
+        },
+        {
+          "nombre": "[PC-IMP-06] GET sire-purchases/records",
+          "reqs": 30,
+          "fails": 0,
+          "avg_ms": 1202.8,
+          "p95_ms": 1500,
+          "rps": 1.59
+        }
+      ]
+    }
+  ]
+}
