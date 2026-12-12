@@ -1,0 +1,38 @@
+{
+  "codigo": "PC-IMP-02",
+  "parametros": {
+    "usuarios": 10,
+    "spawn_rate": 5,
+    "duracion": "20s",
+    "wait_time": "constant(0.5)"
+  },
+  "resumen": {
+    "requests": 100,
+    "failures": 0,
+    "rps": 5.22,
+    "avg_ms": 1139.0,
+    "min_ms": 656.5,
+    "max_ms": 3190.1,
+    "p50_ms": 1100,
+    "p95_ms": 2700,
+    "p99_ms": 3200
+  },
+  "endpoints": [
+    {
+      "nombre": "[PC-IMP-02] GET quotations",
+      "reqs": 50,
+      "fails": 0,
+      "avg_ms": 1157.4,
+      "p95_ms": 1200,
+      "rps": 2.61
+    },
+    {
+      "nombre": "[PC-IMP-02] GET suppliers",
+      "reqs": 50,
+      "fails": 0,
+      "avg_ms": 1120.6,
+      "p95_ms": 3200,
+      "rps": 2.61
+    }
+  ]
+}
