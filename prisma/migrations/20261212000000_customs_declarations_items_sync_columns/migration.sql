@@ -1,11 +1,20 @@
 -- Migración idempotente para sincronizar columnas faltantes de customs_declarations, customs_items e import_orders con prisma/schema/customs.prisma
 
+DO $$ BEGIN
+  CREATE TYPE "CustomsChannel" AS ENUM ('PENDIENTE', 'VERDE', 'NARANJA', 'ROJO');
+EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+
+DO $$ BEGIN
+  CREATE TYPE "SeriesDestinationType" AS ENUM ('MERCADERIA', 'ACTIVO_FIJO');
+EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+
 -- customs_declarations
 ALTER TABLE "customs_declarations" ADD COLUMN IF NOT EXISTS "shipment_id" TEXT;
 ALTER TABLE "customs_declarations" ADD COLUMN IF NOT EXISTS "customs_code" TEXT;
 ALTER TABLE "customs_declarations" ADD COLUMN IF NOT EXISTS "declaration_year" INTEGER;
 ALTER TABLE "customs_declarations" ADD COLUMN IF NOT EXISTS "correlative_number" TEXT;
 ALTER TABLE "customs_declarations" ADD COLUMN IF NOT EXISTS "dispatch_mode" TEXT NOT NULL DEFAULT '10';
+ALTER TABLE "customs_declarations" ADD COLUMN IF NOT EXISTS "channel" "CustomsChannel" NOT NULL DEFAULT 'PENDIENTE';
 ALTER TABLE "customs_declarations" ADD COLUMN IF NOT EXISTS "transport_doc_number" TEXT;
 ALTER TABLE "customs_declarations" ADD COLUMN IF NOT EXISTS "manifest_number" TEXT;
 ALTER TABLE "customs_declarations" ADD COLUMN IF NOT EXISTS "has_article_160_guarantee" BOOLEAN NOT NULL DEFAULT false;
@@ -15,6 +24,7 @@ ALTER TABLE "customs_declarations" ADD COLUMN IF NOT EXISTS "version" INTEGER NO
 ALTER TABLE "customs_items" ADD COLUMN IF NOT EXISTS "series_order" INTEGER;
 ALTER TABLE "customs_items" ADD COLUMN IF NOT EXISTS "product_code" TEXT;
 ALTER TABLE "customs_items" ADD COLUMN IF NOT EXISTS "goods_state" TEXT NOT NULL DEFAULT 'NUEVO';
+ALTER TABLE "customs_items" ADD COLUMN IF NOT EXISTS "destination_type" "SeriesDestinationType" NOT NULL DEFAULT 'MERCADERIA';
 ALTER TABLE "customs_items" ADD COLUMN IF NOT EXISTS "tpi_code" TEXT;
 ALTER TABLE "customs_items" ADD COLUMN IF NOT EXISTS "physical_quantity" DECIMAL(12, 4);
 ALTER TABLE "customs_items" ADD COLUMN IF NOT EXISTS "physical_unit" TEXT DEFAULT 'NIU';
