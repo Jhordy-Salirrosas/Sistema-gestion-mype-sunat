@@ -1,0 +1,26 @@
+{
+  "moduleFileExtensions": ["js", "json", "ts"],
+  "rootDir": ".",
+  "testEnvironment": "node",
+  "setupFiles": ["<rootDir>/setup.ts", "<rootDir>/integration/setupEnv.ts"],
+  "testRegex": "integration[/\\\\](customs|inventory)[/\\\\]CI-[A-Z]+-[0-9]+\\.integration\\.spec\\.ts$",
+  "moduleNameMapper": {
+    "^(\\.{1,2}/.*)\\.js$": "$1"
+  },
+  "transform": {
+    "^.+\\.(t|j)s$": [
+      "ts-jest",
+      {
+        "tsconfig": {
+          "module": "commonjs",
+          "moduleResolution": "node16",
+          "resolvePackageJsonExports": false,
+          "target": "ES2021",
+          "isolatedModules": true,
+          "esModuleInterop": true
+        }
+      }
+    ]
+  },
+  "testTimeout": 120000
+}
