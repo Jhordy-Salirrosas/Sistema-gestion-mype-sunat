@@ -1,0 +1,76 @@
+﻿================================================================================
+SYNC-SUNAT · EVIDENCIA DEMO DE RESILIENCIA LOCAL (MOCK + PostgreSQL 5435)
+Inicio UTC: 2026-12-12T07:23:24.510Z
+================================================================================
+
+>>> [FASE 1] node scripts/demo-resiliencia-prod.mjs --base http://127.0.0.1:3015 --fase on
+
+http://127.0.0.1:3015
+sesi├│n: admin@mype.pe (ADMIN)
+
+circuito: CLOSED ┬À llamadas 0 ┬À fallidas 0 ┬À encolados 0
+ca├¡da simulada: ACTIVA
+
+Ahora emite 5 comprobantes desde la pantalla (Facturaci├│n ÔÇ║ Emitir comprobante).
+Deber├¡an quedar en cola. Cuando termines, ejecuta:
+   node scripts/demo-resiliencia-prod.mjs --fase off
+
+
+>>> [EMISION] Emitiendo 5 comprobantes de prueba en entorno MOCK con caos activo...
+EMISION #1: HTTP 201 (200 ms) -> F001-00000001 | id=4ced5676-10ad-4609-93db-42cbaea21fa4
+EMISION #2: HTTP 201 (117 ms) -> F001-00000002 | id=0c205254-47a7-488b-ba84-7be595d631a9
+EMISION #3: HTTP 201 (100 ms) -> F001-00000003 | id=efc917cc-e27b-49dd-bcad-274c7e2646a4
+EMISION #4: HTTP 201 (100 ms) -> F001-00000004 | id=b0125a8a-fed2-4086-8092-eabe99317e26
+EMISION #5: HTTP 201 (93 ms) -> F001-00000005 | id=092430d8-4115-49d0-8e78-45cce59dcb55
+POLL +2.0s: state=CLOSED | total=0 | failed=0 | retries=0 | buffered=5 | mttd=nulls
+POLL +4.1s: state=CLOSED | total=1 | failed=1 | retries=0 | buffered=4 | mttd=nulls
+POLL +6.1s: state=CLOSED | total=1 | failed=1 | retries=0 | buffered=4 | mttd=nulls
+POLL +8.1s: state=CLOSED | total=3 | failed=3 | retries=2 | buffered=4 | mttd=nulls
+POLL +10.1s: state=CLOSED | total=3 | failed=3 | retries=2 | buffered=4 | mttd=nulls
+POLL +12.1s: state=CLOSED | total=3 | failed=3 | retries=2 | buffered=4 | mttd=nulls
+POLL +14.2s: state=CLOSED | total=3 | failed=3 | retries=2 | buffered=4 | mttd=nulls
+POLL +16.2s: state=CLOSED | total=3 | failed=3 | retries=2 | buffered=4 | mttd=nulls
+POLL +18.2s: state=CLOSED | total=3 | failed=3 | retries=2 | buffered=4 | mttd=nulls
+POLL +20.2s: state=CLOSED | total=3 | failed=3 | retries=2 | buffered=4 | mttd=nulls
+POLL +22.2s: state=CLOSED | total=3 | failed=3 | retries=2 | buffered=4 | mttd=nulls
+POLL +24.3s: state=OPEN | total=5 | failed=5 | retries=4 | buffered=4 | mttd=20.1s
+--- ESTADOS CON CAOS ACTIVO (CIRCUITO OPEN) ---
+  #1 F001-00000001 -> estado=ENVIADO | en_dlq=false | cdr=null
+  #2 F001-00000002 -> estado=PENDIENTE | en_dlq=false | cdr=null
+  #3 F001-00000003 -> estado=PENDIENTE | en_dlq=false | cdr=null
+  #4 F001-00000004 -> estado=PENDIENTE | en_dlq=false | cdr=null
+  #5 F001-00000005 -> estado=PENDIENTE | en_dlq=false | cdr=null
+METRICS_CAIDA: state=OPEN | chaosActive=true | failedCalls=5 | buffered=4 | mttdSeconds=20.1 | dlq=0
+
+================================================================================
+>>> [FASE 2] node scripts/demo-resiliencia-prod.mjs --base http://127.0.0.1:3015 --fase off --espera 180
+================================================================================
+
+http://127.0.0.1:3015
+sesi├│n: admin@mype.pe (ADMIN)
+
+circuito con la ca├¡da: OPEN ┬À fallidas 5 ┬À encolados 4
+ca├¡da desactivada; esperando el drenajeÔÇª
+
+| Circuito | Fallidas | Encolados | MTTD servidor | MTTR servidor |
+|---|---:|---:|---:|---:|
+| OPEN      |    5 |    4 |  20.1 |     ÔÇö |
+| CLOSED    |    6 |    0 |     ÔÇö |  70.5 |
+
+MTTR observado desde el cliente: 124.0 s
+Los campos mttdSeconds y mttrSeconds del servidor llegan en null porque el
+backend todav├¡a no los calcula; el tiempo de recuperaci├│n de arriba es la
+medici├│n real, tomada desde la desactivaci├│n hasta que la cola qued├│ vac├¡a.
+
+veredicto: PASA ÔÇö ca├¡da detectada ┬À cola drenada
+
+>>> [VERIFICACION FINAL] Estados de los 5 comprobantes, metricas y DLQ:
+  F001-00000001 -> estado=ACEPTADO | cdr=0 | en_dlq=false | El comprobante numero F001-1 ha sido aceptado
+  F001-00000002 -> estado=ACEPTADO | cdr=0 | en_dlq=false | El comprobante numero F001-2 ha sido aceptado
+  F001-00000003 -> estado=ACEPTADO | cdr=0 | en_dlq=false | El comprobante numero F001-3 ha sido aceptado
+  F001-00000004 -> estado=ACEPTADO | cdr=0 | en_dlq=false | El comprobante numero F001-4 ha sido aceptado
+  F001-00000005 -> estado=ACEPTADO | cdr=0 | en_dlq=false | El comprobante numero F001-5 ha sido aceptado
+RESUMEN_RECUPERACION: aceptados=5/5 (100.00%) | state=CLOSED | chaosActive=false | buffered=0 | mttrSeconds=70.5 | dlq=0
+METRICS_JSON: {"state":"CLOSED","lastStateChange":"2026-12-12T07:24:59.067Z","circuitBreakerScope":"global","mttdSeconds":null,"mttrSeconds":70.5,"chaosActive":false,"chaos":null,"failureRate":38,"slowCallRate":0,"bufferedInvoicesCount":0,"totalCalls":16,"successfulCalls":10,"failedCalls":6,"totalRetries":4,"recentFailedCalls":6,"mtbfSeconds":null,"activityScope":"company"}
+DLQ_JSON: []
+Fin UTC: 2026-12-12T07:26:00.610Z
