@@ -1,0 +1,36 @@
+{
+  "startedAt": "2026-12-12T05:54:37.560Z",
+  "profile": "local-controlled-isolated-sire-reconciliation",
+  "baseUrl": "http://127.0.0.1:45115",
+  "rate": 5,
+  "duration": "10m",
+  "warmupDuration": "60s",
+  "records": 1000,
+  "metadata": {
+    "scope": "isolated-sire-reconciliation-rule",
+    "recordsPerSide": 1000,
+    "datasetSha256": "06775e455b151864396af158b549735e8c8f0f3cd0a83aae9b9dbc1efa791efb",
+    "expected": {
+      "totalLocal": 1000,
+      "totalSire": 1000,
+      "exactMatchesCount": 1000,
+      "discrepanciesCount": 0
+    }
+  },
+  "k6Executable": "C:\\Program Files\\k6\\k6.exe",
+  "k6Version": "k6.exe v1.2.3 (commit/e4a5a88f7c, go1.24.6, windows/amd64)",
+  "nodeVersion": "v24.19.0",
+  "platform": "win32",
+  "architecture": "x64",
+  "cpuCount": 8,
+  "cpuModel": "AMD Ryzen 5 2500U with Radeon Vega Mobile Gfx  ",
+  "totalMemoryBytes": 11706908672,
+  "sourceSha256": {
+    "matcher": "db6a4606c191134b23c14cfa422cc9a00cfbd3b2f50bf5bae911420691295563",
+    "compiledMatcher": "82a15cd5a01171204b93863c3ce0f54a8ec6fe20ac0bf444e5f0cc47eca34f1f",
+    "k6Script": "96d1ffa82bc0a0fc4094feaf9cc8f7f771ba8dc4560315ad019b44762eeb2da9",
+    "sutScript": "8192c4d8d3ea0a2b527546501fd3a6e6fa8b49724b15e94e0b120ed60edcdbca",
+    "runnerScript": "eac78877fb86e439f38d3efa155c6edb8524d90cb281d34ff9e028f2ba20a17c"
+  },
+  "secretsRecorded": false
+}

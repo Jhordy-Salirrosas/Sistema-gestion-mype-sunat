@@ -1,0 +1,182 @@
+{
+  "passed": false,
+  "k6ExitCode": 0,
+  "thresholds": {
+    "checks{phase:measured}": {
+      "passes": 204,
+      "fails": 0,
+      "thresholds": {
+        "rate==1": false
+      },
+      "value": 1
+    },
+    "dropped_iterations{phase:measured}": {
+      "count": 0,
+      "rate": 0,
+      "thresholds": {
+        "count==0": false
+      }
+    },
+    "http_req_duration{phase:measured}": {
+      "med": 2.1823,
+      "max": 4.9989,
+      "p(90)": 4.5719,
+      "p(95)": 4.85025,
+      "avg": 2.5144313725490193,
+      "min": 0.9971,
+      "thresholds": {
+        "avg<500": false,
+        "p(95)<1000": false
+      }
+    },
+    "vus_max": {
+      "value": 11,
+      "min": 11,
+      "max": 11
+    },
+    "http_reqs{phase:measured}": {
+      "count": 51,
+      "rate": 4.246042440759403,
+      "thresholds": {
+        "count>=50": false
+      }
+    },
+    "http_req_connecting": {
+      "avg": 0.21705454545454544,
+      "min": 0,
+      "med": 0,
+      "max": 2.1497,
+      "p(90)": 0.99696,
+      "p(95)": 1.398029999999999
+    },
+    "data_sent": {
+      "count": 7423,
+      "rate": 618.0073144658245
+    },
+    "http_req_blocked": {
+      "avg": 0.24382727272727275,
+      "min": 0,
+      "med": 0,
+      "max": 2.68,
+      "p(90)": 0.99696,
+      "p(95)": 1.493579999999998
+    },
+    "http_reqs": {
+      "count": 55,
+      "rate": 4.579065377289552
+    },
+    "http_req_tls_handshaking": {
+      "avg": 0,
+      "min": 0,
+      "med": 0,
+      "max": 0,
+      "p(90)": 0,
+      "p(95)": 0
+    },
+    "data_received": {
+      "count": 1317416,
+      "rate": 109682.4362379508
+    },
+    "iterations": {
+      "count": 54,
+      "rate": 4.495809643157015
+    },
+    "http_req_waiting": {
+      "avg": 1.9485818181818186,
+      "min": 0.9971,
+      "med": 1.9956,
+      "max": 4.9989,
+      "p(90)": 3.6655800000000003,
+      "p(95)": 4.01713
+    },
+    "server_processing_ms": {
+      "avg": 0.5960592592592396,
+      "min": 0.21640000000024884,
+      "med": 0.5159999999996217,
+      "max": 1.3387999999995372,
+      "p(90)": 1.0360000000001037,
+      "p(95)": 1.1460849999999254
+    },
+    "dropped_iterations": {
+      "count": 0,
+      "rate": 0
+    },
+    "http_req_duration": {
+      "med": 2.1702,
+      "max": 4.9989,
+      "p(90)": 4.3493400000000015,
+      "p(95)": 4.83207,
+      "avg": 2.478247272727273,
+      "min": 0.9971
+    },
+    "http_req_failed{phase:measured}": {
+      "passes": 0,
+      "fails": 51,
+      "thresholds": {
+        "rate==0": false
+      },
+      "value": 0
+    },
+    "http_req_sending": {
+      "avg": 0.040869090909090904,
+      "min": 0,
+      "med": 0,
+      "max": 0.9972,
+      "p(90)": 0,
+      "p(95)": 0.07931999999999925
+    },
+    "checks": {
+      "passes": 216,
+      "fails": 0,
+      "value": 1
+    },
+    "iteration_duration": {
+      "med": 4.10305,
+      "max": 15.9868,
+      "p(90)": 6.611610000000002,
+      "p(95)": 7.7749449999999936,
+      "avg": 4.533827777777778,
+      "min": 2.0014
+    },
+    "http_req_duration{expected_response:true}": {
+      "p(95)": 4.83207,
+      "avg": 2.478247272727273,
+      "min": 0.9971,
+      "med": 2.1702,
+      "max": 4.9989,
+      "p(90)": 4.3493400000000015
+    },
+    "vus": {
+      "value": 0,
+      "min": 0,
+      "max": 0
+    },
+    "server_processing_ms{phase:measured}": {
+      "max": 1.3387999999995372,
+      "p(90)": 1.0372000000002117,
+      "p(95)": 1.1486499999998614,
+      "avg": 0.591388235294093,
+      "min": 0.21640000000024884,
+      "med": 0.49649999999928696,
+      "thresholds": {
+        "avg<500": false,
+        "p(95)<1000": false
+      }
+    },
+    "http_req_failed": {
+      "passes": 0,
+      "fails": 55,
+      "value": 0
+    },
+    "http_req_receiving": {
+      "max": 2.7965,
+      "p(90)": 1.0068400000000002,
+      "p(95)": 1.01845,
+      "avg": 0.4887963636363637,
+      "min": 0,
+      "med": 0.3753
+    }
+  },
+  "report": "report.md",
+  "manifest": "manifest.json"
+}

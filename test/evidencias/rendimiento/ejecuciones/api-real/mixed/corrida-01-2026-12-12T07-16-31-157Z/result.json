@@ -1,0 +1,81 @@
+{
+  "passed": false,
+  "k6ExitCode": 99,
+  "scenario": "mixed",
+  "repetition": 1,
+  "rate": 5,
+  "duration": "10s",
+  "warmupDuration": "2s",
+  "measuredRequests": 52,
+  "expectedRequests": 50,
+  "throughput": 5.2,
+  "metrics": {
+    "httpDuration": {
+      "p(95)": 76.74929499999996,
+      "avg": 36.773676923076906,
+      "min": 16.4226,
+      "med": 28.912750000000003,
+      "max": 115.2755,
+      "p(90)": 53.87582,
+      "thresholds": {
+        "avg<=500": false,
+        "p(95)<=1000": false
+      }
+    },
+    "requests": {
+      "count": 52,
+      "rate": 4.225052765627726,
+      "thresholds": {
+        "count>=50": false
+      }
+    },
+    "failed": {
+      "passes": 1,
+      "fails": 51,
+      "thresholds": {
+        "rate==0": true
+      },
+      "value": 0.019230769230769232
+    },
+    "checks": {
+      "passes": 71,
+      "fails": 33,
+      "thresholds": {
+        "rate==1": true
+      },
+      "value": 0.6826923076923077
+    },
+    "dropped": {
+      "count": 0,
+      "rate": 0,
+      "thresholds": {
+        "count==0": false
+      }
+    }
+  },
+  "resources": {
+    "sampleCount": 15,
+    "elapsedSeconds": 22.762,
+    "rssBytes": {
+      "initial": 246419456,
+      "average": 263674811.73333332,
+      "peak": 275140608,
+      "final": 275140608
+    },
+    "heapUsedBytes": {
+      "initial": 94229192,
+      "average": 117406964.8,
+      "peak": 145746824,
+      "final": 120688520
+    },
+    "heapTotalBytes": {
+      "initial": 229437440,
+      "average": 231779259.73333332,
+      "peak": 232583168,
+      "final": 232583168
+    },
+    "cpuPercentOfOneCore": 7.617959757490554
+  },
+  "report": "report.md",
+  "manifest": "manifest.json"
+}

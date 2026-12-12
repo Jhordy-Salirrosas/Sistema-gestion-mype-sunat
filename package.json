@@ -35,6 +35,8 @@
     "test:evidencias:functional": "node test/evidencias/ejecutar-evidencias-pruebas.mjs functional",
     "test:evidencias:integration": "node test/evidencias/ejecutar-evidencias-pruebas.mjs integration",
     "test:load": "node test/load/ta15/run-ta15.mjs",
+    "test:load:reproducible": "node test/load/rendimiento/run-reproducible.mjs",
+    "test:load:api": "node test/load/rendimiento/run-api-reproducible.mjs",
     "test:sunat:beta": "node --experimental-vm-modules -r dotenv/config node_modules/jest/bin/jest.js --runInBand test/integration/sunat/sunatBetaConnection.spec.ts",
     "seed": "npx tsx prisma/seed.ts",
     "seed:inventory": "npx tsx prisma/seeds/inventory.seed.ts",
