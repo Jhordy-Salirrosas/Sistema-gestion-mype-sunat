@@ -59,7 +59,7 @@ describe('CollectionsService', () => {
   it('arma estado de cuenta por cliente', async () => {
     const prisma = {
       invoice: {
-        findMany: jest.fn().mockResolvedValue([{ id: 'i1', serie: 'F001', correlativo: 1, monto_total: 118, fecha_emision: new Date('2026-11-10') }]),
+        findMany: jest.fn().mockResolvedValue([{ id: 'i1', serie: 'F001', correlativo: 1, monto_total: 118, fecha_emision: new Date(Date.now() - 10 * 86400000) }]),
         aggregate: jest.fn().mockResolvedValue({ _sum: { monto_total: 18 } }),
       },
       collection: {
