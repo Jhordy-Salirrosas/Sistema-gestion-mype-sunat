@@ -19,6 +19,10 @@ import {
  *   negocio son los reales, que es justamente lo que estas pruebas verifican.
  */
 export const testDatabaseUrl = process.env.TEST_DATABASE_URL;
+if (testDatabaseUrl) {
+  process.env.DATABASE_URL = testDatabaseUrl;
+  process.env.DIRECT_URL = testDatabaseUrl;
+}
 export const describeWithDatabase = testDatabaseUrl ? describe : describe.skip;
 
 export interface FunctionalContext {
