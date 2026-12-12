@@ -62,6 +62,7 @@ export async function bootstrap() {
     // Heredados: retirar cuando el dominio nuevo esté verificado (§ checklist).
     'https://fronted-sistema-mype-sunat.vercel.app',
     'https://sync-sunat.pages.dev',
+    'https://05c15176.sync-sunat.pages.dev',
     ...extraOrigins,
   ];
 
