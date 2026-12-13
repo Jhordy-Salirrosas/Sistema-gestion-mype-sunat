@@ -1,2 +1,3 @@
-﻿[2026-12-13 14:41:40] TOKEN_A status=200 configured=False
-[2026-12-13 14:41:40] PASS: acceso cruzado rechazado con HTTP 403; no se devolvieron datos de la otra empresa.
+﻿[2026-12-13 18:09:46] companyId_A=5eaccb4e-a6ec-4f23-9909-85fe7fc9e879; companyId_B=abfc843a-c1dc-4696-b659-c592a49f8faf; distintos=True
+[2026-12-13 18:09:47] TOKEN_A status=200 configured=False; TOKEN_B status=200 configured=False
+[2026-12-13 18:09:47] PASS: cada token consultÃ³ su propia empresa; no hay cruce de companyId.

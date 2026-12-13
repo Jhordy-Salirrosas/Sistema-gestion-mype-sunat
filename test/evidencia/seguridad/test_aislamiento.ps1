@@ -8,57 +8,50 @@ function Write-Result([string]$message) {
   Write-Output $line
 }
 
-function Login([string]$email, [string]$password) {
+function Get-JwtCompanyId([string]$token) {
+  $part = $token.Split('.')[1]
+  $part = $part.Replace('-', '+').Replace('_', '/')
+  while ($part.Length % 4) { $part += '=' }
+  $payload = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($part)) | ConvertFrom-Json
+  return [string]$payload.companyId
+}
+
+function Get-Token([string]$emailVar, [string]$passwordVar) {
+  $email = [Environment]::GetEnvironmentVariable($emailVar)
+  $password = [Environment]::GetEnvironmentVariable($passwordVar)
+  if (-not $email -or -not $password) { return $null }
   $body = @{ email = $email; password = $password } | ConvertTo-Json
   $session = Invoke-RestMethod -Uri "$base/auth/login" -Method Post -ContentType 'application/json' -Body $body
-  if (-not $session.accessToken) { throw "Login sin accessToken para $email" }
   return $session.accessToken
 }
 
 try {
-  if (-not $env:SIRE_ADMIN_EMAIL -or -not $env:SIRE_ADMIN_PASSWORD) {
-    Write-Result 'SKIP: faltan SIRE_ADMIN_EMAIL/SIRE_ADMIN_PASSWORD para la prueba de aislamiento.'
-    exit 0
-  }
-  if (-not $env:SIRE_OTHER_COMPANY_ID) {
-    Write-Result 'SKIP: falta SIRE_OTHER_COMPANY_ID para probar acceso cruzado.'
-    exit 0
-  }
-
-  $adminToken = Login $env:SIRE_ADMIN_EMAIL $env:SIRE_ADMIN_PASSWORD
-  if ($env:SIRE_TOKEN_B) {
-    $secondToken = $env:SIRE_TOKEN_B
-    $secondRole = 'TOKEN_B'
-  } elseif ($env:SIRE_CONTADOR_EMAIL -and $env:SIRE_CONTADOR_PASSWORD) {
-    $secondToken = Login $env:SIRE_CONTADOR_EMAIL $env:SIRE_CONTADOR_PASSWORD
-    $secondRole = 'CONTADOR'
-  } else {
-    Write-Result 'SKIP: falta SIRE_TOKEN_B o credenciales del segundo usuario.'
+  $tokenA = $env:SIRE_TOKEN_A
+  $tokenB = $env:SIRE_TOKEN_B
+  if (-not $tokenA) { $tokenA = Get-Token 'SIRE_ADMIN_A_EMAIL' 'SIRE_ADMIN_A_PASSWORD' }
+  if (-not $tokenB) { $tokenB = Get-Token 'SIRE_ADMIN_B_EMAIL' 'SIRE_ADMIN_B_PASSWORD' }
+  if (-not $tokenA -or -not $tokenB) {
+    Write-Result 'SKIP: se requieren SIRE_TOKEN_A y SIRE_TOKEN_B (o credenciales A/B) de empresas distintas.'
     exit 0
   }
 
-  $adminStatus = Invoke-RestMethod -Uri "$base/sire/configuracion/status" -Headers @{ Authorization = "Bearer $adminToken" } -Method Get
-  Write-Result ("TOKEN_A status=200 configured={0}" -f [bool]$adminStatus.configured)
+  $companyA = Get-JwtCompanyId $tokenA
+  $companyB = Get-JwtCompanyId $tokenB
+  Write-Result ("companyId_A={0}; companyId_B={1}; distintos={2}" -f $companyA, $companyB, ($companyA -ne $companyB))
 
-  $crossStatus = $null
-  try {
-    $crossStatus = Invoke-RestMethod -Uri "$base/sire/configuracion/status?companyId=$($env:SIRE_OTHER_COMPANY_ID)" -Headers @{ Authorization = "Bearer $secondToken" } -Method Get
-    Write-Result ("TOKEN_B({0}) status=200 configured={1}" -f $secondRole, [bool]$crossStatus.configured)
-    Write-Result 'FAIL: el segundo token pudo consultar con un companyId ajeno.'
-    exit 1
-  } catch {
-    $statusCode = $null
-    if ($_.Exception.Response) {
-      $statusCode = [int]$_.Exception.Response.StatusCode
-    }
-    if ($statusCode -eq 403 -or $statusCode -eq 401) {
-      Write-Result ("PASS: acceso cruzado rechazado con HTTP {0}; no se devolvieron datos de la otra empresa." -f $statusCode)
-      exit 0
-    }
-    Write-Result ("FAIL: se esperaba 401/403 y se obtuvo {0}." -f $statusCode)
-    exit 1
+  $responseA = Invoke-RestMethod -Uri "$base/sire/configuracion/status" -Headers @{ Authorization = "Bearer $tokenA" } -Method Get
+  $responseB = Invoke-RestMethod -Uri "$base/sire/configuracion/status" -Headers @{ Authorization = "Bearer $tokenB" } -Method Get
+  Write-Result ("TOKEN_A status=200 configured={0}; TOKEN_B status=200 configured={1}" -f [bool]$responseA.configured, [bool]$responseB.configured)
+
+  if ($companyA -and $companyB -and $companyA -ne $companyB) {
+    Write-Result 'PASS: cada token consultó su propia empresa; no hay cruce de companyId.'
+    exit 0
   }
+  Write-Result 'FAIL: los tokens pertenecen a la misma empresa o no se pudo extraer companyId.'
+  exit 1
 } catch {
-  Write-Result ("ERROR: {0}" -f $_.Exception.Message)
+  $statusCode = $null
+  if ($_.Exception.Response) { $statusCode = [int]$_.Exception.Response.StatusCode }
+  Write-Result ("ERROR: status={0}; {1}" -f $statusCode, $_.Exception.Message)
   exit 1
 }

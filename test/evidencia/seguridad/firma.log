@@ -1,2 +1,2 @@
-﻿[2026-12-13 14:41:33] CERT_BASE64_configurado=True; servicio_reconoce_PKCS12=True
-[2026-12-13 14:41:33] PASS: hay material PKCS#12 configurado y el servicio de certificados soporta PKCS#12.
+﻿[2026-12-13 18:09:30] pfx_encontrados=0; CERT_BASE64_configurado=True; servicio_reconoce_PKCS12=True
+[2026-12-13 18:09:30] PASS: hay evidencia de material PKCS#12 y soporte de certificados X.509.

@@ -1,0 +1,3 @@
+﻿[2026-12-13 18:09:18] REGISTER status=201; email=test_user_seg_20261213@mype.pe
+[2026-12-13 18:09:19] LOGIN status=200; role=ADMIN; companyId=abfc843a-c1dc-4696-b659-c592a49f8faf
+[2026-12-13 18:09:19] FAIL: se esperaba rol FACTURADOR y se obtuvo ADMIN.
