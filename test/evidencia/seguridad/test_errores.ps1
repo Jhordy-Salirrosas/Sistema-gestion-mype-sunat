@@ -2,7 +2,7 @@ $ErrorActionPreference = 'Stop'
 $base = if ($env:SIRE_API_URL) { $env:SIRE_API_URL.TrimEnd('/') } else { 'http://localhost:3000/api/v1' }
 $log = Join-Path $PSScriptRoot 'errores.log'
 $bodyFile = Join-Path $env:TEMP ('sire-error-' + [guid]::NewGuid().ToString('N') + '.json')
-$url = "$base/endpoint-inexistente-rfc7807"
+$url = "$base/sire/error-test"
 
 function Write-Result([string]$message) {
   $line = "[{0}] {1}" -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), $message

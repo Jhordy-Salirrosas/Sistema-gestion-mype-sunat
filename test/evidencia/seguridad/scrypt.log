@@ -1,2 +1,6 @@
-﻿[2026-12-13 14:41:33] salt_16_bytes=True; scrypt_64_bytes=True; timingSafeEqual=True
-[2026-12-13 14:41:33] PASS: contraseÃ±as derivadas con scrypt, sal aleatoria de 16 bytes y clave derivada de 64 bytes.
+﻿[2026-12-13 18:09:30] salt_16_bytes=True; scrypt_64_bytes=True; timingSafeEqual=True
+[2026-12-13 18:09:30] LOGIN_SKIP: faltan SIRE_ADMIN_EMAIL/SIRE_ADMIN_PASSWORD.
+[2026-12-13 18:09:30] PASS: scrypt con sal de 16 bytes, derivaciÃ³n de 64 bytes y comparaciÃ³n timing-safe.
+[2026-12-13 18:09:41] salt_16_bytes=True; scrypt_64_bytes=True; timingSafeEqual=True
+[2026-12-13 18:09:45] login_status=200; respuesta_contiene_password=False
+[2026-12-13 18:09:45] PASS: scrypt con sal de 16 bytes, derivaciÃ³n de 64 bytes y comparaciÃ³n timing-safe.
