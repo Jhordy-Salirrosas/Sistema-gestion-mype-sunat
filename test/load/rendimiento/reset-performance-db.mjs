@@ -22,7 +22,7 @@ const DATABASE_URL =
   'postgresql://performance_test@127.0.0.1:55432/performance_test?schema=public';
 const EVIDENCE_DIRECTORY = join(
   PROJECT_ROOT,
-  'test/evidencias/rendimiento/ambiente',
+  'test/evidencias/RNF/Rendimiento/ambiente',
 );
 const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
 const logPath = join(EVIDENCE_DIRECTORY, `db-reset-${timestamp}.log`);

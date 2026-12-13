@@ -1,0 +1,8 @@
+{
+  "completedAt": "2026-12-13T18:49:10.080Z",
+  "runs": 3,
+  "passedRuns": 3,
+  "totalRuns": 3,
+  "passed": true,
+  "limitation": "The MTTD/MTTR specs use a virtual clock and do not measure a real integration outage."
+}

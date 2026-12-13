@@ -1,0 +1,99 @@
+{
+  "passed": true,
+  "status": "completed",
+  "k6ExitCode": 0,
+  "scenario": "invoice",
+  "repetition": 1,
+  "rate": 5,
+  "duration": "10s",
+  "warmupDuration": "5s",
+  "measuredRequests": 51,
+  "expectedRequests": 50,
+  "throughput": 5.1,
+  "metrics": {
+    "httpDuration": {
+      "min": 106.1672,
+      "med": 134.4057,
+      "max": 955.6613,
+      "p(90)": 768.4973,
+      "p(95)": 885.4792500000001,
+      "avg": 259.0152431372548,
+      "thresholds": {
+        "p(95)<=1000": false,
+        "avg<=500": false
+      }
+    },
+    "requests": {
+      "count": 51,
+      "rate": 3.3076987330093486,
+      "thresholds": {
+        "count>=50": false
+      }
+    },
+    "failed": {
+      "passes": 0,
+      "fails": 51,
+      "thresholds": {
+        "rate==0": false
+      },
+      "value": 0
+    },
+    "checks": {
+      "passes": 102,
+      "fails": 0,
+      "thresholds": {
+        "rate==1": false
+      },
+      "value": 1
+    },
+    "dropped": {
+      "count": 0,
+      "rate": 0,
+      "thresholds": {
+        "count==0": false
+      }
+    },
+    "enqueueAck": {
+      "avg": 259.0152431372548,
+      "min": 106.1672,
+      "med": 134.4057,
+      "max": 955.6613,
+      "p(90)": 768.4973,
+      "p(95)": 885.4792500000001,
+      "thresholds": {
+        "max<=3000": false
+      }
+    }
+  },
+  "resources": {
+    "sampleCount": 18,
+    "elapsedSeconds": 16.676,
+    "rssBytes": {
+      "initial": 232329216,
+      "average": 272819996.4444444,
+      "peak": 303026176,
+      "final": 303026176
+    },
+    "heapUsedBytes": {
+      "initial": 104466808,
+      "average": 122585360.8888889,
+      "peak": 142607352,
+      "final": 137684864
+    },
+    "heapTotalBytes": {
+      "initial": 213708800,
+      "average": 228709262.2222222,
+      "peak": 239136768,
+      "final": 239136768
+    },
+    "cpuPercentOfOneCore": 28.010314224034545
+  },
+  "memoryAssessment": {
+    "rssPeakMbDecimal": 303.026176,
+    "heapUsedPeakMbDecimal": 142.607352,
+    "rssUnder80Mb": false,
+    "heapUsedUnder80Mb": false
+  },
+  "report": "report.md",
+  "manifest": "manifest.json"
+}

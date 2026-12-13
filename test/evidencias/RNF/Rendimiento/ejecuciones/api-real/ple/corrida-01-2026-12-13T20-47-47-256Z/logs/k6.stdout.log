@@ -1,0 +1,95 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\test\load\rendimiento\k6-api-routes.js
+        output: json (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\test\evidencias\RNF\Rendimiento\ejecuciones\api-real\ple\corrida-01-2026-12-13T20-47-47-256Z\json\k6-raw.json)
+
+     scenarios: (100.00%) 2 scenarios, 51 max VUs, 11m30s max duration (incl. graceful stop):
+              * warmup: 1.00 iterations/s for 1m0s (maxVUs: 1, exec: warmupPle, gracefulStop: 30s)
+              * measured: 5.00 iterations/s for 10m0s (maxVUs: 10-50, exec: measurePle, startTime: 1m0s, gracefulStop: 30s)
+
+
+running (00m01.0s), 00/11 VUs, 1 complete and 0 interrupted iterations
+warmup     [   1% ] 0/1 VUs  0m00.8s/1m0s  1.00 iters/s
+measured • [   0% ] waiting  0m59.2s      
+
+running (00m02.0s), 00/11 VUs, 2 complete and 0 interrupted iterations
+warmup     [   3% ] 0/1 VUs  0m01.8s/1m0s  1.00 iters/s
+measured • [   0% ] waiting  0m58.2s      
+
+running (00m03.0s), 00/11 VUs, 3 complete and 0 interrupted iterations
+warmup     [   5% ] 0/1 VUs  0m02.7s/1m0s  1.00 iters/s
+measured • [   0% ] waiting  0m57.2s      
+
+running (00m04.0s), 00/11 VUs, 4 complete and 0 interrupted iterations
+warmup     [   6% ] 0/1 VUs  0m03.8s/1m0s  1.00 iters/s
+measured • [   0% ] waiting  0m56.2s      
+
+running (00m05.0s), 00/11 VUs, 5 complete and 0 interrupted iterations
+warmup     [   8% ] 0/1 VUs  0m04.8s/1m0s  1.00 iters/s
+measured • [   0% ] waiting  0m55.2s      
+
+running (00m06.0s), 00/11 VUs, 6 complete and 0 interrupted iterations
+warmup     [  10% ] 0/1 VUs  0m05.8s/1m0s  1.00 iters/s
+measured • [   0% ] waiting  0m54.2s      
+
+running (00m07.0s), 00/11 VUs, 7 complete and 0 interrupted iterations
+warmup     [  11% ] 0/1 VUs  0m06.8s/1m0s  1.00 iters/s
+measured • [   0% ] waiting  0m53.2s      
+
+running (00m08.0s), 00/11 VUs, 8 complete and 0 interrupted iterations
+warmup     [  13% ] 0/1 VUs  0m07.7s/1m0s  1.00 iters/s
+measured • [   0% ] waiting  0m52.3s      
+
+running (00m09.0s), 00/11 VUs, 9 complete and 0 interrupted iterations
+warmup     [  15% ] 0/1 VUs  0m08.7s/1m0s  1.00 iters/s
+measured • [   0% ] waiting  0m51.3s      
+
+running (00m10.0s), 00/11 VUs, 10 complete and 0 interrupted iterations
+warmup     [  16% ] 0/1 VUs  0m09.8s/1m0s  1.00 iters/s
+measured • [   0% ] waiting  0m50.2s      
+
+running (00m11.0s), 00/11 VUs, 11 complete and 0 interrupted iterations
+warmup     [  18% ] 0/1 VUs  0m10.8s/1m0s  1.00 iters/s
+measured • [   0% ] waiting  0m49.2s      
+
+running (00m12.0s), 00/11 VUs, 12 complete and 0 interrupted iterations
+warmup     [  20% ] 0/1 VUs  0m11.7s/1m0s  1.00 iters/s
+measured • [   0% ] waiting  0m48.3s      
+
+running (00m13.0s), 00/11 VUs, 13 complete and 0 interrupted iterations
+warmup     [  21% ] 0/1 VUs  0m12.7s/1m0s  1.00 iters/s
+measured • [   0% ] waiting  0m47.3s      
+
+running (00m14.0s), 00/11 VUs, 14 complete and 0 interrupted iterations
+warmup     [  23% ] 0/1 VUs  0m13.8s/1m0s  1.00 iters/s
+measured • [   0% ] waiting  0m46.2s      
+
+running (00m15.0s), 00/11 VUs, 15 complete and 0 interrupted iterations
+warmup     [  25% ] 0/1 VUs  0m14.8s/1m0s  1.00 iters/s
+measured • [   0% ] waiting  0m45.2s      
+
+running (00m16.0s), 00/11 VUs, 16 complete and 0 interrupted iterations
+warmup     [  26% ] 0/1 VUs  0m15.8s/1m0s  1.00 iters/s
+measured • [   0% ] waiting  0m44.2s      
+
+running (00m17.0s), 00/11 VUs, 17 complete and 0 interrupted iterations
+warmup     [  28% ] 0/1 VUs  0m16.8s/1m0s  1.00 iters/s
+measured • [   0% ] waiting  0m43.2s      
+
+running (00m18.0s), 00/11 VUs, 18 complete and 0 interrupted iterations
+warmup     [  30% ] 0/1 VUs  0m17.8s/1m0s  1.00 iters/s
+measured • [   0% ] waiting  0m42.2s      
+
+running (00m19.0s), 00/11 VUs, 19 complete and 0 interrupted iterations
+warmup     [  31% ] 0/1 VUs  0m18.8s/1m0s  1.00 iters/s
+measured • [   0% ] waiting  0m41.2s      
+
+running (00m20.0s), 00/11 VUs, 20 complete and 0 interrupted iterations
+warmup     [  33% ] 0/1 VUs  0m19.8s/1m0s  1.00 iters/s
+measured • [   0% ] waiting  0m40.2s      

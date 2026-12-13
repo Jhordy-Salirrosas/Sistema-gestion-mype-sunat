@@ -1,0 +1,18 @@
+{
+  "startedAt": "2026-12-13T18:40:51.970Z",
+  "case": "MTTD/MTTR del circuit breaker con reloj virtual",
+  "run": 1,
+  "nodeVersion": "v24.19.0",
+  "platform": "win32",
+  "expectedLimitsMs": {
+    "mttd": 5000,
+    "mttr": 60000
+  },
+  "measurement": "Virtual clock; validates deterministic state transitions, not real external-service timing.",
+  "sourceSha256": {
+    "test/chaos/circuitBreakerChaos.spec.ts": "a4bcde2fd17244756f497867ac1aa4f76b78c77bdc20df3e6a758279e9a53b7c",
+    "test/chaos/circuitBreakerRecovery.spec.ts": "fa053c8738c320757f38dd350f6b7dc5a40d24b1ede2ccf6e32889cd15566214"
+  },
+  "passed": true,
+  "jestExitCode": 0
+}

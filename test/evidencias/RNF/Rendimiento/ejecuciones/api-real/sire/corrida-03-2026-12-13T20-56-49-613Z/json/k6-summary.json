@@ -1,0 +1,183 @@
+{
+  "metrics": {
+    "http_req_duration{phase:measured}": {
+      "avg": 38.03838066666671,
+      "min": 30.0988,
+      "med": 36.06215,
+      "max": 137.0703,
+      "p(90)": 44.07428000000001,
+      "p(95)": 51.6428,
+      "thresholds": {
+        "avg<=500": false,
+        "p(95)<=1000": false
+      }
+    },
+    "http_req_waiting": {
+      "p(95)": 51.86659999999999,
+      "avg": 38.79808801261833,
+      "min": 9.2227,
+      "med": 36.2047,
+      "max": 214.4727,
+      "p(90)": 45.273440000000036
+    },
+    "http_reqs{phase:measured}": {
+      "rate": 3.9866436275873665,
+      "count": 300,
+      "thresholds": {
+        "count>=300": false
+      }
+    },
+    "http_req_failed{phase:measured}": {
+      "passes": 0,
+      "fails": 300,
+      "thresholds": {
+        "rate==0": false
+      },
+      "value": 0
+    },
+    "http_req_receiving": {
+      "p(90)": 0.5512400000000001,
+      "p(95)": 0.5696399999999999,
+      "avg": 0.14350410094637223,
+      "min": 0,
+      "med": 0,
+      "max": 2.2639
+    },
+    "vus": {
+      "value": 0,
+      "min": 0,
+      "max": 0
+    },
+    "dropped_iterations{phase:measured}": {
+      "count": 0,
+      "rate": 0,
+      "thresholds": {
+        "count==0": false
+      }
+    },
+    "http_req_sending": {
+      "avg": 0.026181388012618295,
+      "min": 0,
+      "med": 0,
+      "max": 0.5805,
+      "p(90)": 0,
+      "p(95)": 0.13963999999999907
+    },
+    "vus_max": {
+      "value": 11,
+      "min": 11,
+      "max": 11
+    },
+    "dropped_iterations": {
+      "rate": 0,
+      "count": 0
+    },
+    "http_req_failed": {
+      "passes": 0,
+      "fails": 317,
+      "value": 0
+    },
+    "http_req_tls_handshaking": {
+      "avg": 0,
+      "min": 0,
+      "med": 0,
+      "max": 0,
+      "p(90)": 0,
+      "p(95)": 0
+    },
+    "checks{phase:measured}": {
+      "passes": 600,
+      "fails": 0,
+      "thresholds": {
+        "rate==1": false
+      },
+      "value": 1
+    },
+    "data_received": {
+      "count": 631551,
+      "rate": 8392.562565488097
+    },
+    "iteration_duration": {
+      "p(90)": 45.56534000000001,
+      "p(95)": 52.64950000000001,
+      "avg": 38.85427079365078,
+      "min": 31.0275,
+      "med": 36.5749,
+      "max": 137.6656
+    },
+    "iterations": {
+      "count": 315,
+      "rate": 4.1859758089667345
+    },
+    "http_req_duration{expected_response:true}": {
+      "avg": 38.96777350157732,
+      "min": 9.7618,
+      "med": 36.47,
+      "max": 215.0344,
+      "p(90)": 45.582380000000015,
+      "p(95)": 52.00172
+    },
+    "http_req_blocked": {
+      "avg": 0.08443470031545743,
+      "min": 0,
+      "med": 0,
+      "max": 14.1888,
+      "p(90)": 0,
+      "p(95)": 0.04325999999999993
+    },
+    "http_req_connecting": {
+      "avg": 0.07803533123028392,
+      "min": 0,
+      "med": 0,
+      "max": 14.1888,
+      "p(90)": 0,
+      "p(95)": 0
+    },
+    "http_req_duration": {
+      "med": 36.47,
+      "max": 215.0344,
+      "p(90)": 45.582380000000015,
+      "p(95)": 52.00172,
+      "avg": 38.96777350157732,
+      "min": 9.7618
+    },
+    "data_sent": {
+      "count": 577689,
+      "rate": 7676.80056859106
+    },
+    "checks": {
+      "passes": 630,
+      "fails": 0,
+      "value": 1
+    },
+    "http_reqs": {
+      "count": 317,
+      "rate": 4.21255343315065
+    }
+  },
+  "setup_data": {
+    "token": "[REDACTED]"
+  },
+  "root_group": {
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": {},
+    "checks": {
+      "SIRE responde HTTP 200": {
+        "path": "::SIRE responde HTTP 200",
+        "id": "28fc4e380ff0050c03a0c9d00daeed41",
+        "passes": 315,
+        "fails": 0,
+        "name": "SIRE responde HTTP 200"
+      },
+      "SIRE concilia los 10 registros deterministas": {
+        "id": "7a76330dbd6bd87c7adf42dfb2697d93",
+        "passes": 315,
+        "fails": 0,
+        "name": "SIRE concilia los 10 registros deterministas",
+        "path": "::SIRE concilia los 10 registros deterministas"
+      }
+    },
+    "name": ""
+  }
+}

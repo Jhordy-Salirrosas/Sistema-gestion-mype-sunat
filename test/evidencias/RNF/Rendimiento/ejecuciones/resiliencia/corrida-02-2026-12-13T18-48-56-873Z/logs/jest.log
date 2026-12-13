@@ -1,0 +1,11 @@
+(node:22152) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS test/chaos/circuitBreakerRecovery.spec.ts
+PASS test/chaos/circuitBreakerChaos.spec.ts
+
+Test Suites: 2 passed, 2 total
+Tests:       11 passed, 11 total
+Snapshots:   0 total
+Time:        5.052 s
+Ran all test suites matching test/chaos/circuitBreakerChaos.spec.ts|test/chaos/circuitBreakerRecovery.spec.ts.
+Test results written to: test\evidencias\RNF\Rendimiento\ejecuciones\resiliencia\corrida-02-2026-12-13T18-48-56-873Z\json\jest-results.json

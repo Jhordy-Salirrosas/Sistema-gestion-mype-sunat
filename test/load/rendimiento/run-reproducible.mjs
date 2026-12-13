@@ -18,7 +18,7 @@ const SUT_SCRIPT = join(HERE, 'sire-reconciliation-sut.mjs');
 const K6_SCRIPT = join(HERE, 'k6-sire-reconciliation.js');
 const EVIDENCE_ROOT = join(
   PROJECT_ROOT,
-  'test/evidencias/rendimiento/ejecuciones/local-controlada/sire-reconciliation',
+  'test/evidencias/RNF/Rendimiento/ejecuciones/local-controlada/sire-reconciliation',
 );
 
 const RATE = positiveInteger(process.env.RATE, 5, 'RATE');
@@ -323,16 +323,26 @@ async function main() {
   const version = k6Version();
   const runId = new Date().toISOString().replace(/[:.]/g, '-');
   const runDirectory = join(EVIDENCE_ROOT, `corrida-${runId}`);
-  mkdirSync(runDirectory, { recursive: true });
+  const directories = {
+    logs: join(runDirectory, 'logs'),
+    json: join(runDirectory, 'json'),
+    csv: join(runDirectory, 'csv'),
+    ambiente: join(runDirectory, 'ambiente'),
+  };
+  for (const directory of Object.values(directories)) {
+    mkdirSync(directory, { recursive: true });
+  }
 
   const paths = {
-    manifest: join(runDirectory, 'manifest.json'),
-    summary: join(runDirectory, 'k6-summary.json'),
-    raw: join(runDirectory, 'k6-raw.json'),
-    sutLog: join(runDirectory, 'sut.log'),
-    k6Stdout: join(runDirectory, 'k6.stdout.log'),
-    k6Stderr: join(runDirectory, 'k6.stderr.log'),
-    memory: join(runDirectory, 'node-memory.csv'),
+    manifest: join(directories.ambiente, 'manifest.json'),
+    summary: join(directories.json, 'k6-summary.json'),
+    raw: join(directories.json, 'k6-raw.json'),
+    result: join(directories.json, 'result.json'),
+    metricsSummary: join(directories.json, 'node-metrics-summary.json'),
+    sutLog: join(directories.logs, 'sut.log'),
+    k6Stdout: join(directories.logs, 'k6.stdout.log'),
+    k6Stderr: join(directories.logs, 'k6.stderr.log'),
+    memory: join(directories.csv, 'node-memory.csv'),
     report: join(runDirectory, 'report.md'),
   };
   writeFileSync(
@@ -509,13 +519,13 @@ async function main() {
     });
 
     writeFileSync(
-      join(runDirectory, 'node-metrics-summary.json'),
+      paths.metricsSummary,
       `${JSON.stringify(resources, null, 2)}\n`,
       'utf8',
     );
 
     writeFileSync(
-      join(runDirectory, 'result.json'),
+      paths.result,
       `${JSON.stringify(
         {
           passed,

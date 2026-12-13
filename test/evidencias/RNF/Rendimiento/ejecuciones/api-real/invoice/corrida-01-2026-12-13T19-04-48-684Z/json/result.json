@@ -1,0 +1,99 @@
+{
+  "passed": true,
+  "status": "completed",
+  "k6ExitCode": 0,
+  "scenario": "invoice",
+  "repetition": 1,
+  "rate": 5,
+  "duration": "10s",
+  "warmupDuration": "5s",
+  "measuredRequests": 51,
+  "expectedRequests": 50,
+  "throughput": 5.1,
+  "metrics": {
+    "httpDuration": {
+      "p(95)": 324.8775,
+      "avg": 150.7541411764706,
+      "min": 97.7948,
+      "med": 119.3195,
+      "max": 628.5593,
+      "p(90)": 205.8517,
+      "thresholds": {
+        "avg<=500": false,
+        "p(95)<=1000": false
+      }
+    },
+    "requests": {
+      "count": 51,
+      "rate": 3.2869283288049234,
+      "thresholds": {
+        "count>=50": false
+      }
+    },
+    "failed": {
+      "passes": 0,
+      "fails": 51,
+      "thresholds": {
+        "rate==0": false
+      },
+      "value": 0
+    },
+    "checks": {
+      "passes": 102,
+      "fails": 0,
+      "thresholds": {
+        "rate==1": false
+      },
+      "value": 1
+    },
+    "dropped": {
+      "count": 0,
+      "rate": 0,
+      "thresholds": {
+        "count==0": false
+      }
+    },
+    "enqueueAck": {
+      "avg": 150.7541411764706,
+      "min": 97.7948,
+      "med": 119.3195,
+      "max": 628.5593,
+      "p(90)": 205.8517,
+      "p(95)": 324.8775,
+      "thresholds": {
+        "max<=3000": false
+      }
+    }
+  },
+  "resources": {
+    "sampleCount": 18,
+    "elapsedSeconds": 16.485,
+    "rssBytes": {
+      "initial": 243490816,
+      "average": 276303416.8888889,
+      "peak": 306806784,
+      "final": 306806784
+    },
+    "heapUsedBytes": {
+      "initial": 94282208,
+      "average": 119237712.44444445,
+      "peak": 148811552,
+      "final": 120963808
+    },
+    "heapTotalBytes": {
+      "initial": 229175296,
+      "average": 234971591.1111111,
+      "peak": 242806784,
+      "final": 242806784
+    },
+    "cpuPercentOfOneCore": 25.592963299969675
+  },
+  "memoryAssessment": {
+    "rssPeakMbDecimal": 306.806784,
+    "heapUsedPeakMbDecimal": 148.811552,
+    "rssUnder80Mb": false,
+    "heapUsedUnder80Mb": false
+  },
+  "report": "report.md",
+  "manifest": "manifest.json"
+}

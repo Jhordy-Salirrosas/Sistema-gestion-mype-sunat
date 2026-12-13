@@ -34,7 +34,75 @@ async function main() {
   }
   await prisma.company.update({
     where: { id: COMPANY_ID },
-    data: { ruc: COMPANY_RUC, issuer_ruc: COMPANY_RUC },
+    data: {
+      ruc: COMPANY_RUC,
+      issuer_ruc: COMPANY_RUC,
+      local_anexo: '0001',
+      domicilio_fiscal: 'Domicilio ficticio para prueba de rendimiento',
+      ubigeo_fiscal: '150101',
+      departamento_fiscal: 'LIMA',
+      provincia_fiscal: 'LIMA',
+      distrito_fiscal: 'LIMA',
+    },
+  });
+
+  await prisma.inventoryWarehouse.upsert({
+    where: {
+      company_id_warehouse_code: {
+        company_id: COMPANY_ID,
+        warehouse_code: 'ALM-01',
+      },
+    },
+    update: { is_active: true },
+    create: {
+      company_id: COMPANY_ID,
+      warehouse_code: 'ALM-01',
+      description: 'Almacén ficticio de pruebas de rendimiento',
+    },
+  });
+  await prisma.inventoryProduct.upsert({
+    where: {
+      company_id_sku: {
+        company_id: COMPANY_ID,
+        sku: 'RNF-SERV-001',
+      },
+    },
+    update: {
+      description: 'Servicio sintético de prueba de rendimiento',
+      sunat_unit_code: 'NIU',
+      is_inventory: false,
+      is_service: true,
+      tax_affectation: '10',
+      sale_price: 118,
+      is_active: true,
+    },
+    create: {
+      company_id: COMPANY_ID,
+      sku: 'RNF-SERV-001',
+      description: 'Servicio sintético de prueba de rendimiento',
+      sunat_unit_code: 'NIU',
+      is_inventory: false,
+      is_service: true,
+      tax_affectation: '10',
+      sale_price: 118,
+    },
+  });
+  await prisma.invoiceSeries.upsert({
+    where: {
+      company_id_document_type_series: {
+        company_id: COMPANY_ID,
+        document_type: '01',
+        series: 'F001',
+      },
+    },
+    update: { is_active: true },
+    create: {
+      company_id: COMPANY_ID,
+      document_type: '01',
+      series: 'F001',
+      current_correlative: 0,
+      is_active: true,
+    },
   });
 
   await prisma.accountingEntry.deleteMany({
@@ -77,7 +145,7 @@ async function main() {
   }
 
   process.stdout.write(
-    'Fixtures deterministas listos: RUC sintético válido y 10 asientos balanceados para PLE, periodo 2026-11.\n',
+    'Fixtures deterministas listos: emisor, almacén, servicio, serie fiscal y 10 asientos balanceados para PLE (periodo 2026-11).\n',
   );
 }
 

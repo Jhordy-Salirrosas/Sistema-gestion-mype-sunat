@@ -1,0 +1,17 @@
+{
+  "sampleCount": 18,
+  "elapsedSeconds": 16.783,
+  "rssBytes": {
+    "initial": 55705600,
+    "average": 61051335.11111111,
+    "peak": 62582784,
+    "final": 62582784
+  },
+  "heapUsedBytes": {
+    "initial": 9562008,
+    "average": 10771375.555555556,
+    "peak": 12979448,
+    "final": 11343424
+  },
+  "cpuPercentOfOneCore": 3.9087171542632424
+}

@@ -1,0 +1,183 @@
+{
+  "root_group": {
+    "name": "",
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": {},
+    "checks": {
+      "validación rechaza HTTP 400": {
+        "name": "validación rechaza HTTP 400",
+        "path": "::validación rechaza HTTP 400",
+        "id": "074c15075868a78b26bc59aab21f95d2",
+        "passes": 3060,
+        "fails": 0
+      },
+      "validación identifica errores del DTO": {
+        "passes": 3060,
+        "fails": 0,
+        "name": "validación identifica errores del DTO",
+        "path": "::validación identifica errores del DTO",
+        "id": "a3bbc37884bb745ef9149abbe3e2f5f4"
+      }
+    }
+  },
+  "metrics": {
+    "iterations": {
+      "count": 3060,
+      "rate": 4.634592811116336
+    },
+    "vus": {
+      "value": 0,
+      "min": 0,
+      "max": 1
+    },
+    "http_req_duration": {
+      "med": 21.2651,
+      "max": 216.1505,
+      "p(90)": 26.74293,
+      "p(95)": 29.290514999999996,
+      "avg": 22.736284356629657,
+      "min": 7.2217
+    },
+    "iteration_duration": {
+      "min": 14.1351,
+      "med": 21.490000000000002,
+      "max": 140.0221,
+      "p(90)": 27.1192,
+      "p(95)": 29.70249,
+      "avg": 22.944183202614326
+    },
+    "http_req_connecting": {
+      "p(95)": 0,
+      "avg": 0.0022688112344872633,
+      "min": 0,
+      "med": 0,
+      "max": 2.3094,
+      "p(90)": 0
+    },
+    "http_req_duration{expected_response:true}": {
+      "avg": 22.736284356629657,
+      "min": 7.2217,
+      "med": 21.2651,
+      "max": 216.1505,
+      "p(90)": 26.74293,
+      "p(95)": 29.290514999999996
+    },
+    "http_req_tls_handshaking": {
+      "avg": 0,
+      "min": 0,
+      "med": 0,
+      "max": 0,
+      "p(90)": 0,
+      "p(95)": 0
+    },
+    "checks": {
+      "passes": 6120,
+      "fails": 0,
+      "value": 1
+    },
+    "http_req_sending": {
+      "avg": 0.012396048334421948,
+      "min": 0,
+      "med": 0,
+      "max": 0.9316,
+      "p(90)": 0,
+      "p(95)": 0
+    },
+    "http_req_failed{phase:measured}": {
+      "passes": 0,
+      "fails": 3000,
+      "thresholds": {
+        "rate==0": false
+      },
+      "value": 0
+    },
+    "http_req_receiving": {
+      "min": 0,
+      "med": 0,
+      "max": 3.1957,
+      "p(90)": 0.56198,
+      "p(95)": 0.6336199999999997,
+      "avg": 0.16615333115610714
+    },
+    "data_sent": {
+      "count": 1882194,
+      "rate": 2850.7198632438894
+    },
+    "http_reqs": {
+      "count": 3062,
+      "rate": 4.637621956744517
+    },
+    "vus_max": {
+      "value": 11,
+      "min": 11,
+      "max": 11
+    },
+    "checks{phase:measured}": {
+      "passes": 6000,
+      "fails": 0,
+      "thresholds": {
+        "rate==1": false
+      },
+      "value": 1
+    },
+    "dropped_iterations{phase:measured}": {
+      "count": 0,
+      "rate": 0,
+      "thresholds": {
+        "count==0": false
+      }
+    },
+    "data_received": {
+      "count": 4827171,
+      "rate": 7311.101965565116
+    },
+    "dropped_iterations": {
+      "count": 0,
+      "rate": 0
+    },
+    "http_req_failed": {
+      "passes": 0,
+      "fails": 3062,
+      "value": 0
+    },
+    "http_req_duration{phase:measured}": {
+      "max": 139.4817,
+      "p(90)": 26.63498,
+      "p(95)": 29.05456499999998,
+      "avg": 22.59359773333334,
+      "min": 14.1352,
+      "med": 21.2228,
+      "thresholds": {
+        "avg<=500": false,
+        "p(95)<=1000": false
+      }
+    },
+    "http_reqs{phase:measured}": {
+      "count": 3000,
+      "rate": 4.543718442270918,
+      "thresholds": {
+        "count>=3000": false
+      }
+    },
+    "http_req_blocked": {
+      "p(90)": 0,
+      "p(95)": 0,
+      "avg": 0.004900947093403005,
+      "min": 0,
+      "med": 0,
+      "max": 3.241
+    },
+    "http_req_waiting": {
+      "p(95)": 29.12304999999999,
+      "avg": 22.557734977139148,
+      "min": 7.2217,
+      "med": 21.07475,
+      "max": 216.1505,
+      "p(90)": 26.50435
+    }
+  },
+  "setup_data": {
+    "token": "[REDACTED]"
+  }
+}

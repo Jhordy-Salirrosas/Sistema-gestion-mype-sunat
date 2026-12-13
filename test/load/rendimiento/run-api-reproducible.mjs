@@ -19,7 +19,11 @@ const K6_SCRIPT = join(HERE, 'k6-api-routes.js');
 const RESET_SCRIPT = join(HERE, 'reset-performance-db.mjs');
 const EVIDENCE_ROOT = join(
   PROJECT_ROOT,
-  'test/evidencias/rendimiento/ejecuciones/api-real',
+  'test/evidencias/RNF/Rendimiento/ejecuciones/api-real',
+);
+const SUMMARY_DIRECTORY = join(
+  PROJECT_ROOT,
+  'test/evidencias/RNF/Rendimiento/resumen',
 );
 const BASE_URL = 'http://127.0.0.1:3310';
 const RATE = positiveInteger(process.env.RATE, 5, 'RATE');
@@ -29,15 +33,22 @@ const WARMUP_DURATION = validDuration(
   process.env.WARMUP_DURATION || '60s',
   'WARMUP_DURATION',
 );
-const SCENARIOS = (process.env.SCENARIOS || 'ple,sire,mixed')
+const SCENARIOS = (process.env.SCENARIOS || 'invoice,validation,ple,sire,mixed')
   .split(',')
   .map((scenario) => scenario.trim())
   .filter(Boolean);
 const K6_BIN = process.env.K6_BIN || 'k6';
 
 if (RATE > 100) throw new Error('RATE no puede superar 100 op/s.');
-if (SCENARIOS.some((scenario) => !['ple', 'sire', 'mixed'].includes(scenario))) {
-  throw new Error('SCENARIOS solo admite ple, sire y mixed.');
+if (
+  SCENARIOS.some(
+    (scenario) =>
+      !['invoice', 'validation', 'ple', 'sire', 'mixed'].includes(scenario),
+  )
+) {
+  throw new Error(
+    'SCENARIOS solo admite invoice, validation, ple, sire y mixed.',
+  );
 }
 if (SCENARIOS.includes('mixed') && RATE < 2) {
   throw new Error('RATE debe ser al menos 2 para una carga mixta.');
@@ -98,20 +109,24 @@ function k6Version() {
   return `${result.stdout}${result.stderr}`.trim();
 }
 
-function resetDatabase() {
+function resetDatabase(logPath) {
   const result = spawnSync(process.execPath, [RESET_SCRIPT], {
     cwd: PROJECT_ROOT,
     env: childEnvironment(),
     encoding: 'utf8',
     maxBuffer: 16 * 1024 * 1024,
   });
-  if (result.error) throw result.error;
+  const output = `${result.stdout ?? ''}${result.stderr ?? ''}`;
+  if (output) appendFileSync(logPath, output);
+  if (result.error) {
+    appendFileSync(logPath, `${result.error.message}\n`);
+    throw result.error;
+  }
   if (result.status !== 0) {
     throw new Error(
       `El reset de la base aislada falló (${result.status}): ${result.stderr}`,
     );
   }
-  return `${result.stdout ?? ''}${result.stderr ?? ''}`;
 }
 
 function delay(milliseconds) {
@@ -224,12 +239,18 @@ function metricValue(metric, key) {
     (key === 'rate' ? metric?.value : undefined);
 }
 
+function formatRate(rate) {
+  return rate === undefined || rate === null
+    ? 'N/D'
+    : `${(Number(rate) * 100).toFixed(2)} %`;
+}
+
 function writeReport(reportPath, data) {
   const httpDuration = data.metrics.httpDuration;
   const lines = [
     '# Prueba reproducible de rutas API reales',
     '',
-    `- **Resultado:** ${data.passed ? 'PASS' : 'FAIL'}`,
+    `- **Resultado de latencia/throughput:** ${data.passed ? 'PASS' : 'FAIL'} (la memoria se reporta por separado; no es un dictamen global del Project Charter).`,
     `- **Escenario:** ${data.scenario}`,
     `- **Scope:** API NestJS real + PostgreSQL 16 efímero; SUNAT y SIRE externos desactivados.`,
     `- **Fecha UTC:** ${data.startedAt}`,
@@ -243,12 +264,19 @@ function writeReport(reportPath, data) {
     `| Latencia promedio HTTP | ${httpDuration?.avg ?? 'N/D'} ms | <= 500 ms |`,
     `| Latencia HTTP P95 | ${httpDuration?.['p(95)'] ?? 'N/D'} ms | <= 1.000 ms |`,
     `| Throughput medido | ${data.throughput.toFixed(2)} op/s | >= ${data.rate} op/s |`,
-    `| Solicitudes fallidas | ${metricValue(data.metrics.failed, 'rate') ?? 'N/D'} | 0 |`,
-    `| Checks aprobados | ${metricValue(data.metrics.checks, 'rate') ?? 'N/D'} | 100 % |`,
+    `| Solicitudes fallidas | ${formatRate(metricValue(data.metrics.failed, 'rate'))} | 0 % |`,
+    `| Checks aprobados | ${formatRate(metricValue(data.metrics.checks, 'rate'))} | 100 % |`,
     `| Iteraciones descartadas | ${metricValue(data.metrics.dropped, 'count') ?? 'N/D'} | 0 |`,
     `| RSS promedio / pico | ${data.resources.rssBytes.average.toFixed(0)} / ${data.resources.rssBytes.peak} bytes | Informativo |`,
     `| Heap usado promedio / pico | ${data.resources.heapUsedBytes.average.toFixed(0)} / ${data.resources.heapUsedBytes.peak} bytes | Informativo |`,
+    `| RSS pico frente a 80 MB | ${data.memoryAssessment.rssPeakMbDecimal.toFixed(2)} MB | ${data.memoryAssessment.rssUnder80Mb ? '< 80 MB' : '≥ 80 MB'} |`,
+    `| Heap usado pico frente a 80 MB | ${data.memoryAssessment.heapUsedPeakMbDecimal.toFixed(2)} MB | ${data.memoryAssessment.heapUsedUnder80Mb ? '< 80 MB' : '≥ 80 MB'} |`,
     `| CPU proceso Node | ${data.resources.cpuPercentOfOneCore.toFixed(2)} % de un núcleo | Informativo |`,
+    ...(data.metrics.enqueueAck
+      ? [
+          `| Confirmación de encolamiento promedio / P95 / máximo | ${data.metrics.enqueueAck.avg ?? 'N/D'} / ${data.metrics.enqueueAck['p(95)'] ?? 'N/D'} / ${data.metrics.enqueueAck.max ?? 'N/D'} ms | máximo ≤ 3.000 ms |`,
+        ]
+      : []),
     '',
     '## Fixture y límites',
     '',
@@ -257,7 +285,9 @@ function writeReport(reportPath, data) {
     '- La carga mixta mantiene 3 op/s PLE y 2 op/s SIRE (5 op/s totales).',
     '- Cada corrida inicia con reset, migraciones y fixtures en PostgreSQL efímero.',
     '- Las latencias pueden variar entre ejecuciones; carga, fixtures y criterios sí quedan fijos.',
-    '- XML/emisión no forma parte de este escenario; no se atribuye este resultado a esa ruta.',
+    '- Los escenarios invoice y validation cubren POST /api/v1/invoices; validation envía datos inválidos y no persiste registros.',
+    '- La confirmación de encolamiento se mide como latencia de respuesta HTTP 202; incluye validación y transacción/outbox.',
+    '- XML/firma/envío a SUNAT no se afirma como medido por estos escenarios.',
     '',
   ];
   writeFileSync(reportPath, lines.join('\n'), 'utf8');
@@ -270,20 +300,34 @@ async function runOne(scenario, repetition, version) {
     scenario,
     `corrida-${String(repetition).padStart(2, '0')}-${timestamp}`,
   );
-  mkdirSync(runDirectory, { recursive: true });
+  const directories = {
+    logs: join(runDirectory, 'logs'),
+    json: join(runDirectory, 'json'),
+    csv: join(runDirectory, 'csv'),
+    ambiente: join(runDirectory, 'ambiente'),
+  };
+  for (const directory of Object.values(directories)) {
+    mkdirSync(directory, { recursive: true });
+  }
 
   const paths = {
-    apiLog: join(runDirectory, 'api.log'),
-    k6Stdout: join(runDirectory, 'k6.stdout.log'),
-    k6Stderr: join(runDirectory, 'k6.stderr.log'),
-    summary: join(runDirectory, 'k6-summary.json'),
-    raw: join(runDirectory, 'k6-raw.json'),
-    memory: join(runDirectory, 'node-memory.csv'),
-    manifest: join(runDirectory, 'manifest.json'),
-    result: join(runDirectory, 'result.json'),
+    apiLog: join(directories.logs, 'api.log'),
+    k6Stdout: join(directories.logs, 'k6.stdout.log'),
+    k6Stderr: join(directories.logs, 'k6.stderr.log'),
+    databaseResetLog: join(directories.logs, 'database-reset.log'),
+    summary: join(directories.json, 'k6-summary.json'),
+    raw: join(directories.json, 'k6-raw.json'),
+    result: join(directories.json, 'result.json'),
+    memory: join(directories.csv, 'node-memory.csv'),
+    manifest: join(directories.ambiente, 'manifest.json'),
     report: join(runDirectory, 'report.md'),
   };
-  for (const path of [paths.apiLog, paths.k6Stdout, paths.k6Stderr]) {
+  for (const path of [
+    paths.apiLog,
+    paths.k6Stdout,
+    paths.k6Stderr,
+    paths.databaseResetLog,
+  ]) {
     writeFileSync(path, '', 'utf8');
   }
   writeFileSync(
@@ -292,23 +336,25 @@ async function runOne(scenario, repetition, version) {
     'utf8',
   );
 
-  const resetOutput = resetDatabase();
-  appendFileSync(join(EVIDENCE_ROOT, 'database-resets.log'), resetOutput);
-
-  const api = spawn(process.execPath, [API_SUT], {
-    cwd: PROJECT_ROOT,
-    env: childEnvironment(),
-    stdio: ['ignore', 'pipe', 'pipe'],
-  });
-  api.stdout.on('data', (chunk) => appendFileSync(paths.apiLog, chunk));
-  api.stderr.on('data', (chunk) => appendFileSync(paths.apiLog, chunk));
-
+  let api = null;
   let k6 = null;
   let k6ExitCode = null;
   const startedAt = new Date().toISOString();
   let monotonicStart;
+  let stage = 'database_reset';
 
   try {
+    resetDatabase(paths.databaseResetLog);
+    stage = 'api_start';
+    api = spawn(process.execPath, [API_SUT], {
+      cwd: PROJECT_ROOT,
+      env: childEnvironment(),
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    api.stdout.on('data', (chunk) => appendFileSync(paths.apiLog, chunk));
+    api.stderr.on('data', (chunk) => appendFileSync(paths.apiLog, chunk));
+
+    stage = 'api_readiness';
     await waitForApi(api, paths.apiLog);
     monotonicStart = process.hrtime.bigint();
     const manifest = {
@@ -346,6 +392,7 @@ async function runOne(scenario, repetition, version) {
     };
     writeFileSync(paths.manifest, `${JSON.stringify(manifest, null, 2)}\n`);
 
+    stage = 'k6_start';
     k6 = spawn(
       K6_BIN,
       [
@@ -376,6 +423,7 @@ async function runOne(scenario, repetition, version) {
       k6.once('close', resolveExit);
     });
 
+    stage = 'measurement';
     await sampleMetrics(paths.memory, 0);
     while (k6.exitCode === null) {
       await delay(1000);
@@ -390,13 +438,24 @@ async function runOne(scenario, repetition, version) {
     );
 
     const summary = JSON.parse(readFileSync(paths.summary, 'utf8'));
+    if (typeof summary.setup_data?.token === 'string') {
+      summary.setup_data.token = '[REDACTED]';
+      writeFileSync(paths.summary, `${JSON.stringify(summary, null, 2)}\n`);
+    }
     const measuredRequests = await countMeasuredRequests(paths.raw);
     const resources = summarizeResources(paths.memory);
+    const memoryAssessment = {
+      rssPeakMbDecimal: resources.rssBytes.peak / 1_000_000,
+      heapUsedPeakMbDecimal: resources.heapUsedBytes.peak / 1_000_000,
+      rssUnder80Mb: resources.rssBytes.peak < 80_000_000,
+      heapUsedUnder80Mb: resources.heapUsedBytes.peak < 80_000_000,
+    };
     const httpDuration = findMetric(summary, 'http_req_duration');
     const requests = findMetric(summary, 'http_reqs');
     const failed = findMetric(summary, 'http_req_failed');
     const checks = findMetric(summary, 'checks');
     const dropped = findMetric(summary, 'dropped_iterations');
+    const enqueueAck = findMetric(summary, 'enqueue_ack_ms');
     const durationInSeconds = durationSeconds(DURATION);
     const expectedRequests = RATE * durationInSeconds;
     const throughput = measuredRequests / durationInSeconds;
@@ -411,10 +470,12 @@ async function runOne(scenario, repetition, version) {
       checksRate === 1 &&
       droppedCount === 0 &&
       Number(httpDuration?.avg ?? -1) <= 500 &&
-      Number(httpDuration?.['p(95)'] ?? -1) <= 1000;
+      Number(httpDuration?.['p(95)'] ?? -1) <= 1000 &&
+      (scenario !== 'invoice' || Number(enqueueAck?.max ?? -1) <= 3000);
 
     const result = {
       passed,
+      status: passed ? 'completed' : 'thresholds_failed',
       k6ExitCode,
       scenario,
       repetition,
@@ -424,8 +485,9 @@ async function runOne(scenario, repetition, version) {
       measuredRequests,
       expectedRequests,
       throughput,
-      metrics: { httpDuration, requests, failed, checks, dropped },
+      metrics: { httpDuration, requests, failed, checks, dropped, enqueueAck },
       resources,
+      memoryAssessment,
       report: 'report.md',
       manifest: 'manifest.json',
     };
@@ -442,9 +504,29 @@ async function runOne(scenario, repetition, version) {
         `evidencias ${runDirectory}\n`,
     );
     return passed;
+  } catch (error) {
+    writeFileSync(
+      paths.result,
+      `${JSON.stringify(
+        {
+          passed: false,
+          status: 'aborted',
+          stage,
+          scenario,
+          repetition,
+          startedAt,
+          error: error instanceof Error ? error.message : String(error),
+          log: 'logs/database-reset.log',
+        },
+        null,
+        2,
+      )}\n`,
+      'utf8',
+    );
+    throw error;
   } finally {
     if (k6 && k6.exitCode === null) k6.kill('SIGTERM');
-    if (api.exitCode === null) {
+    if (api && api.exitCode === null) {
       const apiClosed = new Promise((resolveExit) => api.once('close', resolveExit));
       api.kill('SIGTERM');
       await apiClosed;
@@ -454,15 +536,20 @@ async function runOne(scenario, repetition, version) {
 
 async function main() {
   const version = k6Version();
-  mkdirSync(EVIDENCE_ROOT, { recursive: true });
+  mkdirSync(SUMMARY_DIRECTORY, { recursive: true });
   const results = [];
-  for (const scenario of SCENARIOS) {
-    for (let repetition = 1; repetition <= RUNS; repetition++) {
-      results.push(await runOne(scenario, repetition, version));
+  let failure = null;
+  try {
+    for (const scenario of SCENARIOS) {
+      for (let repetition = 1; repetition <= RUNS; repetition++) {
+        results.push(await runOne(scenario, repetition, version));
+      }
     }
+  } catch (error) {
+    failure = error instanceof Error ? error.message : String(error);
   }
 
-  const summaryPath = join(EVIDENCE_ROOT, 'summary.json');
+  const summaryPath = join(SUMMARY_DIRECTORY, 'api-real.json');
   writeFileSync(
     summaryPath,
     `${JSON.stringify(
@@ -474,15 +561,23 @@ async function main() {
         duration: DURATION,
         warmupDuration: WARMUP_DURATION,
         passedRuns: results.filter(Boolean).length,
-        totalRuns: results.length,
-        passed: results.length > 0 && results.every(Boolean),
+        completedRuns: results.length,
+        plannedRuns: SCENARIOS.length * RUNS,
+        failure,
+        passed:
+          failure === null &&
+          results.length === SCENARIOS.length * RUNS &&
+          results.every(Boolean),
       },
       null,
       2,
     )}\n`,
   );
 
-  if (!results.every(Boolean)) process.exitCode = 1;
+  if (failure !== null) {
+    process.stderr.write(`Prueba API fallida: ${failure}\n`);
+  }
+  if (failure !== null || !results.every(Boolean)) process.exitCode = 1;
 }
 
 main().catch((error) => {

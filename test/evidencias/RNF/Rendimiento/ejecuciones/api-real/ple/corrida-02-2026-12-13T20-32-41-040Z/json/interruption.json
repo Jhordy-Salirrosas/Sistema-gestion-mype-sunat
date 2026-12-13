@@ -1,0 +1,22 @@
+{
+  "status": "interrupted",
+  "scenario": "ple",
+  "repetition": 2,
+  "measurementComplete": false,
+  "performanceVerdict": null,
+  "configuration": {
+    "ratePerSecond": 5,
+    "duration": "10m",
+    "warmupDuration": "60s"
+  },
+  "reason": "La corrida se detuvo al priorizar la documentación solicitada. Los archivos k6-raw.json y los logs conservan datos parciales; no se consideran una corrida de aceptación.",
+  "availableArtifacts": [
+    "ambiente/manifest.json",
+    "csv/node-memory.csv",
+    "json/k6-raw.json",
+    "logs/api.log",
+    "logs/database-reset.log",
+    "logs/k6.stdout.log",
+    "logs/k6.stderr.log"
+  ]
+}

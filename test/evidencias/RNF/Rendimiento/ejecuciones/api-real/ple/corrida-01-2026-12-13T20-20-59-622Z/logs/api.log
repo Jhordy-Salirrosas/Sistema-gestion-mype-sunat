@@ -1,0 +1,519 @@
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +120ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPrismaModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mQueueModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mResilienceStateModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +4ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +7ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mHealthModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mSunatMockModule dependencies initialized[39m[38;5;3m +4ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mSalesModule dependencies initialized[39m[38;5;3m +3ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mSunatModule dependencies initialized[39m[38;5;3m +7ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mExpensesModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mCollectionsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mCustomsModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mResilienceModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mInventoryModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPurchasesModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAccountingModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mSireModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mInvoicesModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mHealthController {/health}:[39m[38;5;3m +171ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/health, GET} route[39m[38;5;3m +5ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mConfigurationHubController {/api/v1/configuration}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/configuration/links, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mSunatConnectionTestController {/api/v1/invoices/connection-test}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/connection-test, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mInvoiceCommercialDefaultsController {/api/v1/invoices/commercial-defaults}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/commercial-defaults, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/commercial-defaults, PUT} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mInvoiceBatchRetryController {/api/v1/invoices/retry-batch}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/retry-batch, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/retry-batch, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mInvoiceForcedResendController {/api/v1/invoices}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/:id/forzar-reenvio, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mInvoiceBridgeReprocessController {/api/v1/invoices}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/:id/reprocesar-puente, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mInvoiceAccountingRegularizationController {/api/v1/invoices}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/accounting/reprocess, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mInvoiceSunatConsultController {/api/v1/invoices}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/:id/consultar-sunat, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mInvoicesController {/api/v1/invoices}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/emitir, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mInvoiceConfigController {/api/v1/invoices}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/config, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/config, PUT} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/series, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/series, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/series/:tipo/:serie/siguiente, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mInvoiceDetractionController {/api/v1/invoices/detractions}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/detractions, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/detractions/:id, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/detractions/:id/deposits/:depositId, PUT} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mInvoiceQueryController {/api/v1/invoices}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/metrics, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/alertas, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/customers/credit, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/customers/lookup, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/warehouses, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/products, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/resumenes/diario, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/resumenes/baja, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/resumenes/diario/enviar, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/resumenes/baja/enviar, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/resumenes/baja/vista, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/resumenes/anulacion-notas, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/resumenes/anulacion-notas/vista, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/resumenes/anulacion-notas/enviar, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/resumenes/envios, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/resumenes/envios/:id/consultar, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/:id/resolver-dlq, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/:id/retry-cdr, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/:id/saldo, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/:id/notas-credito, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/:id/notas-debito, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mSalesReportController {/api/v1/invoices}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/reports/sales, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mInvoiceDownloadController {/api/v1/invoices}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/:id/xml, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/:id/cdr, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/invoices/:id/pdf, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAuthController {/api/v1/auth}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/register, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/login, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/logout, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/refresh, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/warehouses, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/module-permissions/me, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/module-permissions, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/module-permissions, PUT} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/action-permissions/me, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/action-permissions, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/action-permissions, PUT} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/users, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/users, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/users/:id, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/users/:id/warehouses, PUT} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/profile, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/profile, PUT} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/change-password, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mRolesController {/api/v1/auth}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/roles, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/roles/config, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/permission-catalog, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/menu-permissions, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/menu-permissions, PUT} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/permissions/me, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/roles/:code, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/roles, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mResilienceController {/api/v1/resilience}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/resilience/dlq, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/resilience/dlq/:id/retry, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/resilience/chaos, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mSunatMockController {/sunat-mock}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/sunat-mock/billService, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mSunatConsultMockController {/mocks/sunat}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/mocks/sunat/billConsultService, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mRucController {/api/v1/sunat}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sunat/dni/:dni, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sunat/ruc/:ruc, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mInventoryStocksController {/api/v1/inventory/stocks}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/stocks/warehouses, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/stocks, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/stocks/products, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/stocks/products, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/stocks/products/:sku, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/stocks/products/:sku, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/stocks/products/:sku/suppliers, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/stocks/products/:sku/suppliers/:supplierId, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/stocks/products/:sku/presentations, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/stocks/products/:sku/presentations/:id, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/stocks/products/:sku, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/stocks/kardex/:sku, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/stocks/products/:sku/variants, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/stocks/products/:sku/variants, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/stocks/products/:sku/variants/:variantId, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mInventoryMovementsController {/api/v1/inventory/movements}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/movements, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/movements, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mInventoryPleController {/api/v1/inventory/ple}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/ple/evaluate, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/ple/obligation/:year, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/ple/export, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mInventoryTransfersController {/api/v1/inventory/transfers}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/transfers, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/transfers, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mInventoryAdjustmentsController {/api/v1/inventory/adjustments}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/adjustments, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/adjustments, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mInventoryKardexController {/api/v1/inventory/kardex}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/kardex, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/kardex/cash, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/kardex/consolidated, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/kardex/config, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/kardex/config/method, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/kardex/config/recalculate, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mInventoryOpeningController {/api/v1/inventory/opening}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/opening, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mInventoryPurchasesController {/api/v1/inventory/purchases}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/purchases, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/purchases/:id/payments, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/purchases/:id/pay, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/purchases/payables, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/purchases, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/purchases/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mInventoryCatalogsController {/api/v1/inventory/catalogs}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/catalogs/units, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/catalogs/existence-types, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/catalogs/brands, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/catalogs/brands, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/catalogs/brands/:id, PUT} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/catalogs/brands/:id, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/catalogs/models, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/catalogs/models, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/catalogs/models/:id, PUT} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/catalogs/models/:id, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/catalogs/categories, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/catalogs/categories, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/catalogs/categories/:id, PUT} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/catalogs/categories/:id, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/catalogs/manufacturers, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/catalogs/manufacturers, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/catalogs/manufacturers/:id, PUT} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/catalogs/manufacturers/:id, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/catalogs/tags, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/catalogs/tags, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/catalogs/tags/:id, PUT} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/catalogs/tags/:id, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/catalogs/responsibles, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mCustomsController {/api/v1/customs}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/calculate, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/declarations/simulate, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/declarations/wizard, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/declarations, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/declarations/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/declarations/:id/channel, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/declarations/:id/release, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/declarations, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/declarations/:id/documents, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/declarations/:id/documents, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/catalogs/offices, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/catalogs/banks, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/catalogs/vuce-entities, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/catalogs/brokers, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/catalogs/suppliers, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mCustomsShipmentController {/api/v1/customs/shipments}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/shipments, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/shipments, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/shipments/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/shipments/:id/documents, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/shipments/:id, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/shipments/:id/events, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mCustomsSettlementController {/api/v1/customs/settlements}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/settlements, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/settlements/pending, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/settlements/declaration/:declarationId, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/settlements/:id/send-to-payables, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/settlements/:id/pay, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mLandedCostController {/api/v1/customs/landed-cost}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/landed-cost/expenses, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/landed-cost/expenses/:shipmentId, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/landed-cost/calculate, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/landed-cost/sheet/:shipmentId, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/landed-cost/approve, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/landed-cost/late-cost, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/landed-cost/eligible-invoices, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/landed-cost/eligible-shipments, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mGoodsReceiptController {/api/v1/customs/goods-receipt}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/goods-receipt, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/goods-receipt/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/goods-receipt, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mCustomsSirePurchasesController {/api/v1/customs/sire-purchases}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/sire-purchases/export, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/sire-purchases/records, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/sire-purchases/reconciliation, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mMasterDataController {/api/v1/master-data}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/currencies, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/currencies, PUT} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/currencies/:code, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/exchange-rates, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/exchange-rates, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/exchange-rates/:id, PUT} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/exchange-rates/sync-today, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/exchange-rates/:id, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/countries, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/countries, PUT} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/countries/:code, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/ports, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/ports, PUT} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/ports/:code, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/incoterms, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/incoterms, PUT} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/incoterms/:code, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/partners, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/partners/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/partners, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/partners/:id, PUT} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/partners/:id, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/partners/:id/tax-status, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/partners/:id/tax-status, PUT} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/partners/:id/addresses, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/partners/:id/contacts, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/partners/:id/bank-accounts, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/partners/:id/:kind/:recordId, PUT} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/partners/:id/:kind/:recordId, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/document-types, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/document-types, PUT} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/document-types/:code, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/accounting-mappings, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/accounting-mappings, PUT} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/services, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/services, PUT} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/services/:sku, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/customs-offices, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/customs-offices, PUT} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/customs-offices/:code, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/authorized-banks, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/authorized-banks, PUT} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/authorized-banks/:code, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/vuce-entities, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/vuce-entities, PUT} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/vuce-entities/:code, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/customs-brokers, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/customs-brokers, PUT} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/customs-brokers/:code, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mImportQuotationController {/api/v1/customs/quotations}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/quotations, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/quotations, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/quotations/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/quotations/:id, PUT} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/quotations/:id/proformas, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/quotations/:id/proformas/:proformaId, PUT} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/quotations/:id/proformas/:proformaId, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/quotations/:id/proformas/:proformaId/document, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/quotations/:id/proformas/:proformaId/award, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mImportOrderController {/api/v1/customs/orders}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/orders, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/orders, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/orders/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/orders/:id/advance-stage, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/orders/:id/documents, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/orders/:id/documents, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/orders/:id/checklist, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/orders/:id/generate-shipment, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mForeignSupplierController {/api/v1/customs/suppliers}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/suppliers, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/suppliers, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/suppliers/:id, PUT} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/suppliers/:id, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mCustomsAccountingController {/api/v1/customs/accounting}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/accounting/rules, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/accounting/rules, PUT} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/accounting/summary/:shipmentId, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/customs/accounting/sync/:shipmentId, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAccountingController {/api/v1/accounting}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/accounting/entries, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/accounting/entries, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/accounting/accounts, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/accounting/accounts/with-movements, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/accounting/accounts, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/accounting/accounts/:code, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/accounting/closing-entry/:year, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/accounting/closing-preview/:year, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/accounting/periods, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/accounting/periods, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/accounting/periods/year/:year/open, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/accounting/periods/year/:year/close-annual, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/accounting/periods/year/:year/close, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/accounting/periods/:period/close, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/accounting/periods/:period/reopen, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/accounting/periods/:period, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/accounting/ledger, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/accounting/trial-balance, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/accounting/balance-sheet, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/accounting/income-statement, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/accounting/treasury-accounts, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/accounting/treasury-accounts, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/accounting/treasury-accounts/:id, PUT} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/accounting/audit, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/accounting/ple/export, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/accounting/reconciliation/igv, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/accounting/ple/tax-validate, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/accounting/ple/tax-export, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/accounting/rules, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/accounting/rules, PUT} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/accounting/mappings, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/accounting/mappings, PUT} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAccountingPlanCuentasController {/api/v1/contabilidad}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/contabilidad/plan-cuentas, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAccountingPlanCuentasController {/api/v1/accounting}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/accounting/plan-cuentas, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mSireDashboardMetricsController {/api/v1/sire/dashboard}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/dashboard/metrics, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/dashboard/history, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mSireMetricsCompatibilityController {/api/v1/sire}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/metrics, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mSireResilienceMetricsCompatibilityController {/api/v1/resilience}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/resilience/metrics, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/resilience/history, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mLegacySireMetricsController {/api/v1}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/metrics, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mSireController {/api/v1/sire}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/reconcile, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/import, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/upload, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/proposal, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/propuesta, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/excluir, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/restaurar, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/aceptar, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/preliminar, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/preliminar, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/proposal/:proposalId, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/proposal/replace, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/reemplazo, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/generado, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/status, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/preliminary, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/preliminary, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/generate, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/tickets/:period/poll, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/export, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/history, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/close, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mSireController {/sire}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/sire/reconcile, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/sire/import, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/sire/upload, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/sire/proposal, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/sire/propuesta, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/sire/excluir, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/sire/restaurar, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/sire/aceptar, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/sire/preliminar, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/sire/preliminar, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/sire/proposal/:proposalId, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/sire/proposal/replace, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/sire/reemplazo, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/sire/generado, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/sire/status, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/sire/preliminary, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/sire/preliminary, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/sire/generate, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/sire/tickets/:period/poll, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/sire/export, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/sire/history, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/sire/close, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mManualSireConsultationController {/api/v1/sire}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/consulta-manual, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mSireReadOnlyPeriodsController {/api/v1/sire}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/periodos, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/periodos, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/periodos/status/:messageId, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mSireMenuController {/api/v1/sire}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/importar, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/importar/estado/:messageId, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/conciliacion, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/resumen, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/reportar, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/reportar/estado/:messageId, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/historial, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mSireConfigurationController {/api/v1/sire}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/configuracion, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/configuracion/status, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mCompanyConfigurationController {/api/v1/empresa}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/empresa/listar, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/empresa/configuracion, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/empresa/configuracion, PUT} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mSireAccountingMappingController {/api/v1/sire}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/mapeo-contable, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/mapeo-contable, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mCompanyRucValidationController {/api/v1/empresa}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/empresa/validar-ruc/:ruc, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mSireAccountingPreviewController {/api/v1/sire}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sire/asientos-preview, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mExpensesController {/api/v1/expenses}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/expenses, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/expenses/:id/payments, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/expenses/:id/distributions, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/expenses/:id/distributions, PUT} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/expenses/:id/post, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/expenses/:id/annul, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/expenses/:id/pay, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/expenses, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mCollectionsController {/api/v1/collections}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/collections/:id/distributions, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/collections/:id/distributions, PUT} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/collections/:id/annul, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/collections/invoice/:id/annul, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/collections/reconciliation, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/collections/invoice/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/collections/portfolio, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/collections/statement, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/collections/receivables, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/collections, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/collections, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mPurchasesController {/api/v1/purchases}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/purchases, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/purchases/:id/payments, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/purchases/:id/cancel, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/purchases/:id/credit-notes, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/purchases/:id/credit-notes, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/purchases/:id/pay, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/purchases/:id/confirm-import, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/purchases/suppliers/:doc/statement, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/purchases/payables, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/purchases/payables, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/purchases, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/purchases/:id/receive, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/purchases/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/purchases/:id/post-accounting, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mPurchaseOrdersController {/api/v1/purchase-orders}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/purchase-orders, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/purchase-orders/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/purchase-orders, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/purchase-orders/:id/approve, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/purchase-orders/:id/cancel, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/purchase-orders/:id/convert, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mPaymentSchedulesController {/api/v1/payment-schedules}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/payment-schedules, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/payment-schedules, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/payment-schedules/:id, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mPurchaseDueDateController {/api/v1/purchases}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/purchases/:id/due-date, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mSalesQuotesController {/api/v1/sales/quotes}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sales/quotes, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sales/quotes/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sales/quotes, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sales/quotes/:id/status, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mCashClosuresController {/api/v1/sales/cash-closures}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sales/cash-closures/summary, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sales/cash-closures, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:38 p. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/sales/cash-closures, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:39 p. m. [32m    LOG[39m [38;5;3m[QueueService] [39m[32mInicializando colas SIRE: sunat-sire-periods-queue y sunat-sire-periods-dlq[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:39 p. m. [32m    LOG[39m [38;5;3m[QueueService] [39m[32mColas SIRE inicializadas: sunat-sire-periods-queue y sunat-sire-periods-dlq[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:39 p. m. [32m    LOG[39m [38;5;3m[QueueService] [39m[32mInicializando colas del menú SIRE: sunat-sire-import-queue y sunat-sire-import-dlq[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:39 p. m. [32m    LOG[39m [38;5;3m[QueueService] [39m[32mColas del menú SIRE inicializadas: sunat-sire-import-queue y sunat-sire-import-dlq[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:39 p. m. [32m    LOG[39m [38;5;3m[QueueService] [39m[32mServicio de colas PgBoss iniciado correctamente[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:39 p. m. [32m    LOG[39m [38;5;3m[QueueService] [39m[32mRegistrando worker de resumenes en la cola sunat-summary-queue[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:39 p. m. [32m    LOG[39m [38;5;3m[SummaryJobConsumer] [39m[32mConsumidor de resumenes registrado[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:39 p. m. [32m    LOG[39m [38;5;3m[QueueService] [39m[32mRegistrando worker de comprobantes en la cola sunat-invoice-queue[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:39 p. m. [32m    LOG[39m [38;5;3m[InvoiceJobConsumer] [39m[32mConsumidor de comprobantes registrado[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:39 p. m. [32m    LOG[39m [38;5;3m[SireImportJobConsumer] [39m[32mIniciando worker del menú SIRE[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:39 p. m. [32m    LOG[39m [38;5;3m[QueueService] [39m[32mRegistrando worker del menú SIRE en la cola sunat-sire-import-queue[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:39 p. m. [32m    LOG[39m [38;5;3m[QueueService] [39m[32mWorker del menú SIRE registrado en sunat-sire-import-queue (id=a543acae-4e4d-4473-ab11-f39101894e14)[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:39 p. m. [32m    LOG[39m [38;5;3m[QueueService] [39m[32mRegistrando worker de DLQ del menú SIRE en la cola sunat-sire-import-dlq[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:39 p. m. [32m    LOG[39m [38;5;3m[QueueService] [39m[32mWorker de DLQ del menú SIRE registrado en sunat-sire-import-dlq (id=80f86994-05f4-49f2-aeed-a0b5a06848dd)[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:39 p. m. [32m    LOG[39m [38;5;3m[SireImportJobConsumer] [39m[32mWorker del menú SIRE inicializado[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:39 p. m. [32m    LOG[39m [38;5;3m[SirePeriodsJobConsumer] [39m[32mIniciando workers de consultas de períodos SIRE[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:39 p. m. [32m    LOG[39m [38;5;3m[QueueService] [39m[32mRegistrando worker de SIRE en sunat-sire-periods-queue[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:39 p. m. [32m    LOG[39m [38;5;3m[QueueService] [39m[32mWorker de SIRE registrado en sunat-sire-periods-queue (id=7298f3a4-bb2f-40c3-bcbb-d952059cb214)[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:39 p. m. [32m    LOG[39m [38;5;3m[QueueService] [39m[32mRegistrando worker de DLQ SIRE en sunat-sire-periods-dlq[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:39 p. m. [32m    LOG[39m [38;5;3m[QueueService] [39m[32mWorker de DLQ SIRE registrado en sunat-sire-periods-dlq (id=0684c2e4-68dd-4ffe-890d-c1cc46c59ce5)[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:39 p. m. [32m    LOG[39m [38;5;3m[SirePeriodsJobConsumer] [39m[32mWorkers de consultas de períodos SIRE inicializados[39m
+[32m[Nest] 10352  - [39m13/12/2026, 3:21:39 p. m. [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +3ms[39m
+API_PERFORMANCE_SUT_LISTENING http://127.0.0.1:3310

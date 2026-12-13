@@ -1,0 +1,33 @@
+{
+  "startedAt": "2026-12-13T19:10:22.081Z",
+  "scenario": "invoice",
+  "repetition": 1,
+  "baseUrl": "http://127.0.0.1:3310",
+  "rate": 5,
+  "duration": "10m",
+  "warmupDuration": "60s",
+  "database": "PostgreSQL 16 local ephemeral test database",
+  "databasePort": 55432,
+  "externalSunatCallsEnabled": false,
+  "sireExternalIntegrationEnabled": false,
+  "deterministicFixtures": {
+    "pleAccountingEntries": 10,
+    "sireLocalRecords": 10,
+    "period": "2026-11"
+  },
+  "k6Version": "k6.exe v1.2.3 (commit/e4a5a88f7c, go1.24.6, windows/amd64)",
+  "nodeVersion": "v24.19.0",
+  "platform": "win32",
+  "architecture": "x64",
+  "cpuCount": 8,
+  "cpuModel": "AMD Ryzen 5 2500U with Radeon Vega Mobile Gfx  ",
+  "totalMemoryBytes": 11706908672,
+  "sourceSha256": {
+    "apiSut": "a144418769eaea12e5689a2d2018ebf5677182a626cc333c8f08454c3895446b",
+    "k6Script": "aaa244bf2ac86bfd35362fba1180f6bb1ec5baa2cb9daada5b55a36424820ebc",
+    "fixtureScript": "9cc0eaae7c79261627ed9dec8d1d4ab328991666dd0bf3e49fd073d0ddd53141",
+    "resetScript": "be4795018aa825309abdf939eebae72bc4833d01a6877ab9c53516cc309ccfcb",
+    "runnerScript": "088cf39fb53d3a32bbcfa9c46d4864978cc0c87977305aff1226eb65539cbad7"
+  },
+  "secretsRecorded": false
+}

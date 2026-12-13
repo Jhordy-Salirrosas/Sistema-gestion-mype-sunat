@@ -1,0 +1,10 @@
+{
+  "passed": false,
+  "status": "aborted",
+  "stage": "database_reset",
+  "scenario": "ple",
+  "repetition": 1,
+  "startedAt": "2026-12-13T18:49:18.680Z",
+  "error": "El reset de la base aislada falló (1): No se pudo preparar la base de pruebas: docker exited with code 1. See C:\\Users\\Carlos Ahumada Soles\\OneDrive\\Documentos\\taller-integrador\\Sistema-gestion-mype-sunat\\test\\evidencias\\RNF\\Rendimiento\\ambiente\\db-reset-2026-12-13T18-49-18-790Z.log.\n",
+  "log": "logs/database-reset.log"
+}

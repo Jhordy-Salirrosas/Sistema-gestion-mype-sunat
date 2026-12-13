@@ -1,0 +1,15 @@
+{
+  "completedAt": "2026-12-13T18:46:36.053Z",
+  "scenarios": [
+    "ple"
+  ],
+  "runsPerScenario": 1,
+  "rate": 5,
+  "duration": "10s",
+  "warmupDuration": "5s",
+  "passedRuns": 0,
+  "completedRuns": 0,
+  "plannedRuns": 1,
+  "failure": "El reset de la base aislada falló (1): No se pudo preparar la base de pruebas: docker exited with code 1. See C:\\Users\\Carlos Ahumada Soles\\OneDrive\\Documentos\\taller-integrador\\Sistema-gestion-mype-sunat\\test\\evidencias\\RNF\\Rendimiento\\ambiente\\db-reset-2026-12-13T18-46-35-837Z.log.\n",
+  "passed": false
+}

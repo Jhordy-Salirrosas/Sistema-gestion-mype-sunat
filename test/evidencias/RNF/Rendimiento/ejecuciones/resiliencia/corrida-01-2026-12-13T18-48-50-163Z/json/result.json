@@ -1,0 +1,232 @@
+{
+  "passed": true,
+  "numTotalTests": 11,
+  "numPassedTests": 11,
+  "numFailedTests": 0,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "M2 · Circuit Breaker — recuperacion y MTTR"
+          ],
+          "duration": 11,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "M2 · Circuit Breaker — recuperacion y MTTR respeta la ventana de enfriamiento antes de permitir la prueba",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "respeta la ventana de enfriamiento antes de permitir la prueba",
+          "startAt": 1797187735127
+        },
+        {
+          "ancestorTitles": [
+            "M2 · Circuit Breaker — recuperacion y MTTR"
+          ],
+          "duration": 17,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "M2 · Circuit Breaker — recuperacion y MTTR se recupera (OPEN -> HALF-OPEN -> CLOSED) dentro de 60 s",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "se recupera (OPEN -> HALF-OPEN -> CLOSED) dentro de 60 s",
+          "startAt": 1797187735141
+        },
+        {
+          "ancestorTitles": [
+            "M2 · Circuit Breaker — recuperacion y MTTR"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "M2 · Circuit Breaker — recuperacion y MTTR si la peticion de prueba falla, reabre el circuito",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "si la peticion de prueba falla, reabre el circuito",
+          "startAt": 1797187735158
+        },
+        {
+          "ancestorTitles": [
+            "M2 · Circuit Breaker — recuperacion y MTTR"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "M2 · Circuit Breaker — recuperacion y MTTR permite una sola peticion de prueba en HALF-OPEN",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "permite una sola peticion de prueba en HALF-OPEN",
+          "startAt": 1797187735160
+        },
+        {
+          "ancestorTitles": [
+            "M2 · Circuit Breaker — recuperacion y MTTR"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "M2 · Circuit Breaker — recuperacion y MTTR los umbrales del charter son los documentados (5 s / 60 s)",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "los umbrales del charter son los documentados (5 s / 60 s)",
+          "startAt": 1797187735163
+        }
+      ],
+      "endTime": 1797187735169,
+      "message": "",
+      "name": "C:\\Users\\Carlos Ahumada Soles\\OneDrive\\Documentos\\taller-integrador\\Sistema-gestion-mype-sunat\\test\\chaos\\circuitBreakerRecovery.spec.ts",
+      "startTime": 1797187732490,
+      "status": "passed",
+      "summary": ""
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "M2 · Circuit Breaker — deteccion y MTTD",
+            "Inyeccion de fallo del Mock SUNAT"
+          ],
+          "duration": 6,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "M2 · Circuit Breaker — deteccion y MTTD Inyeccion de fallo del Mock SUNAT el RUC del catalogo devuelve HTTP 503 al simular caida",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "el RUC del catalogo devuelve HTTP 503 al simular caida",
+          "startAt": 1797187736657
+        },
+        {
+          "ancestorTitles": [
+            "M2 · Circuit Breaker — deteccion y MTTD",
+            "Inyeccion de fallo del Mock SUNAT"
+          ],
+          "duration": 6,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "M2 · Circuit Breaker — deteccion y MTTD Inyeccion de fallo del Mock SUNAT un RUC normal devuelve un CDR aceptado",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "un RUC normal devuelve un CDR aceptado",
+          "startAt": 1797187736665
+        },
+        {
+          "ancestorTitles": [
+            "M2 · Circuit Breaker — deteccion y MTTD",
+            "MTTD <= 5 s (CLOSED -> OPEN)"
+          ],
+          "duration": 4,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "M2 · Circuit Breaker — deteccion y MTTD MTTD <= 5 s (CLOSED -> OPEN) abre el circuito al acumular 5 errores consecutivos",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "abre el circuito al acumular 5 errores consecutivos",
+          "startAt": 1797187736672
+        },
+        {
+          "ancestorTitles": [
+            "M2 · Circuit Breaker — deteccion y MTTD",
+            "MTTD <= 5 s (CLOSED -> OPEN)"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "M2 · Circuit Breaker — deteccion y MTTD MTTD <= 5 s (CLOSED -> OPEN) no abre antes de alcanzar el umbral",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "no abre antes de alcanzar el umbral",
+          "startAt": 1797187736677
+        },
+        {
+          "ancestorTitles": [
+            "M2 · Circuit Breaker — deteccion y MTTD",
+            "MTTD <= 5 s (CLOSED -> OPEN)"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "M2 · Circuit Breaker — deteccion y MTTD MTTD <= 5 s (CLOSED -> OPEN) rechaza con fast-fail una vez abierto, sin tocar el Mock",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rechaza con fast-fail una vez abierto, sin tocar el Mock",
+          "startAt": 1797187736679
+        },
+        {
+          "ancestorTitles": [
+            "M2 · Circuit Breaker — deteccion y MTTD",
+            "MTTD <= 5 s (CLOSED -> OPEN)"
+          ],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "M2 · Circuit Breaker — deteccion y MTTD MTTD <= 5 s (CLOSED -> OPEN) un exito reinicia el contador de fallos",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "un exito reinicia el contador de fallos",
+          "startAt": 1797187736682
+        }
+      ],
+      "endTime": 1797187736689,
+      "message": "",
+      "name": "C:\\Users\\Carlos Ahumada Soles\\OneDrive\\Documentos\\taller-integrador\\Sistema-gestion-mype-sunat\\test\\chaos\\circuitBreakerChaos.spec.ts",
+      "startTime": 1797187735189,
+      "status": "passed",
+      "summary": ""
+    }
+  ]
+}

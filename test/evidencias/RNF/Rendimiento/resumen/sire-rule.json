@@ -1,0 +1,81 @@
+{
+  "completedAt": "2026-12-13T18:50:51.513Z",
+  "runs": 3,
+  "passedRuns": 3,
+  "totalRuns": 3,
+  "passed": true,
+  "results": [
+    {
+      "run": 1,
+      "passed": true,
+      "evidenceDirectory": "C:\\Users\\Carlos Ahumada Soles\\OneDrive\\Documentos\\taller-integrador\\Sistema-gestion-mype-sunat\\test\\evidencias\\RNF\\Rendimiento\\ejecuciones\\local-controlada\\sire-reconciliation\\corrida-2026-12-13T18-50-00-282Z",
+      "throughputOpsPerSecond": 5,
+      "measuredRequests": 50,
+      "resourceSummary": {
+        "sampleCount": 18,
+        "elapsedSeconds": 16.783,
+        "rssBytes": {
+          "initial": 55705600,
+          "average": 61051335.11111111,
+          "peak": 62582784,
+          "final": 62582784
+        },
+        "heapUsedBytes": {
+          "initial": 9562008,
+          "average": 10771375.555555556,
+          "peak": 12979448,
+          "final": 11343424
+        },
+        "cpuPercentOfOneCore": 3.9087171542632424
+      }
+    },
+    {
+      "run": 2,
+      "passed": true,
+      "evidenceDirectory": "C:\\Users\\Carlos Ahumada Soles\\OneDrive\\Documentos\\taller-integrador\\Sistema-gestion-mype-sunat\\test\\evidencias\\RNF\\Rendimiento\\ejecuciones\\local-controlada\\sire-reconciliation\\corrida-2026-12-13T18-50-17-429Z",
+      "throughputOpsPerSecond": 5.1,
+      "measuredRequests": 51,
+      "resourceSummary": {
+        "sampleCount": 18,
+        "elapsedSeconds": 16.836,
+        "rssBytes": {
+          "initial": 55570432,
+          "average": 60682922.666666664,
+          "peak": 62042112,
+          "final": 61583360
+        },
+        "heapUsedBytes": {
+          "initial": 9575264,
+          "average": 10448343.555555556,
+          "peak": 12834448,
+          "final": 9410008
+        },
+        "cpuPercentOfOneCore": 3.43311950582086
+      }
+    },
+    {
+      "run": 3,
+      "passed": true,
+      "evidenceDirectory": "C:\\Users\\Carlos Ahumada Soles\\OneDrive\\Documentos\\taller-integrador\\Sistema-gestion-mype-sunat\\test\\evidencias\\RNF\\Rendimiento\\ejecuciones\\local-controlada\\sire-reconciliation\\corrida-2026-12-13T18-50-34-597Z",
+      "throughputOpsPerSecond": 5.1,
+      "measuredRequests": 51,
+      "resourceSummary": {
+        "sampleCount": 18,
+        "elapsedSeconds": 16.758,
+        "rssBytes": {
+          "initial": 55635968,
+          "average": 60755740.44444445,
+          "peak": 62275584,
+          "final": 61607936
+        },
+        "heapUsedBytes": {
+          "initial": 9559480,
+          "average": 10799461.333333334,
+          "peak": 13117720,
+          "final": 11342128
+        },
+        "cpuPercentOfOneCore": 4.010025062656642
+      }
+    }
+  ]
+}

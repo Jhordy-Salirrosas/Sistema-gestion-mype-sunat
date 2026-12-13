@@ -1,0 +1,99 @@
+{
+  "passed": true,
+  "status": "completed",
+  "k6ExitCode": 0,
+  "scenario": "invoice",
+  "repetition": 3,
+  "rate": 5,
+  "duration": "10m",
+  "warmupDuration": "60s",
+  "measuredRequests": 3000,
+  "expectedRequests": 3000,
+  "throughput": 5,
+  "metrics": {
+    "httpDuration": {
+      "avg": 103.12265583333333,
+      "min": 76.6268,
+      "med": 95.69805,
+      "max": 568.8185,
+      "p(90)": 120.93135,
+      "p(95)": 141.76225999999997,
+      "thresholds": {
+        "p(95)<=1000": false,
+        "avg<=500": false
+      }
+    },
+    "requests": {
+      "count": 3000,
+      "rate": 4.543507781791178,
+      "thresholds": {
+        "count>=3000": false
+      }
+    },
+    "failed": {
+      "passes": 0,
+      "fails": 3000,
+      "thresholds": {
+        "rate==0": false
+      },
+      "value": 0
+    },
+    "checks": {
+      "passes": 6000,
+      "fails": 0,
+      "thresholds": {
+        "rate==1": false
+      },
+      "value": 1
+    },
+    "dropped": {
+      "count": 0,
+      "rate": 0,
+      "thresholds": {
+        "count==0": false
+      }
+    },
+    "enqueueAck": {
+      "p(95)": 141.76225999999997,
+      "avg": 103.12265583333333,
+      "min": 76.6268,
+      "med": 95.69805,
+      "max": 568.8185,
+      "p(90)": 120.93135,
+      "thresholds": {
+        "max<=3000": false
+      }
+    }
+  },
+  "resources": {
+    "sampleCount": 648,
+    "elapsedSeconds": 661.736,
+    "rssBytes": {
+      "initial": 248840192,
+      "average": 310245224.2962963,
+      "peak": 407027712,
+      "final": 321765376
+    },
+    "heapUsedBytes": {
+      "initial": 120187272,
+      "average": 139120475.79012346,
+      "peak": 246452736,
+      "final": 137391864
+    },
+    "heapTotalBytes": {
+      "initial": 214495232,
+      "average": 241089194.66666666,
+      "peak": 344584192,
+      "final": 252047360
+    },
+    "cpuPercentOfOneCore": 18.04193817474038
+  },
+  "memoryAssessment": {
+    "rssPeakMbDecimal": 407.027712,
+    "heapUsedPeakMbDecimal": 246.452736,
+    "rssUnder80Mb": false,
+    "heapUsedUnder80Mb": false
+  },
+  "report": "report.md",
+  "manifest": "manifest.json"
+}

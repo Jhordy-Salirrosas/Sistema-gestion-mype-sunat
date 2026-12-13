@@ -1,0 +1,3 @@
+PostgreSQL de pruebas recreado: PostgreSQL 16, loopback:55432, sin volumen persistente.
+Migraciones aplicadas y seed base finalizado; el log de seed tiene contraseñas redactadas.
+Evidencia de preparación: C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\test\evidencias\RNF\Rendimiento\ambiente\db-reset-2026-12-13T20-58-46-753Z.log
