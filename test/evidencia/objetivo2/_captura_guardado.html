@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: #0f172a; color: #e2e8f0; font-family: Inter, Segoe UI, Arial, sans-serif; padding: 40px; }
+  .shell { max-width: 980px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+  .brand h1 { font-size: 20px; margin: 0; font-weight: 650; letter-spacing: .2px; }
+  .badge { border: 1px solid #334155; color: #94a3b8; border-radius: 999px; padding: 7px 12px; font-size: 12px; }
+  .card { background: #111c31; border: 1px solid #26364f; border-radius: 16px; padding: 28px; box-shadow: 0 24px 60px rgba(0,0,0,.28); }
+  .eyebrow { color: #7dd3fc; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
+  h2 { margin: 12px 0 6px; font-size: 26px; }
+  .subtitle { color: #94a3b8; margin: 0 0 24px; }
+  .status { display: inline-flex; align-items: center; gap: 8px; color: #067647; border: 1px solid #067647; background: #06764718; border-radius: 999px; padding: 8px 14px; font-weight: 700; font-size: 14px; }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #067647; }
+  table { width: 100%; border-collapse: collapse; margin-top: 22px; font-size: 14px; }
+  td { padding: 13px 0; border-bottom: 1px solid #26364f; vertical-align: top; }
+  td:first-child { width: 30%; color: #94a3b8; }
+  td:last-child { color: #f8fafc; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre-wrap; word-break: break-word; }
+  .note { margin-top: 22px; padding: 14px 16px; border-radius: 10px; background: #0b1628; color: #cbd5e1; line-height: 1.55; font-size: 13px; }
+  .footer { margin-top: 20px; color: #64748b; font-size: 12px; }
+</style>
+</head>
+<body>
+  <div class="shell">
+    <div class="brand"><h1>SIRE · Evidencia QA</h1><span class="badge">localhost:3000</span></div>
+    <div class="card">
+      <div class="eyebrow">E2E-02 · Configuración</div>
+      <h2>Credenciales SIRE guardadas</h2>
+      <p class="subtitle">Respuesta sanitizada: no contiene JWT, passwords ni secretos.</p>
+      <span class="status"><span class="status-dot"></span>HTTP 200 · configured: true</span>
+      <table><tr><td>Endpoint</td><td>POST /api/v1/sire/configuracion</td></tr><tr><td>Credenciales</td><td>SIRE2026 (valores no mostrados)</td></tr><tr><td>success</td><td>true</td></tr><tr><td>message</td><td>Credenciales guardadas</td></tr><tr><td>configured</td><td>true</td></tr><tr><td>companyId</td><td>5eaccb4e-a6ec-4f23-9909-85fe7fc9e879</td></tr></table>
+      <div class="note">La respuesta confirma el guardado cifrado. No se muestran Client ID, Client Secret ni clave SOL.</div>
+      <div class="footer">Generado 2/12/2026, 11:17:35 a. m. · Evidencia QA SIRE</div>
+    </div>
+  </div>
+</body>
+</html>

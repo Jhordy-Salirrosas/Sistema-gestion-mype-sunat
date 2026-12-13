@@ -1,0 +1,2 @@
+﻿[2026-12-13 14:41:33] CERT_BASE64_configurado=True; servicio_reconoce_PKCS12=True
+[2026-12-13 14:41:33] PASS: hay material PKCS#12 configurado y el servicio de certificados soporta PKCS#12.

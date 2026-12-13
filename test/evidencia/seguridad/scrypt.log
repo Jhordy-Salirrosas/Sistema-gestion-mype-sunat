@@ -1,0 +1,2 @@
+﻿[2026-12-13 14:41:33] salt_16_bytes=True; scrypt_64_bytes=True; timingSafeEqual=True
+[2026-12-13 14:41:33] PASS: contraseÃ±as derivadas con scrypt, sal aleatoria de 16 bytes y clave derivada de 64 bytes.

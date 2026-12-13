@@ -1,0 +1,204 @@
+{
+  "modulo": "SIRE",
+  "responsable": "Diego Alonso Toledo Chiclayo",
+  "fecha": "2026-12-04",
+  "entorno": "Local (localhost:3000 / localhost:5174)",
+  "produccion": "https://sync-sunat.pages.dev",
+  "herramienta": "curl / Node fetch (API); Playwright (UI, no ejecutado en esta corrida)",
+  "atributoCalidadISO25010": [
+    "Idoneidad funcional",
+    "Seguridad",
+    "Eficiencia de desempeño"
+  ],
+  "archivo": "CP-02_registro-integracion-sire.json",
+  "casos": [
+    {
+      "caso": "CP-04",
+      "fecha": "2026-12-04",
+      "tipo": "Integración",
+      "objetivo": "Encolar la consulta de periodos del libro 140000 contra SUNAT.",
+      "nombrePrueba": "Consulta de periodos SIRE",
+      "responsable": "Diego Alonso Toledo Chiclayo",
+      "metodo": "POST",
+      "endpoint": "/api/v1/sire/periodos",
+      "peticion": {
+        "bookCode": "140000"
+      },
+      "resultado": {
+        "status": 202,
+        "body": {
+          "messageId": "9ae2f6f3-4dc1-4696-a0ed-086822b7141d",
+          "status": "PENDING"
+        }
+      },
+      "resultadoEsperado": "HTTP 202 + messageId",
+      "estado": "PASE",
+      "evidencia": "pruebas_sire/capturas/captura_consulta.png; pruebas_sire/CP-02_registro-integracion-sire.json"
+    },
+    {
+      "caso": "CP-05",
+      "fecha": "2026-12-04",
+      "tipo": "Integración",
+      "objetivo": "Verificar el estado final de la consulta de periodos.",
+      "nombrePrueba": "Estado final COMPLETED con periodos reales",
+      "responsable": "Diego Alonso Toledo Chiclayo",
+      "metodo": "GET",
+      "endpoint": "/api/v1/sire/periodos/status/9ae2f6f3-4dc1-4696-a0ed-086822b7141d",
+      "resultado": {
+        "status": 200,
+        "body": {
+          "messageId": "9ae2f6f3-4dc1-4696-a0ed-086822b7141d",
+          "status": "COMPLETED",
+          "periods": [
+            {
+              "numEjercicio": "2026",
+              "desEstado": "Presentado",
+              "lisPeriodos": [
+                {
+                  "perTributario": "202612",
+                  "codEstado": "03",
+                  "desEstado": "No Presentado"
+                },
+                {
+                  "perTributario": "202611",
+                  "codEstado": "03",
+                  "desEstado": "No Presentado"
+                },
+                {
+                  "perTributario": "202610",
+                  "codEstado": "01",
+                  "desEstado": "Presentado"
+                },
+                {
+                  "perTributario": "202609",
+                  "codEstado": "01",
+                  "desEstado": "Presentado"
+                },
+                {
+                  "perTributario": "202608",
+                  "codEstado": "01",
+                  "desEstado": "Presentado"
+                },
+                {
+                  "perTributario": "202607",
+                  "codEstado": "01",
+                  "desEstado": "Presentado"
+                },
+                {
+                  "perTributario": "202606",
+                  "codEstado": "01",
+                  "desEstado": "Presentado"
+                },
+                {
+                  "perTributario": "202605",
+                  "codEstado": "01",
+                  "desEstado": "Presentado"
+                },
+                {
+                  "perTributario": "202604",
+                  "codEstado": "01",
+                  "desEstado": "Presentado"
+                },
+                {
+                  "perTributario": "202603",
+                  "codEstado": "01",
+                  "desEstado": "Presentado"
+                },
+                {
+                  "perTributario": "202602",
+                  "codEstado": "01",
+                  "desEstado": "Presentado"
+                },
+                {
+                  "perTributario": "202601",
+                  "codEstado": "01",
+                  "desEstado": "Presentado"
+                }
+              ]
+            },
+            {
+              "numEjercicio": "2025",
+              "desEstado": "Presentado",
+              "lisPeriodos": [
+                {
+                  "perTributario": "202512",
+                  "codEstado": "01",
+                  "desEstado": "Presentado"
+                },
+                {
+                  "perTributario": "202511",
+                  "codEstado": "01",
+                  "desEstado": "Presentado"
+                },
+                {
+                  "perTributario": "202510",
+                  "codEstado": "01",
+                  "desEstado": "Presentado"
+                },
+                {
+                  "perTributario": "202509",
+                  "codEstado": "01",
+                  "desEstado": "Presentado"
+                },
+                {
+                  "perTributario": "202508",
+                  "codEstado": "01",
+                  "desEstado": "Presentado"
+                },
+                {
+                  "perTributario": "202507",
+                  "codEstado": "02",
+                  "desEstado": "Presentado"
+                },
+                {
+                  "perTributario": "202506",
+                  "codEstado": "02",
+                  "desEstado": "Presentado"
+                },
+                {
+                  "perTributario": "202505",
+                  "codEstado": "02",
+                  "desEstado": "Presentado"
+                }
+              ]
+            }
+          ],
+          "polls": 2
+        }
+      },
+      "resultadoEsperado": "COMPLETED con periodos 2025 y 2026",
+      "estado": "PASE",
+      "evidencia": "pruebas_sire/capturas/captura_estado_final.png; pruebas_sire/CP-02_registro-integracion-sire.json"
+    },
+    {
+      "caso": "CP-06",
+      "fecha": "2026-12-04",
+      "fechaEjecucion": "2026-12-02",
+      "tipo": "Integración / Negativo",
+      "objetivo": "Comprobar el manejo controlado de un rechazo de SUNAT por credenciales inválidas.",
+      "nombrePrueba": "Consulta con credenciales inválidas",
+      "responsable": "Diego Alonso Toledo Chiclayo",
+      "metodo": "POST + GET",
+      "endpoint": "/api/v1/sire/configuracion -> /api/v1/sire/periodos -> /api/v1/sire/periodos/status/:id",
+      "peticion": {
+        "clientId": "[INVALIDO]",
+        "clientSecret": "[REDACTADO]",
+        "solUser": "[REDACTADO]",
+        "solPassword": "[REDACTADO]",
+        "bookCode": "140000"
+      },
+      "resultado": {
+        "status": 200,
+        "body": {
+          "messageId": "62103d67-4900-4512-af77-c33c4417c49e",
+          "status": "FAILED",
+          "errorCode": "SUNAT_HTTP_400",
+          "error": "SUNAT rechazó la solicitud. Verifica el usuario SOL, la clave y el libro consultado."
+        }
+      },
+      "resultadoEsperado": "Job FAILED con SUNAT_HTTP_400",
+      "estado": "PASE",
+      "evidencia": "Ejecución previa documentada en evidencias/e2e-sire.json; pruebas_sire/CP-02_registro-integracion-sire.json"
+    }
+  ]
+}

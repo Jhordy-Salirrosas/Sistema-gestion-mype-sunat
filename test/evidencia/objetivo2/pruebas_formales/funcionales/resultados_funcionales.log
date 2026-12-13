@@ -1,0 +1,4 @@
+[PF-01] Login válido: Status 200, Token obtenido.
+[PF-02] Login inválido: Status 401, mensaje: Credenciales de acceso incorrectas.
+[PF-03] Acceso sin token: Status 401, mensaje: Encabezado de autorización ausente.
+[PF-04] Acceso con rol no autorizado: Status 403, mensaje: Acceso denegado: Se requiere uno de los roles [ADMIN, ADMINISTRADOR].

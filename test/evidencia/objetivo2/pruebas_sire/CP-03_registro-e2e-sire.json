@@ -1,0 +1,167 @@
+{
+  "modulo": "SIRE",
+  "responsable": "Diego Alonso Toledo Chiclayo",
+  "fecha": "2026-12-04",
+  "entorno": "Local (localhost:3000 / localhost:5174)",
+  "produccion": "https://sync-sunat.pages.dev",
+  "herramienta": "curl / Node fetch (API); Playwright (UI, no ejecutado en esta corrida)",
+  "atributoCalidadISO25010": [
+    "Idoneidad funcional",
+    "Seguridad",
+    "Eficiencia de desempeño"
+  ],
+  "archivo": "CP-03_registro-e2e-sire.json",
+  "casos": [
+    {
+      "caso": "E2E-SIRE-01",
+      "fecha": "2026-12-04",
+      "tipo": "E2E",
+      "objetivo": "Validar el flujo completo del módulo SIRE con SUNAT real.",
+      "nombrePrueba": "Login -> Guardar credenciales -> Consultar periodos -> Verificar estado",
+      "responsable": "Diego Alonso Toledo Chiclayo",
+      "pasos": [
+        {
+          "paso": 1,
+          "accion": "Login admin",
+          "resultado": "HTTP 200"
+        },
+        {
+          "paso": 2,
+          "accion": "Guardar credenciales SIRE",
+          "resultado": "HTTP 200, configured=true"
+        },
+        {
+          "paso": 3,
+          "accion": "Consultar periodos",
+          "resultado": "HTTP 202, messageId=9ae2f6f3-4dc1-4696-a0ed-086822b7141d"
+        },
+        {
+          "paso": 4,
+          "accion": "Consultar estado final",
+          "resultado": "HTTP 200, COMPLETED, polls=2"
+        }
+      ],
+      "resultado": {
+        "status": "COMPLETED",
+        "messageId": "9ae2f6f3-4dc1-4696-a0ed-086822b7141d",
+        "periods": [
+          {
+            "numEjercicio": "2026",
+            "desEstado": "Presentado",
+            "lisPeriodos": [
+              {
+                "perTributario": "202612",
+                "codEstado": "03",
+                "desEstado": "No Presentado"
+              },
+              {
+                "perTributario": "202611",
+                "codEstado": "03",
+                "desEstado": "No Presentado"
+              },
+              {
+                "perTributario": "202610",
+                "codEstado": "01",
+                "desEstado": "Presentado"
+              },
+              {
+                "perTributario": "202609",
+                "codEstado": "01",
+                "desEstado": "Presentado"
+              },
+              {
+                "perTributario": "202608",
+                "codEstado": "01",
+                "desEstado": "Presentado"
+              },
+              {
+                "perTributario": "202607",
+                "codEstado": "01",
+                "desEstado": "Presentado"
+              },
+              {
+                "perTributario": "202606",
+                "codEstado": "01",
+                "desEstado": "Presentado"
+              },
+              {
+                "perTributario": "202605",
+                "codEstado": "01",
+                "desEstado": "Presentado"
+              },
+              {
+                "perTributario": "202604",
+                "codEstado": "01",
+                "desEstado": "Presentado"
+              },
+              {
+                "perTributario": "202603",
+                "codEstado": "01",
+                "desEstado": "Presentado"
+              },
+              {
+                "perTributario": "202602",
+                "codEstado": "01",
+                "desEstado": "Presentado"
+              },
+              {
+                "perTributario": "202601",
+                "codEstado": "01",
+                "desEstado": "Presentado"
+              }
+            ]
+          },
+          {
+            "numEjercicio": "2025",
+            "desEstado": "Presentado",
+            "lisPeriodos": [
+              {
+                "perTributario": "202512",
+                "codEstado": "01",
+                "desEstado": "Presentado"
+              },
+              {
+                "perTributario": "202511",
+                "codEstado": "01",
+                "desEstado": "Presentado"
+              },
+              {
+                "perTributario": "202510",
+                "codEstado": "01",
+                "desEstado": "Presentado"
+              },
+              {
+                "perTributario": "202509",
+                "codEstado": "01",
+                "desEstado": "Presentado"
+              },
+              {
+                "perTributario": "202508",
+                "codEstado": "01",
+                "desEstado": "Presentado"
+              },
+              {
+                "perTributario": "202507",
+                "codEstado": "02",
+                "desEstado": "Presentado"
+              },
+              {
+                "perTributario": "202506",
+                "codEstado": "02",
+                "desEstado": "Presentado"
+              },
+              {
+                "perTributario": "202505",
+                "codEstado": "02",
+                "desEstado": "Presentado"
+              }
+            ]
+          }
+        ]
+      },
+      "resultadoEsperado": "COMPLETED con periodos 2025 y 2026",
+      "estado": "PASE",
+      "evidencia": "pruebas_sire/capturas/captura_estado_final.png; pruebas_sire/CP-03_registro-e2e-sire.json"
+    }
+  ]
+}

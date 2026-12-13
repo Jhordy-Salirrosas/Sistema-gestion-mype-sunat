@@ -1,0 +1,281 @@
+{
+  "startedAt": "2026-12-02T16:17:33.244Z",
+  "frontend": {
+    "status": 200
+  },
+  "backendHealth": {
+    "status": 200,
+    "path": "/health",
+    "correctedInReport": true
+  },
+  "steps": {
+    "login": {
+      "status": 200,
+      "tokenObtained": true,
+      "userEmail": "admin@mype.pe",
+      "companyId": "5eaccb4e-a6ec-4f23-9909-85fe7fc9e879"
+    },
+    "saveConfiguration": {
+      "status": 200,
+      "response": {
+        "success": true,
+        "message": "Credenciales guardadas",
+        "configured": true,
+        "companyId": "5eaccb4e-a6ec-4f23-9909-85fe7fc9e879"
+      }
+    },
+    "requestPeriods": {
+      "status": 202,
+      "messageId": "9ae2f6f3-4dc1-4696-a0ed-086822b7141d",
+      "response": {
+        "messageId": "9ae2f6f3-4dc1-4696-a0ed-086822b7141d",
+        "status": "PENDING"
+      }
+    },
+    "finalStatus": {
+      "status": 200,
+      "jobStatus": "COMPLETED",
+      "polls": 2,
+      "messageId": "9ae2f6f3-4dc1-4696-a0ed-086822b7141d",
+      "periods": [
+        {
+          "numEjercicio": "2026",
+          "desEstado": "Presentado",
+          "lisPeriodos": [
+            {
+              "perTributario": "202612",
+              "codEstado": "03",
+              "desEstado": "No Presentado"
+            },
+            {
+              "perTributario": "202611",
+              "codEstado": "03",
+              "desEstado": "No Presentado"
+            },
+            {
+              "perTributario": "202610",
+              "codEstado": "01",
+              "desEstado": "Presentado"
+            },
+            {
+              "perTributario": "202609",
+              "codEstado": "01",
+              "desEstado": "Presentado"
+            },
+            {
+              "perTributario": "202608",
+              "codEstado": "01",
+              "desEstado": "Presentado"
+            },
+            {
+              "perTributario": "202607",
+              "codEstado": "01",
+              "desEstado": "Presentado"
+            },
+            {
+              "perTributario": "202606",
+              "codEstado": "01",
+              "desEstado": "Presentado"
+            },
+            {
+              "perTributario": "202605",
+              "codEstado": "01",
+              "desEstado": "Presentado"
+            },
+            {
+              "perTributario": "202604",
+              "codEstado": "01",
+              "desEstado": "Presentado"
+            },
+            {
+              "perTributario": "202603",
+              "codEstado": "01",
+              "desEstado": "Presentado"
+            },
+            {
+              "perTributario": "202602",
+              "codEstado": "01",
+              "desEstado": "Presentado"
+            },
+            {
+              "perTributario": "202601",
+              "codEstado": "01",
+              "desEstado": "Presentado"
+            }
+          ]
+        },
+        {
+          "numEjercicio": "2025",
+          "desEstado": "Presentado",
+          "lisPeriodos": [
+            {
+              "perTributario": "202512",
+              "codEstado": "01",
+              "desEstado": "Presentado"
+            },
+            {
+              "perTributario": "202511",
+              "codEstado": "01",
+              "desEstado": "Presentado"
+            },
+            {
+              "perTributario": "202510",
+              "codEstado": "01",
+              "desEstado": "Presentado"
+            },
+            {
+              "perTributario": "202509",
+              "codEstado": "01",
+              "desEstado": "Presentado"
+            },
+            {
+              "perTributario": "202508",
+              "codEstado": "01",
+              "desEstado": "Presentado"
+            },
+            {
+              "perTributario": "202507",
+              "codEstado": "02",
+              "desEstado": "Presentado"
+            },
+            {
+              "perTributario": "202506",
+              "codEstado": "02",
+              "desEstado": "Presentado"
+            },
+            {
+              "perTributario": "202505",
+              "codEstado": "02",
+              "desEstado": "Presentado"
+            }
+          ]
+        }
+      ],
+      "errorCode": null,
+      "errorMessage": null,
+      "response": {
+        "messageId": "9ae2f6f3-4dc1-4696-a0ed-086822b7141d",
+        "status": "COMPLETED",
+        "bookCode": "140000",
+        "periods": [
+          {
+            "numEjercicio": "2026",
+            "desEstado": "Presentado",
+            "lisPeriodos": [
+              {
+                "perTributario": "202612",
+                "codEstado": "03",
+                "desEstado": "No Presentado"
+              },
+              {
+                "perTributario": "202611",
+                "codEstado": "03",
+                "desEstado": "No Presentado"
+              },
+              {
+                "perTributario": "202610",
+                "codEstado": "01",
+                "desEstado": "Presentado"
+              },
+              {
+                "perTributario": "202609",
+                "codEstado": "01",
+                "desEstado": "Presentado"
+              },
+              {
+                "perTributario": "202608",
+                "codEstado": "01",
+                "desEstado": "Presentado"
+              },
+              {
+                "perTributario": "202607",
+                "codEstado": "01",
+                "desEstado": "Presentado"
+              },
+              {
+                "perTributario": "202606",
+                "codEstado": "01",
+                "desEstado": "Presentado"
+              },
+              {
+                "perTributario": "202605",
+                "codEstado": "01",
+                "desEstado": "Presentado"
+              },
+              {
+                "perTributario": "202604",
+                "codEstado": "01",
+                "desEstado": "Presentado"
+              },
+              {
+                "perTributario": "202603",
+                "codEstado": "01",
+                "desEstado": "Presentado"
+              },
+              {
+                "perTributario": "202602",
+                "codEstado": "01",
+                "desEstado": "Presentado"
+              },
+              {
+                "perTributario": "202601",
+                "codEstado": "01",
+                "desEstado": "Presentado"
+              }
+            ]
+          },
+          {
+            "numEjercicio": "2025",
+            "desEstado": "Presentado",
+            "lisPeriodos": [
+              {
+                "perTributario": "202512",
+                "codEstado": "01",
+                "desEstado": "Presentado"
+              },
+              {
+                "perTributario": "202511",
+                "codEstado": "01",
+                "desEstado": "Presentado"
+              },
+              {
+                "perTributario": "202510",
+                "codEstado": "01",
+                "desEstado": "Presentado"
+              },
+              {
+                "perTributario": "202509",
+                "codEstado": "01",
+                "desEstado": "Presentado"
+              },
+              {
+                "perTributario": "202508",
+                "codEstado": "01",
+                "desEstado": "Presentado"
+              },
+              {
+                "perTributario": "202507",
+                "codEstado": "02",
+                "desEstado": "Presentado"
+              },
+              {
+                "perTributario": "202506",
+                "codEstado": "02",
+                "desEstado": "Presentado"
+              },
+              {
+                "perTributario": "202505",
+                "codEstado": "02",
+                "desEstado": "Presentado"
+              }
+            ]
+          }
+        ],
+        "createdAt": "2026-12-02T16:17:35.689Z",
+        "completedAt": "2026-12-02T16:17:37.276Z"
+      }
+    }
+  },
+  "credentialsLabel": "SIRE2026",
+  "finishedAt": "2026-12-02T16:17:39.114Z"
+}

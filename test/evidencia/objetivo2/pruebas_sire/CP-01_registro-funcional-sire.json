@@ -1,0 +1,245 @@
+{
+  "modulo": "SIRE",
+  "responsable": "Diego Alonso Toledo Chiclayo",
+  "fecha": "2026-12-04",
+  "entorno": "Local (localhost:3000 / localhost:5174)",
+  "produccion": "https://sync-sunat.pages.dev",
+  "herramienta": "curl / Node fetch (API); Playwright (UI, no ejecutado en esta corrida)",
+  "atributoCalidadISO25010": [
+    "Idoneidad funcional",
+    "Seguridad",
+    "Eficiencia de desempeño"
+  ],
+  "archivo": "CP-01_registro-funcional-sire.json",
+  "casos": [
+    {
+      "caso": "CP-01",
+      "fecha": "2026-12-04",
+      "tipo": "Funcional",
+      "objetivo": "Verificar el inicio de sesión del administrador.",
+      "nombrePrueba": "Login exitoso del administrador",
+      "responsable": "Diego Alonso Toledo Chiclayo",
+      "metodo": "POST",
+      "endpoint": "/api/v1/auth/login",
+      "peticion": {
+        "email": "admin@mype.pe",
+        "password": "[REDACTADO]"
+      },
+      "resultado": {
+        "status": 200,
+        "body": {
+          "accessToken": "[REDACTADO: token obtenido]",
+          "user": {
+            "email": "admin@mype.pe",
+            "role": "ADMIN",
+            "companyId": "5eaccb4e-a6ec-4f23-9909-85fe7fc9e879"
+          }
+        }
+      },
+      "resultadoEsperado": "HTTP 200 + Token JWT",
+      "estado": "PASE",
+      "evidencia": "pruebas_sire/capturas/captura_login.png; pruebas_sire/CP-01_registro-funcional-sire.json"
+    },
+    {
+      "caso": "CP-02",
+      "fecha": "2026-12-04",
+      "tipo": "Funcional",
+      "objetivo": "Guardar las credenciales SIRE de la empresa autenticada.",
+      "nombrePrueba": "Guardar credenciales SIRE",
+      "responsable": "Diego Alonso Toledo Chiclayo",
+      "metodo": "POST",
+      "endpoint": "/api/v1/sire/configuracion",
+      "peticion": {
+        "clientId": "[REDACTADO]",
+        "clientSecret": "[REDACTADO]",
+        "solUser": "[REDACTADO]",
+        "solPassword": "[REDACTADO]"
+      },
+      "resultado": {
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "Credenciales guardadas",
+          "configured": true,
+          "companyId": "5eaccb4e-a6ec-4f23-9909-85fe7fc9e879"
+        }
+      },
+      "resultadoEsperado": "HTTP 200 + configured: true",
+      "estado": "PASE",
+      "evidencia": "pruebas_sire/capturas/captura_guardado.png; pruebas_sire/CP-01_registro-funcional-sire.json"
+    },
+    {
+      "caso": "CP-03",
+      "fecha": "2026-12-04",
+      "tipo": "Funcional / Seguridad",
+      "objetivo": "Verificar que las credenciales se persisten cifradas en Supabase.",
+      "nombrePrueba": "Verificación de cifrado en sire_configurations",
+      "responsable": "Diego Alonso Toledo Chiclayo",
+      "metodo": "SQL",
+      "endpoint": "sire_configurations (Supabase/PostgreSQL)",
+      "resultado": {
+        "status": "PASE",
+        "body": {
+          "client_id_enc": "sol:v1:...",
+          "client_secret_enc": "sol:v1:...",
+          "sol_user_enc": "sol:v1:...",
+          "sol_password_enc": "sol:v1:..."
+        }
+      },
+      "resultadoEsperado": "Los cuatro campos con prefijo sol:v1:",
+      "estado": "PASE",
+      "evidencia": "Consulta directa de sire_configurations; sin exponer valores; pruebas_sire/CP-01_registro-funcional-sire.json"
+    },
+    {
+      "caso": "CP-07",
+      "fecha": "2026-12-04",
+      "tipo": "Funcional / Seguridad",
+      "objetivo": "Verificar que un CONTADOR no puede acceder a la administración del mapeo contable SIRE.",
+      "nombrePrueba": "Acceso a mapeo contable con rol CONTADOR",
+      "responsable": "Diego Alonso Toledo Chiclayo",
+      "metodo": "GET",
+      "endpoint": "/api/v1/sire/mapeo-contable",
+      "perfil": "CONTADOR",
+      "resultado": {
+        "status": 403,
+        "body": {
+          "message": "Acceso denegado: Se requiere uno de los roles [ADMIN, ADMINISTRADOR]."
+        }
+      },
+      "resultadoEsperado": "HTTP 403",
+      "estado": "PASE",
+      "evidencia": "pruebas_formales/funcionales/resultados_funcionales.log; pruebas_sire/CP-01_registro-funcional-sire.json"
+    },
+    {
+      "caso": "CP-08",
+      "fecha": "2026-12-04",
+      "tipo": "Funcional / Seguridad",
+      "objetivo": "Verificar que el endpoint de configuración SIRE exige autenticación.",
+      "nombrePrueba": "Acceso a /sire/configuracion sin token",
+      "responsable": "Diego Alonso Toledo Chiclayo",
+      "metodo": "POST",
+      "endpoint": "/api/v1/sire/configuracion",
+      "peticion": {
+        "clientId": "[REDACTADO]",
+        "solUser": "[REDACTADO]"
+      },
+      "resultado": {
+        "status": 401,
+        "body": {
+          "message": "Encabezado de autorización ausente."
+        }
+      },
+      "resultadoEsperado": "HTTP 401",
+      "estado": "PASE",
+      "evidencia": "pruebas_formales/funcionales/resultados_funcionales.log; pruebas_sire/CP-01_registro-funcional-sire.json"
+    },
+    {
+      "caso": "CP-09",
+      "fecha": "2026-12-04",
+      "tipo": "Funcional",
+      "objetivo": "Asignar cuentas del PCGE al mapeo contable SIRE y guardarlas.",
+      "nombrePrueba": "Mapeo contable PCGE",
+      "responsable": "Diego Alonso Toledo Chiclayo",
+      "metodo": "POST",
+      "endpoint": "/api/v1/sire/mapeo-contable",
+      "peticion": [
+        {
+          "tipoOperacion": "VENTAS",
+          "cuentaContable": "701"
+        },
+        {
+          "tipoOperacion": "IGV",
+          "cuentaContable": "401"
+        }
+      ],
+      "resultado": {
+        "status": 200,
+        "body": [
+          {
+            "tipoOperacion": "IGV",
+            "cuentaContable": "401",
+            "cuentaNombre": "Gobierno nacional",
+            "cuentaActiva": true
+          },
+          {
+            "tipoOperacion": "VENTAS",
+            "cuentaContable": "701",
+            "cuentaNombre": "Mercaderías",
+            "cuentaActiva": true
+          }
+        ]
+      },
+      "resultadoEsperado": "HTTP 200 y cuentas activas del PCGE",
+      "estado": "PASE",
+      "evidencia": "Consulta GET/POST de mapeo contable; pruebas_sire/CP-01_registro-funcional-sire.json"
+    },
+    {
+      "caso": "CP-10",
+      "fecha": "2026-12-04",
+      "tipo": "Funcional",
+      "objetivo": "Importar un archivo TXT de propuesta SIRE con nombre oficial.",
+      "nombrePrueba": "Importación de TXT válido",
+      "responsable": "Diego Alonso Toledo Chiclayo",
+      "metodo": "POST",
+      "endpoint": "/api/v1/sire/importar",
+      "peticion": {
+        "archivo": "LE20614142503-RVIE-202612.txt",
+        "contentType": "text/plain"
+      },
+      "resultado": {
+        "status": 202,
+        "body": {
+          "messageId": "982eb847-b14c-4be2-a86b-dde8da649620",
+          "importacionId": "30c37222-ced4-4b51-b36f-cd897c088a28",
+          "periodo": "202612",
+          "libro": "RVIE_VENTAS",
+          "estado": "PENDING"
+        }
+      },
+      "resultadoEsperado": "HTTP 202 + job encolado",
+      "estado": "PASE",
+      "evidencia": "pruebas_sire/CP-01_registro-funcional-sire.json"
+    },
+    {
+      "caso": "CP-11",
+      "fecha": "2026-12-04",
+      "tipo": "Funcional / Negativo",
+      "objetivo": "Rechazar un archivo sin el prefijo oficial LE.",
+      "nombrePrueba": "Importación de TXT inválido",
+      "responsable": "Diego Alonso Toledo Chiclayo",
+      "metodo": "POST",
+      "endpoint": "/api/v1/sire/importar",
+      "peticion": {
+        "archivo": "archivo-sin-prefijo.txt",
+        "contentType": "text/plain"
+      },
+      "resultado": {
+        "status": 400,
+        "body": {
+          "message": "El archivo debe comenzar con \"LE\" (formato oficial LE<RUC>-<LIBRO>-<PERIODO>).",
+          "detail": "El archivo debe comenzar con \"LE\" (formato oficial LE<RUC>-<LIBRO>-<PERIODO>)."
+        }
+      },
+      "resultadoEsperado": "HTTP 400",
+      "estado": "PASE",
+      "evidencia": "pruebas_sire/CP-01_registro-funcional-sire.json"
+    },
+    {
+      "caso": "CP-12",
+      "fecha": "2026-12-04",
+      "tipo": "Seguridad / Verificación estática",
+      "objetivo": "Verificar que el payload del trabajo de periodos no transporta secretos.",
+      "nombrePrueba": "Payload del job sin credenciales",
+      "responsable": "Diego Alonso Toledo Chiclayo",
+      "metodo": "UNIT",
+      "endpoint": "src/modules/sire/infrastructure/queue/sirePeriodsJobConsumer.ts",
+      "resultado": {
+        "status": "PASE",
+        "detalle": "El payload solo contiene messageId, companyId, ruc y bookCode; las credenciales se leen desde SireConfiguration al procesar."
+      },
+      "resultadoEsperado": "Sin credenciales en el payload en cola",
+      "estado": "PASE",
+      "evidencia": "test/unit/sire/sirePeriodsJobConsumer.spec.ts — caso \"never travels the credentials in the queued payload\"; pruebas_sire/CP-01_registro-funcional-sire.json"
+    }
+  ]
+}
