@@ -1,0 +1,125 @@
+{
+  "startedAt": "2026-12-02T16:03:27.871Z",
+  "baseUrl": "http://localhost:3000/api/v1",
+  "credentialsLabel": "SIRE2026",
+  "companyId": "5eaccb4e-a6ec-4f23-9909-85fe7fc9e879",
+  "steps": {
+    "login": {
+      "status": 200,
+      "tokenObtained": true,
+      "companyId": "5eaccb4e-a6ec-4f23-9909-85fe7fc9e879",
+      "elapsedMs": 1369
+    },
+    "saveConfiguration": {
+      "status": 200,
+      "response": {
+        "success": true,
+        "message": "Credenciales guardadas",
+        "configured": true,
+        "companyId": "5eaccb4e-a6ec-4f23-9909-85fe7fc9e879"
+      },
+      "elapsedMs": 613
+    },
+    "configurationStatus": {
+      "status": 200,
+      "response": {
+        "configured": true
+      },
+      "elapsedMs": 609
+    },
+    "requestPeriods": {
+      "status": 202,
+      "response": {
+        "messageId": "62103d67-4900-4512-af77-c33c4417c49e",
+        "status": "PENDING"
+      },
+      "elapsedMs": 701
+    },
+    "jobStatus": {
+      "status": 200,
+      "messageId": "62103d67-4900-4512-af77-c33c4417c49e",
+      "jobStatus": "FAILED",
+      "response": {
+        "messageId": "62103d67-4900-4512-af77-c33c4417c49e",
+        "status": "FAILED",
+        "bookCode": "140000",
+        "message": "SUNAT rechazó la solicitud. Verifica el usuario SOL, la clave y el libro consultado.",
+        "error": "SUNAT rechazó la solicitud. Verifica el usuario SOL, la clave y el libro consultado.",
+        "errorCode": "SUNAT_HTTP_400",
+        "createdAt": "2026-12-02T16:03:31.669Z",
+        "completedAt": "2026-12-02T16:03:33.604Z"
+      },
+      "polls": 2,
+      "elapsedMs": 596
+    },
+    "load": {
+      "iterations": 10,
+      "averageLatencyMs": 710,
+      "errors": 0,
+      "results": [
+        {
+          "iteration": 1,
+          "status": 202,
+          "elapsedMs": 599,
+          "hasMessageId": true
+        },
+        {
+          "iteration": 2,
+          "status": 202,
+          "elapsedMs": 687,
+          "hasMessageId": true
+        },
+        {
+          "iteration": 3,
+          "status": 202,
+          "elapsedMs": 672,
+          "hasMessageId": true
+        },
+        {
+          "iteration": 4,
+          "status": 202,
+          "elapsedMs": 1227,
+          "hasMessageId": true
+        },
+        {
+          "iteration": 5,
+          "status": 202,
+          "elapsedMs": 687,
+          "hasMessageId": true
+        },
+        {
+          "iteration": 6,
+          "status": 202,
+          "elapsedMs": 719,
+          "hasMessageId": true
+        },
+        {
+          "iteration": 7,
+          "status": 202,
+          "elapsedMs": 702,
+          "hasMessageId": true
+        },
+        {
+          "iteration": 8,
+          "status": 202,
+          "elapsedMs": 606,
+          "hasMessageId": true
+        },
+        {
+          "iteration": 9,
+          "status": 202,
+          "elapsedMs": 601,
+          "hasMessageId": true
+        },
+        {
+          "iteration": 10,
+          "status": 202,
+          "elapsedMs": 600,
+          "hasMessageId": true
+        }
+      ]
+    }
+  },
+  "configurationRestored": true,
+  "finishedAt": "2026-12-02T16:03:43.065Z"
+}
