@@ -1,0 +1,240 @@
+{
+  "fecha_inicio_utc": "2026-12-14T09:54:26.118Z",
+  "fecha_fin_utc": "2026-12-14T09:54:39.369Z",
+  "frontend_url": "http://127.0.0.1:5173",
+  "navegador": "/usr/bin/google-chrome",
+  "flujos_automatizados": [
+    {
+      "flujo": "Autenticación y acceso al panel principal",
+      "tiempo_carga_login_ms": 1663.24,
+      "tiempo_autenticacion_ms": 357.89,
+      "url_destino": "/",
+      "ok": true,
+      "capturas": [
+        "capturas/usabilidad_01_login.png",
+        "capturas/usabilidad_02_dashboard.png"
+      ],
+      "accesibilidad_login": {
+        "vista": "Login",
+        "url": "/login",
+        "html_lang": "es",
+        "document_title": "SYNC-SUNAT — Sistema de Gestión Financiera y Contable-Tributaria para MYPES",
+        "h1_count": 1,
+        "headings_sample": [
+          {
+            "tag": "h1",
+            "text": "SYNC-SUNAT"
+          }
+        ],
+        "landmarks": {
+          "main": 1,
+          "nav": 0,
+          "header": 0,
+          "aside": 0
+        },
+        "total_imgs": 0,
+        "imgs_sin_alt": 0,
+        "total_buttons": 7,
+        "buttons_sin_nombre_accesible": 0,
+        "total_inputs": 2,
+        "inputs_sin_etiqueta_o_aria": 0,
+        "tailwind_clases_detectadas": true,
+        "font_family": "\"Geist Variable\", sans-serif",
+        "overflow_horizontal_px": 0
+      },
+      "accesibilidad_dashboard": {
+        "vista": "Dashboard inicial",
+        "url": "/",
+        "html_lang": "es",
+        "document_title": "SYNC-SUNAT — Sistema de Gestión Financiera y Contable-Tributaria para MYPES",
+        "h1_count": 1,
+        "headings_sample": [
+          {
+            "tag": "h1",
+            "text": "SYNC-SUNAT"
+          }
+        ],
+        "landmarks": {
+          "main": 1,
+          "nav": 0,
+          "header": 0,
+          "aside": 0
+        },
+        "total_imgs": 0,
+        "imgs_sin_alt": 0,
+        "total_buttons": 7,
+        "buttons_sin_nombre_accesible": 0,
+        "total_inputs": 2,
+        "inputs_sin_etiqueta_o_aria": 0,
+        "tailwind_clases_detectadas": true,
+        "font_family": "\"Geist Variable\", sans-serif",
+        "overflow_horizontal_px": 0
+      }
+    },
+    {
+      "flujo": "Monitor Outbox y CDR (/invoices/monitor)",
+      "tiempo_tarea_ms": 1096.71,
+      "url_destino": "/invoices/monitor",
+      "ok": true,
+      "capturas": [
+        "capturas/usabilidad_03_monitor_outbox.png"
+      ],
+      "accesibilidad": {
+        "vista": "Monitor Outbox y CDR",
+        "url": "/invoices/monitor",
+        "html_lang": "es",
+        "document_title": "SYNC-SUNAT — Sistema de Gestión Financiera y Contable-Tributaria para MYPES",
+        "h1_count": 1,
+        "headings_sample": [
+          {
+            "tag": "h1",
+            "text": "Monitor de envíos y Constancia de Recepción (CDR)"
+          },
+          {
+            "tag": "h2",
+            "text": "Propuesta RVIE · comprobantes registrados"
+          }
+        ],
+        "landmarks": {
+          "main": 1,
+          "nav": 1,
+          "header": 1,
+          "aside": 1
+        },
+        "total_imgs": 0,
+        "imgs_sin_alt": 0,
+        "total_buttons": 19,
+        "buttons_sin_nombre_accesible": 0,
+        "total_inputs": 1,
+        "inputs_sin_etiqueta_o_aria": 0,
+        "tailwind_clases_detectadas": true,
+        "font_family": "\"Geist Variable\", sans-serif",
+        "overflow_horizontal_px": 0
+      }
+    },
+    {
+      "flujo": "Panel de Resiliencia (/resiliencia)",
+      "tiempo_tarea_ms": 2710.1,
+      "url_destino": "/resiliencia",
+      "ok": true,
+      "capturas": [
+        "capturas/usabilidad_04_panel_resiliencia.png"
+      ],
+      "accesibilidad": {
+        "vista": "Panel de Resiliencia",
+        "url": "/resiliencia",
+        "html_lang": "es",
+        "document_title": "SYNC-SUNAT — Sistema de Gestión Financiera y Contable-Tributaria para MYPES",
+        "h1_count": 1,
+        "headings_sample": [
+          {
+            "tag": "h1",
+            "text": "Usuarios y almacenes"
+          },
+          {
+            "tag": "h2",
+            "text": "Crear usuario"
+          }
+        ],
+        "landmarks": {
+          "main": 1,
+          "nav": 1,
+          "header": 1,
+          "aside": 1
+        },
+        "total_imgs": 0,
+        "imgs_sin_alt": 0,
+        "total_buttons": 19,
+        "buttons_sin_nombre_accesible": 0,
+        "total_inputs": 19,
+        "inputs_sin_etiqueta_o_aria": 0,
+        "tailwind_clases_detectadas": true,
+        "font_family": "\"Geist Variable\", sans-serif",
+        "overflow_horizontal_px": 0
+      }
+    },
+    {
+      "flujo": "Emisión de Comprobantes (/invoices/emision)",
+      "tiempo_tarea_ms": 1380.76,
+      "url_destino": "/invoices/emision",
+      "ok": true,
+      "capturas": [
+        "capturas/usabilidad_05_emision.png"
+      ],
+      "accesibilidad": {
+        "vista": "Emisión de Comprobantes",
+        "url": "/invoices/emision",
+        "html_lang": "es",
+        "document_title": "SYNC-SUNAT — Sistema de Gestión Financiera y Contable-Tributaria para MYPES",
+        "h1_count": 1,
+        "headings_sample": [
+          {
+            "tag": "h1",
+            "text": "Dashboard de Resiliencia y Caos"
+          }
+        ],
+        "landmarks": {
+          "main": 1,
+          "nav": 1,
+          "header": 1,
+          "aside": 2
+        },
+        "total_imgs": 0,
+        "imgs_sin_alt": 0,
+        "total_buttons": 17,
+        "buttons_sin_nombre_accesible": 0,
+        "total_inputs": 1,
+        "inputs_sin_etiqueta_o_aria": 0,
+        "tailwind_clases_detectadas": true,
+        "font_family": "\"Geist Variable\", sans-serif",
+        "overflow_horizontal_px": 0
+      }
+    },
+    {
+      "flujo": "Verificación responsive móvil (390x844)",
+      "url_destino": "/resiliencia",
+      "overflow_horizontal_px": 0,
+      "ok": true,
+      "capturas": [
+        "capturas/usabilidad_06_movil_resiliencia.png"
+      ],
+      "accesibilidad": {
+        "vista": "Resiliencia vista móvil 390x844",
+        "url": "/resiliencia",
+        "html_lang": "es",
+        "document_title": "SYNC-SUNAT — Sistema de Gestión Financiera y Contable-Tributaria para MYPES",
+        "h1_count": 1,
+        "headings_sample": [
+          {
+            "tag": "h1",
+            "text": "Dashboard de Resiliencia y Caos"
+          }
+        ],
+        "landmarks": {
+          "main": 1,
+          "nav": 1,
+          "header": 1,
+          "aside": 2
+        },
+        "total_imgs": 0,
+        "imgs_sin_alt": 0,
+        "total_buttons": 17,
+        "buttons_sin_nombre_accesible": 0,
+        "total_inputs": 0,
+        "inputs_sin_etiqueta_o_aria": 0,
+        "tailwind_clases_detectadas": true,
+        "font_family": "\"Geist Variable\", sans-serif",
+        "overflow_horizontal_px": 0
+      }
+    }
+  ],
+  "errores_consola": [
+    "Cannot update a component (`%s`) while rendering a different component (`%s`). To locate the bad setState() call inside `%s`, follow the stack trace as described in https://react.dev/link/setstate-in-"
+  ],
+  "errores_pagina": [],
+  "respuestas_http_4xx_5xx": [],
+  "limitaciones_declaradas": [
+    "Puntaje SUS (>= 80) NO DEMOSTRADO: requiere aplicación del cuestionario System Usability Scale a usuarios humanos reales de MYPES; no se simulan ni inventan puntajes.",
+    "Tasa de éxito 5/5 tareas con usuarios reales NO DEMOSTRADA: los tiempos medidos corresponden a navegación y ejecución automatizada en navegador headless sobre entorno local, no a pruebas moderadas con usuarios finales."
+  ]
+}

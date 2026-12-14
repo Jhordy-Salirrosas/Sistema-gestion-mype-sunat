@@ -1,0 +1,156 @@
+{
+  "fecha_inicio_utc": "2026-12-14T09:52:01.899Z",
+  "fecha_fin_utc": "2026-12-14T09:53:28.899Z",
+  "base_url": "http://localhost:3201",
+  "duracion_por_nivel_s": 10,
+  "niveles_concurrencia": [
+    5,
+    10,
+    25,
+    50,
+    100,
+    200,
+    300
+  ],
+  "carga_mixta": [
+    "GET /api/v1/sire/dashboard/metrics",
+    "GET /api/v1/inventory/stocks",
+    "GET /api/v1/accounting/accounts",
+    "POST /api/v1/sire/periodos"
+  ],
+  "resultados_por_nivel": [
+    {
+      "concurrencia": 5,
+      "duracion_real_s": 10.05,
+      "solicitudes": 773,
+      "errores": 0,
+      "tasa_error_pct": 0,
+      "throughput_req_s": 76.94,
+      "latencia_media_ms": 64.82,
+      "latencia_p50_ms": 61.42,
+      "latencia_p95_ms": 110.2,
+      "latencia_max_ms": 385.47,
+      "codigos_estado": {
+        "200": 773
+      },
+      "muestras_error": [],
+      "cumple_obj1_media_500ms": true,
+      "cumple_obj1_p95_1000ms": true,
+      "cumple_obj1_throughput_5ops": true
+    },
+    {
+      "concurrencia": 10,
+      "duracion_real_s": 10.09,
+      "solicitudes": 865,
+      "errores": 0,
+      "tasa_error_pct": 0,
+      "throughput_req_s": 85.74,
+      "latencia_media_ms": 116.2,
+      "latencia_p50_ms": 114.23,
+      "latencia_p95_ms": 179.78,
+      "latencia_max_ms": 320.27,
+      "codigos_estado": {
+        "200": 865
+      },
+      "muestras_error": [],
+      "cumple_obj1_media_500ms": true,
+      "cumple_obj1_p95_1000ms": true,
+      "cumple_obj1_throughput_5ops": true
+    },
+    {
+      "concurrencia": 25,
+      "duracion_real_s": 10.2,
+      "solicitudes": 897,
+      "errores": 0,
+      "tasa_error_pct": 0,
+      "throughput_req_s": 87.94,
+      "latencia_media_ms": 281.96,
+      "latencia_p50_ms": 275.7,
+      "latencia_p95_ms": 425.81,
+      "latencia_max_ms": 517.75,
+      "codigos_estado": {
+        "200": 897
+      },
+      "muestras_error": [],
+      "cumple_obj1_media_500ms": true,
+      "cumple_obj1_p95_1000ms": true,
+      "cumple_obj1_throughput_5ops": true
+    },
+    {
+      "concurrencia": 50,
+      "duracion_real_s": 10.44,
+      "solicitudes": 865,
+      "errores": 0,
+      "tasa_error_pct": 0,
+      "throughput_req_s": 82.87,
+      "latencia_media_ms": 592.09,
+      "latencia_p50_ms": 560.23,
+      "latencia_p95_ms": 954.69,
+      "latencia_max_ms": 1084.32,
+      "codigos_estado": {
+        "200": 865
+      },
+      "muestras_error": [],
+      "cumple_obj1_media_500ms": false,
+      "cumple_obj1_p95_1000ms": true,
+      "cumple_obj1_throughput_5ops": true
+    },
+    {
+      "concurrencia": 100,
+      "duracion_real_s": 11.03,
+      "solicitudes": 930,
+      "errores": 0,
+      "tasa_error_pct": 0,
+      "throughput_req_s": 84.33,
+      "latencia_media_ms": 1132.53,
+      "latencia_p50_ms": 1099.38,
+      "latencia_p95_ms": 1773.07,
+      "latencia_max_ms": 1996.89,
+      "codigos_estado": {
+        "200": 930
+      },
+      "muestras_error": [],
+      "cumple_obj1_media_500ms": false,
+      "cumple_obj1_p95_1000ms": false,
+      "cumple_obj1_throughput_5ops": true
+    },
+    {
+      "concurrencia": 200,
+      "duracion_real_s": 11.79,
+      "solicitudes": 991,
+      "errores": 0,
+      "tasa_error_pct": 0,
+      "throughput_req_s": 84.08,
+      "latencia_media_ms": 2205.14,
+      "latencia_p50_ms": 2206.73,
+      "latencia_p95_ms": 3559.44,
+      "latencia_max_ms": 3917.05,
+      "codigos_estado": {
+        "200": 991
+      },
+      "muestras_error": [],
+      "cumple_obj1_media_500ms": false,
+      "cumple_obj1_p95_1000ms": false,
+      "cumple_obj1_throughput_5ops": true
+    },
+    {
+      "concurrencia": 300,
+      "duracion_real_s": 12.72,
+      "solicitudes": 1070,
+      "errores": 0,
+      "tasa_error_pct": 0,
+      "throughput_req_s": 84.13,
+      "latencia_media_ms": 3223.13,
+      "latencia_p50_ms": 3295.32,
+      "latencia_p95_ms": 5203.81,
+      "latencia_max_ms": 5584.06,
+      "codigos_estado": {
+        "200": 1070
+      },
+      "muestras_error": [],
+      "cumple_obj1_media_500ms": false,
+      "cumple_obj1_p95_1000ms": false,
+      "cumple_obj1_throughput_5ops": true
+    }
+  ]
+}
