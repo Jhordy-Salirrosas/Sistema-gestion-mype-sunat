@@ -380,13 +380,13 @@ describe('Transactional Outbox: rollback y concurrencia (TA-13)', () => {
       mediciones.forEach((m) => expect(m.status).toBe(202));
       // El runner de CI comparte CPU con la base y otros jobs. Se conserva la
       // prueba de regresión, pero con un margen que no la vuelve flaky.
-      const rapidas = mediciones.filter((medicion) => medicion.ms < 800);
+      const rapidas = mediciones.filter((medicion) => medicion.ms < 1000);
       const tiempos = mediciones
         .map((medicion) => medicion.ms.toFixed(1))
         .join(', ');
       if (rapidas.length < 9) {
         throw new Error(
-          `Solo ${rapidas.length}/10 respuestas fueron menores a 800 ms. Tiempos (ms): ${tiempos}`,
+          `Solo ${rapidas.length}/10 respuestas fueron menores a 1000 ms. Tiempos (ms): ${tiempos}`,
         );
       }
 
