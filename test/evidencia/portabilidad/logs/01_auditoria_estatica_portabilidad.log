@@ -1,0 +1,36 @@
+=== .gitattributes ===
+# Las reglas de validación de SUNAT son un artefacto NORMATIVO, no código fuente.
+#
+# Git suele convertir los finales de línea (LF <-> CRLF) al hacer checkout en
+# Windows. Sobre estos archivos eso es dañino: cambiaría sus bytes según la
+# plataforma y la huella SHA256 que verifica ta31-xsl-oficial.spec.ts dejaría de
+# coincidir, haciendo fallar la suite en Linux y en Windows indistintamente.
+# Se guardan y se entregan byte a byte, siempre.
+assets/sunat-xsl/** -text
+assets/sunat-sfs/** -text
+test/fixtures/xsl/** -text
+
+=== DOCKER / CONTAINER FILES ===
+Ninguno encontrado
+
+=== PRISMA GENERATOR CONFIG ===
+head: cannot open 'prisma/schema.prisma' for reading: No such file or directory
+
+=== SCRIPTS OS-ESPECIFICOS (.ps1, .bat, .cmd, .sh) ===
+./test/evidencia/seguridad/test_aislamiento.ps1
+./test/evidencia/seguridad/test_errores.ps1
+./test/evidencia/seguridad/test_firma.ps1
+./test/evidencia/seguridad/test_scrypt.ps1
+./test/evidencia/seguridad/test_usuarios_roles.ps1
+
+=== USO DE process.platform / os.tmpdir / path.join / python en src/ ===
+src/modules/invoices/application/services/sunatSfsDiagnostics.ts:31:    execFile(sfsPythonCommand(), [join(process.cwd(), 'scripts/m1/diagnose_sfs.py')],
+src/modules/invoices/application/services/sunatSfsRunner.ts:14:    const child = spawn(sfsPythonCommand(), [
+src/modules/invoices/application/services/sunatSfsRuntime.ts:9:  return process.env.SUNAT_SFS_PYTHON ?? (process.platform === 'win32' ? 'py' : 'python3');
+
+=== RUTAS HARDCODEADAS WINDOWS O ABSOLUTAS EN scripts/ ===
+Sin rutas absolutas de usuario en src/ o scripts/
+
+=== LOCKFILES PRESENTES ===
+-rw-r--r-- 1 antigravity antigravity 424666 Dec 14 02:30 package-lock.json
+-rw-r--r-- 1 antigravity antigravity 262414 Dec 14 02:30 pnpm-lock.yaml
