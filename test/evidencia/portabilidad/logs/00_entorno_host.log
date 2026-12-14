@@ -1,0 +1,49 @@
+=== TIMESTAMP UTC ===
+2026-12-14T02:32:37Z
+=== GIT COMMIT & BRANCH ===
+main
+521a0786921c40845577ded612667219c77b7ac7
+521a078 Merge pull request #503 from Jhordy-Salirrosas/test/logs-seguridad-final
+=== OS & KERNEL ===
+Linux devbox 6.18.65 #1-DevBox SMP PREEMPT_DYNAMIC @1795419406 x86_64 x86_64 x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+=== CPU & MEMORY ===
+2
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       667Mi       6.8Gi       2.9Mi       546Mi       7.1Gi
+Swap:          8.0Gi          0B       8.0Gi
+=== NODE / NPM / PNPM / NVM ===
+/opt/nvm/current/bin/node
+v22.23.5
+/opt/nvm/current/bin/npm
+12.2.2
+/opt/nvm/current/bin/pnpm
+12.21.0
+v18.20.8
+v20.20.2
+v22.23.5
+=== PYTHON & PIP ===
+Python 3.12.16
+pip 26.3 from /opt/pyenv/versions/3.12.16/lib/python3.12/site-packages/pip (python 3.12)
+=== DOCKER ===
+Docker version 29.10.0, build fdd4b8e
+Docker Compose version v5.8.0
+=== BROWSERS ===
+Google Chrome 158.0.8127.36 
+firefox: not installed
+chromium: not installed
+=== REPO RUNTIME REQUIREMENTS ===
+.nvmrc: 24
+package.json engines: {"node":">=24 <25"}

@@ -1,0 +1,501 @@
+=== ENTORNO CONTENEDOR: ALPINE LINUX (musl libc) + NODE 24 ===
+NAME="Alpine Linux"
+ID=alpine
+VERSION_ID=3.25.0
+PRETTY_NAME="Alpine Linux v3.25"
+HOME_URL="https://alpinelinux.org/"
+BUG_REPORT_URL="https://gitlab.alpinelinux.org/alpine/aports/-/issues"
+Linux devbox 6.18.65 #1-DevBox SMP PREEMPT_DYNAMIC @1795419406 x86_64 Linux
+v24.24.0
+11.21.3
+musl libc (x86_64)
+Version 1.2.6
+
+=== [1] npm ci ===
+npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+
+> Sistema-gestion-mype-sunat@0.0.1 postinstall
+> prisma generate
+
+Loaded Prisma config from prisma7.config.ts.
+
+Prisma schema loaded from prisma/schema.
+
+✔ Generated Prisma Client (7.10.0) to ./src/generated/client in 4.16s
+
+
+added 821 packages, and audited 822 packages in 53s
+
+156 packages are looking for funding
+  run `npm fund` for details
+
+39 vulnerabilities (3 low, 23 moderate, 11 high, 2 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+Some issues need review, and may require choosing
+a different dependency.
+
+Run `npm audit` for details.
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+EXIT_CODE_NPM_CI=0
+
+=== [2] npx prisma generate ===
+Loaded Prisma config from prisma7.config.ts.
+
+Prisma schema loaded from prisma/schema.
+┌─────────────────────────────────────────────────────────┐
+│  Update available 7.10.0 -> 8.0.0-rc.43                 │
+│                                                         │
+│  This is a major update - please follow the guide at    │
+│  https://pris.ly/d/major-version-upgrade                │
+│                                                         │
+│  Run the following to update                            │
+│    npm i --save-dev prisma@latest                       │
+│    npm i @prisma/client@latest                          │
+└─────────────────────────────────────────────────────────┘
+
+✔ Generated Prisma Client (7.10.0) to ./src/generated/client in 2.30s
+
+EXIT_CODE_PRISMA_GEN=0
+
+=== [3] npm run lint ===
+
+> Sistema-gestion-mype-sunat@0.0.1 lint
+> oxlint src/ test/
+
+
+  ! eslint(no-unused-vars): Variable 'fila' is declared but never used. Unused variables should start with a '_'.
+     ,-[test/unit/accounting/CP-CON-13.trama-diario.spec.ts:145:16]
+ 144 |     expect(cuentas).toEqual([...cuentas].sort((a, b) => a.localeCompare(b)));
+ 145 |     for (const fila of filas) {
+     :                ^^|^
+     :                  `-- 'fila' is declared here
+ 146 |       // La trama cierra con la tubería final que exige SUNAT.\n      expect(fila.endsWith('|')).toBe(true);\n      expect(fila.split('|').length - 1).toBe(21);
+     `----
+  help: Consider removing this declaration.
+
+  ! eslint(no-unused-vars): Variable 'prisma' is declared but never used. Unused variables should start with a '_'.
+    ,-[test/unit/purchases/supplierCreditNote.spec.ts:30:13]
+ 29 |   it('lista notas y rechaza compra inexistente, anulada o sin motivo', async () => {
+ 30 |     const { prisma, service } = setup();
+    :             ^^^|^^
+    :                `-- 'prisma' is declared here
+ 31 |     await expect(service.listSupplierCreditNotes('c1', 'p1')).resolves.toEqual([]);
+    `----
+  help: Consider removing this declaration.
+
+  ! unicorn(no-useless-fallback-in-spread): Empty fallbacks in spreads are unnecessary
+    ,-[src/modules/invoices/application/services/summaryPollingCoordinator.ts:14:79]
+ 13 |  private async save(tx: Prisma.TransactionClient, row: InvoiceAggregate, p: Polling) {
+ 14 |   await tx.invoiceAggregate.update({ where: { id: row.id }, data: { result: { ...(row.result as object ?? {}), polling: p } as unknown as Prisma.InputJsonValue } });
+    :                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 15 |  }
+    `----
+  help: Spreading falsy values in object literals won't add any unexpected properties, so it's unnecessary to add an empty object as fallback.
+
+  ! eslint(no-useless-escape): Unnecessary escape character '['
+    ,-[test/functional/support/alignTestSchema.cjs:50:34]
+ 49 |         if (!line || line.startsWith('//') || line.startsWith('@@')) continue;
+ 50 |         const fm = /^(\w+)\s+([\w\[\]\?]+)/.exec(line);
+    :                                  ^^
+ 51 |         if (!fm) continue;
+    `----
+  help: Replace `\[` with `[`.
+
+  ! eslint(no-useless-escape): Unnecessary escape character '?'
+    ,-[test/functional/support/alignTestSchema.cjs:50:38]
+ 49 |         if (!line || line.startsWith('//') || line.startsWith('@@')) continue;
+ 50 |         const fm = /^(\w+)\s+([\w\[\]\?]+)/.exec(line);
+    :                                      ^^
+ 51 |         if (!fm) continue;
+    `----
+  help: Replace `\?` with `?`.
+
+  ! eslint(no-useless-escape): Unnecessary escape character '['
+    ,-[test/functional/support/alignTestSchema.cjs:53:40]
+ 52 |         const [, field, rawType] = fm;
+ 53 |         const type = rawType.replace(/[\[\]\?]/g, '');
+    :                                        ^^
+ 54 |         if (/@relation/.test(line) || /\[\]/.test(rawType)) continue;
+    `----
+  help: Replace `\[` with `[`.
+
+  ! eslint(no-useless-escape): Unnecessary escape character '?'
+    ,-[test/functional/support/alignTestSchema.cjs:53:44]
+ 52 |         const [, field, rawType] = fm;
+ 53 |         const type = rawType.replace(/[\[\]\?]/g, '');
+    :                                            ^^
+ 54 |         if (/@relation/.test(line) || /\[\]/.test(rawType)) continue;
+    `----
+  help: Replace `\?` with `?`.
+
+  ! eslint(no-unused-vars): Variable 'noCompany' is declared but never used. Unused variables should start with a '_'.
+     ,-[test/functional/customs/CF-IMP-02.spec.ts:168:11]
+ 167 | 
+ 168 |     const noCompany = await request(ctx.app.getHttpServer() as App)
+     :           ^^^^|^^^^
+     :               `-- 'noCompany' is declared here
+ 169 |       .get(base)
+     `----
+  help: Consider removing this declaration.
+
+  ! unicorn(no-useless-fallback-in-spread): Empty fallbacks in spreads are unnecessary
+     ,-[src/modules/invoices/application/services/summaryAggregateStore.ts:152:19]
+ 151 |       if (!['ACCEPTED', 'REJECTED'].includes(actual.state)) await tx.invoiceAggregate.update({ where: { id: row.id }, data: {
+ 152 |         result: { ...(actual.result as object ?? {}), receivedCdr: { contenido, status } } as Prisma.InputJsonValue,
+     :                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 153 |       } });
+     `----
+  help: Spreading falsy values in object literals won't add any unexpected properties, so it's unnecessary to add an empty object as fallback.
+
+  ! eslint(no-unused-vars): Variable 'runSuffix' is declared but never used. Unused variables should start with a '_'.
+    ,-[test/functional/customs/CF-IMP-13.spec.ts:26:9]
+ 25 |   const year = new Date().getFullYear();
+ 26 |   const runSuffix = Date.now().toString().slice(-5);
+    :         ^^^^|^^^^
+    :             `-- 'runSuffix' is declared here
+ 27 |   let seq = 0;
+    `----
+  help: Consider removing this declaration.
+
+  ! eslint(no-unsafe-optional-chaining): Unsafe usage of optional chaining
+     ,-[test/functional/inventory/CF-INV-05.spec.ts:175:15]
+ 174 |     expect(
+ 175 |       Number((row?.items as Array<Record<string, unknown>>)[0]?.quantity),
+     :               ^^^^^^^^^^
+ 176 |     ).toBe(40);
+     `----
+  help: If this short-circuits with 'undefined' the evaluation will throw TypeError
+
+  ! eslint(no-unused-vars): Identifier 'ServiceUnavailableException' is imported but never used.
+   ,-[src/modules/sunat/dniConsultaService.ts:1:51]
+ 1 | import { BadRequestException, Injectable, Logger, ServiceUnavailableException } from '@nestjs/common';
+   :                                                   ^^^^^^^^^^^^^|^^^^^^^^^^^^^
+   :                                                                `-- 'ServiceUnavailableException' is imported here
+ 2 | import { ClientSafeHttpException } from '../../common/exceptions/clientSafeHttpException';
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Variable 'year' is declared but never used. Unused variables should start with a '_'.
+    ,-[test/integration/customs/CI-IMP-06.integration.spec.ts:33:9]
+ 32 | 
+ 33 |   const year = new Date().getFullYear();
+    :         ^^|^
+    :           `-- 'year' is declared here
+ 34 |   const runTag = Date.now().toString().slice(-6);
+    `----
+  help: Consider removing this declaration.
+
+  ! eslint(no-useless-escape): Unnecessary escape character '/'
+     ,-[src/modules/customs/application/dto/importQuotationDto.ts:191:26]
+ 190 |   @MaxLength(40, { message: 'El número de proforma no puede superar los 40 caracteres.' })
+ 191 |   @Matches(/^[A-Za-z0-9\-\/]+$/, {
+     :                          ^^
+ 192 |     message: 'El número de proforma solo permite letras, números, guiones y "/".',
+     `----
+  help: Replace `\/` with `/`.
+
+  ! eslint(no-useless-escape): Unnecessary escape character '/'
+     ,-[src/modules/customs/application/dto/importQuotationDto.ts:301:26]
+ 300 |   @MaxLength(40, { message: 'El número de proforma no puede superar los 40 caracteres.' })
+ 301 |   @Matches(/^[A-Za-z0-9\-\/]+$/, {
+     :                          ^^
+ 302 |     message: 'El número de proforma solo permite letras, números, guiones y "/".',
+     `----
+  help: Replace `\/` with `/`.
+
+  ! eslint(no-useless-escape): Unnecessary escape character '/'
+    ,-[src/modules/customs/application/dto/importOrderDto.ts:54:31]
+ 53 |   @IsOptional()
+ 54 |   @Matches(/^(\s*|[A-Za-z0-9\-\/]{3,30})$/, {
+    :                               ^^
+ 55 |     message: 'El N° OC manual debe tener entre 3 y 30 caracteres (letras, números, "-" o "/").',
+    `----
+  help: Replace `\/` with `/`.
+
+  ! eslint(no-useless-escape): Unnecessary escape character '-'
+    ,-[src/modules/customs/application/dto/importOrderDto.ts:76:29]
+ 75 |   @IsOptional()
+ 76 |   @Matches(/^(\s*|[A-Za-z0-9\-]{5,30})$/, {
+    :                             ^^
+ 77 |     message: 'El Tax ID / TIN exterior debe tener entre 5 y 30 caracteres alfanuméricos o guiones.',
+    `----
+  help: Replace `\-` with `-`.
+
+  ! eslint(no-useless-escape): Unnecessary escape character '/'
+     ,-[src/modules/customs/application/dto/importOrderDto.ts:167:31]
+ 166 |   @IsOptional()
+ 167 |   @Matches(/^(\s*|[A-Za-z0-9\-\/]{3,40})$/, {
+     :                               ^^
+ 168 |     message: 'El N° Proforma debe tener entre 3 y 40 caracteres (letras, números, "-" o "/").',
+     `----
+  help: Replace `\/` with `/`.
+
+  ! eslint(no-useless-escape): Unnecessary escape character '/'
+     ,-[src/modules/customs/application/dto/importOrderDto.ts:254:28]
+ 253 |   @IsNotEmpty({ message: 'El número de comprobante/documento es obligatorio.' })
+ 254 |   @Matches(/^[A-Za-z0-9\-_.\/]{3,60}$/, {
+     :                            ^^
+ 255 |     message: 'El N° de comprobante debe tener entre 3 y 60 caracteres válidos (letras, números, -, _, . o /).',
+     `----
+  help: Replace `\/` with `/`.
+
+  ! eslint(no-unused-vars): Identifier 'UnauthorizedException' is imported but never used.
+   ,-[test/unit/customs/CP-IMP-01.proveedores-exterior.spec.ts:1:48]
+ 1 | import { ConflictException, NotFoundException, UnauthorizedException } from '@nestjs/common';
+   :                                                ^^^^^^^^^^|^^^^^^^^^^
+   :                                                          `-- 'UnauthorizedException' is imported here
+ 2 | import { ForeignSupplierService } from '../../../src/modules/customs/application/services/foreignSupplierService';
+   `----
+  help: Consider removing this import.
+
+Found 20 warnings and 0 errors.
+Finished in 492ms on 1147 files with 96 rules using 2 threads.
+EXIT_CODE_LINT=0
+
+=== [4] npm run build ===
+
+> Sistema-gestion-mype-sunat@0.0.1 prebuild
+> prisma generate && node scripts/render-prisma-migrate.mjs
+
+Loaded Prisma config from prisma7.config.ts.
+
+Prisma schema loaded from prisma/schema.
+
+✔ Generated Prisma Client (7.10.0) to ./src/generated/client in 2.47s
+
+[render-migrate] Omitido: no se ejecuta fuera de Render.
+
+> Sistema-gestion-mype-sunat@0.0.1 build
+> nest build
+
+EXIT_CODE_BUILD=0
+
+=== [5] Jest unit tests (config, resilience, sire) ===
+(node:255) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[32m[Nest] 255  - [39m12/14/2026, 2:37:58 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mIniciando consulta de períodos SIRE (libro=080000)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:58 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mSolicitando token de acceso a la API SIRE de SUNAT[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:58 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mIniciando consulta de períodos SIRE (libro=140000)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:58 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mSolicitando token de acceso a la API SIRE de SUNAT[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:58 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mSolicitando token de acceso a la API SIRE de SUNAT[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:58 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mIniciando consulta de períodos SIRE (libro=140000)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:58 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mSolicitando token de acceso a la API SIRE de SUNAT[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:58 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mIniciando consulta de períodos SIRE (libro=140000)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:58 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mSolicitando token de acceso a la API SIRE de SUNAT[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:58 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mIniciando consulta de períodos SIRE (libro=140000)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:58 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mSolicitando token de acceso a la API SIRE de SUNAT[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:58 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mIniciando consulta de períodos SIRE (libro=140000)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:58 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mSolicitando token de acceso a la API SIRE de SUNAT[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:58 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mIniciando consulta de períodos SIRE (libro=140000)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:58 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mSolicitando token de acceso a la API SIRE de SUNAT[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:58 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mIniciando consulta de períodos SIRE (libro=140000)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:58 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mSolicitando token de acceso a la API SIRE de SUNAT[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:58 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mIniciando consulta de períodos SIRE (libro=140000)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:58 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mSolicitando token de acceso a la API SIRE de SUNAT[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:58 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mIniciando consulta de períodos SIRE (libro=140000)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:58 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mSolicitando token de acceso a la API SIRE de SUNAT[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:58 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mIniciando consulta de períodos SIRE (libro=140000)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:58 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mSolicitando token de acceso a la API SIRE de SUNAT[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:58 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mIniciando consulta de períodos SIRE (libro=140000)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:58 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mSolicitando token de acceso a la API SIRE de SUNAT[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:58 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mIniciando consulta de períodos SIRE (libro=140000)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:58 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mSolicitando token de acceso a la API SIRE de SUNAT[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:58 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mIniciando consulta de períodos SIRE (libro=140000)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:58 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mSolicitando token de acceso a la API SIRE de SUNAT[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:59 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mIniciando consulta de períodos SIRE (libro=140000)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:59 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mSolicitando token de acceso a la API SIRE de SUNAT[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:59 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mIniciando consulta de períodos SIRE (libro=140000)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:59 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mSolicitando token de acceso a la API SIRE de SUNAT[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:59 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mIniciando consulta de períodos SIRE (libro=140000)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:59 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mSolicitando token de acceso a la API SIRE de SUNAT[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:59 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mIniciando consulta de períodos SIRE (libro=140000)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:59 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mSolicitando token de acceso a la API SIRE de SUNAT[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:59 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mIniciando consulta de períodos SIRE (libro=140000)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:59 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mSolicitando token de acceso a la API SIRE de SUNAT[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:59 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mIniciando consulta de períodos SIRE (libro=140000)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:59 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mSolicitando token de acceso a la API SIRE de SUNAT[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:59 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mIniciando consulta de períodos SIRE (libro=140000)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:59 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mSolicitando token de acceso a la API SIRE de SUNAT[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:59 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mIniciando consulta de períodos SIRE (libro=140000)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:59 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mSolicitando token de acceso a la API SIRE de SUNAT[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:59 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mIniciando consulta de períodos SIRE (libro=140000)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:59 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mSolicitando token de acceso a la API SIRE de SUNAT[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:59 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mIniciando consulta de períodos SIRE (libro=140000)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:59 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mSolicitando token de acceso a la API SIRE de SUNAT[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:59 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mIniciando consulta de períodos SIRE (libro=140000)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:59 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mSolicitando token de acceso a la API SIRE de SUNAT[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:59 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mIniciando consulta de períodos SIRE (libro=140000)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:59 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mSolicitando token de acceso a la API SIRE de SUNAT[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:59 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mIniciando consulta de períodos SIRE (libro=140000)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:59 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mSolicitando token de acceso a la API SIRE de SUNAT[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:59 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mIniciando consulta de períodos SIRE (libro=140000)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:37:59 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mSolicitando token de acceso a la API SIRE de SUNAT[39m
+PASS test/unit/sire/sireReadOnlyPeriodsClient.spec.ts
+[31m[Nest] 255  - [39m12/14/2026, 2:38:00 AM [31m  ERROR[39m [38;5;3m[QueueService] [39m[31mNo se pudo encolar la consulta SIRE message-1: password authentication failed for user postgres[39m
+[31m[Nest] 255  - [39m12/14/2026, 2:38:00 AM [31m  ERROR[39m [38;5;3m[QueueService] [39m[31mNo se puede encolar la consulta SIRE message-1: PgBoss está en modo bypass.[39m
+[31m[Nest] 255  - [39m12/14/2026, 2:38:00 AM [31m  ERROR[39m [38;5;3m[QueueService] [39m[31mPgBoss no devolvió id para la consulta SIRE message-1.[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:00 AM [32m    LOG[39m [38;5;3m[QueueService] [39m[32mInicializando colas SIRE: sunat-sire-periods-queue y sunat-sire-periods-dlq[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:00 AM [32m    LOG[39m [38;5;3m[QueueService] [39m[32mColas SIRE inicializadas: sunat-sire-periods-queue y sunat-sire-periods-dlq[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:00 AM [32m    LOG[39m [38;5;3m[QueueService] [39m[32mInicializando colas del menú SIRE: sunat-sire-import-queue y sunat-sire-import-dlq[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:00 AM [32m    LOG[39m [38;5;3m[QueueService] [39m[32mColas del menú SIRE inicializadas: sunat-sire-import-queue y sunat-sire-import-dlq[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:00 AM [32m    LOG[39m [38;5;3m[QueueService] [39m[32mServicio de colas PgBoss iniciado correctamente[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:00 AM [32m    LOG[39m [38;5;3m[QueueService] [39m[32mRegistrando worker de SIRE en sunat-sire-periods-queue[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:00 AM [32m    LOG[39m [38;5;3m[QueueService] [39m[32mWorker de SIRE registrado en sunat-sire-periods-queue (id=worker-id)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:00 AM [32m    LOG[39m [38;5;3m[QueueService] [39m[32mRegistrando worker de SIRE en sunat-sire-periods-queue[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:00 AM [32m    LOG[39m [38;5;3m[QueueService] [39m[32mWorker de SIRE registrado en sunat-sire-periods-queue (id=worker-id)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:00 AM [32m    LOG[39m [38;5;3m[QueueService] [39m[32mRegistrando worker de DLQ SIRE en sunat-sire-periods-dlq[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:00 AM [32m    LOG[39m [38;5;3m[QueueService] [39m[32mWorker de DLQ SIRE registrado en sunat-sire-periods-dlq (id=worker-id)[39m
+[33m[Nest] 255  - [39m12/14/2026, 2:38:00 AM [33m   WARN[39m [38;5;3m[QueueService] [39m[33mNo se registra el worker sunat-sire-periods-queue: PgBoss está en modo bypass.[39m
+[33m[Nest] 255  - [39m12/14/2026, 2:38:00 AM [33m   WARN[39m [38;5;3m[QueueService] [39m[33mNo se registra el worker de DLQ sunat-sire-periods-dlq: PgBoss está en modo bypass.[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:00 AM [32m    LOG[39m [38;5;3m[QueueService] [39m[32mInicializando colas SIRE: sunat-sire-periods-queue y sunat-sire-periods-dlq[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:00 AM [32m    LOG[39m [38;5;3m[QueueService] [39m[32mColas SIRE inicializadas: sunat-sire-periods-queue y sunat-sire-periods-dlq[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:00 AM [32m    LOG[39m [38;5;3m[QueueService] [39m[32mInicializando colas del menú SIRE: sunat-sire-import-queue y sunat-sire-import-dlq[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:00 AM [32m    LOG[39m [38;5;3m[QueueService] [39m[32mColas del menú SIRE inicializadas: sunat-sire-import-queue y sunat-sire-import-dlq[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:00 AM [32m    LOG[39m [38;5;3m[QueueService] [39m[32mServicio de colas PgBoss iniciado correctamente[39m
+PASS test/unit/resilience/queue.service.spec.ts
+PASS test/unit/sire/sirePeriodsJobConsumer.spec.ts
+PASS test/unit/sire/sireUseCaseBranchCoverage.spec.ts
+[31m[Nest] 255  - [39m12/14/2026, 2:38:04 AM [31m  ERROR[39m [38;5;3m[ImportarPropuestaSireUseCase] [39m[31mNo se pudo encolar la importación SIRE 3f648ed5-b0ea-45b6-8023-8df76047ed61: Error: PgBoss está en modo bypass.[39m
+[31m[Nest] 255  - [39m12/14/2026, 2:38:04 AM [31m  ERROR[39m [38;5;3m[ReportarSireUseCase] [39m[31mNo se pudo encolar el reporte SIRE 8dc2da5a-fff2-436a-afe1-66852c2d9c45: Error: sin cola[39m
+PASS test/unit/sire/sireMenuUseCases.spec.ts
+[32m[Nest] 255  - [39m12/14/2026, 2:38:04 AM [32m    LOG[39m [38;5;3m[ImportarPropuestaSireUseCase] [39m[32mImportación SIRE registrada (messageId=24b4804c-7e58-450d-b02a-ae651c5d4874, periodo=202401, libro=RCE_COMPRAS, backend=SUPABASE)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:04 AM [32m    LOG[39m [38;5;3m[ImportarPropuestaSireUseCase] [39m[32mImportación SIRE registrada (messageId=7e3b8da8-ac80-4ba2-aae7-1854ebe2d9f2, periodo=202402, libro=RVIE_VENTAS, backend=SUPABASE)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:04 AM [32m    LOG[39m [38;5;3m[ImportarPropuestaSireUseCase] [39m[32mImportación SIRE registrada (messageId=e83e6440-824e-4a8b-b2f7-2911a1662cbd, periodo=202612, libro=RVIE_VENTAS, backend=SUPABASE)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:04 AM [32m    LOG[39m [38;5;3m[ReportarSireUseCase] [39m[32mReporte SIRE registrado (messageId=ef62aa2b-acb0-452f-9157-45f105367001, periodo=202401, libro=RCE_COMPRAS, ticket=14134138)[39m
+PASS test/unit/sire/sireReadOnlyPeriodsController.spec.ts
+PASS test/unit/sire/sirePersistenceBranchCoverage.spec.ts
+PASS test/unit/sire/sireInfraBranchCoverage.spec.ts
+[32m[Nest] 255  - [39m12/14/2026, 2:38:11 AM [32m    LOG[39m [38;5;3m[SireImportJobConsumer] [39m[32mIniciando worker del menú SIRE[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:11 AM [32m    LOG[39m [38;5;3m[SireImportJobConsumer] [39m[32mWorker del menú SIRE inicializado[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:11 AM [32m    LOG[39m [38;5;3m[SireImportJobConsumer] [39m[32mIniciando worker del menú SIRE[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:11 AM [32m    LOG[39m [38;5;3m[SireImportJobConsumer] [39m[32mWorker del menú SIRE inicializado[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:11 AM [32m    LOG[39m [38;5;3m[SireImportJobConsumer] [39m[32mImportación SIRE completada (messageId=message-id, ruc=20601030013, periodo=202401, registros=2)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:11 AM [32m    LOG[39m [38;5;3m[SireImportJobConsumer] [39m[32mIniciando worker del menú SIRE[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:11 AM [32m    LOG[39m [38;5;3m[SireImportJobConsumer] [39m[32mWorker del menú SIRE inicializado[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:11 AM [32m    LOG[39m [38;5;3m[SireImportJobConsumer] [39m[32mIniciando worker del menú SIRE[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:11 AM [32m    LOG[39m [38;5;3m[SireImportJobConsumer] [39m[32mWorker del menú SIRE inicializado[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:11 AM [32m    LOG[39m [38;5;3m[SireImportJobConsumer] [39m[32mIniciando worker del menú SIRE[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:11 AM [32m    LOG[39m [38;5;3m[SireImportJobConsumer] [39m[32mWorker del menú SIRE inicializado[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:11 AM [32m    LOG[39m [38;5;3m[SireImportJobConsumer] [39m[32mReporte SIRE completado (messageId=message-id, ticket=48814771)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:11 AM [32m    LOG[39m [38;5;3m[SireImportJobConsumer] [39m[32mReporte SIRE completado (messageId=message-id, ticket=12345678)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:11 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mIniciando consulta de períodos SIRE (libro=140000)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:11 AM [32m    LOG[39m [38;5;3m[SireReadOnlyPeriodsClient] [39m[32mSolicitando token de acceso a la API SIRE de SUNAT[39m
+PASS test/unit/sire/sireMenuController.spec.ts
+PASS test/unit/sire/sireController.spec.ts
+PASS test/unit/sire/sireReconciliationPersistence.spec.ts
+PASS test/unit/sire/sireLifecycleUseCases.spec.ts
+PASS test/unit/config/env.validation.spec.ts
+PASS test/unit/sire/prismaCompanyConfigurationRepository.spec.ts
+PASS test/unit/sire/sireMenuRepository.spec.ts
+[31m[Nest] 255  - [39m12/14/2026, 2:38:16 AM [31m  ERROR[39m [38;5;3m[PrismaSireConfigurationRepository] [39m[31mNo se pudo guardar SireConfiguration (companyId=company-id, error=SolCredentialCipherUnavailableError, prismaCode=n/a).[39m
+[31m[Nest] 255  - [39m12/14/2026, 2:38:16 AM [31m  ERROR[39m [38;5;3m[PrismaSireConfigurationRepository] [39m[31mNo se pudo guardar SireConfiguration (companyId=company-id, error=SolCredentialCipherUnavailableError, prismaCode=n/a).[39m
+[31m[Nest] 255  - [39m12/14/2026, 2:38:16 AM [31m  ERROR[39m [38;5;3m[PrismaSireConfigurationRepository] [39m[31mNo se pudo guardar SireConfiguration (companyId=company-id, error=object, prismaCode=P2003).[39m
+PASS test/unit/sire/prismaSireConfigurationRepository.spec.ts
+PASS test/unit/sire/sireCarIdempotency.spec.ts
+PASS test/unit/sire/sireControllerEndpoints.spec.ts
+PASS test/unit/sire/sireFileStorage.spec.ts
+[33m[Nest] 255  - [39m12/14/2026, 2:38:18 AM [33m   WARN[39m [38;5;3m[ResilientSireFileStorage] [39m[33mNo se pudo guardar el archivo en Supabase Storage: bucket no existe. Se continúa con el almacenamiento local.[39m
+[33m[Nest] 255  - [39m12/14/2026, 2:38:18 AM [33m   WARN[39m [38;5;3m[ResilientSireFileStorage] [39m[33mNo se pudo guardar el archivo en Supabase Storage: bucket no existe. Se continúa con el almacenamiento local.[39m
+[33m[Nest] 255  - [39m12/14/2026, 2:38:18 AM [33m   WARN[39m [38;5;3m[ResilientSireFileStorage] [39m[33mNo se pudo guardar el archivo en Supabase Storage: fallo sin.Error. Se continúa con el almacenamiento local.[39m
+PASS test/unit/sire/prismaSireRepository.spec.ts
+PASS test/unit/sire/sireParserBranchCoverage.spec.ts
+PASS test/unit/sire/sireAccountingMappingUseCases.spec.ts
+PASS test/unit/sire/registerSireAccountingEntryUseCase.spec.ts
+PASS test/unit/sire/sireCarService.spec.ts
+[31m[Nest] 255  - [39m12/14/2026, 2:38:20 AM [31m  ERROR[39m [38;5;3m[SireImportJobConsumer] [39m[31mArchivo de importación SIRE inválido (messageId=message-id): No se encontró un RUC de 11 dígitos en el archivo.[39m
+[31m[Nest] 255  - [39m12/14/2026, 2:38:20 AM [31m  ERROR[39m [38;5;3m[SireImportJobConsumer] [39m[31mNo se pudo leer el archivo de la importación SIRE message-id: Error: archivo perdido[39m
+[31m[Nest] 255  - [39m12/14/2026, 2:38:20 AM [31m  ERROR[39m [38;5;3m[SireImportJobConsumer] [39m[31mNo se pudo completar el trabajo SIRE message-id: Error: fallo de base de datos[39m
+PASS test/unit/sire/sireImportJobConsumer.spec.ts
+[32m[Nest] 255  - [39m12/14/2026, 2:38:20 AM [32m    LOG[39m [38;5;3m[SireImportJobConsumer] [39m[32mIniciando worker del menú SIRE[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:20 AM [32m    LOG[39m [38;5;3m[SireImportJobConsumer] [39m[32mWorker del menú SIRE inicializado[39m
+[33m[Nest] 255  - [39m12/14/2026, 2:38:20 AM [33m   WARN[39m [38;5;3m[SireImportJobConsumer] [39m[33mQueueService sin registerSireImportWorker: el consumidor del menú SIRE no se registra[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:20 AM [32m    LOG[39m [38;5;3m[SireImportJobConsumer] [39m[32mImportación SIRE completada (messageId=message-id, ruc=20601030013, periodo=202401, registros=2)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:20 AM [32m    LOG[39m [38;5;3m[SireImportJobConsumer] [39m[32mImportación SIRE completada (messageId=message-id, ruc=20601030013, periodo=202401, registros=1)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:20 AM [32m    LOG[39m [38;5;3m[SireImportJobConsumer] [39m[32mImportación SIRE completada (messageId=message-id, ruc=20601030013, periodo=202401, registros=2)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:20 AM [32m    LOG[39m [38;5;3m[SireImportJobConsumer] [39m[32mReporte SIRE completado (messageId=message-id, ticket=12345678)[39m
+PASS test/unit/resilience/sunat-mock.controller.spec.ts
+PASS test/unit/sire/getSireAccountingPreviewUseCase.spec.ts
+PASS test/unit/sire/sireWorkflowUseCases.spec.ts
+PASS test/unit/sire/sireDashboardMetricsService.spec.ts
+PASS test/unit/sire/sireDashboardMetricsController.spec.ts
+[32m[Nest] 255  - [39m12/14/2026, 2:38:24 AM [32m    LOG[39m [38;5;3m[SireDashboardMetricsController] [39m[32mGET /api/v1/sire/dashboard/metrics recibido (companyId=company-from-session)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:24 AM [32m    LOG[39m [38;5;3m[SireDashboardMetricsController] [39m[32mGET /api/v1/sire/dashboard/metrics recibido (companyId=no definido)[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:24 AM [32m    LOG[39m [38;5;3m[SireDashboardMetricsController] [39m[32mGET /api/v1/sire/dashboard/metrics recibido (companyId=no definido)[39m
+PASS test/unit/sire/companyConfigurationUseCases.spec.ts
+PASS test/unit/sire/sireConfigurationController.spec.ts
+PASS test/unit/resilience/invoiceRetryServiceCircuit.spec.ts
+PASS test/unit/sire/sireAccountingMappingRule.spec.ts
+PASS test/unit/sire/sireRulesBranchCoverage.spec.ts
+PASS test/unit/sire/companyConfigurationController.spec.ts
+PASS test/unit/resilience/sunat-fault-injection.spec.ts
+PASS test/unit/sire/manualSireConsultationController.spec.ts
+PASS test/unit/sire/prismaSireAccountingMappingRepository.spec.ts
+PASS test/unit/sire/sireAccountingMappingController.spec.ts
+PASS test/unit/sire/reconciliationMatcherRule.spec.ts
+PASS test/unit/resilience/invoiceRetryService.spec.ts
+PASS test/unit/sire/uploadSireReportUseCase.spec.ts
+PASS test/unit/sire/sireConfigurationUseCases.spec.ts
+PASS test/unit/resilience/ta32-conciliacion.spec.ts
+PASS test/unit/sire/sireFileNameRule.spec.ts
+PASS test/unit/sire/companyConfigurationDto.spec.ts
+PASS test/unit/sire/sireAccountingIntegration.spec.ts
+PASS test/unit/sire/sireDashboardMetricsRepository.spec.ts
+PASS test/unit/sire/sireConfigurationHttp.spec.ts
+PASS test/unit/resilience/sunatConsultMockController.spec.ts
+PASS test/unit/sire/companyRucValidationController.spec.ts
+PASS test/unit/sire/reconcileSireUseCase.spec.ts
+PASS test/unit/sire/customsSirePurchasesController.spec.ts
+PASS test/unit/sire/supabaseSireFileStorage.spec.ts
+PASS test/unit/sire/sunatFailureClassifier.spec.ts
+PASS test/unit/resilience/ta28-worker-registration.spec.ts
+[32m[Nest] 255  - [39m12/14/2026, 2:38:38 AM [32m    LOG[39m [38;5;3m[QueueService] [39m[32mRegistrando worker de comprobantes en la cola sunat-invoice-queue[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:38 AM [32m    LOG[39m [38;5;3m[QueueService] [39m[32mRegistrando worker de comprobantes en la cola sunat-invoice-queue[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:38 AM [32m    LOG[39m [38;5;3m[QueueService] [39m[32m[Job recibido] Comprobante: inv-1[39m
+PASS test/unit/sire/sireMockDataRule.spec.ts
+PASS test/unit/resilience/circuitBreaker.spec.ts
+PASS test/unit/sire/sireRedactionUtils.spec.ts
+PASS test/unit/sire/sireTxtAdapters.spec.ts
+PASS test/unit/sire/sireModuleWiring.spec.ts
+PASS test/unit/sire/sunatErrors.spec.ts
+PASS test/unit/resilience/invoiceRetryServiceDecision.spec.ts
+PASS test/unit/sire/remainingCustomsCoverage.spec.ts
+PASS test/unit/resilience/resilienceStateService.spec.ts
+[33m[Nest] 255  - [39m12/14/2026, 2:38:43 AM [33m   WARN[39m [38;5;3m[ResilienceStateService] [39m[33mModo caos activado: sunatDown=true highLatency=false latencyMs=por defecto[39m
+[33m[Nest] 255  - [39m12/14/2026, 2:38:43 AM [33m   WARN[39m [38;5;3m[ResilienceStateService] [39m[33mModo caos activado: sunatDown=false highLatency=true latencyMs=500[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:43 AM [32m    LOG[39m [38;5;3m[ResilienceStateService] [39m[32mModo caos desactivado[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:43 AM [32m    LOG[39m [38;5;3m[ResilienceStateService] [39m[32mCircuit Breaker paso a OPEN[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:43 AM [32m    LOG[39m [38;5;3m[ResilienceStateService] [39m[32mCircuit Breaker paso a CLOSED[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:43 AM [32m    LOG[39m [38;5;3m[ResilienceStateService] [39m[32mCircuit Breaker paso a OPEN[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:43 AM [32m    LOG[39m [38;5;3m[ResilienceStateService] [39m[32mCircuit Breaker paso a CLOSED[39m
+[32m[Nest] 255  - [39m12/14/2026, 2:38:44 AM [32m    LOG[39m [38;5;3m[InvoiceQueueReconciler] [39m[32mReconciliador: 1 comprobante(s) reencolado(s)[39m
+[33m[Nest] 255  - [39m12/14/2026, 2:38:44 AM [33m   WARN[39m [38;5;3m[InvoiceQueueReconciler] [39m[33mReconciliador: circuito abierto, no se reencola[39m
+PASS test/unit/resilience/invoiceQueueReconciler.spec.ts
+PASS test/unit/sire/sirePeriodFailureMessages.spec.ts
+PASS test/unit/sire/sireReportFileParser.spec.ts
+PASS test/unit/sire/sireRceFlatFileWriterAdapter.spec.ts
+PASS test/unit/sire/prismaSireAccountingPreviewRepository.spec.ts
+PASS test/unit/sire/sireAccountingMappingDto.spec.ts
+PASS test/unit/sire/sireConfigurationDto.spec.ts
+PASS test/unit/sire/simulateManualSireConsultationUseCase.spec.ts
+PASS test/unit/resilience/backoffPolicy.spec.ts
+PASS test/unit/sire/sireBookType.spec.ts
+PASS test/unit/sire/sireJobFailureMessages.spec.ts
+PASS test/unit/sire/sireAccountingPreviewController.spec.ts
+PASS test/unit/sire/listCompaniesUseCase.spec.ts
+PASS test/unit/sire/sireGatewaySelector.spec.ts
+PASS test/unit/sire/unsupportedSireSunatGateway.spec.ts
+PASS test/unit/resilience/sunat-mock.service.spec.ts
+
+Test Suites: 82 passed, 82 total
+Tests:       772 passed, 772 total
+Snapshots:   0 total
+Time:        55.659 s
+Ran all test suites matching test/unit/config|test/unit/resilience|test/unit/sire.
+EXIT_CODE_JEST=0

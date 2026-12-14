@@ -1,0 +1,168 @@
+=== TIMESTAMP UTC ===
+2026-12-14T02:40:39Z
+=== RUNTIME HOST ===
+v22.23.5
+Google Chrome 158.0.8127.36 
+
+=== [1] Generando certificado PKCS#12 sintetico local (scripts/generate-dev-cert.js) ===
+Certificado local de desarrollo generado correctamente (longitud base64: 3406 chars).
+
+=== [2] Iniciando backend compilado (dist/main.js) sobre Node v22.23.5 + PostgreSQL 16.16 (puerto 3100) ===
+=== [3] Iniciando backend compilado (dist/main.js) sobre Node v22.23.5 + PostgreSQL 17.12 (puerto 3101) ===
+Backend PG16 (3100) listo en 5s
+Backend PG17 (3101) listo en 5s
+STATUS_BOOT_PG16=1
+STATUS_BOOT_PG17=1
+
+=== [4] Pruebas HTTP /health en PG16 (3100) y PG17 (3101) ===
+--- GET http://127.0.0.1:3100/health (PG16) ---
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Access-Control-Expose-Headers: Content-Disposition
+Content-Type: application/json; charset=utf-8
+Content-Length: 77
+ETag: W/"4d-baSu030/shvu7N0Xuzga8ilWPBI"
+Date: Mon, 14 Dec 2026 02:40:44 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"status":"ok","database":"connected","timestamp":"2026-12-14T02:40:44.808Z"}
+--- GET http://127.0.0.1:3101/health (PG17) ---
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Access-Control-Expose-Headers: Content-Disposition
+Content-Type: application/json; charset=utf-8
+Content-Length: 77
+ETag: W/"4d-75kSM0nmUSJHCydw1w20zRKINWE"
+Date: Mon, 14 Dec 2026 02:40:44 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"status":"ok","database":"connected","timestamp":"2026-12-14T02:40:44.838Z"}
+
+=== [5] Pruebas CORS Preflight (OPTIONS) y cabeceras expuestas ===
+--- [5a] Origen permitido: http://localhost:5173 ---
+HTTP/1.1 204 No Content
+X-Powered-By: Express
+Access-Control-Allow-Origin: http://localhost:5173
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Access-Control-Allow-Methods: GET,POST,PUT,PATCH,DELETE,OPTIONS
+Access-Control-Allow-Headers: Content-Type,Authorization,X-Tenant-Id,Idempotency-Key,Accept
+Access-Control-Expose-Headers: Content-Disposition
+Content-Length: 0
+Date: Mon, 14 Dec 2026 02:40:44 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+
+--- [5b] Origen permitido: http://127.0.0.1:5173 ---
+HTTP/1.1 204 No Content
+X-Powered-By: Express
+Access-Control-Allow-Origin: http://127.0.0.1:5173
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Access-Control-Allow-Methods: GET,POST,PUT,PATCH,DELETE,OPTIONS
+Access-Control-Allow-Headers: Content-Type,Authorization,X-Tenant-Id,Idempotency-Key,Accept
+Access-Control-Expose-Headers: Content-Disposition
+Content-Length: 0
+Date: Mon, 14 Dec 2026 02:40:44 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+
+--- [5c] Origen NO autorizado: https://origen-no-autorizado.example ---
+HTTP/1.1 204 No Content
+X-Powered-By: Express
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Access-Control-Allow-Methods: GET,POST,PUT,PATCH,DELETE,OPTIONS
+Access-Control-Allow-Headers: Content-Type,Authorization,X-Tenant-Id,Idempotency-Key,Accept
+Access-Control-Expose-Headers: Content-Disposition
+Content-Length: 0
+Date: Mon, 14 Dec 2026 02:40:44 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+
+--- [5d] GET con Origin permitido (verificar Access-Control-Expose-Headers: Content-Disposition) ---
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: http://localhost:5173
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Access-Control-Expose-Headers: Content-Disposition
+Content-Type: application/json; charset=utf-8
+Content-Length: 77
+ETag: W/"4d-87oor9otSB72ZfmrD7dujK+zy4w"
+Date: Mon, 14 Dec 2026 02:40:44 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"status":"ok","database":"connected","timestamp":"2026-12-14T02:40:44.961Z"}
+
+=== [6] Prueba en navegador real Google Chrome Headless (origen http://localhost:5173 -> API 3100 & 3101) ===
+[8990:9014:1214/024046.134992:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[8990:9014:1214/024046.149887:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[8990:9014:1214/024046.166536:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[8990:9019:1214/024046.191353:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[8990:9019:1214/024046.191387:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[8990:9019:1214/024046.191399:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[8990:9014:1214/024047.769343:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[8990:9014:1214/024047.851912:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[8990:8990:1214/024048.125983:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[8990:9014:1214/024048.127849:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[8990:8990:1214/024048.128494:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[8990:8990:1214/024048.131816:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[8990:9014:1214/024048.132800:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[8990:8990:1214/024048.174034:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[8990:8990:1214/024048.359755:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[8990:8990:1214/024048.364181:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[8990:9014:1214/024048.375327:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[8990:8990:1214/024048.389605:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[8990:8990:1214/024048.390099:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.GetAll: object_path= /org/freedesktop/UPower/devices/DisplayDevice: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.UPower was not provided by any .service files
+[8990:9014:1214/024048.390132:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[8990:8990:1214/024048.408538:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[8990:9014:1214/024048.410559:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[8990:8990:1214/024048.424853:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+64129 bytes written to file /home/antigravity/Jhordy-Salirrosas/Sistema-gestion-mype-sunat/test/evidencia/portabilidad/capturas/captura_chrome_cors_pg16_pg17.png
+EXIT_CODE_CHROME_SHOT1=0
+      <div id="status16"><span class="ok">HTTP 200 OK (49 ms) — CORS verificado</span></div>
+    "database": "connected",
+      <div id="status17"><span class="ok">HTTP 200 OK (44 ms) — CORS verificado</span></div>
+    "database": "connected",
+        document.getElementById(statusEl).innerHTML = '<span class="fail">ERROR: ' + err.message + '</span>';
+    probe('http://localhost:3100/health', 'status16', 'out16');
+    probe('http://localhost:3101/health', 'status17', 'out17');
+[9454:9477:1214/024051.355422:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[9454:9477:1214/024051.356022:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[9454:9477:1214/024051.357687:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[9454:9484:1214/024051.367639:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[9454:9484:1214/024051.367692:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[9454:9484:1214/024051.367705:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[9454:9477:1214/024051.425335:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[9454:9477:1214/024051.494255:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[9454:9454:1214/024051.660579:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[9454:9477:1214/024051.660724:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[9454:9454:1214/024051.660755:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[9454:9454:1214/024051.661023:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[9454:9477:1214/024051.665031:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[9454:9454:1214/024051.662403:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[9454:9454:1214/024051.703746:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[9454:9454:1214/024051.713558:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[9454:9477:1214/024051.716712:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[9454:9454:1214/024051.723148:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.GetAll: object_path= /org/freedesktop/UPower/devices/DisplayDevice: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.UPower was not provided by any .service files
+[9454:9454:1214/024051.724615:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[9454:9477:1214/024051.725244:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[9454:9454:1214/024051.729405:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[9454:9477:1214/024051.733304:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[9454:9454:1214/024051.734053:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+9771 bytes written to file /home/antigravity/Jhordy-Salirrosas/Sistema-gestion-mype-sunat/test/evidencia/portabilidad/capturas/captura_chrome_health_json.png
+EXIT_CODE_CHROME_SHOT2=0
+total 76K
+-rw-r--r-- 1 antigravity antigravity  63K Dec 14 02:40 captura_chrome_cors_pg16_pg17.png
+-rw-r--r-- 1 antigravity antigravity 9.6K Dec 14 02:40 captura_chrome_health_json.png
