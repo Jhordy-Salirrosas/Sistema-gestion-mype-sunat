@@ -1,0 +1,9 @@
+[USAB] Inicio: 2026-12-14T09:54:26.118Z | FRONTEND_URL=http://127.0.0.1:5173
+[USAB] Flujo 1 (Login render): 1663.24 ms | url=http://127.0.0.1:5173/login
+[USAB] Flujo 1b (Login -> Dashboard): 357.89 ms | url=http://127.0.0.1:5173/
+[USAB] Flujo 2 (Monitor Outbox y CDR): 1096.71 ms | url=http://127.0.0.1:5173/invoices/monitor
+[USAB] Flujo 3 (Panel de Resiliencia): 2710.1 ms | url=http://127.0.0.1:5173/resiliencia
+[USAB] Flujo 4 (Emisión de Comprobantes): 1380.76 ms | url=http://127.0.0.1:5173/invoices/emision
+[USAB] Flujo 5 (Responsive móvil 390x844): url=http://127.0.0.1:5173/resiliencia | overflow_x=0 px
+
+[USAB] Resultados guardados en test/evidencia/seccion5-pruebas-faltantes/datos/05_usabilidad_ui_local.json

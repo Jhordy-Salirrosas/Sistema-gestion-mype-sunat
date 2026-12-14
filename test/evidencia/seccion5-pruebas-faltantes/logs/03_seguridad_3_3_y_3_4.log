@@ -1,0 +1,24 @@
+[SEG] Inicio: 2026-12-14T09:51:48.984Z | BASE_URL=http://localhost:3201
+
+=== CASO 3.3: Formato de errores RFC 7807 (Problem Details) ===
+  [404 Ruta inexistente] HTTP=404 | Content-Type="application/json; charset=utf-8" | application/problem+json=false | fields=type,title,status,detail,instance
+  [401 Acceso sin token] HTTP=401 | Content-Type="application/json; charset=utf-8" | application/problem+json=false | fields=type,title,status,detail,instance
+  [400 Validacion de entrada] HTTP=400 | Content-Type="application/json; charset=utf-8" | application/problem+json=false | fields=type,title,status,detail,instance
+  [403 Rol no autorizado (CONTADOR -> /sire/mapeo-contable)] HTTP=403 | Content-Type="application/json; charset=utf-8" | application/problem+json=false | fields=type,title,status,detail,instance
+[3.3] Veredicto: PARCIAL (estructura_RFC7807=true, media_type_problem_json=false)
+
+=== CASO 3.4: Firma digital, soporte PKCS#12 (certificado local de prueba) ===
+[32m[Nest] 39972  - [39m12/14/2026, 9:51:49 AM [32m    LOG[39m [38;5;3m[CertificateService] [39m[32mCertificado digital validado correctamente. Días restantes: 365[39m
+  [3.4.1] PKCS#12 cargado OK | issuerRuc=20601234567 | validFrom=2026-12-14T09:50:49.000Z | validTo=2027-12-14T09:51:49.000Z | daysRemaining=365
+[32m[Nest] 39972  - [39m12/14/2026, 9:51:49 AM [32m    LOG[39m [38;5;3m[CertificateService] [39m[32mCertificado digital validado correctamente. Días restantes: 365[39m
+  [3.4.2] inspectCertificate OK | identificador=SHA256:fe28d626dfe96b2078... | daysRemaining=365
+  [3.4.3] Contraseña incorrecta rechazada=true | msg="Contraseña inválida o formato PKCS#12 corrupto"
+[32m[Nest] 39972  - [39m12/14/2026, 9:51:49 AM [32m    LOG[39m [38;5;3m[CertificateService] [39m[32mCertificado digital validado correctamente. Días restantes: 365[39m
+[31m[Nest] 39972  - [39m12/14/2026, 9:51:49 AM [31m  ERROR[39m [38;5;3m[CertificateService] [39m[31mEl certificado no corresponde al RUC configurado: 20100070970[39m
+  [3.4.4] RUC no coincidente rechazado=true | msg="RUC no coincide: empresa 20100070970; certificado 20601234567"
+[32m[Nest] 39972  - [39m12/14/2026, 9:51:49 AM [32m    LOG[39m [38;5;3m[CertificateService] [39m[32mCertificado digital validado correctamente. Días restantes: 365[39m
+[32m[Nest] 39972  - [39m12/14/2026, 9:51:49 AM [32m    LOG[39m [38;5;3m[SignatureService] [39m[32mComprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: 20601234567[39m
+  [3.4.5] Firma XMLDSig UBL 2.1 | signatureId=Signature-1797241909817 | digestLen=44 | sigLen=344 | checkSignature=true
+[3.4] Veredicto: PASS
+
+[SEG] Resultados guardados en test/evidencia/seccion5-pruebas-faltantes/datos/03_seguridad_3_3_y_3_4.json

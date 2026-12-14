@@ -1,0 +1,10 @@
+[PERF] Inicio: 2026-12-14T09:52:01.899Z | BASE_URL=http://localhost:3201 | DURATION_S=10 | LEVELS=5,10,25,50,100,200,300
+  [c=  5] reqs=  773 | err=  0 (0.00%) | rps=76.94 | media=64.82 ms | p50=61.42 ms | p95=110.2 ms | max=385.47 ms
+  [c= 10] reqs=  865 | err=  0 (0.00%) | rps=85.74 | media=116.2 ms | p50=114.23 ms | p95=179.78 ms | max=320.27 ms
+  [c= 25] reqs=  897 | err=  0 (0.00%) | rps=87.94 | media=281.96 ms | p50=275.7 ms | p95=425.81 ms | max=517.75 ms
+  [c= 50] reqs=  865 | err=  0 (0.00%) | rps=82.87 | media=592.09 ms | p50=560.23 ms | p95=954.69 ms | max=1084.32 ms
+  [c=100] reqs=  930 | err=  0 (0.00%) | rps=84.33 | media=1132.53 ms | p50=1099.38 ms | p95=1773.07 ms | max=1996.89 ms
+  [c=200] reqs=  991 | err=  0 (0.00%) | rps=84.08 | media=2205.14 ms | p50=2206.73 ms | p95=3559.44 ms | max=3917.05 ms
+  [c=300] reqs= 1070 | err=  0 (0.00%) | rps=84.13 | media=3223.13 ms | p50=3295.32 ms | p95=5203.81 ms | max=5584.06 ms
+
+[PERF] Guardado en test/evidencia/seccion5-pruebas-faltantes/datos/04_rendimiento_concurrencia.json y test/evidencia/seccion5-pruebas-faltantes/datos/04_rendimiento_concurrencia.csv
