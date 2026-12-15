@@ -10,6 +10,7 @@ describe('InventoryPurchaseService (Compras Nacionales - Operación 02)', () => 
   beforeEach(() => {
     mockPrisma = {
       $transaction: jest.fn(async (cb: any) => cb(mockPrisma)),
+      $queryRaw: jest.fn().mockResolvedValue([{ locked: 1 }]),
       inventoryWarehouse: {
         findFirst: jest.fn(),
       },

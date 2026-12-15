@@ -7,6 +7,7 @@ describe('CP-CON-15 | Persistencia y contrato de la API', () => {
 
   beforeEach(() => {
     prismaMock = {
+      $queryRaw: jest.fn(),
       accountingEntry: {
         count: jest.fn(),
         findFirst: jest.fn(),
@@ -21,23 +22,16 @@ describe('CP-CON-15 | Persistencia y contrato de la API', () => {
 
   describe('getNextEntryNumber', () => {
     it('debe retornar 1 si no existen asientos previos para el periodo', async () => {
-      prismaMock.accountingEntry.findFirst.mockResolvedValue(null);
+      prismaMock.$queryRaw.mockResolvedValue([{ last_number: 1 }]);
 
       const result = await repository.getNextEntryNumber('company-1', '2026-03');
 
       expect(result).toBe(1);
-      expect(prismaMock.accountingEntry.findFirst).toHaveBeenCalledWith({
-        where: {
-          company_id: 'company-1',
-          period: '2026-03',
-        },
-        orderBy: { entry_number: 'desc' },
-        select: { entry_number: true },
-      });
+      expect(prismaMock.$queryRaw).toHaveBeenCalled();
     });
 
     it('debe retornar el correlativo siguiente si ya existen asientos', async () => {
-      prismaMock.accountingEntry.findFirst.mockResolvedValue({ entry_number: 15 });
+      prismaMock.$queryRaw.mockResolvedValue([{ last_number: 16 }]);
 
       const result = await repository.getNextEntryNumber('company-1', '2026-03');
 

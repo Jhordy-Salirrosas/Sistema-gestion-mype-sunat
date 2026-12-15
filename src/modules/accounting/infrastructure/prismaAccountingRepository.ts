@@ -17,15 +17,16 @@ export class PrismaAccountingRepository implements IAccountingRepositoryPort {
   constructor(private readonly prisma: PrismaService) {}
 
   async getNextEntryNumber(companyId: string, period: string): Promise<number> {
-    const ultimo = await this.prisma.accountingEntry.findFirst({
-      where: {
-        company_id: companyId,
-        period: period,
-      },
-      orderBy: { entry_number: 'desc' },
-      select: { entry_number: true },
-    });
-    return (ultimo?.entry_number ?? 0) + 1;
+    // El upsert sobre la fila del contador es atómico: dos emisiones
+    // simultáneas obtienen números distintos sin leer el mismo MAX.
+    const rows = await this.prisma.$queryRaw<Array<{ last_number: number }>>`
+      INSERT INTO "accounting_entry_counters" ("company_id", "period", "last_number")
+      VALUES (${companyId}, ${period}, 1)
+      ON CONFLICT ("company_id", "period") DO UPDATE
+      SET "last_number" = "accounting_entry_counters"."last_number" + 1
+      RETURNING "last_number"
+    `;
+    return Number(rows[0]?.last_number ?? 1);
   }
 
   async existsBySourceReference(
