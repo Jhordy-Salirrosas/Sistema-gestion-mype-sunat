@@ -68,7 +68,9 @@ function login() {
 }
 
 function uniqueDoc(prefix) {
-  return `${prefix}${Date.now()}${__VU}${__ITER}`;
+  // Los separadores evitan colisiones por concatenación (VU=1,ITER=11 vs
+  // VU=11,ITER=1 dentro del mismo milisegundo).
+  return `${prefix}${Date.now()}-${__VU}-${__ITER}`;
 }
 
 function call(method, path, body, action, expected = [200]) {
@@ -177,7 +179,7 @@ export default function (data) {
     return;
   }
   if (bucket < 65) {
-    call('GET', '/api/v1/purchases/suppliers/20100070970/statement', undefined, 'supplier_statement');
+    call('GET', '/api/v1/purchases/suppliers/20100070970/statement?limit=100&offset=0', undefined, 'supplier_statement');
     return;
   }
   if (bucket < 70) {

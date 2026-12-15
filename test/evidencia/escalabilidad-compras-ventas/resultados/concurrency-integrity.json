@@ -1,7 +1,7 @@
 {
-  "runId": 1797347815594,
+  "runId": 1797362864494,
   "baseUrl": "http://localhost:3300",
-  "generatedAt": "2026-12-15T15:16:56.291Z",
+  "generatedAt": "2026-12-15T19:27:45.895Z",
   "scenarios": {
     "quote_create": {
       "requests": 30,
@@ -12,7 +12,7 @@
       "ok": true
     },
     "cash_close": {
-      "date": "2044-05-13",
+      "date": "2046-10-30",
       "requests": 15,
       "statusCounts": {
         "201": 1,
@@ -22,7 +22,7 @@
       "ok": true
     },
     "purchase_duplicate": {
-      "documentNumber": "C1797347815594",
+      "documentNumber": "C1797362864494",
       "requests": 15,
       "statusCounts": {
         "201": 1,
@@ -40,7 +40,7 @@
       "ok": true
     },
     "receive_concurrency": {
-      "purchaseNumber": "COM-47815976-E8D116",
+      "purchaseNumber": "COM-62865064-718894",
       "requests": 10,
       "statusCounts": {
         "200": 1,
@@ -51,7 +51,7 @@
       "ok": true
     },
     "payment_concurrency": {
-      "purchaseNumber": "COM-47816093-BBBFEA",
+      "purchaseNumber": "COM-62865139-6DCD08",
       "requests": 10,
       "statusCounts": {
         "200": 1,
@@ -70,15 +70,29 @@
       },
       "uniquePurchaseNumbers": 20,
       "ok": true
+    },
+    "credit_note_concurrency": {
+      "purchaseNumber": "COM-62865329-AE1F7E",
+      "requests": 10,
+      "statusCounts": {
+        "201": 1,
+        "400": 9
+      },
+      "notesInDb": 1,
+      "noteNumbers": 1,
+      "creditedAmount": 60,
+      "purchaseCredit": 60,
+      "purchaseStatus": "PAGO_PARCIAL",
+      "ok": true
     }
   },
   "globalData": {
-    "purchases": 8637,
-    "purchase_numbers": 8637,
-    "quotes": 2228,
-    "quote_numbers": 2228,
-    "entries": 13802,
-    "entry_numbers": 13802
+    "purchases": 43951,
+    "purchase_numbers": 43951,
+    "quotes": 14506,
+    "quote_numbers": 14506,
+    "entries": 72990,
+    "entry_numbers": 72990
   },
   "ok": true
 }
