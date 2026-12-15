@@ -1,0 +1,88 @@
+[OBJ2] Inicio: 2026-12-14T09:46:17.315Z | BASE_URL=http://localhost:3201 | N_RUNS=50 | MTTD_REPS=5
+[OBJ2] Login local OK (usuario demo admin@mype.pe)
+
+[OBJ2-A] Ejecutando 50 corridas secuenciales POST /api/v1/invoices (serie F951)...
+  [invoice 1/50] HTTP 202 | 243.80 ms | id=2cd92045-f6e4-420f-b608-4c1105e1b57e
+  [invoice 10/50] HTTP 202 | 53.01 ms | id=ffdb56a0-e6b3-4cf0-aad2-814fe8542b23
+  [invoice 20/50] HTTP 202 | 80.37 ms | id=89227223-3e65-4d82-bc9e-1fbdedc19ea8
+  [invoice 30/50] HTTP 202 | 51.98 ms | id=1ce34780-5504-4de3-87ff-a34bd7363612
+  [invoice 40/50] HTTP 202 | 51.98 ms | id=21877858-8648-4cd5-aa23-bfe6905c25c5
+  [invoice 50/50] HTTP 202 | 42.67 ms | id=c140cd4a-951d-4084-848c-cfedf4700ed4
+[OBJ2-A] Resumen latencia POST /api/v1/invoices: {"n":50,"media_ms":71.33,"p50_ms":59.47,"p90_ms":82.27,"p95_ms":135.79,"min_ms":42.67,"max_ms":258.42}
+
+[OBJ2-B] Esperando drenado de cola pg-boss para los comprobantes enviados...
+  [drain t=0s] pgboss.job states={"active":1,"created":48,"completed":1}
+  [drain t=1s] pgboss.job states={"created":48,"completed":2}
+  [drain t=2s] pgboss.job states={"created":47,"completed":3}
+  [drain t=4s] pgboss.job states={"created":46,"completed":4}
+  [drain t=6s] pgboss.job states={"created":45,"completed":5}
+  [drain t=8s] pgboss.job states={"created":44,"completed":6}
+  [drain t=10s] pgboss.job states={"created":43,"completed":7}
+  [drain t=12s] pgboss.job states={"created":42,"completed":8}
+  [drain t=14s] pgboss.job states={"created":41,"completed":9}
+  [drain t=16s] pgboss.job states={"created":40,"completed":10}
+  [drain t=18s] pgboss.job states={"created":39,"completed":11}
+  [drain t=20s] pgboss.job states={"created":38,"completed":12}
+  [drain t=22s] pgboss.job states={"created":37,"completed":13}
+  [drain t=24s] pgboss.job states={"created":36,"completed":14}
+  [drain t=26s] pgboss.job states={"created":35,"completed":15}
+  [drain t=28s] pgboss.job states={"created":34,"completed":16}
+  [drain t=30s] pgboss.job states={"created":33,"completed":17}
+  [drain t=32s] pgboss.job states={"created":32,"completed":18}
+  [drain t=34s] pgboss.job states={"created":31,"completed":19}
+  [drain t=36s] pgboss.job states={"created":30,"completed":20}
+  [drain t=38s] pgboss.job states={"created":29,"completed":21}
+  [drain t=40s] pgboss.job states={"created":28,"completed":22}
+  [drain t=42s] pgboss.job states={"created":27,"completed":23}
+  [drain t=44s] pgboss.job states={"created":26,"completed":24}
+  [drain t=46s] pgboss.job states={"created":25,"completed":25}
+  [drain t=48s] pgboss.job states={"created":24,"completed":26}
+  [drain t=50s] pgboss.job states={"created":23,"completed":27}
+  [drain t=52s] pgboss.job states={"created":22,"completed":28}
+  [drain t=54s] pgboss.job states={"created":21,"completed":29}
+  [drain t=56s] pgboss.job states={"created":20,"completed":30}
+  [drain t=58s] pgboss.job states={"created":19,"completed":31}
+  [drain t=60s] pgboss.job states={"created":18,"completed":32}
+  [drain t=62s] pgboss.job states={"created":17,"completed":33}
+  [drain t=64s] pgboss.job states={"created":16,"completed":34}
+  [drain t=66s] pgboss.job states={"created":15,"completed":35}
+  [drain t=68s] pgboss.job states={"created":14,"completed":36}
+  [drain t=70s] pgboss.job states={"created":13,"completed":37}
+  [drain t=72s] pgboss.job states={"created":12,"completed":38}
+  [drain t=74s] pgboss.job states={"created":11,"completed":39}
+  [drain t=76s] pgboss.job states={"created":10,"completed":40}
+  [drain t=78s] pgboss.job states={"created":9,"completed":41}
+  [drain t=80s] pgboss.job states={"created":8,"completed":42}
+  [drain t=82s] pgboss.job states={"created":7,"completed":43}
+  [drain t=84s] pgboss.job states={"created":6,"completed":44}
+  [drain t=86s] pgboss.job states={"created":5,"completed":45}
+  [drain t=88s] pgboss.job states={"created":4,"completed":46}
+  [drain t=90s] pgboss.job states={"created":3,"completed":47}
+  [drain t=92s] pgboss.job states={"created":2,"completed":48}
+  [drain t=94s] pgboss.job states={"created":1,"completed":49}
+  [drain t=96s] pgboss.job states={"completed":50}
+[OBJ2-B] Pérdida y duplicación: {"denominador_enviados":50,"aceptados_http_202":50,"procesados_pgboss_completed":50,"perdidos":0,"duplicados_en_cola_pgboss":0,"duplicados_en_transaction_history":50,"tasa_perdida_pct":0,"meta_perdida_pct":"<= 1.0","estados_invoices_bd":{"ERROR_RED":50},"drain_completado":true}
+
+[OBJ2-C] Ejecutando 50 corridas secuenciales POST /api/v1/sire/consulta-manual (modo SIMULATED)...
+  [sire/consulta-manual 1/50] HTTP 200 | 30.60 ms | mode=SIMULATED
+  [sire/consulta-manual 10/50] HTTP 200 | 10.38 ms | mode=SIMULATED
+  [sire/consulta-manual 20/50] HTTP 200 | 8.78 ms | mode=SIMULATED
+  [sire/consulta-manual 30/50] HTTP 200 | 11.60 ms | mode=SIMULATED
+  [sire/consulta-manual 40/50] HTTP 200 | 22.69 ms | mode=SIMULATED
+  [sire/consulta-manual 50/50] HTTP 200 | 13.66 ms | mode=SIMULATED
+[OBJ2-C] Resumen latencia POST /api/v1/sire/consulta-manual: {"n":50,"media_ms":13.35,"p50_ms":11,"p90_ms":17.56,"p95_ms":22.69,"min_ms":8.43,"max_ms":50.39}
+
+[OBJ2-D] Midiendo MTTD con 5 repeticiones reales (umbral CircuitBreaker = 5 fallos 503, cooldown = 30s)...
+  [MTTD rep 1/5] inyeccion=2026-12-14T09:47:58.321Z | deteccion=2026-12-14T09:47:58.431Z | MTTD=109.4 ms (0.1094 s) | fallos=503,503,503,503,503 | state=OPEN
+  [rep 2] Estado previo=OPEN; esperando 30.5s para HALF_OPEN y cierre controlado...
+  [MTTD rep 2/5] inyeccion=2026-12-14T09:48:29.019Z | deteccion=2026-12-14T09:48:29.105Z | MTTD=86.35 ms (0.0863 s) | fallos=503,503,503,503,503 | state=OPEN
+  [rep 3] Estado previo=OPEN; esperando 30.5s para HALF_OPEN y cierre controlado...
+  [MTTD rep 3/5] inyeccion=2026-12-14T09:48:59.673Z | deteccion=2026-12-14T09:48:59.751Z | MTTD=78.44 ms (0.0784 s) | fallos=503,503,503,503,503 | state=OPEN
+  [rep 4] Estado previo=OPEN; esperando 30.5s para HALF_OPEN y cierre controlado...
+  [MTTD rep 4/5] inyeccion=2026-12-14T09:49:30.343Z | deteccion=2026-12-14T09:49:30.422Z | MTTD=79.11 ms (0.0791 s) | fallos=503,503,503,503,503 | state=OPEN
+  [rep 5] Estado previo=OPEN; esperando 30.5s para HALF_OPEN y cierre controlado...
+  [MTTD rep 5/5] inyeccion=2026-12-14T09:50:01.007Z | deteccion=2026-12-14T09:50:01.112Z | MTTD=104.9 ms (0.1049 s) | fallos=503,503,503,503,503 | state=OPEN
+
+[OBJ2-D] MTTD promedio (5 reps): 91.64 ms (0.0916 s) | Meta < 5 s => CUMPLE
+
+[OBJ2] Resultados guardados en test/evidencia/seccion5-pruebas-faltantes/datos/01_objetivo2_resultados.json

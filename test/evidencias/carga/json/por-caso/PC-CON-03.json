@@ -1,0 +1,62 @@
+{
+  "codigo": "PC-CON-03",
+  "parametros": {
+    "usuarios": 10,
+    "spawn_rate": 5,
+    "duracion": "20s",
+    "wait_time": "constant(0.5)"
+  },
+  "resumen": {
+    "requests": 93,
+    "failures": 0,
+    "rps": 4.77,
+    "avg_ms": 1393.4,
+    "min_ms": 197.0,
+    "max_ms": 4090.6,
+    "p50_ms": 1700,
+    "p95_ms": 2500,
+    "p99_ms": 4090
+  },
+  "endpoints": [
+    {
+      "nombre": "[PC-CON-03] GET accounts/with-movements",
+      "metodo": "GET",
+      "reqs": 30,
+      "fails": 0,
+      "avg_ms": 515.2,
+      "p95_ms": 1400,
+      "max_ms": 1596.8,
+      "rps": 1.54
+    },
+    {
+      "nombre": "[PC-CON-03] GET ledger?accountCode",
+      "metodo": "GET",
+      "reqs": 23,
+      "fails": 0,
+      "avg_ms": 1371.8,
+      "p95_ms": 2400,
+      "max_ms": 2415.2,
+      "rps": 1.18
+    },
+    {
+      "nombre": "[PC-CON-03] GET ledger?accountCode=1212",
+      "metodo": "GET",
+      "reqs": 20,
+      "fails": 0,
+      "avg_ms": 2145.6,
+      "p95_ms": 4090,
+      "max_ms": 4090.6,
+      "rps": 1.03
+    },
+    {
+      "nombre": "[PC-CON-03] GET ledger?soloDirectos",
+      "metodo": "GET",
+      "reqs": 20,
+      "fails": 0,
+      "avg_ms": 1983.2,
+      "p95_ms": 3073,
+      "max_ms": 3073.6,
+      "rps": 1.03
+    }
+  ]
+}

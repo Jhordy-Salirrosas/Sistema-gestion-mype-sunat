@@ -1,0 +1,39 @@
+{
+  "fecha_inicio_utc": "2026-12-14T09:50:29.857Z",
+  "fecha_fin_utc": "2026-12-14T09:51:31.367Z",
+  "instancias": [
+    "http://localhost:3201",
+    "http://localhost:3202"
+  ],
+  "carga_enviada": 60,
+  "concurrencia_envio": 10,
+  "reparto_http_enviado": {
+    "instancia_1_3201": 30,
+    "instancia_2_3202": 30
+  },
+  "reparto_http_aceptado_202": {
+    "instancia_1_3201": 30,
+    "instancia_2_3202": 30
+  },
+  "trabajos_encolados_pgboss": 60,
+  "trabajos_procesados_completed": 60,
+  "trabajos_fallidos_pgboss": 0,
+  "duplicados_en_pgboss": 0,
+  "duplicados_en_transaction_history": 60,
+  "errores_http": 0,
+  "errores_detalle": [],
+  "drain_completado": true,
+  "tiempo_ingesta_ms": 4942.13,
+  "tiempo_total_end_to_end_ms": 61226.78,
+  "throughput_ingesta_ops_s": 12.14,
+  "throughput_end_to_end_ops_s": 0.98,
+  "estados_invoices_bd": {
+    "ERROR_RED": 60
+  },
+  "trazas_ids_en_logs": {
+    "instancia_1_3201": 30,
+    "instancia_2_3202": 30,
+    "coincidencias_en_ambos_logs": 0,
+    "nota": "Un ID puede aparecer en el log de ingesta de una instancia y en el log de worker de la otra si la instancia contraria consumio el job."
+  }
+}

@@ -1,0 +1,6 @@
+﻿[2026-12-13 18:09:46] companyId_A=5eaccb4e-a6ec-4f23-9909-85fe7fc9e879; companyId_B=abfc843a-c1dc-4696-b659-c592a49f8faf; distintos=True
+[2026-12-13 18:09:47] TOKEN_A status=200 configured=False; TOKEN_B status=200 configured=False
+[2026-12-13 18:09:47] PASS: cada token consultÃ³ su propia empresa; no hay cruce de companyId.
+[2026-12-13 18:51:30] SKIP: se requieren SIRE_TOKEN_A y SIRE_TOKEN_B (o credenciales A/B) de empresas distintas.
+[2026-12-13 18:53:02] companyId_A=5eaccb4e-a6ec-4f23-9909-85fe7fc9e879; companyId_B=5eaccb4e-a6ec-4f23-9909-85fe7fc9e879; distintos=False
+[2026-12-13 18:53:04] ERROR: status=403; Error en el servidor remoto: (403) Prohibido.

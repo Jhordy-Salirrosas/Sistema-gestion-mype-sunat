@@ -1,0 +1,213 @@
+{
+  "fecha_inicio_utc": "2026-12-14T09:51:48.984Z",
+  "fecha_fin_utc": "2026-12-14T09:51:49.905Z",
+  "base_url": "http://localhost:3201",
+  "caso_3_3_rfc7807": {
+    "caso": "3.3 Formato de errores RFC 7807 (Problem Details)",
+    "definicion_informe": "Parcial en §3.2.2: estructura RFC 7807 (type, title, status, detail, instance) y encabezado Content-Type: application/problem+json.",
+    "veredicto": "PARCIAL",
+    "estructura_rfc7807_completa": true,
+    "media_type_application_problem_json": false,
+    "sondas": [
+      {
+        "escenario": "404 Ruta inexistente",
+        "request": "GET /api/v1/sire/error-test",
+        "expected_status": 404,
+        "actual_status": 404,
+        "content_type": "application/json; charset=utf-8",
+        "uses_application_problem_json": false,
+        "rfc7807_fields_present": [
+          "type",
+          "title",
+          "status",
+          "detail",
+          "instance"
+        ],
+        "structure_ok": true,
+        "body": {
+          "type": "https://sync-sunat.pe/errors/not-found",
+          "title": "NotFound",
+          "status": 404,
+          "detail": "Cannot GET /api/v1/sire/error-test",
+          "instance": "/api/v1/sire/error-test",
+          "message": "Cannot GET /api/v1/sire/error-test"
+        }
+      },
+      {
+        "escenario": "401 Acceso sin token",
+        "request": "GET /api/v1/sire/configuracion/status",
+        "expected_status": 401,
+        "actual_status": 401,
+        "content_type": "application/json; charset=utf-8",
+        "uses_application_problem_json": false,
+        "rfc7807_fields_present": [
+          "type",
+          "title",
+          "status",
+          "detail",
+          "instance"
+        ],
+        "structure_ok": true,
+        "body": {
+          "type": "https://sync-sunat.pe/errors/unauthorized",
+          "title": "Unauthorized",
+          "status": 401,
+          "detail": "Encabezado de autorización ausente.",
+          "instance": "/api/v1/sire/configuracion/status",
+          "message": "Encabezado de autorización ausente."
+        }
+      },
+      {
+        "escenario": "400 Validacion de entrada",
+        "request": "POST /api/v1/invoices",
+        "expected_status": 400,
+        "actual_status": 400,
+        "content_type": "application/json; charset=utf-8",
+        "uses_application_problem_json": false,
+        "rfc7807_fields_present": [
+          "type",
+          "title",
+          "status",
+          "detail",
+          "instance"
+        ],
+        "structure_ok": true,
+        "body": {
+          "type": "https://sync-sunat.pe/errors/bad-request",
+          "title": "BadRequest",
+          "status": 400,
+          "detail": "Se detectaron errores de validación en la solicitud.",
+          "instance": "/api/v1/invoices",
+          "message": [
+            {
+              "field": "ruc_emisor",
+              "rule": "matches",
+              "message": "El RUC emisor debe tener 11 dígitos numéricos"
+            },
+            {
+              "field": "serie",
+              "rule": "IsSerieValidConstraint",
+              "message": "La serie ingresada no corresponde con el tipo de comprobante especificado (o el tipo es inválido)"
+            },
+            {
+              "field": "correlativo",
+              "rule": "max",
+              "message": "correlativo must not be greater than 99999999"
+            },
+            {
+              "field": "tipo_comprobante",
+              "rule": "isLength",
+              "message": "El tipo de comprobante debe ser 2 dígitos (01, 03, ...)"
+            },
+            {
+              "field": "monto_total",
+              "rule": "isPositive",
+              "message": "monto_total must be a positive number"
+            },
+            {
+              "field": "fecha_emision",
+              "rule": "isDateString",
+              "message": "fecha_emision must be a valid ISO 8601 date string"
+            },
+            {
+              "field": "payload_ubl",
+              "rule": "isObject",
+              "message": "payload_ubl must be an object"
+            }
+          ],
+          "invalidParams": [
+            {
+              "field": "ruc_emisor",
+              "rule": "matches",
+              "message": "El RUC emisor debe tener 11 dígitos numéricos"
+            },
+            {
+              "field": "serie",
+              "rule": "IsSerieValidConstraint",
+              "message": "La serie ingresada no corresponde con el tipo de comprobante especificado (o el tipo es inválido)"
+            },
+            {
+              "field": "correlativo",
+              "rule": "max",
+              "message": "correlativo must not be greater than 99999999"
+            },
+            {
+              "field": "tipo_comprobante",
+              "rule": "isLength",
+              "message": "El tipo de comprobante debe ser 2 dígitos (01, 03, ...)"
+            },
+            {
+              "field": "monto_total",
+              "rule": "isPositive",
+              "message": "monto_total must be a positive number"
+            },
+            {
+              "field": "fecha_emision",
+              "rule": "isDateString",
+              "message": "fecha_emision must be a valid ISO 8601 date string"
+            },
+            {
+              "field": "payload_ubl",
+              "rule": "isObject",
+              "message": "payload_ubl must be an object"
+            }
+          ]
+        }
+      },
+      {
+        "escenario": "403 Rol no autorizado (CONTADOR -> /sire/mapeo-contable)",
+        "request": "GET /api/v1/sire/mapeo-contable",
+        "expected_status": 403,
+        "actual_status": 403,
+        "content_type": "application/json; charset=utf-8",
+        "uses_application_problem_json": false,
+        "rfc7807_fields_present": [
+          "type",
+          "title",
+          "status",
+          "detail",
+          "instance"
+        ],
+        "structure_ok": true,
+        "body": {
+          "type": "https://sync-sunat.pe/errors/forbidden",
+          "title": "Forbidden",
+          "status": 403,
+          "detail": "Acceso denegado: Se requiere uno de los roles [ADMIN, ADMINISTRADOR].",
+          "instance": "/api/v1/sire/mapeo-contable",
+          "message": "Acceso denegado: Se requiere uno de los roles [ADMIN, ADMINISTRADOR]."
+        }
+      }
+    ]
+  },
+  "caso_3_4_pkcs12": {
+    "caso": "3.4 Firma digital, soporte PKCS#12",
+    "definicion_informe": "No verificada en §3.2.2: verificación de soporte PKCS#12 (carga X.509/RSA, controles de contraseña y RUC, y firma XMLDSig UBL 2.1) con certificado de prueba local sin certificado real ni clave SOL.",
+    "veredicto": "PASS",
+    "certificado_usado": "Autofirmado RSA-2048 generado en memoria para prueba local (RUC ficticio 20601234567)",
+    "validacion_carga_pkcs12": {
+      "ok": true,
+      "issuerRuc": "20601234567",
+      "validFrom": "2026-12-14T09:50:49.000Z",
+      "validTo": "2027-12-14T09:51:49.000Z",
+      "daysRemaining": 365,
+      "fingerprint_sha256_prefix": "SHA256:fe28d626dfe96b2078574cf44"
+    },
+    "control_contrasena_incorrecta": {
+      "rechazada": true,
+      "mensaje": "Contraseña inválida o formato PKCS#12 corrupto"
+    },
+    "control_ruc_no_coincidente": {
+      "rechazado": true,
+      "mensaje": "RUC no coincide: empresa 20100070970; certificado 20601234567"
+    },
+    "firma_xmldsig_ubl21": {
+      "fixture_xml": "fixtures/sunat-invoice/factura-ubl21.xml",
+      "signature_id": "Signature-1797241909817",
+      "digest_value_presente": true,
+      "signature_value_presente": true,
+      "verificacion_criptografica_checkSignature": true,
+      "verify_error": null
+    }
+  }
+}

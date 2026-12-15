@@ -45,6 +45,12 @@ export class PurchasesService {
     private readonly accountingMappings?: AccountingMappingService,
   ) {}
 
+  private runTransaction<T>(fn: (tx: any) => Promise<T>): Promise<T> {
+    // Las recepciones y pagos compiten por pocas filas bajo carga; el timeout
+    // por defecto de 5 s corta transacciones legítimas cuando la cola crece.
+    return this.prisma.$transaction(fn, { maxWait: 10_000, timeout: 30_000 });
+  }
+
   async listPurchases(companyId: string) {
     const nationalPurchases = await this.prisma.nationalPurchase.findMany({
       where: { company_id: companyId },
@@ -310,7 +316,10 @@ export class PurchasesService {
       }
     }
 
-    const result = await this.prisma.$transaction(async (tx: any) => {
+    const result = await this.runTransaction(async (tx: any) => {
+      // Serializa la validación del comprobante y su inserción para que dos
+      // solicitudes simultáneas no conviertan el conflicto de unicidad en 500.
+      await tx.$queryRaw`SELECT 1::int AS locked FROM (SELECT pg_advisory_xact_lock(hashtext(${`purchase-doc:${companyId}:${supplierDoc}:${docTypeCode}:${docSerial}:${docNumber}`})::bigint)) AS lock`;
       const warehouse = await tx.inventoryWarehouse.findFirst({
         where: { company_id: companyId, warehouse_code: warehouseCode },
       });
@@ -341,7 +350,7 @@ export class PurchasesService {
         if (partner) supplierId = partner.id;
       }
 
-      const purchaseNumber = `COM-${Date.now().toString().slice(-8)}`;
+      const purchaseNumber = `COM-${Date.now().toString().slice(-8)}-${crypto.randomUUID().slice(0, 6).toUpperCase()}`;
       let totalNet = 0;
       let totalIgv = 0;
       let totalAmount = 0;
@@ -511,9 +520,28 @@ export class PurchasesService {
     const receivedAt = dto.receivedAt ? new Date(dto.receivedAt) : new Date();
     const recibidos: { item: any; quantity: number; unitCost: number }[] = [];
 
-    const result = await this.prisma.$transaction(async (tx: any) => {
+    const result = await this.runTransaction(async (tx: any) => {
+      // Bloquea la recepción por compra y vuelve a leer el saldo pendiente
+      // dentro de la transacción. Sin esto, dos recepciones simultáneas
+      // pueden superar la cantidad comprada y duplicar movimientos.
+      await tx.$queryRaw`SELECT 1::int AS locked FROM (SELECT pg_advisory_xact_lock(hashtext(${`purchase-receive:${companyId}:${id}`})::bigint)) AS lock`;
+      const existente = await tx.nationalPurchase.findFirst({
+        where: { id, company_id: companyId },
+        include: { items: true },
+      });
+      if (!existente) throw new NotFoundException('Compra no encontrada.');
+      if (existente.status === 'ANULADA') throw new BadRequestException('La compra estÃ¡ anulada.');
+      if (existente.reception_status === 'RECIBIDA') throw new BadRequestException('La compra ya fue recibida completamente.');
+      const pendientes = existente.items
+        .map((i: any) => ({ item: i, pendiente: Number(i.quantity) - Number(i.received_quantity ?? 0) }))
+        .filter((x: any) => x.pendiente > 0);
+      if (pendientes.length === 0) throw new BadRequestException('La compra no tiene cantidades pendientes de recepciÃ³n.');
+      const solicitados: Array<{ itemId: string; quantity: number; rejectedQuantity?: number; reason?: string; notes?: string }> = dto.items?.length
+        ? dto.items
+        : pendientes.map((x: any) => ({ itemId: x.item.id, quantity: x.pendiente }));
+
       for (const [index, solicitud] of solicitados.entries()) {
-        const fila = pendientes.find((x) => x.item.id === solicitud.itemId);
+        const fila = pendientes.find((x: any) => x.item.id === solicitud.itemId);
         if (!fila) throw new BadRequestException('Ítem de compra inválido o ya recibido.');
         const cantidad = Number(solicitud.quantity);
         const rechazada = Number(solicitud.rejectedQuantity ?? 0);
@@ -689,7 +717,7 @@ export class PurchasesService {
       throw new BadRequestException('Las reglas GASTO están incompletas: se requieren las líneas 1 y 3.');
     }
     const fecha = dto.issueDate ? new Date(dto.issueDate) : new Date();
-    const numero = `CXP-${Date.now().toString().slice(-8)}`;
+    const numero = `CXP-${Date.now().toString().slice(-8)}-${crypto.randomUUID().slice(0, 6).toUpperCase()}`;
     const compra = await this.prisma.nationalPurchase.create({
       data: {
         company_id: companyId, purchase_number: numero, supplier_doc_type: '6', supplier_doc_number: dto.supplierDocNumber.trim(),
@@ -730,11 +758,15 @@ export class PurchasesService {
       orderBy: { issue_date: 'desc' },
       select: { id: true, purchase_number: true, document_serial: true, document_number: true, issue_date: true, total_amount: true, paid_amount: true, credit_amount: true, status: true },
     });
-    const numeros = compras.map((c) => c.purchase_number);
-    const pagos = numeros.length === 0 ? [] : await this.prisma.treasuryMovement.findMany({
-      where: { company_id: companyId, source_module: 'PURCHASES', source_reference_id: { in: numeros }, direction: 'EGRESO' },
+    // No se usa `IN (hasta N números)`: un proveedor con decenas de miles de
+    // compras supera el límite de parámetros del protocolo y rompe el endpoint.
+    // Se traen los pagos de compras de la empresa y se cruzan en memoria con
+    // los números del proveedor; el volumen de pagos es menor que el de compras.
+    const numeros = new Set(compras.map((c) => c.purchase_number));
+    const pagos = numeros.size === 0 ? [] : (await this.prisma.treasuryMovement.findMany({
+      where: { company_id: companyId, source_module: 'PURCHASES', direction: 'EGRESO' },
       orderBy: { movement_date: 'desc' },
-    });
+    })).filter((p) => numeros.has(p.source_reference_id ?? ''));
     const total = compras.reduce((s, c) => s + Number(c.total_amount), 0);
     const pagado = compras.reduce((s, c) => s + Number(c.paid_amount ?? 0), 0);
     const acreditado = compras.reduce((s, c) => s + Number(c.credit_amount ?? 0), 0);
@@ -907,7 +939,7 @@ export class PurchasesService {
   }
 
   async payPurchase(companyId: string, id: string, dto: PayPurchaseDto, confirmedBy?: string) {
-    const purchase = await this.prisma.nationalPurchase.findFirst({
+    let purchase: any = await this.prisma.nationalPurchase.findFirst({
       where: { id, company_id: companyId },
       include: { items: true },
     });
@@ -940,11 +972,11 @@ export class PurchasesService {
     if (purchase.status === 'ANULADA') throw new BadRequestException('La compra está anulada.');
     if (purchase.status === 'PAGADA') throw new BadRequestException('La compra ya está pagada.');
 
-    const total = Number(purchase.total_amount);
+    let total = Number(purchase.total_amount);
     const pagado = Number(purchase.paid_amount ?? 0);
     const credito = Number(purchase.credit_amount ?? 0);
     const saldo = Math.round((total - credito - pagado) * 100) / 100;
-    const monto = Math.round(Number(dto.amount ?? saldo) * 100) / 100;
+    let monto = Math.round(Number(dto.amount ?? saldo) * 100) / 100;
     if (!(monto > 0) || monto > saldo) {
       throw new BadRequestException(`El monto debe estar entre 0.01 y ${saldo.toFixed(2)}.`);
     }
@@ -956,21 +988,43 @@ export class PurchasesService {
     if (this.accounting && reglasPago.length === 0) {
       throw new BadRequestException('No hay reglas contables para PAGO. Configúrelas antes de pagar.');
     }
-    const nuevoPagado = Math.round((pagado + monto) * 100) / 100;
-    const nuevoEstado = nuevoPagado + credito >= total - 0.005 ? 'PAGADA' : 'PAGO_PARCIAL';
+    let nuevoPagado = Math.round((pagado + monto) * 100) / 100;
+    let nuevoEstado = nuevoPagado + credito >= total - 0.005 ? 'PAGADA' : 'PAGO_PARCIAL';
 
-    const movimiento = await this.prisma.$transaction(async (tx: any) => {
+    const movimiento = await this.runTransaction(async (tx: any) => {
+      // Seriabiliza pagos concurrentes de la misma compra y recalcula el saldo
+      // dentro de la transacción para no sobrepagar ni duplicar movimientos.
+      await tx.$queryRaw`SELECT 1::int AS locked FROM (SELECT pg_advisory_xact_lock(hashtext(${`purchase-pay:${companyId}:${id}`})::bigint)) AS lock`;
+      const actual = await tx.nationalPurchase.findFirst({
+        where: { id, company_id: companyId },
+        include: { items: true },
+      });
+      if (!actual) throw new NotFoundException('Compra no encontrada.');
+      if (actual.status === 'ANULADA') throw new BadRequestException('La compra está anulada.');
+      if (actual.status === 'PAGADA') throw new BadRequestException('La compra ya está pagada.');
+      const pagadoActual = Number(actual.paid_amount ?? 0);
+      const creditoActual = Number(actual.credit_amount ?? 0);
+      const totalActual = Number(actual.total_amount);
+      const saldoActual = Math.round((totalActual - creditoActual - pagadoActual) * 100) / 100;
+      monto = Math.round(Number(dto.amount ?? saldoActual) * 100) / 100;
+      if (!(monto > 0) || monto > saldoActual) {
+        throw new BadRequestException(`El monto debe estar entre 0.01 y ${saldoActual.toFixed(2)}.`);
+      }
+      nuevoPagado = Math.round((pagadoActual + monto) * 100) / 100;
+      nuevoEstado = nuevoPagado + creditoActual >= totalActual - 0.005 ? 'PAGADA' : 'PAGO_PARCIAL';
+      total = totalActual;
+      purchase = actual;
       const creado = await tx.treasuryMovement.create({
         data: {
           company_id: companyId,
           movement_date: fecha,
           direction: 'EGRESO',
-          document_reference: `${purchase.document_serial}-${purchase.document_number}`,
-          counterpart_name: purchase.supplier_name,
-          concept: `Pago ${nuevoEstado === 'PAGADA' ? 'total' : 'parcial'} compra ${purchase.purchase_number}`,
+          document_reference: `${actual.document_serial}-${actual.document_number}`,
+          counterpart_name: actual.supplier_name,
+          concept: `Pago ${nuevoEstado === 'PAGADA' ? 'total' : 'parcial'} compra ${actual.purchase_number}`,
           amount: monto,
           source_module: 'PURCHASES',
-          source_reference_id: purchase.purchase_number,
+          source_reference_id: actual.purchase_number,
           payment_method: metodo,
           bank_name: dto.bankName ?? null,
         },
@@ -1287,7 +1341,7 @@ export class PurchasesService {
     const nuevoPagado = r2(pagadoActual + monto);
     const shouldPromoteToApproved = impOrder.status === 'PENDIENTE_COMPRA' || impOrder.current_stage_index < 1;
 
-    const resultTx = await this.prisma.$transaction(async (tx: any) => {
+    const resultTx = await this.runTransaction(async (tx: any) => {
       let movimiento: any = null;
       if (monto > 0) {
         movimiento = await tx.treasuryMovement.create({

@@ -1,0 +1,286 @@
+=== [1] npm ci (Ubuntu 24.04 / Node v22.23.5) ===
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'Sistema-gestion-mype-sunat@0.0.1',
+npm warn EBADENGINE   required: { node: '>=24 <25' },
+npm warn EBADENGINE   current: { node: 'v22.23.5', npm: '12.2.2' }
+npm warn EBADENGINE }
+npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm notice run Sistema-gestion-mype-sunat@0.0.1 postinstall
+npm notice run prisma generate
+Loaded Prisma config from prisma7.config.ts.
+
+Prisma schema loaded from prisma/schema.
+
+✔ Generated Prisma Client (7.10.0) to ./src/generated/client in 2.12s
+
+
+added 821 packages, and audited 822 packages in 57s
+
+156 packages are looking for funding
+  run `npm fund` for details
+
+39 vulnerabilities (3 low, 23 moderate, 11 high, 2 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+Some issues need review, and may require choosing
+a different dependency.
+
+Run `npm audit` for details.
+npm notice
+npm notice New patch version of npm available! 12.2.2 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+EXIT_CODE_NPM_CI=0
+
+=== [2] npx prisma generate ===
+npm notice run Sistema-gestion-mype-sunat@0.0.1 npx
+npm notice run 'prisma' generate
+Loaded Prisma config from prisma7.config.ts.
+
+Prisma schema loaded from prisma/schema.
+┌─────────────────────────────────────────────────────────┐
+│  Update available 7.10.0 -> 8.0.0-rc.43                 │
+│                                                         │
+│  This is a major update - please follow the guide at    │
+│  https://pris.ly/d/major-version-upgrade                │
+│                                                         │
+│  Run the following to update                            │
+│    npm i --save-dev prisma@latest                       │
+│    npm i @prisma/client@latest                          │
+└─────────────────────────────────────────────────────────┘
+
+✔ Generated Prisma Client (7.10.0) to ./src/generated/client in 1.92s
+
+EXIT_CODE_PRISMA_GEN=0
+
+=== [3] python3 -m pip install -r scripts/m1/requirements.txt ===
+Collecting lxml==6.1.1 (from -r scripts/m1/requirements.txt (line 1))
+  Downloading lxml-6.1.1-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (3.5 kB)
+Downloading lxml-6.1.1-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (5.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.2/5.2 MB 15.6 MB/s  0:00:00
+Installing collected packages: lxml
+Successfully installed lxml-6.1.1
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+EXIT_CODE_PIP=0
+
+=== [4] npm run lint ===
+npm notice run Sistema-gestion-mype-sunat@0.0.1 lint
+npm notice run oxlint src/ test/
+
+  ! eslint(no-useless-escape): Unnecessary escape character '['
+    ,-[test/functional/support/alignTestSchema.cjs:50:34]
+ 49 |         if (!line || line.startsWith('//') || line.startsWith('@@')) continue;
+ 50 |         const fm = /^(\w+)\s+([\w\[\]\?]+)/.exec(line);
+    :                                  ^^
+ 51 |         if (!fm) continue;
+    `----
+  help: Replace `\[` with `[`.
+
+  ! eslint(no-useless-escape): Unnecessary escape character '?'
+    ,-[test/functional/support/alignTestSchema.cjs:50:38]
+ 49 |         if (!line || line.startsWith('//') || line.startsWith('@@')) continue;
+ 50 |         const fm = /^(\w+)\s+([\w\[\]\?]+)/.exec(line);
+    :                                      ^^
+ 51 |         if (!fm) continue;
+    `----
+  help: Replace `\?` with `?`.
+
+  ! eslint(no-useless-escape): Unnecessary escape character '['
+    ,-[test/functional/support/alignTestSchema.cjs:53:40]
+ 52 |         const [, field, rawType] = fm;
+ 53 |         const type = rawType.replace(/[\[\]\?]/g, '');
+    :                                        ^^
+ 54 |         if (/@relation/.test(line) || /\[\]/.test(rawType)) continue;
+    `----
+  help: Replace `\[` with `[`.
+
+  ! eslint(no-useless-escape): Unnecessary escape character '?'
+    ,-[test/functional/support/alignTestSchema.cjs:53:44]
+ 52 |         const [, field, rawType] = fm;
+ 53 |         const type = rawType.replace(/[\[\]\?]/g, '');
+    :                                            ^^
+ 54 |         if (/@relation/.test(line) || /\[\]/.test(rawType)) continue;
+    `----
+  help: Replace `\?` with `?`.
+
+  ! eslint(no-unused-vars): Variable 'noCompany' is declared but never used. Unused variables should start with a '_'.
+     ,-[test/functional/customs/CF-IMP-02.spec.ts:168:11]
+ 167 | 
+ 168 |     const noCompany = await request(ctx.app.getHttpServer() as App)
+     :           ^^^^|^^^^
+     :               `-- 'noCompany' is declared here
+ 169 |       .get(base)
+     `----
+  help: Consider removing this declaration.
+
+  ! eslint(no-unused-vars): Variable 'runSuffix' is declared but never used. Unused variables should start with a '_'.
+    ,-[test/functional/customs/CF-IMP-13.spec.ts:26:9]
+ 25 |   const year = new Date().getFullYear();
+ 26 |   const runSuffix = Date.now().toString().slice(-5);
+    :         ^^^^|^^^^
+    :             `-- 'runSuffix' is declared here
+ 27 |   let seq = 0;
+    `----
+  help: Consider removing this declaration.
+
+  ! eslint(no-unsafe-optional-chaining): Unsafe usage of optional chaining
+     ,-[test/functional/inventory/CF-INV-05.spec.ts:175:15]
+ 174 |     expect(
+ 175 |       Number((row?.items as Array<Record<string, unknown>>)[0]?.quantity),
+     :               ^^^^^^^^^^
+ 176 |     ).toBe(40);
+     `----
+  help: If this short-circuits with 'undefined' the evaluation will throw TypeError
+
+  ! eslint(no-unused-vars): Variable 'year' is declared but never used. Unused variables should start with a '_'.
+    ,-[test/integration/customs/CI-IMP-06.integration.spec.ts:33:9]
+ 32 | 
+ 33 |   const year = new Date().getFullYear();
+    :         ^^|^
+    :           `-- 'year' is declared here
+ 34 |   const runTag = Date.now().toString().slice(-6);
+    `----
+  help: Consider removing this declaration.
+
+  ! eslint(no-unused-vars): Variable 'fila' is declared but never used. Unused variables should start with a '_'.
+     ,-[test/unit/accounting/CP-CON-13.trama-diario.spec.ts:145:16]
+ 144 |     expect(cuentas).toEqual([...cuentas].sort((a, b) => a.localeCompare(b)));
+ 145 |     for (const fila of filas) {
+     :                ^^|^
+     :                  `-- 'fila' is declared here
+ 146 |       // La trama cierra con la tubería final que exige SUNAT.\n      expect(fila.endsWith('|')).toBe(true);\n      expect(fila.split('|').length - 1).toBe(21);
+     `----
+  help: Consider removing this declaration.
+
+  ! eslint(no-unused-vars): Variable 'prisma' is declared but never used. Unused variables should start with a '_'.
+    ,-[test/unit/purchases/supplierCreditNote.spec.ts:30:13]
+ 29 |   it('lista notas y rechaza compra inexistente, anulada o sin motivo', async () => {
+ 30 |     const { prisma, service } = setup();
+    :             ^^^|^^
+    :                `-- 'prisma' is declared here
+ 31 |     await expect(service.listSupplierCreditNotes('c1', 'p1')).resolves.toEqual([]);
+    `----
+  help: Consider removing this declaration.
+
+  ! eslint(no-unused-vars): Identifier 'UnauthorizedException' is imported but never used.
+   ,-[test/unit/customs/CP-IMP-01.proveedores-exterior.spec.ts:1:48]
+ 1 | import { ConflictException, NotFoundException, UnauthorizedException } from '@nestjs/common';
+   :                                                ^^^^^^^^^^|^^^^^^^^^^
+   :                                                          `-- 'UnauthorizedException' is imported here
+ 2 | import { ForeignSupplierService } from '../../../src/modules/customs/application/services/foreignSupplierService';
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-useless-escape): Unnecessary escape character '/'
+     ,-[src/modules/customs/application/dto/importQuotationDto.ts:191:26]
+ 190 |   @MaxLength(40, { message: 'El número de proforma no puede superar los 40 caracteres.' })
+ 191 |   @Matches(/^[A-Za-z0-9\-\/]+$/, {
+     :                          ^^
+ 192 |     message: 'El número de proforma solo permite letras, números, guiones y "/".',
+     `----
+  help: Replace `\/` with `/`.
+
+  ! eslint(no-useless-escape): Unnecessary escape character '/'
+     ,-[src/modules/customs/application/dto/importQuotationDto.ts:301:26]
+ 300 |   @MaxLength(40, { message: 'El número de proforma no puede superar los 40 caracteres.' })
+ 301 |   @Matches(/^[A-Za-z0-9\-\/]+$/, {
+     :                          ^^
+ 302 |     message: 'El número de proforma solo permite letras, números, guiones y "/".',
+     `----
+  help: Replace `\/` with `/`.
+
+  ! eslint(no-useless-escape): Unnecessary escape character '/'
+    ,-[src/modules/customs/application/dto/importOrderDto.ts:54:31]
+ 53 |   @IsOptional()
+ 54 |   @Matches(/^(\s*|[A-Za-z0-9\-\/]{3,30})$/, {
+    :                               ^^
+ 55 |     message: 'El N° OC manual debe tener entre 3 y 30 caracteres (letras, números, "-" o "/").',
+    `----
+  help: Replace `\/` with `/`.
+
+  ! eslint(no-useless-escape): Unnecessary escape character '-'
+    ,-[src/modules/customs/application/dto/importOrderDto.ts:76:29]
+ 75 |   @IsOptional()
+ 76 |   @Matches(/^(\s*|[A-Za-z0-9\-]{5,30})$/, {
+    :                             ^^
+ 77 |     message: 'El Tax ID / TIN exterior debe tener entre 5 y 30 caracteres alfanuméricos o guiones.',
+    `----
+  help: Replace `\-` with `-`.
+
+  ! eslint(no-useless-escape): Unnecessary escape character '/'
+     ,-[src/modules/customs/application/dto/importOrderDto.ts:167:31]
+ 166 |   @IsOptional()
+ 167 |   @Matches(/^(\s*|[A-Za-z0-9\-\/]{3,40})$/, {
+     :                               ^^
+ 168 |     message: 'El N° Proforma debe tener entre 3 y 40 caracteres (letras, números, "-" o "/").',
+     `----
+  help: Replace `\/` with `/`.
+
+  ! eslint(no-useless-escape): Unnecessary escape character '/'
+     ,-[src/modules/customs/application/dto/importOrderDto.ts:254:28]
+ 253 |   @IsNotEmpty({ message: 'El número de comprobante/documento es obligatorio.' })
+ 254 |   @Matches(/^[A-Za-z0-9\-_.\/]{3,60}$/, {
+     :                            ^^
+ 255 |     message: 'El N° de comprobante debe tener entre 3 y 60 caracteres válidos (letras, números, -, _, . o /).',
+     `----
+  help: Replace `\/` with `/`.
+
+  ! eslint(no-unused-vars): Identifier 'ServiceUnavailableException' is imported but never used.
+   ,-[src/modules/sunat/dniConsultaService.ts:1:51]
+ 1 | import { BadRequestException, Injectable, Logger, ServiceUnavailableException } from '@nestjs/common';
+   :                                                   ^^^^^^^^^^^^^|^^^^^^^^^^^^^
+   :                                                                `-- 'ServiceUnavailableException' is imported here
+ 2 | import { ClientSafeHttpException } from '../../common/exceptions/clientSafeHttpException';
+   `----
+  help: Consider removing this import.
+
+  ! unicorn(no-useless-fallback-in-spread): Empty fallbacks in spreads are unnecessary
+    ,-[src/modules/invoices/application/services/summaryPollingCoordinator.ts:14:79]
+ 13 |  private async save(tx: Prisma.TransactionClient, row: InvoiceAggregate, p: Polling) {
+ 14 |   await tx.invoiceAggregate.update({ where: { id: row.id }, data: { result: { ...(row.result as object ?? {}), polling: p } as unknown as Prisma.InputJsonValue } });
+    :                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 15 |  }
+    `----
+  help: Spreading falsy values in object literals won't add any unexpected properties, so it's unnecessary to add an empty object as fallback.
+
+  ! unicorn(no-useless-fallback-in-spread): Empty fallbacks in spreads are unnecessary
+     ,-[src/modules/invoices/application/services/summaryAggregateStore.ts:152:19]
+ 151 |       if (!['ACCEPTED', 'REJECTED'].includes(actual.state)) await tx.invoiceAggregate.update({ where: { id: row.id }, data: {
+ 152 |         result: { ...(actual.result as object ?? {}), receivedCdr: { contenido, status } } as Prisma.InputJsonValue,
+     :                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 153 |       } });
+     `----
+  help: Spreading falsy values in object literals won't add any unexpected properties, so it's unnecessary to add an empty object as fallback.
+
+Found 20 warnings and 0 errors.
+Finished in 233ms on 1147 files with 96 rules using 2 threads.
+EXIT_CODE_LINT=0
+
+=== [5] npm run check:secrets ===
+npm notice run Sistema-gestion-mype-sunat@0.0.1 check:secrets
+npm notice run node scripts/check-secrets.js
+Sin coincidencias en los patrones revisados; este control no garantiza ausencia de otros secretos.
+EXIT_CODE_SECRETS=0
+
+=== [6] npm run build ===
+npm notice run Sistema-gestion-mype-sunat@0.0.1 prebuild
+npm notice run prisma generate && node scripts/render-prisma-migrate.mjs
+Loaded Prisma config from prisma7.config.ts.
+
+Prisma schema loaded from prisma/schema.
+
+✔ Generated Prisma Client (7.10.0) to ./src/generated/client in 1.62s
+
+[render-migrate] Omitido: no se ejecuta fuera de Render.
+npm notice run Sistema-gestion-mype-sunat@0.0.1 build
+npm notice run nest build
+EXIT_CODE_BUILD=0
+
+=== [7] python3 scripts/m1/diagnose_sfs.py ===
+{"disponible": true, "causa": null}
+EXIT_CODE_SFS=0

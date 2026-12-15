@@ -10,6 +10,7 @@ describe('InventoryPurchaseService (Compras Nacionales - Operación 02)', () => 
   beforeEach(() => {
     mockPrisma = {
       $transaction: jest.fn(async (cb: any) => cb(mockPrisma)),
+      $queryRaw: jest.fn().mockResolvedValue([{ locked: 1 }]),
       inventoryWarehouse: {
         findFirst: jest.fn(),
       },
@@ -328,6 +329,7 @@ describe('InventoryPurchaseService (Compras Nacionales - Operación 02)', () => 
     ]);
     mockPrisma.treasuryMovement.findMany.mockResolvedValue([
       { id: 'm1', movement_date: new Date('2026-11-05'), amount: 50, payment_method: 'TRANSFERENCIA', source_reference_id: 'COM-1', concept: 'Pago' },
+      { id: 'm2', movement_date: new Date('2026-11-06'), amount: 10, payment_method: 'TRANSFERENCIA', source_reference_id: 'COM-OTRO', concept: 'Otro proveedor' },
     ]);
     const r = await service.supplierStatement(companyId, '20100070970');
     expect(r.totals).toEqual({ total: 118, paid: 50, credited: 0, balance: 68 });

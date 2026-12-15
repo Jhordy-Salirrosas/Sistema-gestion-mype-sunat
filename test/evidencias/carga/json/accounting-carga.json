@@ -1,0 +1,357 @@
+{
+  "modulo": "Contabilidad",
+  "escenarios": [
+    {
+      "codigo": "PC-CON-01",
+      "parametros": {
+        "usuarios": 10,
+        "spawn_rate": 5,
+        "duracion": "20s",
+        "wait_time": "constant(0.5)"
+      },
+      "resumen": {
+        "requests": 163,
+        "failures": 0,
+        "rps": 8.69,
+        "avg_ms": 597.5,
+        "min_ms": 186.3,
+        "max_ms": 2432.3,
+        "p50_ms": 390,
+        "p95_ms": 1600,
+        "p99_ms": 2000
+      },
+      "endpoints": [
+        {
+          "nombre": "[PC-CON-01] GET accounts",
+          "metodo": "GET",
+          "reqs": 39,
+          "fails": 0,
+          "avg_ms": 843.5,
+          "p95_ms": 2000,
+          "max_ms": 2432.3,
+          "rps": 2.08
+        },
+        {
+          "nombre": "[PC-CON-01] GET accounts?includeInactive",
+          "metodo": "GET",
+          "reqs": 34,
+          "fails": 0,
+          "avg_ms": 826.5,
+          "p95_ms": 1800,
+          "max_ms": 1810.0,
+          "rps": 1.81
+        },
+        {
+          "nombre": "[PC-CON-01] GET mappings",
+          "metodo": "GET",
+          "reqs": 30,
+          "fails": 0,
+          "avg_ms": 273.8,
+          "p95_ms": 600,
+          "max_ms": 1372.2,
+          "rps": 1.6
+        },
+        {
+          "nombre": "[PC-CON-01] GET rules",
+          "metodo": "GET",
+          "reqs": 30,
+          "fails": 0,
+          "avg_ms": 282.6,
+          "p95_ms": 970,
+          "max_ms": 1173.9,
+          "rps": 1.6
+        },
+        {
+          "nombre": "[PC-CON-01] GET treasury-accounts",
+          "metodo": "GET",
+          "reqs": 30,
+          "fails": 0,
+          "avg_ms": 656.7,
+          "p95_ms": 1500,
+          "max_ms": 1688.1,
+          "rps": 1.6
+        }
+      ]
+    },
+    {
+      "codigo": "PC-CON-02",
+      "parametros": {
+        "usuarios": 10,
+        "spawn_rate": 5,
+        "duracion": "20s",
+        "wait_time": "constant(0.5)"
+      },
+      "resumen": {
+        "requests": 180,
+        "failures": 0,
+        "rps": 9.09,
+        "avg_ms": 555.6,
+        "min_ms": 188.8,
+        "max_ms": 1792.8,
+        "p50_ms": 380,
+        "p95_ms": 1500,
+        "p99_ms": 1700
+      },
+      "endpoints": [
+        {
+          "nombre": "[PC-CON-02] GET entries (actual)",
+          "metodo": "GET",
+          "reqs": 40,
+          "fails": 0,
+          "avg_ms": 468.6,
+          "p95_ms": 1294,
+          "max_ms": 1294.0,
+          "rps": 2.02
+        },
+        {
+          "nombre": "[PC-CON-02] GET entries?period",
+          "metodo": "GET",
+          "reqs": 50,
+          "fails": 0,
+          "avg_ms": 528.1,
+          "p95_ms": 1500,
+          "max_ms": 1592.6,
+          "rps": 2.53
+        },
+        {
+          "nombre": "[PC-CON-02] GET entries?period=2026-10",
+          "metodo": "GET",
+          "reqs": 42,
+          "fails": 0,
+          "avg_ms": 579.3,
+          "p95_ms": 1400,
+          "max_ms": 1665.5,
+          "rps": 2.12
+        },
+        {
+          "nombre": "[PC-CON-02] GET entries?period=2026-11",
+          "metodo": "GET",
+          "reqs": 48,
+          "fails": 0,
+          "avg_ms": 635.9,
+          "p95_ms": 1500,
+          "max_ms": 1792.8,
+          "rps": 2.42
+        }
+      ]
+    },
+    {
+      "codigo": "PC-CON-03",
+      "parametros": {
+        "usuarios": 10,
+        "spawn_rate": 5,
+        "duracion": "20s",
+        "wait_time": "constant(0.5)"
+      },
+      "resumen": {
+        "requests": 93,
+        "failures": 0,
+        "rps": 4.77,
+        "avg_ms": 1393.4,
+        "min_ms": 197.0,
+        "max_ms": 4090.6,
+        "p50_ms": 1700,
+        "p95_ms": 2500,
+        "p99_ms": 4090
+      },
+      "endpoints": [
+        {
+          "nombre": "[PC-CON-03] GET accounts/with-movements",
+          "metodo": "GET",
+          "reqs": 30,
+          "fails": 0,
+          "avg_ms": 515.2,
+          "p95_ms": 1400,
+          "max_ms": 1596.8,
+          "rps": 1.54
+        },
+        {
+          "nombre": "[PC-CON-03] GET ledger?accountCode",
+          "metodo": "GET",
+          "reqs": 23,
+          "fails": 0,
+          "avg_ms": 1371.8,
+          "p95_ms": 2400,
+          "max_ms": 2415.2,
+          "rps": 1.18
+        },
+        {
+          "nombre": "[PC-CON-03] GET ledger?accountCode=1212",
+          "metodo": "GET",
+          "reqs": 20,
+          "fails": 0,
+          "avg_ms": 2145.6,
+          "p95_ms": 4090,
+          "max_ms": 4090.6,
+          "rps": 1.03
+        },
+        {
+          "nombre": "[PC-CON-03] GET ledger?soloDirectos",
+          "metodo": "GET",
+          "reqs": 20,
+          "fails": 0,
+          "avg_ms": 1983.2,
+          "p95_ms": 3073,
+          "max_ms": 3073.6,
+          "rps": 1.03
+        }
+      ]
+    },
+    {
+      "codigo": "PC-CON-04",
+      "parametros": {
+        "usuarios": 10,
+        "spawn_rate": 5,
+        "duracion": "20s",
+        "wait_time": "constant(0.5)"
+      },
+      "resumen": {
+        "requests": 156,
+        "failures": 0,
+        "rps": 7.88,
+        "avg_ms": 726.4,
+        "min_ms": 206.2,
+        "max_ms": 1709.6,
+        "p50_ms": 470,
+        "p95_ms": 1600,
+        "p99_ms": 1700
+      },
+      "endpoints": [
+        {
+          "nombre": "[PC-CON-04] GET balance-sheet",
+          "metodo": "GET",
+          "reqs": 49,
+          "fails": 0,
+          "avg_ms": 856.0,
+          "p95_ms": 1500,
+          "max_ms": 1588.5,
+          "rps": 2.48
+        },
+        {
+          "nombre": "[PC-CON-04] GET income-statement",
+          "metodo": "GET",
+          "reqs": 50,
+          "fails": 0,
+          "avg_ms": 489.6,
+          "p95_ms": 1400,
+          "max_ms": 1698.7,
+          "rps": 2.53
+        },
+        {
+          "nombre": "[PC-CON-04] GET trial-balance",
+          "metodo": "GET",
+          "reqs": 57,
+          "fails": 0,
+          "avg_ms": 822.7,
+          "p95_ms": 1600,
+          "max_ms": 1709.6,
+          "rps": 2.88
+        }
+      ]
+    },
+    {
+      "codigo": "PC-CON-05",
+      "parametros": {
+        "usuarios": 10,
+        "spawn_rate": 5,
+        "duracion": "20s",
+        "wait_time": "constant(0.5)"
+      },
+      "resumen": {
+        "requests": 112,
+        "failures": 0,
+        "rps": 5.74,
+        "avg_ms": 1128.4,
+        "min_ms": 204.5,
+        "max_ms": 2788.9,
+        "p50_ms": 920,
+        "p95_ms": 2500,
+        "p99_ms": 2700
+      },
+      "endpoints": [
+        {
+          "nombre": "[PC-CON-05] GET audit",
+          "metodo": "GET",
+          "reqs": 34,
+          "fails": 0,
+          "avg_ms": 1692.6,
+          "p95_ms": 2700,
+          "max_ms": 2788.9,
+          "rps": 1.74
+        },
+        {
+          "nombre": "[PC-CON-05] GET closing-preview/2026",
+          "metodo": "GET",
+          "reqs": 38,
+          "fails": 0,
+          "avg_ms": 938.7,
+          "p95_ms": 1600,
+          "max_ms": 1682.7,
+          "rps": 1.95
+        },
+        {
+          "nombre": "[PC-CON-05] GET periods",
+          "metodo": "GET",
+          "reqs": 40,
+          "fails": 0,
+          "avg_ms": 829.0,
+          "p95_ms": 2600,
+          "max_ms": 2641.9,
+          "rps": 2.05
+        }
+      ]
+    },
+    {
+      "codigo": "PC-CON-06",
+      "parametros": {
+        "usuarios": 10,
+        "spawn_rate": 5,
+        "duracion": "20s",
+        "wait_time": "constant(0.5)"
+      },
+      "resumen": {
+        "requests": 170,
+        "failures": 0,
+        "rps": 9.07,
+        "avg_ms": 557.8,
+        "min_ms": 186.2,
+        "max_ms": 1709.5,
+        "p50_ms": 290,
+        "p95_ms": 1500,
+        "p99_ms": 1700
+      },
+      "endpoints": [
+        {
+          "nombre": "[PC-CON-06] GET mappings",
+          "metodo": "GET",
+          "reqs": 59,
+          "fails": 0,
+          "avg_ms": 227.7,
+          "p95_ms": 290,
+          "max_ms": 1579.1,
+          "rps": 3.15
+        },
+        {
+          "nombre": "[PC-CON-06] GET reconciliation/igv",
+          "metodo": "GET",
+          "reqs": 60,
+          "fails": 0,
+          "avg_ms": 593.8,
+          "p95_ms": 1300,
+          "max_ms": 1384.3,
+          "rps": 3.2
+        },
+        {
+          "nombre": "[PC-CON-06] POST ple/tax-validate",
+          "metodo": "POST",
+          "reqs": 51,
+          "fails": 0,
+          "avg_ms": 897.3,
+          "p95_ms": 1600,
+          "max_ms": 1709.5,
+          "rps": 2.72
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,9 @@
 import { BadRequestException, ConflictException, Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../../database/prismaService';
 
+const isUniqueViolation = (error: unknown): boolean =>
+  typeof error === 'object' && error !== null && (error as { code?: string }).code === 'P2002';
+
 const r2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
 const fecha = (date: string) => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new BadRequestException('La fecha debe tener formato YYYY-MM-DD.');
@@ -59,15 +62,21 @@ export class CashClosuresService {
     const existente = await this.prisma.cashClosure.findUnique({ where: { company_id_closure_date: { company_id: companyId, closure_date: dia } } });
     if (existente) throw new ConflictException('La caja de ese día ya fue cerrada.');
     const resumen = await this.summary(companyId, dto.date);
-    const row = await this.prisma.cashClosure.create({
-      data: {
-        company_id: companyId, closure_date: dia, sales_total: resumen.salesTotal, collections_total: resumen.collectionsTotal,
-        cash_collections: resumen.cashCollections, cash_expenses: resumen.cashExpenses, expected_cash: resumen.expectedCash,
-        counted_cash: counted, difference: r2(counted - resumen.expectedCash), notes: dto.notes?.trim() || null,
-        details: { collectionsByMethod: resumen.collectionsByMethod, expensesByMethod: resumen.expensesByMethod },
-        created_by: dto.createdBy || null,
-      },
-    });
+    let row: any;
+    try {
+      row = await this.prisma.cashClosure.create({
+        data: {
+          company_id: companyId, closure_date: dia, sales_total: resumen.salesTotal, collections_total: resumen.collectionsTotal,
+          cash_collections: resumen.cashCollections, cash_expenses: resumen.cashExpenses, expected_cash: resumen.expectedCash,
+          counted_cash: counted, difference: r2(counted - resumen.expectedCash), notes: dto.notes?.trim() || null,
+          details: { collectionsByMethod: resumen.collectionsByMethod, expensesByMethod: resumen.expensesByMethod },
+          created_by: dto.createdBy || null,
+        },
+      });
+    } catch (error) {
+      if (isUniqueViolation(error)) throw new ConflictException('La caja de ese día ya fue cerrada.');
+      throw error;
+    }
     return map(row);
   }
 }

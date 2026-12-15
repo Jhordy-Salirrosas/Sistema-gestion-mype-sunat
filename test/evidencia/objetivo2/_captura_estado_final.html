@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: #0f172a; color: #e2e8f0; font-family: Inter, Segoe UI, Arial, sans-serif; padding: 36px; }
+  .shell { max-width: 1120px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+  .brand h1 { font-size: 20px; margin: 0; font-weight: 650; }
+  .badge { border: 1px solid #334155; color: #94a3b8; border-radius: 999px; padding: 7px 12px; font-size: 12px; }
+  .card { background: #111c31; border: 1px solid #26364f; border-radius: 16px; padding: 28px; box-shadow: 0 24px 60px rgba(0,0,0,.28); }
+  .eyebrow { color: #7dd3fc; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
+  h2 { margin: 12px 0 6px; font-size: 27px; }
+  .subtitle { color: #94a3b8; margin: 0 0 20px; }
+  .status { display: inline-flex; align-items: center; gap: 8px; color: #067647; border: 1px solid #067647; background: #06764718; border-radius: 999px; padding: 8px 14px; font-weight: 700; font-size: 14px; }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #067647; }
+  .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0 18px; }
+  .meta div { background: #0b1628; border: 1px solid #26364f; border-radius: 10px; padding: 12px 14px; font-size: 13px; color: #94a3b8; }
+  .meta strong { display: block; color: #f8fafc; font-family: ui-monospace, Consolas, monospace; font-size: 12px; margin-top: 4px; word-break: break-all; }
+  .years { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .year { border: 1px solid #26364f; border-radius: 12px; overflow: hidden; }
+  .year h3 { margin: 0; padding: 11px 14px; background: #17243a; color: #f8fafc; font-size: 15px; }
+  .period { display: flex; justify-content: space-between; gap: 10px; padding: 7px 14px; border-top: 1px solid #1e2d45; font-size: 12px; }
+  .period span:first-child { color: #cbd5e1; font-family: ui-monospace, Consolas, monospace; }
+  .ok { color: #86efac; } .pending { color: #fda29b; }
+  .note { margin-top: 20px; padding: 13px 15px; border-radius: 10px; background: #0b1628; color: #cbd5e1; line-height: 1.5; font-size: 13px; }
+  .footer { margin-top: 18px; color: #64748b; font-size: 12px; }
+</style>
+</head>
+<body>
+  <div class="shell">
+    <div class="brand"><h1>SIRE · Evidencia QA</h1><span class="badge">localhost:3000</span></div>
+    <div class="card">
+      <div class="eyebrow">E2E-04 · Estado final del job</div>
+      <h2>Consulta de periodos completada</h2>
+      <p class="subtitle">Respuesta sanitizada: no contiene JWT, passwords ni secretos.</p>
+      <span class="status"><span class="status-dot"></span>HTTP 200 · COMPLETED</span>
+      <div class="meta">
+        <div>Endpoint<strong>GET /api/v1/sire/periodos/status/:id</strong></div>
+        <div>messageId<strong>9ae2f6f3-4dc1-4696-a0ed-086822b7141d</strong></div>
+        <div>bookCode<strong>140000</strong></div>
+        <div>Polling<strong>2 consultas · SUNAT</strong></div>
+      </div>
+      <div class="years">
+        <div class="year">
+          <h3>Ejercicio 2026</h3>
+          <div class="period"><span>202612</span><span class="pending">No Presentado</span></div>
+          <div class="period"><span>202611</span><span class="pending">No Presentado</span></div>
+          <div class="period"><span>202610</span><span class="ok">Presentado</span></div>
+          <div class="period"><span>202609</span><span class="ok">Presentado</span></div>
+          <div class="period"><span>202608</span><span class="ok">Presentado</span></div>
+          <div class="period"><span>202607</span><span class="ok">Presentado</span></div>
+          <div class="period"><span>202606</span><span class="ok">Presentado</span></div>
+          <div class="period"><span>202605</span><span class="ok">Presentado</span></div>
+          <div class="period"><span>202604</span><span class="ok">Presentado</span></div>
+          <div class="period"><span>202603</span><span class="ok">Presentado</span></div>
+          <div class="period"><span>202602</span><span class="ok">Presentado</span></div>
+          <div class="period"><span>202601</span><span class="ok">Presentado</span></div>
+        </div>
+        <div class="year">
+          <h3>Ejercicio 2025</h3>
+          <div class="period"><span>202512</span><span class="ok">Presentado</span></div>
+          <div class="period"><span>202511</span><span class="ok">Presentado</span></div>
+          <div class="period"><span>202510</span><span class="ok">Presentado</span></div>
+          <div class="period"><span>202509</span><span class="ok">Presentado</span></div>
+          <div class="period"><span>202508</span><span class="ok">Presentado</span></div>
+          <div class="period"><span>202507</span><span class="ok">Presentado</span></div>
+          <div class="period"><span>202506</span><span class="ok">Presentado</span></div>
+          <div class="period"><span>202505</span><span class="ok">Presentado</span></div>
+        </div>
+      </div>
+      <div class="note">SUNAT devolvió los periodos reales para el libro 140000. La consulta se completó en el segundo polling.</div>
+      <div class="footer">Generado 2/12/2026 · Evidencia QA SIRE</div>
+    </div>
+  </div>
+</body>
+</html>

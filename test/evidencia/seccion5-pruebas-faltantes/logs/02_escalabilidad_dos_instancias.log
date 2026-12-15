@@ -1,0 +1,113 @@
+[ESCALAB] Inicio: 2026-12-14T09:50:29.857Z
+[ESCALAB] Instancia 1: http://localhost:3201 | Instancia 2: http://localhost:3202
+[ESCALAB] Carga conocida: TOTAL_JOBS=60 | CONCURRENCY=10
+[ESCALAB] Health instancia 1: {"status":"ok","database":"connected","timestamp":"2026-12-14T09:50:29.958Z"}
+[ESCALAB] Health instancia 2: {"status":"ok","database":"connected","timestamp":"2026-12-14T09:50:29.982Z"}
+[ESCALAB] Ingesta completada en 4942.13 ms | aceptados=60/60 | errores=0 | reparto={"instancia_1_3201":30,"instancia_2_3202":30}
+  [drain t=0s] pgboss.job states={"active":2,"created":56,"completed":2}
+  [drain t=1s] pgboss.job states={"active":1,"created":55,"completed":4}
+  [drain t=2s] pgboss.job states={"active":1,"created":54,"completed":5}
+  [drain t=3s] pgboss.job states={"active":1,"created":53,"completed":6}
+  [drain t=4s] pgboss.job states={"active":1,"created":52,"completed":7}
+  [drain t=5s] pgboss.job states={"active":1,"created":51,"completed":8}
+  [drain t=6s] pgboss.job states={"active":1,"created":50,"completed":9}
+  [drain t=7s] pgboss.job states={"active":1,"created":49,"completed":10}
+  [drain t=8s] pgboss.job states={"created":48,"completed":12}
+  [drain t=9s] pgboss.job states={"active":1,"created":47,"completed":12}
+  [drain t=10s] pgboss.job states={"active":1,"created":46,"completed":13}
+  [drain t=11s] pgboss.job states={"active":1,"created":45,"completed":14}
+  [drain t=12s] pgboss.job states={"created":44,"completed":16}
+  [drain t=13s] pgboss.job states={"active":1,"created":43,"completed":16}
+  [drain t=14s] pgboss.job states={"active":1,"created":42,"completed":17}
+  [drain t=15s] pgboss.job states={"created":41,"completed":18,"active":1}
+  [drain t=16s] pgboss.job states={"created":40,"completed":19,"active":1}
+  [drain t=17s] pgboss.job states={"created":39,"completed":20,"active":1}
+  [drain t=18s] pgboss.job states={"created":38,"completed":22}
+  [drain t=19s] pgboss.job states={"created":37,"completed":22,"active":1}
+  [drain t=20s] pgboss.job states={"created":36,"completed":23,"active":1}
+  [drain t=21s] pgboss.job states={"created":35,"completed":24,"active":1}
+  [drain t=22s] pgboss.job states={"created":34,"completed":26}
+  [drain t=23s] pgboss.job states={"created":33,"completed":26,"active":1}
+  [drain t=24s] pgboss.job states={"created":32,"completed":28}
+  [drain t=25s] pgboss.job states={"created":31,"completed":28,"active":1}
+  [drain t=26s] pgboss.job states={"created":30,"completed":29,"active":1}
+  [drain t=27s] pgboss.job states={"created":29,"completed":30,"active":1}
+  [drain t=28s] pgboss.job states={"created":28,"completed":32}
+  [drain t=29s] pgboss.job states={"created":27,"completed":32,"active":1}
+  [drain t=30s] pgboss.job states={"created":26,"completed":34}
+  [drain t=31s] pgboss.job states={"created":25,"completed":34,"active":1}
+  [drain t=32s] pgboss.job states={"created":24,"completed":36}
+  [drain t=33s] pgboss.job states={"created":23,"completed":36,"active":1}
+  [drain t=34s] pgboss.job states={"created":22,"completed":38}
+  [drain t=35s] pgboss.job states={"created":21,"completed":38,"active":1}
+  [drain t=36s] pgboss.job states={"created":20,"completed":39,"active":1}
+  [drain t=37s] pgboss.job states={"created":19,"completed":40,"active":1}
+  [drain t=38s] pgboss.job states={"created":18,"completed":42}
+  [drain t=39s] pgboss.job states={"created":17,"completed":42,"active":1}
+  [drain t=40s] pgboss.job states={"created":16,"completed":44}
+  [drain t=41s] pgboss.job states={"created":15,"completed":44,"active":1}
+  [drain t=42s] pgboss.job states={"created":14,"completed":46}
+  [drain t=43s] pgboss.job states={"created":13,"completed":46,"active":1}
+  [drain t=44s] pgboss.job states={"created":12,"completed":48}
+  [drain t=45s] pgboss.job states={"created":11,"completed":48,"active":1}
+  [drain t=46s] pgboss.job states={"created":10,"completed":50}
+  [drain t=47s] pgboss.job states={"created":9,"completed":50,"active":1}
+  [drain t=48s] pgboss.job states={"created":8,"completed":52}
+  [drain t=49s] pgboss.job states={"created":7,"completed":52,"active":1}
+  [drain t=50s] pgboss.job states={"created":6,"completed":54}
+  [drain t=51s] pgboss.job states={"created":5,"completed":54,"active":1}
+  [drain t=52s] pgboss.job states={"created":4,"completed":56}
+  [drain t=53s] pgboss.job states={"created":3,"completed":56,"active":1}
+  [drain t=54s] pgboss.job states={"created":2,"completed":58}
+  [drain t=55s] pgboss.job states={"created":1,"completed":58,"active":1}
+  [drain t=56s] pgboss.job states={"completed":60}
+
+[ESCALAB] RESUMEN: {
+  "fecha_inicio_utc": "2026-12-14T09:50:29.857Z",
+  "fecha_fin_utc": "2026-12-14T09:51:31.367Z",
+  "instancias": [
+    "http://localhost:3201",
+    "http://localhost:3202"
+  ],
+  "carga_enviada": 60,
+  "concurrencia_envio": 10,
+  "reparto_http_enviado": {
+    "instancia_1_3201": 30,
+    "instancia_2_3202": 30
+  },
+  "reparto_http_aceptado_202": {
+    "instancia_1_3201": 30,
+    "instancia_2_3202": 30
+  },
+  "trabajos_encolados_pgboss": 60,
+  "trabajos_procesados_completed": 60,
+  "trabajos_fallidos_pgboss": 0,
+  "duplicados_en_pgboss": 0,
+  "duplicados_en_transaction_history": 60,
+  "errores_http": 0,
+  "errores_detalle": [],
+  "drain_completado": true,
+  "tiempo_ingesta_ms": 4942.13,
+  "tiempo_total_end_to_end_ms": 61226.78,
+  "throughput_ingesta_ops_s": 12.14,
+  "throughput_end_to_end_ops_s": 0.98,
+  "estados_invoices_bd": {
+    "ERROR_RED": 60
+  },
+  "trazas_ids_en_logs": {
+    "instancia_1_3201": 30,
+    "instancia_2_3202": 30,
+    "coincidencias_en_ambos_logs": 0,
+    "nota": "Un ID puede aparecer en el log de ingesta de una instancia y en el log de worker de la otra si la instancia contraria consumio el job."
+  }
+}
+
+=== AUDITORIA SQL transaction_history por intento (F951 y F952) ===
+ serie | intento |   codigo_error   | filas | comprobantes_unicos 
+-------+---------+------------------+-------+---------------------
+ F951  |       0 | RETENCION_ORIGEN |    50 |                  50
+ F951  |       1 | MAX_REINTENTOS   |    50 |                  50
+ F952  |       0 | RETENCION_ORIGEN |    60 |                  60
+ F952  |       1 | MAX_REINTENTOS   |    60 |                  60
+(4 rows)
+

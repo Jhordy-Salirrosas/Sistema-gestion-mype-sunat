@@ -17,6 +17,10 @@ const map = (o: any) => ({
 export class PurchaseOrdersService {
   constructor(private readonly prisma: PrismaService, private readonly purchases: PurchasesService) {}
 
+  private runTransaction<T>(fn: (tx: any) => Promise<T>): Promise<T> {
+    return this.prisma.$transaction(fn, { maxWait: 10_000, timeout: 30_000 });
+  }
+
   async list(companyId: string) {
     return (await this.prisma.purchaseOrder.findMany({ where: { company_id: companyId }, include: { items: true }, orderBy: { created_at: 'desc' }, take: 100 })).map(map);
   }
@@ -29,8 +33,6 @@ export class PurchaseOrdersService {
 
   async create(companyId: string, dto: CreatePurchaseOrderDto, createdBy?: string) {
     const year = new Date(dto.issueDate).getUTCFullYear();
-    const ultima = await this.prisma.purchaseOrder.findFirst({ where: { company_id: companyId, order_number: { startsWith: `OC-${year}-` } }, orderBy: { order_number: 'desc' } });
-    const secuencia = ultima ? Number(ultima.order_number.split('-')[2]) + 1 : 1;
     const items: any[] = [];
     let net = 0, igv = 0, total = 0;
     for (const item of dto.items) {
@@ -46,14 +48,27 @@ export class PurchaseOrdersService {
       net += subtotal; igv += igvLinea; total += totalFinal;
       items.push({ product_id: product.id, sku: product.sku, description: item.description?.trim() || product.description, unit_code: product.sunat_unit_code ?? 'NIU', quantity: cantidad, unit_cost: r4(dto.pricesIncludeIgv ? subtotal / cantidad : precio), subtotal, igv_amount: igvLinea, total_amount: totalFinal });
     }
-    const order = await this.prisma.purchaseOrder.create({ data: {
-      company_id: companyId, order_number: `OC-${year}-${String(secuencia).padStart(4, '0')}`,
-      supplier_id: dto.supplierId || null, supplier_doc_number: dto.supplierDocNumber.trim(), supplier_name: dto.supplierName.trim(),
-      warehouse_code: dto.warehouseCode || 'ALM-01', issue_date: new Date(dto.issueDate), expected_date: dto.expectedDate ? new Date(dto.expectedDate) : null,
-      prices_include_igv: dto.pricesIncludeIgv === true, net_amount: r2(net), igv_amount: r2(igv), total_amount: r2(total),
-      notes: dto.notes?.trim() || null, created_by: createdBy || null,
-      items: { create: items },
-    }, include: { items: true } });
+    const order = await this.runTransaction(async (tx: any) => {
+      // Serializa la lectura del último correlativo y la creación por empresa/año.
+      await tx.$queryRaw`SELECT 1::int AS locked FROM (SELECT pg_advisory_xact_lock(hashtext(${`purchase-order:${companyId}:${year}`})::bigint)) AS lock`;
+      // No se ordena por el texto del correlativo: al pasar de 9999 a 10000
+      // el orden lexicográfico devolvería 9999 y se repetiría el número.
+      const maxRows = await tx.$queryRaw<Array<{ max_seq: number | string | null }>>`
+        SELECT COALESCE(MAX(CASE WHEN order_number ~ ${`^OC-${year}-[0-9]+$`}
+          THEN split_part(order_number, '-', 3)::int END), 0) AS max_seq
+        FROM purchase_orders
+        WHERE company_id = ${companyId} AND order_number LIKE ${`OC-${year}-%`}
+      `;
+      const secuencia = Number(maxRows[0]?.max_seq ?? 0) + 1;
+      return tx.purchaseOrder.create({ data: {
+        company_id: companyId, order_number: `OC-${year}-${String(secuencia).padStart(4, '0')}`,
+        supplier_id: dto.supplierId || null, supplier_doc_number: dto.supplierDocNumber.trim(), supplier_name: dto.supplierName.trim(),
+        warehouse_code: dto.warehouseCode || 'ALM-01', issue_date: new Date(dto.issueDate), expected_date: dto.expectedDate ? new Date(dto.expectedDate) : null,
+        prices_include_igv: dto.pricesIncludeIgv === true, net_amount: r2(net), igv_amount: r2(igv), total_amount: r2(total),
+        notes: dto.notes?.trim() || null, created_by: createdBy || null,
+        items: { create: items },
+      }, include: { items: true } });
+    });
     return map(order);
   }
 

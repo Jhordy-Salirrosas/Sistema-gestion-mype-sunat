@@ -15,6 +15,7 @@ const compra = (over: Record<string, any> = {}) => ({
 function setup(initial = compra(), updated = compra({ reception_status: 'PARCIAL', items: [item({ received_quantity: 4 })] })) {
   const prisma: any = {
     $transaction: jest.fn(async (cb: any) => cb(prisma)),
+    $queryRaw: jest.fn().mockResolvedValue([{ locked: 1 }]),
     accountingEntry: { findFirst: jest.fn().mockResolvedValue(null) },
     accountingRule: { findMany: jest.fn(({ where }: any) => Promise.resolve(
       where.process_code === 'RECEPCION'
