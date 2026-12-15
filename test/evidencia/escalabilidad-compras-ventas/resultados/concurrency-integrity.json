@@ -1,7 +1,7 @@
 {
-  "runId": 1797340774370,
+  "runId": 1797344036759,
   "baseUrl": "http://localhost:3300",
-  "generatedAt": "2026-12-15T13:19:35.705Z",
+  "generatedAt": "2026-12-15T14:13:57.867Z",
   "scenarios": {
     "quote_create": {
       "requests": 30,
@@ -12,7 +12,7 @@
       "ok": true
     },
     "cash_close": {
-      "date": "2043-10-02",
+      "date": "2047-07-22",
       "requests": 15,
       "statusCounts": {
         "201": 1,
@@ -22,7 +22,7 @@
       "ok": true
     },
     "purchase_duplicate": {
-      "documentNumber": "C1797340774370",
+      "documentNumber": "C1797344036759",
       "requests": 15,
       "statusCounts": {
         "201": 1,
@@ -40,7 +40,7 @@
       "ok": true
     },
     "receive_concurrency": {
-      "purchaseNumber": "COM-40774991-2FF4BC",
+      "purchaseNumber": "COM-44037375-C7553C",
       "requests": 10,
       "statusCounts": {
         "200": 1,
@@ -51,7 +51,7 @@
       "ok": true
     },
     "payment_concurrency": {
-      "purchaseNumber": "COM-40775101-C8326C",
+      "purchaseNumber": "COM-44037487-DDBE83",
       "requests": 10,
       "statusCounts": {
         "200": 1,
@@ -73,12 +73,12 @@
     }
   },
   "globalData": {
-    "purchases": 31350,
-    "purchase_numbers": 31350,
-    "quotes": 10429,
-    "quote_numbers": 10429,
-    "entries": 52061,
-    "entry_numbers": 52061
+    "purchases": 37778,
+    "purchase_numbers": 37778,
+    "quotes": 12568,
+    "quote_numbers": 12568,
+    "entries": 62845,
+    "entry_numbers": 62845
   },
   "ok": true
 }

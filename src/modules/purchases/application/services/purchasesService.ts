@@ -758,11 +758,15 @@ export class PurchasesService {
       orderBy: { issue_date: 'desc' },
       select: { id: true, purchase_number: true, document_serial: true, document_number: true, issue_date: true, total_amount: true, paid_amount: true, credit_amount: true, status: true },
     });
-    const numeros = compras.map((c) => c.purchase_number);
-    const pagos = numeros.length === 0 ? [] : await this.prisma.treasuryMovement.findMany({
-      where: { company_id: companyId, source_module: 'PURCHASES', source_reference_id: { in: numeros }, direction: 'EGRESO' },
+    // No se usa `IN (hasta N números)`: un proveedor con decenas de miles de
+    // compras supera el límite de parámetros del protocolo y rompe el endpoint.
+    // Se traen los pagos de compras de la empresa y se cruzan en memoria con
+    // los números del proveedor; el volumen de pagos es menor que el de compras.
+    const numeros = new Set(compras.map((c) => c.purchase_number));
+    const pagos = numeros.size === 0 ? [] : (await this.prisma.treasuryMovement.findMany({
+      where: { company_id: companyId, source_module: 'PURCHASES', direction: 'EGRESO' },
       orderBy: { movement_date: 'desc' },
-    });
+    })).filter((p) => numeros.has(p.source_reference_id ?? ''));
     const total = compras.reduce((s, c) => s + Number(c.total_amount), 0);
     const pagado = compras.reduce((s, c) => s + Number(c.paid_amount ?? 0), 0);
     const acreditado = compras.reduce((s, c) => s + Number(c.credit_amount ?? 0), 0);

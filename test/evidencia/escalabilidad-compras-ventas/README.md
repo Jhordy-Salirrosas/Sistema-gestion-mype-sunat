@@ -54,7 +54,7 @@ Rampa de 2 minutos: 10 → 50 → 100 → 200 → 300 VUs. La misma oferta de co
 - A 500 VUs el sistema sigue sin errores, pero el throughput **cae** de 343,66 a 246,45 req/s y el p95 sube a 3,48 s. Es la evidencia de saturación de la base compartida; no es un escenario conforme al SLA.
 - El límite observado no está en el número de instancias NestJS: la base PostgreSQL compartida concentra la contención de escrituras y las operaciones de compras/pagos.
 
-**Nota de versiones:** las corridas de 1 y 2 instancias se hicieron antes de ampliar el timeout transaccional; no tuvieron errores. Las corridas de 4 instancias y 500 VUs se hicieron antes de corregir la secuencia de órdenes de compra mayor a 9999; en esas corridas no se cruzó el umbral de 10 000 órdenes. La versión final incorpora ambos cambios; la prueba de integridad se repitió con la versión final.
+**Nota de versiones:** las corridas de 1, 2, 4 instancias, 500 VUs y fallo de réplica preceden a las correcciones del soak (secuencia de órdenes > 9999 y estado de cuenta con decenas de miles de compras). En esas corridas no se cruzó el umbral de 10 000 órdenes y el estado de cuenta operaba con volúmenes menores. La versión final incorpora ambas correcciones; la integridad concurrente se repitió con la versión final.
 
 ### Fallo de una instancia
 
@@ -67,20 +67,21 @@ Con 4 instancias, carga constante de 100 iteraciones/s y 200 VUs, se detuvo la i
 
 ### Soak de 30 minutos
 
-**Resultado: NO CONFORME.** El soak se ejecutó a 100 VUs durante 30 minutos, con 4 instancias al inicio, sobre la base recién sembrada.
+**Resultado: NO CONFORME en dos intentos.** Ambos se ejecutaron a 100 VUs durante 30 minutos, con 4 instancias al inicio, sin tráfico de producción.
 
-- 207 963 iteraciones, 228 960 HTTP requests, 113,42 iteraciones/s y 124,87 req/s.
-- p95 HTTP: 2,61 s; media: 793 ms; 520 fallos de 228 711 checks (0,227 %).
-- Dos de las cuatro instancias (`3201` y `3204`) terminaron a los 8 y 9 minutos, sin stack trace en sus logs ni evento en el Event Log de Windows. El resto del soak corrió con 2 instancias.
-- De los 520 fallos, 451 fueron `purchase_order_create`: la secuencia de órdenes usaba `orderBy: { order_number: 'desc' }` sobre texto. Al existir `OC-2026-10000`, el máximo textual seguía siendo `OC-2026-9999` y se repetía el número. Se corrigió con un máximo numérico bajo lock; se validó un pedido real como `OC-2026-10001` y la integridad concurrente posterior pasó completa. Los otros 69 fallos no se atribuyeron individualmente y quedan bajo investigación.
-- Crecimiento de datos: 31 303 compras, 10 339 cotizaciones, 52 010 asientos, 165 MB de base.
-- El muestreo de recursos mostró RSS de 0,9–1,2 GB por instancia, CPU de PostgreSQL hasta 201,65 % (dos núcleos), 67 conexiones y 250 MB de memoria de base. El muestreo nominal de 2 s se estiró por la propia carga de `docker stats`/`docker exec`.
+**Intento 1 (diagnóstico).** 207 963 iteraciones, 228 960 HTTP requests, 113,42 iteraciones/s y 124,87 req/s; p95 de 2,61 s, media de 793 ms, 520 fallos de 228 711 checks (0,227 %). Dos instancias (`3201` y `3204`) terminaron a los 8 y 9 minutos sin stack trace en sus logs ni evento en el Event Log de Windows. De los 520 fallos, 451 fueron creación de órdenes por el defecto de secuencia > 9999, que se corrigió y se validó con `OC-2026-10001`; los otros 69 no se atribuyeron individualmente.
 
-El soak no confirma estabilidad de 4 instancias. Hay que investigar la terminación de `3201`/`3204` y repetir el escenario con la versión final y control de memoria; el resultado se reporta como hallazgo, no como aprobación.
+**Intento 2 (build con la corrección de órdenes, antes de la corrección del estado de cuenta).** 251 424 iteraciones, 276 770 HTTP requests, 137,16 iteraciones/s y 150,99 req/s; p95 de 2,14 s, media de 656 ms, 1 794 fallos de 276 522 checks (0,649 %). El desglose fue: 1 689 `supplier_statement`, 38 `purchase_create`, 19 `purchase_order_create`, 12 `purchase_receive`, 11 `purchase_pay`, 10 `purchase_lifecycle_create`, 8 `quote_create` y 7 `quote_status`. Otras dos instancias (`3202` y `3203`) terminaron cerca del minuto 29, también sin traza. La secuencia de órdenes ya no produjo 451 fallos; quedaron 19 sin atribuir.
+
+El estado de cuenta de proveedor falló al superar 37 755 compras porque consultaba los pagos con `IN (37 755 números)`, por encima del límite de parámetros del protocolo. Se cambió a traer los pagos de compras de la empresa y cruzarlos en memoria con los números del proveedor. Una petición real con 37 755 compras devuelve ahora **200**, 329 ms y 10 142 258 bytes (`resultados/supplier-statement-37755.json`). La respuesta sigue siendo enormemente grande y sin paginación; eso queda como riesgo de escalabilidad.
+
+Crecimiento de datos y recursos en el intento 2: 37 755 compras, 12 538 cotizaciones, 62 820 asientos, 12 566 órdenes y 196 MB de base. RSS de 1,03–1,15 GB por instancia, CPU de PostgreSQL máxima de 209,65 %, 70 conexiones y 250 MB de memoria de base. El muestreo nominal de 2 s se estiró por la propia carga de `docker stats`/`docker exec`.
+
+En los dos intentos se detuvieron dos de las cuatro instancias; el hallazgo queda abierto. El intento 2 es la medición final del soak con la corrección de órdenes; **no se volvió a correr un soak completo después de la corrección del estado de cuenta**. Por tanto, no se declara estabilidad de 4 instancias ni se aprueba el escenario de soak.
 
 ### Integridad bajo concurrencia
 
-La prueba `test/load/compras-ventas/integrity-concurrency.mjs` se ejecutó contra el balanceador con la versión final y la base del soak (31 350 compras al cierre). Resultado: **PASS**.
+La prueba `test/load/compras-ventas/integrity-concurrency.mjs` se ejecutó contra el balanceador con la versión final y 4 instancias, sobre la base del soak (37 778 compras al cierre). Resultado: **PASS**.
 
 | Escenario concurrente | Resultado |
 |---|---|
@@ -91,7 +92,7 @@ La prueba `test/load/compras-ventas/integrity-concurrency.mjs` se ejecutó contr
 | 10 recepciones de la misma compra | 1 × 200, 9 × 400, 1 unidad recibida, 1 movimiento de inventario |
 | 10 pagos de la misma compra | 1 × 200, 9 × 400, pagado S/ 118, 1 movimiento de tesorería, 1 asiento de pago |
 | 20 compras simultáneas de distintos comprobantes | 20 × 201, 20 números únicos |
-| Datos globales | 31 350 compras/números, 10 429 cotizaciones/números, 52 061 asientos/números |
+| Datos globales | 37 778 compras/números, 12 568 cotizaciones/números, 62 845 asientos/números |
 
 El JSON completo está en `resultados/concurrency-integrity.json`.
 
@@ -119,10 +120,11 @@ Los diagnósticos previos a las correcciones mostraron:
 | Asientos contables | Contador atómico `accounting_entry_counters` por empresa/período (migración `20261215000000_accounting_entry_counters`); la numeración ya no depende de `MAX + 1`. |
 | Timeout transaccional | Transacciones de compras con `maxWait=10 s` y `timeout=30 s`; el default de 5 s producía 4 fallos de recepción a 300 VUs. |
 | Órdenes de compra > 9999 | El máximo del correlativo se calcula numéricamente con SQL y bajo lock; el orden textual reutilizaba `OC-2026-10000` y bloqueó 451 creaciones en el soak. |
+| Estado de cuenta de proveedor | Se elimina el `IN` con todos los números de compra; se traen los pagos de compras de la empresa y se filtran por el conjunto del proveedor. Evita el 500 con decenas de miles de compras; la paginación de la respuesta sigue pendiente. |
 
 La migración deja el esquema en **98 migraciones**; actualizar las cifras de informes/test docs que aún digan 91 o 97.
 
-**Validación funcional de la versión final:** suite unitaria completa ejecutada con `npm test -- --runInBand test/unit`: **422 suites, 4 302 pruebas, todas PASS**; `npm run lint`: **0 errores** (22 advertencias preexistentes); `npm run check:secrets`: sin coincidencias en los patrones revisados.
+**Validación funcional de la versión final:** suite unitaria completa ejecutada con `npm test -- --runInBand test/unit`: **422 suites, 4 302 pruebas, todas PASS**; `npm run lint`: **0 errores** (22 advertencias preexistentes); `npm run check:secrets`: sin coincidencias en los patrones revisados; petición real de estado de cuenta con 37 755 compras: **200** en 329 ms, 10,2 MB.
 
 ## 5. Reproducción
 
@@ -174,7 +176,9 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File test/load/compras-ventas
 
 - Todo se midió en un entorno local Windows + Docker; no es el despliegue Render/Supabase. No se envió carga a producción.
 - La prueba de elasticidad 2 → 4 con 300 VUs no fue concluyente: una de las dos instancias iniciales terminó durante la fase de prueba y no dejó traza en su log. No se usa para afirmar cumplimiento; requiere repetición con control de recursos. Su resumen queda en `resultados/elasticity-2a4-300vu-exploratoria.json` con la misma salvedad.
-- El soak expuso la terminación de dos de las cuatro instancias; el hallazgo queda abierto. La versión final corrige el defecto de secuencia de órdenes que el soak encontró.
+- El soak expuso la terminación de dos de las cuatro instancias en dos intentos; el hallazgo queda abierto y requiere investigación de memoria/proceso.
+- El estado de cuenta de proveedor ahora responde, pero con 37 755 compras devuelve 10,2 MB; falta paginación o límite acordado con frontend.
+- El soak final completo se hizo antes de la corrección del estado de cuenta; no se declaró estable la configuración final de 4 instancias.
 - La prueba de escalabilidad no remplaza una prueba de rendimiento del frontend ni de SUNAT real.
 - El p95 de 300 VUs no cumple el umbral de 1 s; la discusión debe presentar la brecha y no solo el throughput.
 - No se incluyó la emisión fiscal/POS porque SUNAT debe permanecer apagada en este entorno; cotizaciones, cierre de caja, compras, recepción y pagos sí se ejercitaron.
