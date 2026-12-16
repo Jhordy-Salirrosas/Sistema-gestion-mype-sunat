@@ -401,7 +401,7 @@ model NationalPurchase {
 
   @@unique([company_id, supplier_doc_number, document_type_code, document_serial, document_number], map: "uq_national_purchase_doc")
   @@index([company_id, issue_date])
-  @@index([company_id, supplier_doc_number, status, issue_date], map: "idx_np_supplier_statement")
+@@index([company_id, supplier_doc_number, issue_date], map: "idx_np_supplier_statement")
   @@map("national_purchases")
 }
 
@@ -679,6 +679,5 @@ model InventoryProductVariant {
   @@index([company_id, product_id])
   @@map("inventory_product_variants")
 }
-
 
 
