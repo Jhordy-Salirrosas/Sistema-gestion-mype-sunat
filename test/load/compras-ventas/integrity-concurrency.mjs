@@ -174,7 +174,35 @@ const results = { runId, baseUrl: BASE, generatedAt: new Date().toISOString(), s
   };
 }
 
-// 8. Estado de los datos del tenant al cierre
+// 8. 10 notas de crédito concurrentes sobre la misma compra
+{
+  const purchase = await (await post('/api/v1/purchases', {
+    supplierDocNumber: '20100070970', supplierName: 'PROVEEDOR NOTA CONCURRENCIA S.A.C.',
+    documentTypeCode: '01', documentSerial: 'F001', documentNumber: `N${runId}`,
+    issueDate: '2026-12-15', warehouseCode: 'ALM-01', currencyCode: 'PEN', pricesIncludeIgv: false,
+    items: [{ sku: 'CEM-SOL-01', quantity: 1, unitCost: 100 }],
+  })).json();
+  const rows = await Promise.all(Array.from({ length: 10 }, () => post(`/api/v1/purchases/${purchase.id}/credit-notes`, {
+    amount: 60, reason: 'Prueba de concurrencia',
+  }).then((r) => ({ status: r.status }))));
+  const notes = await pool.query(
+    `SELECT count(*)::int AS c, COALESCE(SUM(amount),0)::float AS total,
+            count(DISTINCT note_number)::int AS numbers
+     FROM supplier_credit_notes WHERE company_id=$1 AND purchase_id=$2`,
+    [companyId, purchase.id],
+  );
+  const updated = await pool.query(`SELECT credit_amount::float AS credit, status FROM national_purchases WHERE id=$1`, [purchase.id]);
+  results.scenarios.credit_note_concurrency = {
+    purchaseNumber: purchase.purchaseNumber, requests: rows.length, statusCounts: countStatuses(rows),
+    notesInDb: notes.rows[0].c, noteNumbers: notes.rows[0].numbers, creditedAmount: notes.rows[0].total,
+    purchaseCredit: updated.rows[0]?.credit ?? null, purchaseStatus: updated.rows[0]?.status ?? null,
+    ok: countStatuses(rows)['201'] === 1 && countStatuses(rows)['400'] === 9 && notes.rows[0].c === 1
+      && notes.rows[0].numbers === 1 && notes.rows[0].total === 60 && updated.rows[0]?.credit === 60
+      && updated.rows[0]?.status === 'PAGO_PARCIAL',
+  };
+}
+
+// 9. Estado de los datos del tenant al cierre
 {
   const db = await pool.query(
     `SELECT (SELECT count(*)::int FROM national_purchases WHERE company_id=$1) AS purchases,

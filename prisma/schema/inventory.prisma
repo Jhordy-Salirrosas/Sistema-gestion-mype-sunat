@@ -401,6 +401,7 @@ model NationalPurchase {
 
   @@unique([company_id, supplier_doc_number, document_type_code, document_serial, document_number], map: "uq_national_purchase_doc")
   @@index([company_id, issue_date])
+@@index([company_id, supplier_doc_number, issue_date], map: "idx_np_supplier_statement")
   @@map("national_purchases")
 }
 
@@ -514,6 +515,7 @@ model TreasuryMovement {
 
   @@index([company_id, movement_date])
   @@index([company_id, direction])
+  @@index([company_id, source_module, direction, source_reference_id], map: "idx_tm_purchase_reference")
   @@map("treasury_movements")
 }
 
@@ -677,7 +679,5 @@ model InventoryProductVariant {
   @@index([company_id, product_id])
   @@map("inventory_product_variants")
 }
-
-
 
 

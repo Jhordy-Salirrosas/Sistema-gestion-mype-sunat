@@ -1,0 +1,98 @@
+{
+  "runId": 1797396090051,
+  "baseUrl": "http://localhost:3300",
+  "generatedAt": "2026-12-16T04:41:30.831Z",
+  "scenarios": {
+    "quote_create": {
+      "requests": 30,
+      "statusCounts": {
+        "201": 30
+      },
+      "uniqueQuoteNumbers": 30,
+      "ok": true
+    },
+    "cash_close": {
+      "date": "2040-02-21",
+      "requests": 15,
+      "statusCounts": {
+        "201": 1,
+        "409": 14
+      },
+      "closuresInDb": 1,
+      "ok": true
+    },
+    "purchase_duplicate": {
+      "documentNumber": "C1797396090051",
+      "requests": 15,
+      "statusCounts": {
+        "201": 1,
+        "409": 14
+      },
+      "purchasesInDb": 1,
+      "ok": true
+    },
+    "purchase_order_create": {
+      "requests": 20,
+      "statusCounts": {
+        "201": 20
+      },
+      "uniqueOrderNumbers": 20,
+      "ok": true
+    },
+    "receive_concurrency": {
+      "purchaseNumber": "COM-96090481-4C2404",
+      "requests": 10,
+      "statusCounts": {
+        "200": 1,
+        "400": 9
+      },
+      "receivedQuantity": 1,
+      "inventoryMovements": 1,
+      "ok": true
+    },
+    "payment_concurrency": {
+      "purchaseNumber": "COM-96090558-762104",
+      "requests": 10,
+      "statusCounts": {
+        "200": 1,
+        "400": 9
+      },
+      "paidAmount": 118,
+      "treasuryMovements": 1,
+      "treasuryTotal": 118,
+      "paymentAccountingEntries": 1,
+      "ok": true
+    },
+    "purchase_create_many": {
+      "requests": 20,
+      "statusCounts": {
+        "201": 20
+      },
+      "uniquePurchaseNumbers": 20,
+      "ok": true
+    },
+    "credit_note_concurrency": {
+      "purchaseNumber": "COM-96090736-32EDBC",
+      "requests": 10,
+      "statusCounts": {
+        "201": 1,
+        "400": 9
+      },
+      "notesInDb": 1,
+      "noteNumbers": 1,
+      "creditedAmount": 60,
+      "purchaseCredit": 60,
+      "purchaseStatus": "PAGO_PARCIAL",
+      "ok": true
+    }
+  },
+  "globalData": {
+    "purchases": 10052,
+    "purchase_numbers": 10052,
+    "quotes": 2636,
+    "quote_numbers": 2636,
+    "entries": 16159,
+    "entry_numbers": 16159
+  },
+  "ok": true
+}

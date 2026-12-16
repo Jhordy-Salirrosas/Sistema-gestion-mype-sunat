@@ -2,6 +2,8 @@
 
 Evidencia reproducible de las pruebas de **escalabilidad** del módulo de Compras y Ventas. Corrida final del 15/12/2026, entorno local, sin tráfico ni datos de producción.
 
+> **Ronda de correcciones posterior:** ver [CORRECCIONES.md](./CORRECCIONES.md). Este README conserva la línea base de los puntos 4 y 5; CORRECCIONES registra las métricas antes/después, el cambio a Node 24.24.0 y el esquema en 99 migraciones.
+
 ## 1. Qué se probó
 
 **Atributo de calidad:** escalabilidad horizontal del backend, con rendimiento y consistencia transaccional como métricas de soporte.

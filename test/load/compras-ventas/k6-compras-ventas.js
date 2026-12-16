@@ -20,6 +20,10 @@ const STAGES = (__ENV.STAGES || '10:30s,50:30s,100:1m,200:1m,300:2m')
 const actionDuration = new Trend('action_duration');
 const actionErrors = new Counter('action_errors');
 const actionRequests = new Counter('action_requests');
+const status2xx = new Counter('action_status_2xx');
+const status4xx = new Counter('action_status_4xx');
+const status5xx = new Counter('action_status_5xx');
+const statusOther = new Counter('action_status_other');
 const actionNames = [
   'purchases_list', 'purchase_detail', 'purchases_payables', 'quotes_list',
   'cash_summary', 'purchase_orders_list', 'supplier_statement', 'cash_closure_list',
@@ -68,7 +72,9 @@ function login() {
 }
 
 function uniqueDoc(prefix) {
-  return `${prefix}${Date.now()}${__VU}${__ITER}`;
+  // Los separadores evitan colisiones por concatenación (VU=1,ITER=11 vs
+  // VU=11,ITER=1 dentro del mismo milisegundo).
+  return `${prefix}${Date.now()}-${__VU}-${__ITER}`;
 }
 
 function call(method, path, body, action, expected = [200]) {
@@ -78,6 +84,10 @@ function call(method, path, body, action, expected = [200]) {
     : http.request(method, `${BASE}${path}`, body === undefined ? null : JSON.stringify(body), { headers, tags: { action } });
   actionRequests.add(1, { action });
   actionDuration.add(res.timings.duration, { action });
+  if (res.status >= 200 && res.status < 300) status2xx.add(1);
+  else if (res.status >= 400 && res.status < 500) status4xx.add(1);
+  else if (res.status >= 500 && res.status < 600) status5xx.add(1);
+  else statusOther.add(1);
   const ok = expected.includes(res.status);
   if (actionTrends[action]) actionTrends[action].add(res.timings.duration);
   if (!ok) {
@@ -177,7 +187,7 @@ export default function (data) {
     return;
   }
   if (bucket < 65) {
-    call('GET', '/api/v1/purchases/suppliers/20100070970/statement', undefined, 'supplier_statement');
+    call('GET', '/api/v1/purchases/suppliers/20100070970/statement?limit=100&offset=0', undefined, 'supplier_statement');
     return;
   }
   if (bucket < 70) {

@@ -13,23 +13,27 @@ describe('bootstrap', () => {
   let app: {
     useBodyParser: jest.Mock;
     getHttpAdapter: jest.Mock;
+    getHttpServer: jest.Mock;
     use: jest.Mock;
     enableCors: jest.Mock;
     useGlobalFilters: jest.Mock;
     useGlobalPipes: jest.Mock;
     listen: jest.Mock;
   };
+  let httpServer: { keepAliveTimeout: number; headersTimeout: number };
   let setProxyTrust: jest.Mock;
   let createSpy: jest.SpyInstance;
 
   beforeEach(() => {
     jest.spyOn(console, 'log').mockImplementation();
     setProxyTrust = jest.fn();
+    httpServer = { keepAliveTimeout: 0, headersTimeout: 0 };
     app = {
       useBodyParser: jest.fn(),
       getHttpAdapter: jest.fn().mockReturnValue({
         getInstance: jest.fn().mockReturnValue({ set: setProxyTrust }),
       }),
+      getHttpServer: jest.fn().mockReturnValue(httpServer),
       use: jest.fn(),
       enableCors: jest.fn(),
       useGlobalFilters: jest.fn(),
@@ -57,6 +61,9 @@ describe('bootstrap', () => {
 
     expect(createSpy).toHaveBeenCalledTimes(1);
     expect(app.getHttpAdapter).toHaveBeenCalledTimes(1);
+    expect(app.getHttpServer).toHaveBeenCalledTimes(1);
+    expect(httpServer.keepAliveTimeout).toBe(65_000);
+    expect(httpServer.headersTimeout).toBe(66_000);
     expect(setProxyTrust).toHaveBeenCalledWith('trust proxy', 1);
     expect(app.use).toHaveBeenCalledWith(httpsOnlyMiddleware);
     expect(app.enableCors).toHaveBeenCalledWith(

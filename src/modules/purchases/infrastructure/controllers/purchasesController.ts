@@ -7,6 +7,7 @@ import {
   HttpStatus,
   Param,
   Post,
+  Query,
   UseGuards,
 } from '@nestjs/common';
 import { CurrentCompany } from '../../../../common/decorators';
@@ -97,8 +98,16 @@ export class PurchasesController {
   }
 
   @Get('suppliers/:doc/statement')
-  async supplierStatement(@Param('doc') doc: string, @CurrentCompany() companyId?: string) {
-    return this.purchasesService.supplierStatement(requirePurchaseCompanyId(companyId), doc);
+  async supplierStatement(
+    @Param('doc') doc: string,
+    @Query('limit') limit?: string,
+    @Query('offset') offset?: string,
+    @CurrentCompany() companyId?: string,
+  ) {
+    return this.purchasesService.supplierStatement(requirePurchaseCompanyId(companyId), doc, {
+      limit: limit === undefined ? undefined : Number(limit),
+      offset: offset === undefined ? undefined : Number(offset),
+    });
   }
 
   @Post('payables')
@@ -146,4 +155,3 @@ export class PurchasesController {
     return this.purchasesService.postAccounting(requirePurchaseCompanyId(companyId), id);
   }
 }
-
