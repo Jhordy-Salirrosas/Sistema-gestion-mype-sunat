@@ -1,0 +1,44 @@
+(node:15780) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[Nest] 15780  - 11/12/2026, 7:02:34 p. m.   ERROR [ExceptionsHandler] PrismaClientValidationError: 
+Invalid `db.companyRole.findUnique()` invocation in
+C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\auth\application\services\roleCatalogService.ts:16:37
+
+  13   return db.companyRole.findMany({ where: { company_id: companyId }, orderBy: [{ is_system: 'desc' }, { code: 'asc' }] });
+  14 }
+  15 export async function requireCompanyRole(db: Pick<Prisma.TransactionClient,'companyRole'>, companyId: string, code: string) {
+→ 16   const role = await db.companyRole.findUnique({
+         where: {
+           company_id_code: {
+             code: "ADMIN",
+       +     company_id: String
+           }
+         }
+       })
+
+Argument `company_id` is missing.
+    at Fr (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client\src\runtime\core\errorRendering\throwValidationException.ts:46:9)
+    at vn.throwValidationException [as handleRequestError] (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client\src\runtime\RequestHandler.ts:212:7)
+    at vn.handleAndLogRequestError (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client\src\runtime\RequestHandler.ts:184:12)
+    at vn.request (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client\src\runtime\RequestHandler.ts:153:12)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at a (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client\src\runtime\getPrismaClient.ts:1014:24)
+    at requireCompanyRole (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\auth\application\services\roleCatalogService.ts:16:16)
+    at ModulePermissionsService.forRole (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\auth\application\services\modulePermissionsService.ts:43:5)
+    at ModulePermissionsService.assertView (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\auth\application\services\modulePermissionsService.ts:55:10)
+    at ModuleWriteInterceptor.intercept (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\auth\infrastructure\interceptors\moduleWriteInterceptor.ts:32:18) {
+  clientVersion: '7.10.0'
+}
+PASS test/functional/customs/CF-IMP-01.spec.ts (12.397 s)
+  CF-IMP-01 · Proveedores del Exterior
+    √ CF-IMP-01-01 · registra, lista y actualiza un proveedor internacional (439 ms)
+    √ CF-IMP-01-02 · elimina un proveedor propio y deja de aparecer en el listado (89 ms)
+    √ CF-IMP-01-03 · rechaza Tax ID duplicado, proveedor ajeno y token sin empresa (923 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        13.461 s, estimated 14 s
+Ran all test suites matching test/functional/customs/CF-IMP-01.spec.ts.
+Test results written to: test\evidencias\functional\customs\json\CF-IMP-01.json
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

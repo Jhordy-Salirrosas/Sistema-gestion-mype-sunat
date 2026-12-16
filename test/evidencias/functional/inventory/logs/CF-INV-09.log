@@ -1,0 +1,15 @@
+(node:15448) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS test/functional/inventory/CF-INV-09.spec.ts (14.202 s)
+  CF-INV-09 · Recalcular Costeo Integral
+    √ CF-INV-09-01 · recalcula en FIFO y revalúa saldos, movimientos y capas de costo (439 ms)
+    √ CF-INV-09-02 · es idempotente: un segundo recálculo FIFO no altera valores (65 ms)
+    √ CF-INV-09-03 · recalcula en PROMEDIO y valida método inválido y peticiones sin empresa (111 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        15.255 s, estimated 16 s
+Ran all test suites matching test/functional/inventory/CF-INV-09.spec.ts.
+Test results written to: test\evidencias\functional\inventory\json\CF-INV-09.json
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

@@ -1,0 +1,15 @@
+(node:2036) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS test/functional/customs/CF-IMP-07.spec.ts (14.158 s)
+  CF-IMP-07 · Simular y Calcular Tributos Aduaneros
+    √ CF-IMP-07-01 · calcula CIF y tributos aduaneros con el DTO de liquidación (325 ms)
+    √ CF-IMP-07-02 · simula la DAM con ítems, alertas VUCE y cuotas CDA (32 ms)
+    √ CF-IMP-07-03 · aplica seguro TPPS y rechaza montos y tasas fuera de rango (106 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        15.275 s
+Ran all test suites matching test/functional/customs/CF-IMP-07.spec.ts.
+Test results written to: test\evidencias\functional\customs\json\CF-IMP-07.json
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

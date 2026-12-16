@@ -4,7 +4,7 @@ Resultado de la corrida: **75/75 pruebas aprobadas** en 25 casos (6.9 min).
 
 ## Resultados obtenidos
 
-Se ejecutaron 25 casos funcionales: 14 de Importaciones (42 pruebas) y 11 de Inventario y Kardex (33 pruebas). Las 75 pruebas fueron aprobadas en una corrida secuencial de 6.9 minutos, contra PostgreSQL 16 de pruebas mediante Jest y Supertest. Los archivos JSON y el consolidado conservan el estado y la duración de cada caso; los logs completos se generan localmente y no se versionan.
+Se ejecutaron 25 casos funcionales: 14 de Importaciones (42 pruebas) y 11 de Inventario y Kardex (33 pruebas). Las 75 pruebas fueron aprobadas en una corrida secuencial de 6.9 minutos, contra PostgreSQL 16 de pruebas mediante Jest y Supertest. Los archivos JSON, el consolidado y los logs completos se conservan como evidencias versionadas por caso.
 
 La cobertura recorre procesos de importación desde proveedores y cotizaciones hasta DAM, tributos, recepción y costeo NIC 2; para Inventario incluye catálogo, existencias, movimientos, transferencias, ajustes, reportes, costeo y el ingreso por importación. Durante la ejecución se observaron limitaciones del entorno y comportamientos que están documentados en el informe principal, entre ellos el catálogo PCGE incompleto y que el movimiento Op. 18 se origina al aprobar el costeo, no al registrar una compra. Estos hallazgos no impidieron aprobar las aserciones de esta corrida.
 

@@ -1,0 +1,89 @@
+(node:2732) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[Nest] 2732  - 11/12/2026, 7:04:33 p. m.   ERROR [ExceptionsHandler] PrismaClientKnownRequestError: 
+Invalid `tx.customsDeclaration.create()` invocation in
+C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\customs\infrastructure\persistence\prismaCustomsRepository.ts:23:62
+
+  20 ): Promise<CustomsDeclarationEntity> {
+  21   return this.prisma.$transaction(async (tx) => {
+  22     // 1. Insertar cabecera de la DAM
+→ 23     const createdDeclaration = await tx.customsDeclaration.create(
+Unique constraint failed on the constraint: `customs_declarations_company_id_dua_number_key`
+    at vn.handleRequestError (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client\src\runtime\RequestHandler.ts:238:13)
+    at vn.handleAndLogRequestError (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client\src\runtime\RequestHandler.ts:184:12)
+    at vn.request (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client\src\runtime\RequestHandler.ts:153:12)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at a (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client\src\runtime\getPrismaClient.ts:1014:24)
+    at C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\customs\infrastructure\persistence\prismaCustomsRepository.ts:23:34
+    at Proxy._transactionWithCallback (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client\src\runtime\getPrismaClient.ts:861:18)
+    at RegisterDuaWizardUseCase.execute (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\customs\application\use-cases\registerDuaWizardUseCase.ts:213:30) {
+  code: 'P2002',
+  meta: {
+    driverAdapterError: DriverAdapterError: UniqueConstraintViolation
+        at PgTransaction.onError (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\adapter-pg\dist\index.js:702:11)
+        at PgTransaction.performIO (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\adapter-pg\dist\index.js:697:12)
+        at processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at PgTransaction.queryRaw (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\adapter-pg\dist\index.js:631:30)
+        at C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client-engine-runtime\src\interpreter\query-interpreter.ts:200:28
+        at e.interpretNode (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client-engine-runtime\src\interpreter\query-interpreter.ts:228:41)
+        at e.interpretNode (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client-engine-runtime\src\interpreter\query-interpreter.ts:273:41)
+        at e.run (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client-engine-runtime\src\interpreter\query-interpreter.ts:121:23)
+        at execute (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client\src\runtime\core\engines\client\LocalExecutor.ts:81:12)
+        at yr.request (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client\src\runtime\core\engines\client\ClientEngine.ts:510:22)
+        at Object.singleLoader (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client\src\runtime\RequestHandler.ts:113:26) {
+      cause: {
+        originalCode: '23505',
+        originalMessage: 'duplicate key value violates unique constraint "customs_declarations_company_id_dua_number_key"',
+        kind: 'UniqueConstraintViolation',
+        constraint: {
+          index: 'customs_declarations_company_id_dua_number_key'
+        },
+        table: 'customs_declarations'
+      }
+    },
+    modelName: 'CustomsDeclaration'
+  },
+  clientVersion: '7.10.0'
+}
+[Nest] 2732  - 11/12/2026, 7:04:34 p. m.   ERROR [ExceptionsHandler] PrismaClientValidationError: 
+Invalid `db.companyRole.findUnique()` invocation in
+C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\auth\application\services\roleCatalogService.ts:16:37
+
+  13   return db.companyRole.findMany({ where: { company_id: companyId }, orderBy: [{ is_system: 'desc' }, { code: 'asc' }] });
+  14 }
+  15 export async function requireCompanyRole(db: Pick<Prisma.TransactionClient,'companyRole'>, companyId: string, code: string) {
+→ 16   const role = await db.companyRole.findUnique({
+         where: {
+           company_id_code: {
+             code: "ADMIN",
+       +     company_id: String
+           }
+         }
+       })
+
+Argument `company_id` is missing.
+    at Fr (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client\src\runtime\core\errorRendering\throwValidationException.ts:46:9)
+    at vn.throwValidationException [as handleRequestError] (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client\src\runtime\RequestHandler.ts:212:7)
+    at vn.handleAndLogRequestError (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client\src\runtime\RequestHandler.ts:184:12)
+    at vn.request (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client\src\runtime\RequestHandler.ts:153:12)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at a (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client\src\runtime\getPrismaClient.ts:1014:24)
+    at requireCompanyRole (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\auth\application\services\roleCatalogService.ts:16:16)
+    at ModulePermissionsService.forRole (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\auth\application\services\modulePermissionsService.ts:43:5)
+    at ModulePermissionsService.assertView (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\auth\application\services\modulePermissionsService.ts:55:10)
+    at ModuleWriteInterceptor.intercept (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\auth\infrastructure\interceptors\moduleWriteInterceptor.ts:32:18) {
+  clientVersion: '7.10.0'
+}
+PASS test/functional/customs/CF-IMP-08.spec.ts (13.914 s)
+  CF-IMP-08 · Registrar y Numerar DAM
+    √ CF-IMP-08-01 · numera la DAM con el wizard y la expone en el listado (748 ms)
+    √ CF-IMP-08-02 · vincula la DAM a un expediente arribado y actualiza su estado (712 ms)
+    √ CF-IMP-08-03 · registra la DAM por la vía directa y valida SPN, DUA y cuadre FOB (174 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        14.969 s, estimated 16 s
+Ran all test suites matching test/functional/customs/CF-IMP-08.spec.ts.
+Test results written to: test\evidencias\functional\customs\json\CF-IMP-08.json
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
