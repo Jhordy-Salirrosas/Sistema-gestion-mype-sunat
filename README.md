@@ -178,3 +178,14 @@ _Este proyecto es desarrollado bajo un esquema de Sprints iterativos con integra
 - **Lighthouse CI Performance:** [Ver reporte Lighthouse](https://fronted-sistema-mype-sunat.vercel.app/)
   - Rendimiento (Performance): $\ge 90$
   - Accesibilidad (Accessibility): $\ge 90$
+
+## Documentación de entrega
+
+- [Manual de despliegue](docs/manual-despliegue/README.md).
+- [Project Charter](docs/project-charter/README.md).
+- [Informe Final de Proyecto Integrador](docs/informe-final/README.md).
+- [Actas de conformidad](docs/actas/README.md).
+- [Documentación y evidencias de pruebas](test/evidencias/README.md).
+
+La evidencia de Compras y Ventas está en
+[`test/evidencias/escalabilidad/compras-ventas/README.md`](test/evidencias/escalabilidad/compras-ventas/README.md).
