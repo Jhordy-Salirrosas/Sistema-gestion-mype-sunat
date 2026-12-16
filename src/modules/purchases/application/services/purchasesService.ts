@@ -45,6 +45,14 @@ export class PurchasesService {
     private readonly accountingMappings?: AccountingMappingService,
   ) {}
 
+  private runTransaction<T>(fn: (tx: any) => Promise<T>): Promise<T> {
+    // Bajo saturación de la base, una recepción puede tardar > 30 s esperando
+    // locks. Un timeout de 5 s (default) o 30 s corta transacciones legítimas;
+    // 60 s evita el P2028 observado en el soak sin dejar la operación abierta
+    // indefinidamente.
+    return this.prisma.$transaction(fn, { maxWait: 10_000, timeout: 60_000 });
+  }
+
   async listPurchases(companyId: string) {
     const nationalPurchases = await this.prisma.nationalPurchase.findMany({
       where: { company_id: companyId },
@@ -310,7 +318,10 @@ export class PurchasesService {
       }
     }
 
-    const result = await this.prisma.$transaction(async (tx: any) => {
+    const result = await this.runTransaction(async (tx: any) => {
+      // Serializa la validación del comprobante y su inserción para que dos
+      // solicitudes simultáneas no conviertan el conflicto de unicidad en 500.
+      await tx.$queryRaw`SELECT 1::int AS locked FROM (SELECT pg_advisory_xact_lock(hashtext(${`purchase-doc:${companyId}:${supplierDoc}:${docTypeCode}:${docSerial}:${docNumber}`})::bigint)) AS lock`;
       const warehouse = await tx.inventoryWarehouse.findFirst({
         where: { company_id: companyId, warehouse_code: warehouseCode },
       });
@@ -341,7 +352,7 @@ export class PurchasesService {
         if (partner) supplierId = partner.id;
       }
 
-      const purchaseNumber = `COM-${Date.now().toString().slice(-8)}`;
+      const purchaseNumber = `COM-${Date.now().toString().slice(-8)}-${crypto.randomUUID().slice(0, 6).toUpperCase()}`;
       let totalNet = 0;
       let totalIgv = 0;
       let totalAmount = 0;
@@ -511,9 +522,28 @@ export class PurchasesService {
     const receivedAt = dto.receivedAt ? new Date(dto.receivedAt) : new Date();
     const recibidos: { item: any; quantity: number; unitCost: number }[] = [];
 
-    const result = await this.prisma.$transaction(async (tx: any) => {
+    const result = await this.runTransaction(async (tx: any) => {
+      // Bloquea la recepción por compra y vuelve a leer el saldo pendiente
+      // dentro de la transacción. Sin esto, dos recepciones simultáneas
+      // pueden superar la cantidad comprada y duplicar movimientos.
+      await tx.$queryRaw`SELECT 1::int AS locked FROM (SELECT pg_advisory_xact_lock(hashtext(${`purchase-receive:${companyId}:${id}`})::bigint)) AS lock`;
+      const existente = await tx.nationalPurchase.findFirst({
+        where: { id, company_id: companyId },
+        include: { items: true },
+      });
+      if (!existente) throw new NotFoundException('Compra no encontrada.');
+      if (existente.status === 'ANULADA') throw new BadRequestException('La compra estÃ¡ anulada.');
+      if (existente.reception_status === 'RECIBIDA') throw new BadRequestException('La compra ya fue recibida completamente.');
+      const pendientes = existente.items
+        .map((i: any) => ({ item: i, pendiente: Number(i.quantity) - Number(i.received_quantity ?? 0) }))
+        .filter((x: any) => x.pendiente > 0);
+      if (pendientes.length === 0) throw new BadRequestException('La compra no tiene cantidades pendientes de recepciÃ³n.');
+      const solicitados: Array<{ itemId: string; quantity: number; rejectedQuantity?: number; reason?: string; notes?: string }> = dto.items?.length
+        ? dto.items
+        : pendientes.map((x: any) => ({ itemId: x.item.id, quantity: x.pendiente }));
+
       for (const [index, solicitud] of solicitados.entries()) {
-        const fila = pendientes.find((x) => x.item.id === solicitud.itemId);
+        const fila = pendientes.find((x: any) => x.item.id === solicitud.itemId);
         if (!fila) throw new BadRequestException('Ítem de compra inválido o ya recibido.');
         const cantidad = Number(solicitud.quantity);
         const rechazada = Number(solicitud.rejectedQuantity ?? 0);
@@ -689,7 +719,7 @@ export class PurchasesService {
       throw new BadRequestException('Las reglas GASTO están incompletas: se requieren las líneas 1 y 3.');
     }
     const fecha = dto.issueDate ? new Date(dto.issueDate) : new Date();
-    const numero = `CXP-${Date.now().toString().slice(-8)}`;
+    const numero = `CXP-${Date.now().toString().slice(-8)}-${crypto.randomUUID().slice(0, 6).toUpperCase()}`;
     const compra = await this.prisma.nationalPurchase.create({
       data: {
         company_id: companyId, purchase_number: numero, supplier_doc_type: '6', supplier_doc_number: dto.supplierDocNumber.trim(),
@@ -724,25 +754,42 @@ export class PurchasesService {
     }
   }
 
-  async supplierStatement(companyId: string, supplierDoc: string) {
-    const compras = await this.prisma.nationalPurchase.findMany({
-      where: { company_id: companyId, supplier_doc_number: supplierDoc.trim(), status: { not: 'ANULADA' } },
-      orderBy: { issue_date: 'desc' },
-      select: { id: true, purchase_number: true, document_serial: true, document_number: true, issue_date: true, total_amount: true, paid_amount: true, credit_amount: true, status: true },
-    });
+  async supplierStatement(companyId: string, supplierDoc: string, options: { limit?: number; offset?: number } = {}) {
+    const rawLimit = Number(options.limit);
+    const rawOffset = Number(options.offset);
+    const limit = Number.isFinite(rawLimit) ? Math.min(500, Math.max(1, Math.floor(rawLimit))) : 100;
+    const offset = Number.isFinite(rawOffset) ? Math.max(0, Math.floor(rawOffset)) : 0;
+    const where: any = { company_id: companyId, supplier_doc_number: supplierDoc.trim(), status: { not: 'ANULADA' } };
+    const [compras, resumen] = await Promise.all([
+      this.prisma.nationalPurchase.findMany({
+        where,
+        orderBy: { issue_date: 'desc' },
+        skip: offset,
+        take: limit,
+        select: { id: true, purchase_number: true, document_serial: true, document_number: true, issue_date: true, total_amount: true, paid_amount: true, credit_amount: true, status: true },
+      }),
+      this.prisma.nationalPurchase.aggregate({
+        where,
+        _sum: { total_amount: true, paid_amount: true, credit_amount: true },
+        _count: { _all: true },
+      }),
+    ]);
     const numeros = compras.map((c) => c.purchase_number);
-    const pagos = numeros.length === 0 ? [] : await this.prisma.treasuryMovement.findMany({
-      where: { company_id: companyId, source_module: 'PURCHASES', source_reference_id: { in: numeros }, direction: 'EGRESO' },
+    const numerosSet = new Set(numeros);
+    const pagos = numeros.length === 0 ? [] : (await this.prisma.treasuryMovement.findMany({
+      where: { company_id: companyId, source_module: 'PURCHASES', direction: 'EGRESO', source_reference_id: { in: numeros } },
       orderBy: { movement_date: 'desc' },
-    });
-    const total = compras.reduce((s, c) => s + Number(c.total_amount), 0);
-    const pagado = compras.reduce((s, c) => s + Number(c.paid_amount ?? 0), 0);
-    const acreditado = compras.reduce((s, c) => s + Number(c.credit_amount ?? 0), 0);
+    })).filter((p) => numerosSet.has(p.source_reference_id ?? ''));
+    const total = Number(resumen._sum?.total_amount ?? 0);
+    const pagado = Number(resumen._sum?.paid_amount ?? 0);
+    const acreditado = Number(resumen._sum?.credit_amount ?? 0);
+    const totalRegistros = Number(resumen._count?._all ?? 0);
     return {
       supplierDoc: supplierDoc.trim(),
       purchases: compras.map((c) => ({ id: c.id, number: c.purchase_number, document: `${c.document_serial}-${c.document_number}`, date: c.issue_date, total: Number(c.total_amount), paid: Number(c.paid_amount ?? 0), balance: Math.round((Number(c.total_amount) - Number(c.credit_amount ?? 0) - Number(c.paid_amount ?? 0)) * 100) / 100, status: c.status })),
       payments: pagos.map((p) => ({ id: p.id, date: p.movement_date, amount: Number(p.amount), method: p.payment_method, reference: p.source_reference_id, concept: p.concept })),
       totals: { total: Math.round(total * 100) / 100, paid: Math.round(pagado * 100) / 100, credited: Math.round(acreditado * 100) / 100, balance: Math.round((total - acreditado - pagado) * 100) / 100 },
+      pagination: { limit, offset, total: totalRegistros, hasMore: offset + compras.length < totalRegistros },
     };
   }
 
@@ -870,26 +917,39 @@ export class PurchasesService {
   }
 
   async createSupplierCreditNote(companyId: string, purchaseId: string, dto: { amount: number; reason: string; issueDate?: string; notes?: string }, createdBy?: string) {
-    const purchase = await this.prisma.nationalPurchase.findFirst({ where: { id: purchaseId, company_id: companyId }, include: { items: true } });
-    if (!purchase) throw new NotFoundException('Compra no encontrada.');
-    if (purchase.status === 'ANULADA') throw new BadRequestException('La compra está anulada.');
-    const total = Number(purchase.total_amount);
-    const credito = Number(purchase.credit_amount ?? 0);
-    const pagado = Number(purchase.paid_amount ?? 0);
-    const disponible = Math.round((total - credito - pagado) * 100) / 100;
     const monto = Math.round(Number(dto.amount) * 100) / 100;
-    if (!(monto > 0) || monto > disponible + 0.005) throw new BadRequestException(`El importe debe estar entre 0.01 y ${disponible.toFixed(2)}.`);
+    if (!(monto > 0)) throw new BadRequestException('El importe debe ser mayor a cero.');
     if (!dto.reason?.trim()) throw new BadRequestException('Indique el motivo de la nota de crédito.');
     const fecha = dto.issueDate ? new Date(dto.issueDate) : new Date();
     const year = fecha.getFullYear();
-    const ultima = await this.prisma.supplierCreditNote.findFirst({ where: { company_id: companyId, note_number: { startsWith: `NCC-${year}-` } }, orderBy: { note_number: 'desc' } });
-    const secuencia = ultima ? Number(ultima.note_number.split('-')[2]) + 1 : 1;
-    const numero = `NCC-${year}-${String(secuencia).padStart(4, '0')}`;
     const neto = Math.round((monto / 1.18) * 100) / 100;
     const igv = Math.round((monto - neto) * 100) / 100;
-    const nota = await this.prisma.supplierCreditNote.create({ data: { company_id: companyId, purchase_id: purchaseId, note_number: numero, issue_date: fecha, amount: monto, net_amount: neto, igv_amount: igv, reason: dto.reason.trim(), notes: dto.notes?.trim() || null, created_by: createdBy || null } });
-    const nuevoCredito = Math.round((credito + monto) * 100) / 100;
-    await this.prisma.nationalPurchase.update({ where: { id: purchaseId }, data: { credit_amount: nuevoCredito, status: pagado + nuevoCredito >= total - 0.005 ? 'PAGADA' : 'PAGO_PARCIAL' } });
+    const resultado = await this.runTransaction(async (tx: any) => {
+      // El lock y la creación viven en la misma transacción: si solo se
+      // protegiera la lectura del máximo, dos notas concurrentes podrían
+      // obtener el mismo número antes de que la primera se confirme.
+      await tx.$queryRaw`SELECT 1::int AS locked FROM (SELECT pg_advisory_xact_lock(hashtext(${`supplier-credit-note:${companyId}:${year}`})::bigint)) AS lock`;
+      const purchase = await tx.nationalPurchase.findFirst({ where: { id: purchaseId, company_id: companyId } });
+      if (!purchase) throw new NotFoundException('Compra no encontrada.');
+      if (purchase.status === 'ANULADA') throw new BadRequestException('La compra está anulada.');
+      const total = Number(purchase.total_amount);
+      const credito = Number(purchase.credit_amount ?? 0);
+      const pagado = Number(purchase.paid_amount ?? 0);
+      const disponible = Math.round((total - credito - pagado) * 100) / 100;
+      if (monto > disponible + 0.005) throw new BadRequestException(`El importe debe estar entre 0.01 y ${disponible.toFixed(2)}.`);
+      const maxRows = await tx.$queryRaw<Array<{ max_seq: number | string | null }>>`
+        SELECT COALESCE(MAX(CASE WHEN note_number ~ ${`^NCC-${year}-[0-9]+$`}
+          THEN split_part(note_number, '-', 3)::int END), 0) AS max_seq
+        FROM supplier_credit_notes
+        WHERE company_id = ${companyId} AND note_number LIKE ${`NCC-${year}-%`}
+      `;
+      const numero = `NCC-${year}-${String(Number(maxRows[0]?.max_seq ?? 0) + 1).padStart(4, '0')}`;
+      const nota = await tx.supplierCreditNote.create({ data: { company_id: companyId, purchase_id: purchaseId, note_number: numero, issue_date: fecha, amount: monto, net_amount: neto, igv_amount: igv, reason: dto.reason.trim(), notes: dto.notes?.trim() || null, created_by: createdBy || null } });
+      const nuevoCredito = Math.round((credito + monto) * 100) / 100;
+      await tx.nationalPurchase.update({ where: { id: purchaseId }, data: { credit_amount: nuevoCredito, status: pagado + nuevoCredito >= total - 0.005 ? 'PAGADA' : 'PAGO_PARCIAL' } });
+      return { nota, numero, purchase };
+    });
+    const { nota, numero, purchase } = resultado;
     if (this.accounting) {
       const reglas = await this.prisma.accountingRule.findMany({ where: { company_id: companyId, process_code: 'COMPRA', is_active: true }, orderBy: { line_order: 'asc' } });
       const porOrden = new Map<number, string>(reglas.map((r) => [Number(r.line_order), String(r.account_code)]));
@@ -907,7 +967,7 @@ export class PurchasesService {
   }
 
   async payPurchase(companyId: string, id: string, dto: PayPurchaseDto, confirmedBy?: string) {
-    const purchase = await this.prisma.nationalPurchase.findFirst({
+    let purchase: any = await this.prisma.nationalPurchase.findFirst({
       where: { id, company_id: companyId },
       include: { items: true },
     });
@@ -940,11 +1000,11 @@ export class PurchasesService {
     if (purchase.status === 'ANULADA') throw new BadRequestException('La compra está anulada.');
     if (purchase.status === 'PAGADA') throw new BadRequestException('La compra ya está pagada.');
 
-    const total = Number(purchase.total_amount);
+    let total = Number(purchase.total_amount);
     const pagado = Number(purchase.paid_amount ?? 0);
     const credito = Number(purchase.credit_amount ?? 0);
     const saldo = Math.round((total - credito - pagado) * 100) / 100;
-    const monto = Math.round(Number(dto.amount ?? saldo) * 100) / 100;
+    let monto = Math.round(Number(dto.amount ?? saldo) * 100) / 100;
     if (!(monto > 0) || monto > saldo) {
       throw new BadRequestException(`El monto debe estar entre 0.01 y ${saldo.toFixed(2)}.`);
     }
@@ -956,21 +1016,43 @@ export class PurchasesService {
     if (this.accounting && reglasPago.length === 0) {
       throw new BadRequestException('No hay reglas contables para PAGO. Configúrelas antes de pagar.');
     }
-    const nuevoPagado = Math.round((pagado + monto) * 100) / 100;
-    const nuevoEstado = nuevoPagado + credito >= total - 0.005 ? 'PAGADA' : 'PAGO_PARCIAL';
+    let nuevoPagado = Math.round((pagado + monto) * 100) / 100;
+    let nuevoEstado = nuevoPagado + credito >= total - 0.005 ? 'PAGADA' : 'PAGO_PARCIAL';
 
-    const movimiento = await this.prisma.$transaction(async (tx: any) => {
+    const movimiento = await this.runTransaction(async (tx: any) => {
+      // Seriabiliza pagos concurrentes de la misma compra y recalcula el saldo
+      // dentro de la transacción para no sobrepagar ni duplicar movimientos.
+      await tx.$queryRaw`SELECT 1::int AS locked FROM (SELECT pg_advisory_xact_lock(hashtext(${`purchase-pay:${companyId}:${id}`})::bigint)) AS lock`;
+      const actual = await tx.nationalPurchase.findFirst({
+        where: { id, company_id: companyId },
+        include: { items: true },
+      });
+      if (!actual) throw new NotFoundException('Compra no encontrada.');
+      if (actual.status === 'ANULADA') throw new BadRequestException('La compra está anulada.');
+      if (actual.status === 'PAGADA') throw new BadRequestException('La compra ya está pagada.');
+      const pagadoActual = Number(actual.paid_amount ?? 0);
+      const creditoActual = Number(actual.credit_amount ?? 0);
+      const totalActual = Number(actual.total_amount);
+      const saldoActual = Math.round((totalActual - creditoActual - pagadoActual) * 100) / 100;
+      monto = Math.round(Number(dto.amount ?? saldoActual) * 100) / 100;
+      if (!(monto > 0) || monto > saldoActual) {
+        throw new BadRequestException(`El monto debe estar entre 0.01 y ${saldoActual.toFixed(2)}.`);
+      }
+      nuevoPagado = Math.round((pagadoActual + monto) * 100) / 100;
+      nuevoEstado = nuevoPagado + creditoActual >= totalActual - 0.005 ? 'PAGADA' : 'PAGO_PARCIAL';
+      total = totalActual;
+      purchase = actual;
       const creado = await tx.treasuryMovement.create({
         data: {
           company_id: companyId,
           movement_date: fecha,
           direction: 'EGRESO',
-          document_reference: `${purchase.document_serial}-${purchase.document_number}`,
-          counterpart_name: purchase.supplier_name,
-          concept: `Pago ${nuevoEstado === 'PAGADA' ? 'total' : 'parcial'} compra ${purchase.purchase_number}`,
+          document_reference: `${actual.document_serial}-${actual.document_number}`,
+          counterpart_name: actual.supplier_name,
+          concept: `Pago ${nuevoEstado === 'PAGADA' ? 'total' : 'parcial'} compra ${actual.purchase_number}`,
           amount: monto,
           source_module: 'PURCHASES',
-          source_reference_id: purchase.purchase_number,
+          source_reference_id: actual.purchase_number,
           payment_method: metodo,
           bank_name: dto.bankName ?? null,
         },
@@ -1287,7 +1369,7 @@ export class PurchasesService {
     const nuevoPagado = r2(pagadoActual + monto);
     const shouldPromoteToApproved = impOrder.status === 'PENDIENTE_COMPRA' || impOrder.current_stage_index < 1;
 
-    const resultTx = await this.prisma.$transaction(async (tx: any) => {
+    const resultTx = await this.runTransaction(async (tx: any) => {
       let movimiento: any = null;
       if (monto > 0) {
         movimiento = await tx.treasuryMovement.create({

@@ -24,6 +24,7 @@ const conflicto = (target: string) => Object.assign(new Error('Unique constraint
 
 /** `findFirst` sirve para dos cosas: numerar y buscar por clave de idempotencia. */
 const crearPrisma = (opciones: { ultimoNumero?: number | null; existente?: any } = {}) => ({
+  $queryRaw: jest.fn().mockResolvedValue([{ last_number: 8 }]),
   accountingEntry: {
     create: jest.fn(),
     findFirst: jest.fn(async (args: any) => {
@@ -53,6 +54,7 @@ describe('CP-CON-15 | Persistencia y contrato de la API', () => {
 
   it('trata como colisión de numeración un conflicto sin detalle del índice', async () => {
     const prisma = crearPrisma({ ultimoNumero: null });
+    prisma.$queryRaw.mockResolvedValue([{ last_number: 1 }]);
     prisma.accountingEntry.create
       .mockRejectedValueOnce(conflicto(''))
       .mockResolvedValueOnce({ id: 'e-1' });

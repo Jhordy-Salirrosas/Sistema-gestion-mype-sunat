@@ -1,0 +1,1636 @@
+# Evidencia: suite unitaria backend (Jest, --runInBand)
+# Comando: node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand test/unit
+# Node: v24.24.0
+# Fecha: 2026-12-16
+# Nota: se redactaron las credenciales demo impresas por los logs del seed.
+node.exe : (node:3348) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+En línea: 1 Carácter: 715
++ ... arias.log'; & "$nodeDir\node.exe" --experimental-vm-modules node_modu ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:3348) Exp...nge at any time:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS test/unit/invoices/emitirComprobanteService.spec.ts (9.956 s)
+[Nest] 3348  - 16/12/2026, 10:19:42 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000001 por S/ 1180.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:19:42 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000001 por S/ 1180.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:19:42 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000001 por S/ 1180.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:19:42 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000001 por S/ 1180.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:19:42 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000001 por S/ 118.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:19:42 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000001 por S/ 118.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:19:42 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000001 por S/ 118.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:19:42 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000001 por S/ 118.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:19:42 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000001 por S/ 88.50 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:19:42 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000001 por S/ 118.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:19:42 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000001 por S/ 118.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:19:42 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000001 por S/ 106.20 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:19:42 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000001 por S/ 118.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:19:42 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000001 por S/ 59.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:19:42 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000001 por S/ 59.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:19:42 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000001 por S/ 59.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:19:42 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000001 por S/ 59.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:19:42 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000001 por S/ 59.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:19:42 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000001 por S/ 59.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:19:42 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000001 por S/ 59.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:19:42 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000001 por S/ 59.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:19:42 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000001 por S/ 118.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:19:42 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000001 por S/ 118.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:19:42 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000001 por S/ 212.40 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:19:42 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000001 por S/ 118.00 (1 línea(s))
+[Nest] 3348  - 13/11/2026, 12:00:00 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000001 por S/ 118.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:19:43 a. m.    WARN [InvoiceAccountingBridgeService] Puente contable incompleto para F001-00000143: Kardex: falta el comprobante original para acreditar el costo de devolución.
+[Nest] 3348  - 16/12/2026, 10:19:43 a. m.    WARN [InvoiceAccountingBridgeService] Puente contable incompleto para F001-00000143: Kardex: el comprobante original no existe.
+[Nest] 3348  - 16/12/2026, 10:19:43 a. m.    WARN [InvoiceAccountingBridgeService] Puente contable incompleto para F001-00000143: Kardex CEM-001: falta costo histórico o la devolución supera la salida original.
+[Nest] 3348  - 16/12/2026, 10:19:43 a. m.    WARN [InvoiceAccountingBridgeService] Puente contable incompleto para F001-00000143: Contabilidad: no hay reglas de contabilización para VENTA. Configúrelas antes de emitir.
+[Nest] 3348  - 16/12/2026, 10:19:43 a. m.    WARN [InvoiceAccountingBridgeService] Puente contable incompleto para F001-00000143: Contabilidad: asiento automático bloqueado por descuento 01/03; requiere revisión contable.
+[Nest] 3348  - 16/12/2026, 10:19:43 a. m.    WARN [InvoiceAccountingBridgeService] Puente contable incompleto para F001-00000143: Kardex CEM-001: el producto no existe en el inventario de la empresa, así que la línea no genera movimiento de almacén.
+[Nest] 3348  - 16/12/2026, 10:19:43 a. m.    WARN [InvoiceAccountingBridgeService] Puente contable incompleto para F001-00000143: Contabilidad: periodo cerrado
+[Nest] 3348  - 16/12/2026, 10:19:43 a. m.    WARN [InvoiceAccountingBridgeService] Puente contable incompleto para F001-00000143: Kardex CEM-001: sin capa
+[Nest] 3348  - 16/12/2026, 10:19:43 a. m.    WARN [InvoiceAccountingBridgeService] Puente contable incompleto para F001-00000143: Contabilidad: mapeo VENTA incompleto (igv); asiento pendiente, sin cuentas de respaldo.
+PASS test/unit/invoices/ta68-puente-kardex-contabilidad.spec.ts
+PASS test/unit/sire/sireReadOnlyPeriodsClient.spec.ts
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Iniciando consulta de períodos SIRE (libro=080000)
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Solicitando token de acceso a la API SIRE de SUNAT
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Iniciando consulta de períodos SIRE (libro=140000)
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Solicitando token de acceso a la API SIRE de SUNAT
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Solicitando token de acceso a la API SIRE de SUNAT
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Iniciando consulta de períodos SIRE (libro=140000)
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Solicitando token de acceso a la API SIRE de SUNAT
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Iniciando consulta de períodos SIRE (libro=140000)
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Solicitando token de acceso a la API SIRE de SUNAT
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Iniciando consulta de períodos SIRE (libro=140000)
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Solicitando token de acceso a la API SIRE de SUNAT
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Iniciando consulta de períodos SIRE (libro=140000)
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Solicitando token de acceso a la API SIRE de SUNAT
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Iniciando consulta de períodos SIRE (libro=140000)
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Solicitando token de acceso a la API SIRE de SUNAT
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Iniciando consulta de períodos SIRE (libro=140000)
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Solicitando token de acceso a la API SIRE de SUNAT
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Iniciando consulta de períodos SIRE (libro=140000)
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Solicitando token de acceso a la API SIRE de SUNAT
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Iniciando consulta de períodos SIRE (libro=140000)
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Solicitando token de acceso a la API SIRE de SUNAT
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Iniciando consulta de períodos SIRE (libro=140000)
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Solicitando token de acceso a la API SIRE de SUNAT
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Iniciando consulta de períodos SIRE (libro=140000)
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Solicitando token de acceso a la API SIRE de SUNAT
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Iniciando consulta de períodos SIRE (libro=140000)
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Solicitando token de acceso a la API SIRE de SUNAT
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Iniciando consulta de períodos SIRE (libro=140000)
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Solicitando token de acceso a la API SIRE de SUNAT
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Iniciando consulta de períodos SIRE (libro=140000)
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Solicitando token de acceso a la API SIRE de SUNAT
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Iniciando consulta de períodos SIRE (libro=140000)
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Solicitando token de acceso a la API SIRE de SUNAT
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Iniciando consulta de períodos SIRE (libro=140000)
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Solicitando token de acceso a la API SIRE de SUNAT
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Iniciando consulta de períodos SIRE (libro=140000)
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Solicitando token de acceso a la API SIRE de SUNAT
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Iniciando consulta de períodos SIRE (libro=140000)
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Solicitando token de acceso a la API SIRE de SUNAT
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Iniciando consulta de períodos SIRE (libro=140000)
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Solicitando token de acceso a la API SIRE de SUNAT
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Iniciando consulta de períodos SIRE (libro=140000)
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Solicitando token de acceso a la API SIRE de SUNAT
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Iniciando consulta de períodos SIRE (libro=140000)
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Solicitando token de acceso a la API SIRE de SUNAT
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Iniciando consulta de períodos SIRE (libro=140000)
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Solicitando token de acceso a la API SIRE de SUNAT
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Iniciando consulta de períodos SIRE (libro=140000)
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Solicitando token de acceso a la API SIRE de SUNAT
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Iniciando consulta de períodos SIRE (libro=140000)
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Solicitando token de acceso a la API SIRE de SUNAT
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Iniciando consulta de períodos SIRE (libro=140000)
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Solicitando token de acceso a la API SIRE de SUNAT
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Iniciando consulta de períodos SIRE (libro=140000)
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Solicitando token de acceso a la API SIRE de SUNAT
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Iniciando consulta de períodos SIRE (libro=140000)
+[Nest] 3348  - 16/12/2026, 10:19:44 a. m.     LOG [SireReadOnlyPeriodsClient] Solicitando token de acceso a la API SIRE de SUNAT
+[Nest] 3348  - 16/12/2026, 10:19:49 a. m.    WARN [InvoiceDownloadService] Comprobante F001-143 sin XML guardado: se regenera y se firma antes de entregarlo
+[Nest] 3348  - 16/12/2026, 10:19:49 a. m.    WARN [InvoiceDownloadService] Comprobante F001-143 sin XML guardado: se regenera y se firma antes de entregarlo
+[Nest] 3348  - 16/12/2026, 10:19:49 a. m.    WARN [InvoiceDownloadService] Comprobante F001-143 sin XML guardado: se regenera y se firma antes de entregarlo
+[Nest] 3348  - 16/12/2026, 10:19:49 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+PASS test/unit/invoices/ta65-descargas-xml-cdr-pdf-qr.spec.ts (6.183 s)
+PASS test/unit/invoices/ta63-credito-detraccion-spot.spec.ts
+PASS test/unit/accounting/CP-CON-15.controlador-contabilidad.spec.ts
+[Nest] 3348  - 16/12/2026, 10:19:53 a. m.   ERROR [QueueService] No se pudo encolar la consulta SIRE message-1: 
+password authentication failed for user postgres
+[Nest] 3348  - 16/12/2026, 10:19:53 a. m.   ERROR [QueueService] No se puede encolar la consulta SIRE message-1: 
+PgBoss está en modo bypass.
+[Nest] 3348  - 16/12/2026, 10:19:53 a. m.   ERROR [QueueService] PgBoss no devolvió id para la consulta SIRE message-1.
+PASS test/unit/resilience/queue.service.spec.ts
+[Nest] 3348  - 16/12/2026, 10:19:53 a. m.     LOG [QueueService] Inicializando colas SIRE: sunat-sire-periods-queue y sunat-sire-periods-dlq
+[Nest] 3348  - 16/12/2026, 10:19:53 a. m.     LOG [QueueService] Colas SIRE inicializadas: sunat-sire-periods-queue y sunat-sire-periods-dlq
+[Nest] 3348  - 16/12/2026, 10:19:53 a. m.     LOG [QueueService] Inicializando colas del menú SIRE: sunat-sire-import-queue y sunat-sire-import-dlq
+[Nest] 3348  - 16/12/2026, 10:19:53 a. m.     LOG [QueueService] Colas del menú SIRE inicializadas: sunat-sire-import-queue y sunat-sire-import-dlq
+[Nest] 3348  - 16/12/2026, 10:19:53 a. m.     LOG [QueueService] Servicio de colas PgBoss iniciado correctamente
+[Nest] 3348  - 16/12/2026, 10:19:53 a. m.     LOG [QueueService] Registrando worker de SIRE en sunat-sire-periods-queue
+[Nest] 3348  - 16/12/2026, 10:19:53 a. m.     LOG [QueueService] Worker de SIRE registrado en sunat-sire-periods-queue (id=worker-id)
+[Nest] 3348  - 16/12/2026, 10:19:53 a. m.     LOG [QueueService] Registrando worker de SIRE en sunat-sire-periods-queue
+[Nest] 3348  - 16/12/2026, 10:19:53 a. m.     LOG [QueueService] Worker de SIRE registrado en sunat-sire-periods-queue (id=worker-id)
+[Nest] 3348  - 16/12/2026, 10:19:53 a. m.     LOG [QueueService] Registrando worker de DLQ SIRE en sunat-sire-periods-dlq
+[Nest] 3348  - 16/12/2026, 10:19:53 a. m.     LOG [QueueService] Worker de DLQ SIRE registrado en sunat-sire-periods-dlq (id=worker-id)
+[Nest] 3348  - 16/12/2026, 10:19:53 a. m.    WARN [QueueService] No se registra el worker sunat-sire-periods-queue: PgBoss está en modo bypass.
+[Nest] 3348  - 16/12/2026, 10:19:53 a. m.    WARN [QueueService] No se registra el worker de DLQ sunat-sire-periods-dlq: PgBoss está en modo bypass.
+[Nest] 3348  - 16/12/2026, 10:19:53 a. m.     LOG [QueueService] Inicializando colas SIRE: sunat-sire-periods-queue y sunat-sire-periods-dlq
+[Nest] 3348  - 16/12/2026, 10:19:53 a. m.     LOG [QueueService] Colas SIRE inicializadas: sunat-sire-periods-queue y sunat-sire-periods-dlq
+[Nest] 3348  - 16/12/2026, 10:19:53 a. m.     LOG [QueueService] Inicializando colas del menú SIRE: sunat-sire-import-queue y sunat-sire-import-dlq
+[Nest] 3348  - 16/12/2026, 10:19:53 a. m.     LOG [QueueService] Colas del menú SIRE inicializadas: sunat-sire-import-queue y sunat-sire-import-dlq
+[Nest] 3348  - 16/12/2026, 10:19:53 a. m.     LOG [QueueService] Servicio de colas PgBoss iniciado correctamente
+PASS test/unit/sire/sirePeriodsJobConsumer.spec.ts
+PASS test/unit/invoices/creationGuards.spec.ts
+PASS test/unit/customs/masterDataServiceBranches.spec.ts
+PASS test/unit/invoices/ta62-multi-item-catalogo07-icbper.spec.ts
+[Nest] 3348  - 16/12/2026, 10:19:55 a. m.    WARN [StockValidationService] [TA-62] El producto NO-EXISTE no está en el inventario: no se validó su stock
+PASS test/unit/invoices/emitirComprobanteAdapter.spec.ts
+PASS test/unit/invoices/ta67-resumenes-diarios-y-bajas.spec.ts
+PASS test/unit/invoices/ta58-integracion-pipeline.spec.ts
+PASS test/unit/sire/sireUseCaseBranchCoverage.spec.ts
+PASS test/unit/invoices/ta29-api-consulta.spec.ts
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.   ERROR [InvoiceJobConsumer] Job sin invoice_id: se descarta
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.   ERROR [InvoiceJobConsumer] [TA-28] inv-1: M1_PREPARATION_INFRAESTRUCTURA 
+(CARGA)
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.   ERROR [InvoiceJobConsumer] [TA-28] inv-1: M1_PREPARATION_INFRAESTRUCTURA 
+(CARGA)
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.   ERROR [InvoiceJobConsumer] [TA-28] inv-1: M1_PREPARATION_INFRAESTRUCTURA 
+(CARGA)
+PASS test/unit/invoices/ta28-consumidor-cola.spec.ts
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.     LOG [InvoiceJobConsumer] XML firmado de F001-1 guardado (sha256 hash-de-prueba…)
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.     LOG [InvoiceJobConsumer] XML firmado de F001-1 guardado (sha256 hash-de-prueba…)
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.     LOG [InvoiceJobConsumer] Consumidor de comprobantes registrado
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.     LOG [InvoiceJobConsumer] XML firmado de F001-1 guardado (sha256 hash-de-prueba…)
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.     LOG [InvoiceJobConsumer] XML firmado de F001-1 guardado (sha256 hash-de-prueba…)
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.     LOG [InvoiceJobConsumer] XML firmado de F001-1 guardado (sha256 hash-de-prueba…)
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.     LOG [InvoiceJobConsumer] XML firmado de F001-1 guardado (sha256 hash-de-prueba…)
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.     LOG [InvoiceJobConsumer] XML firmado de F001-1 guardado (sha256 hash-de-prueba…)
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.     LOG [InvoiceJobConsumer] XML firmado de F001-1 guardado (sha256 hash-de-prueba…)
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.    WARN [InvoiceJobConsumer] [TA-68] inv-1: M1_ACCOUNTING_PENDING: el puente no produjo asiento; revise el mapeo y el motivo registrado. No se aplican cuentas de respaldo.
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.    WARN [InvoiceJobConsumer] [CONTABILIDAD] inv-1: asiento automático omitido; trabajo pendiente recuperable.
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.     LOG [InvoiceJobConsumer] XML firmado de F001-1 guardado (sha256 hash…)
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.    WARN [InvoiceJobConsumer] [TA-68] inv-1: M1_ACCOUNTING_REVIEW_REQUIRED
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.    WARN [InvoiceJobConsumer] [CONTABILIDAD] inv-1: asiento automático omitido; trabajo pendiente recuperable.
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.     LOG [InvoiceJobConsumer] XML firmado de F001-1 guardado (sha256 hash…)
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.    WARN [InvoiceJobConsumer] [TA-68] inv-1: M1_ACCOUNTING_REVIEW_REQUIRED
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.    WARN [InvoiceJobConsumer] [CONTABILIDAD] inv-1: asiento automático omitido; trabajo pendiente recuperable.
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.     LOG [InvoiceJobConsumer] XML firmado de F001-1 guardado (sha256 hash…)
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.    WARN [InvoiceJobConsumer] [TA-68] inv-1: Contabilidad temporalmente ausente
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.    WARN [InvoiceJobConsumer] [CONTABILIDAD] inv-1: asiento automático omitido; trabajo pendiente recuperable.
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 10
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000010 por S/ 118.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 10
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000010 por S/ 118.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 10
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000010 por S/ 118.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 10
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000010 por S/ 118.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 10
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000010 por S/ 118.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 10
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 10
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000010 por S/ 118.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 10
+[Nest] 3348  - 16/12/2026, 10:20:01 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000010 por S/ 118.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:20:02 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:02 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 10
+[Nest] 3348  - 16/12/2026, 10:20:02 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000010 por S/ 118.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:20:02 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+PASS test/unit/invoices/atomicInvoiceCreation.spec.ts
+  ● Console
+
+    console.error
+      OUTBOX_WRITE_FAILED: no se pudo registrar el comprobante ni su evento
+
+      103 |       }
+      104 |
+    > 105 |       console.error('OUTBOX_WRITE_FAILED: no se pudo registrar el comprobante ni su evento');
+          |               ^
+      106 |
+      107 |       throw new InternalServerErrorException({
+      108 |         code: 'OUTBOX_WRITE_FAILED',
+
+      at PrismaInvoiceRepository.saveWithTransactionalOutbox 
+(src/modules/invoices/infrastructure/persistence/prismaInvoiceRepository.ts:105:15)
+      at EmitirComprobanteService.persistir 
+(src/modules/invoices/application/services/emitirComprobanteService.ts:648:23)
+      at EmitirComprobanteService.emitir (src/modules/invoices/application/services/emitirComprobanteService.ts:195:24)
+      at prisma.$transaction.timeout (src/modules/invoices/application/services/atomicInvoiceCreationService.ts:90:22)
+      at AtomicInvoiceCreationService.emitir 
+(src/modules/invoices/application/services/atomicInvoiceCreationService.ts:51:23)
+      at Object.<anonymous> (test/unit/invoices/atomicInvoiceCreation.spec.ts:160:2)
+
+[Nest] 3348  - 16/12/2026, 10:20:03 a. m.   ERROR [ImportarPropuestaSireUseCase] No se pudo encolar la importación 
+SIRE 0b7ae7ef-6670-4585-a1fe-37f5fa419750: Error: PgBoss está en modo bypass.
+[Nest] 3348  - 16/12/2026, 10:20:03 a. m.   ERROR [ReportarSireUseCase] No se pudo encolar el reporte SIRE 
+c1217545-2a3e-47c1-b6e4-30f4a50d2249: Error: sin cola
+[Nest] 3348  - 16/12/2026, 10:20:03 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 10
+[Nest] 3348  - 16/12/2026, 10:20:03 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000010 por S/ 118.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:20:03 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 10
+[Nest] 3348  - 16/12/2026, 10:20:03 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000010 por S/ 118.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:20:03 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 10
+[Nest] 3348  - 16/12/2026, 10:20:03 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 10
+[Nest] 3348  - 16/12/2026, 10:20:03 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000010 por S/ 118.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:20:03 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 10
+[Nest] 3348  - 16/12/2026, 10:20:03 a. m.     LOG [EmitirComprobanteService] [M1] Emitido F001-00000010 por S/ 118.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:20:03 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 07-BC01 reservó el correlativo 10
+[Nest] 3348  - 16/12/2026, 10:20:03 a. m.     LOG [EmitirComprobanteService] [M1] Emitido BC01-00000010 por S/ 118.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:20:03 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 07-BC01 reservó el correlativo 10
+[Nest] 3348  - 16/12/2026, 10:20:03 a. m.     LOG [EmitirComprobanteService] [M1] Emitido BC01-00000010 por S/ 118.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:20:03 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 08-BD01 reservó el correlativo 10
+[Nest] 3348  - 16/12/2026, 10:20:03 a. m.     LOG [EmitirComprobanteService] [M1] Emitido BD01-00000010 por S/ 118.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:20:03 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 08-BD01 reservó el correlativo 10
+[Nest] 3348  - 16/12/2026, 10:20:03 a. m.     LOG [EmitirComprobanteService] [M1] Emitido BD01-00000010 por S/ 118.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:20:03 a. m.     LOG [ImportarPropuestaSireUseCase] Importación SIRE registrada (messageId=c87d9f71-cd08-4959-aa22-f944f78c01a8, periodo=202401, libro=RCE_COMPRAS, backend=SUPABASE)
+[Nest] 3348  - 16/12/2026, 10:20:03 a. m.     LOG [ImportarPropuestaSireUseCase] Importación SIRE registrada (messageId=7d84ed90-6c40-4283-8b1f-d25674dc2974, periodo=202402, libro=RVIE_VENTAS, backend=SUPABASE)
+[Nest] 3348  - 16/12/2026, 10:20:03 a. m.     LOG [ImportarPropuestaSireUseCase] Importación SIRE registrada (messageId=71562815-46f7-43a1-a7d5-764848393cb4, periodo=202612, libro=RVIE_VENTAS, backend=SUPABASE)
+[Nest] 3348  - 16/12/2026, 10:20:03 a. m.     LOG [ReportarSireUseCase] Reporte SIRE registrado (messageId=f281b785-31fd-489c-a5b6-d95369ac6a57, periodo=202401, libro=RCE_COMPRAS, ticket=58052857)
+PASS test/unit/sire/sireMenuUseCases.spec.ts
+PASS test/unit/purchases/purchasesImportOrders.spec.ts
+[Nest] 3348  - 16/12/2026, 10:20:03 a. m.    WARN [PurchasesService] Pago exterior OC-PAY-1 registrado sin asiento contable: período cerrado
+PASS test/unit/invoices/summaryAggregateStore.spec.ts
+PASS test/unit/sire/sireReadOnlyPeriodsController.spec.ts
+PASS test/unit/purchases/inventoryPurchaseService.spec.ts
+PASS test/unit/customs/importOrderServiceBranches.spec.ts
+PASS test/unit/accounting/CP-CON-14.auditoria-contable.spec.ts
+PASS test/unit/accounting/CP-CON-11.cierre-extremo-a-extremo.spec.ts
+[Nest] 3348  - 16/12/2026, 10:20:04 a. m.   DEBUG [PrismaAccountingRepository] Asiento entry-14 guardado (número 1)
+[Nest] 3348  - 16/12/2026, 10:20:04 a. m.   DEBUG [PrismaAccountingRepository] Asiento entry-18 guardado (número 2)
+[Nest] 3348  - 16/12/2026, 10:20:04 a. m.   DEBUG [PrismaAccountingRepository] Asiento entry-21 guardado (número 3)
+[Nest] 3348  - 16/12/2026, 10:20:04 a. m.   DEBUG [PrismaAccountingRepository] Asiento entry-25 guardado (número 4)
+[Nest] 3348  - 16/12/2026, 10:20:04 a. m.   DEBUG [PrismaAccountingRepository] Asiento entry-28 guardado (número 1)
+[Nest] 3348  - 16/12/2026, 10:20:04 a. m.   DEBUG [PrismaAccountingRepository] Asiento entry-14 guardado (número 1)
+[Nest] 3348  - 16/12/2026, 10:20:04 a. m.   DEBUG [PrismaAccountingRepository] Asiento entry-18 guardado (número 2)
+[Nest] 3348  - 16/12/2026, 10:20:04 a. m.   DEBUG [PrismaAccountingRepository] Asiento entry-21 guardado (número 3)
+[Nest] 3348  - 16/12/2026, 10:20:04 a. m.   DEBUG [PrismaAccountingRepository] Asiento entry-25 guardado (número 4)
+[Nest] 3348  - 16/12/2026, 10:20:04 a. m.   DEBUG [PrismaAccountingRepository] Asiento entry-28 guardado (número 1)
+[Nest] 3348  - 16/12/2026, 10:20:04 a. m.   DEBUG [PrismaAccountingRepository] Asiento entry-14 guardado (número 1)
+[Nest] 3348  - 16/12/2026, 10:20:04 a. m.   DEBUG [PrismaAccountingRepository] Asiento entry-18 guardado (número 2)
+[Nest] 3348  - 16/12/2026, 10:20:04 a. m.   DEBUG [PrismaAccountingRepository] Asiento entry-21 guardado (número 3)
+[Nest] 3348  - 16/12/2026, 10:20:04 a. m.   DEBUG [PrismaAccountingRepository] Asiento entry-25 guardado (número 4)
+[Nest] 3348  - 16/12/2026, 10:20:04 a. m.   DEBUG [PrismaAccountingRepository] Asiento entry-28 guardado (número 1)
+[Nest] 3348  - 16/12/2026, 10:20:04 a. m.   DEBUG [PrismaAccountingRepository] Asiento entry-14 guardado (número 1)
+[Nest] 3348  - 16/12/2026, 10:20:04 a. m.   DEBUG [PrismaAccountingRepository] Asiento entry-18 guardado (número 2)
+[Nest] 3348  - 16/12/2026, 10:20:04 a. m.   DEBUG [PrismaAccountingRepository] Asiento entry-21 guardado (número 3)
+[Nest] 3348  - 16/12/2026, 10:20:04 a. m.   DEBUG [PrismaAccountingRepository] Asiento entry-25 guardado (número 4)
+[Nest] 3348  - 16/12/2026, 10:20:04 a. m.   DEBUG [PrismaAccountingRepository] Asiento entry-28 guardado (número 1)
+PASS test/unit/sire/sirePersistenceBranchCoverage.spec.ts
+PASS test/unit/invoices/ta69-car-sunat-y-metricas.spec.ts
+[Nest] 3348  - 16/12/2026, 10:20:05 a. m.     LOG [SunatStatusConsultaService] [TA-30] inv-timeout-1 recuperado desde SUNAT con CDR 0: ACEPTADO
+[Nest] 3348  - 16/12/2026, 10:20:05 a. m.     LOG [SunatStatusConsultaService] [TA-30] inv-timeout-1 recuperado desde SUNAT con CDR 0: ACEPTADO
+[Nest] 3348  - 16/12/2026, 10:20:05 a. m.     LOG [SunatStatusConsultaService] [TA-30] inv-timeout-1 recuperado desde SUNAT con CDR 0: ACEPTADO
+[Nest] 3348  - 16/12/2026, 10:20:05 a. m.     LOG [SunatStatusConsultaService] [TA-30] inv-timeout-1 recuperado desde SUNAT con CDR 0: ACEPTADO
+[Nest] 3348  - 16/12/2026, 10:20:05 a. m.    WARN [SunatStatusConsultaService] [TA-30] SUNAT no tiene el comprobante inv-timeout-1 (0127): se puede reenviar
+[Nest] 3348  - 16/12/2026, 10:20:05 a. m.   ERROR [SunatStatusConsultaService] [TA-30] inv-timeout-1 (consulta): 
+SunatTransportError: Timeout de 100 ms esperando al consultService
+[Nest] 3348  - 16/12/2026, 10:20:05 a. m.     LOG [SunatStatusConsultaService] [TA-30] inv-timeout-1 recuperado desde SUNAT con CDR 2326: RECHAZADO
+[Nest] 3348  - 16/12/2026, 10:20:06 a. m.   ERROR [SunatStatusConsultaService] [TA-30] fake-invoice (contexto): Error: 
+ISSUER_COMPANY_REQUIRED
+PASS test/unit/sunat/ta30-consulta-estado-cdr.spec.ts
+[Nest] 3348  - 16/12/2026, 10:20:06 a. m.    WARN [SunatStatusConsultaService] [TA-30] SUNAT no tiene el comprobante fake-invoice (0127): se puede reenviar
+PASS test/unit/invoices/ta66-notas-credito-debito-saldo.spec.ts
+PASS test/unit/invoices/ta67-resumenes-en-cola.spec.ts
+PASS test/unit/invoices/issuerConfigWriter.spec.ts
+PASS test/unit/sire/sireInfraBranchCoverage.spec.ts
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [SireImportJobConsumer] Iniciando worker del menú SIRE
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [SireImportJobConsumer] Worker del menú SIRE inicializado
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [SireImportJobConsumer] Iniciando worker del menú SIRE
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [SireImportJobConsumer] Worker del menú SIRE inicializado
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [SireImportJobConsumer] Importación SIRE completada (messageId=message-id, ruc=20601030013, periodo=202401, registros=2)
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [SireImportJobConsumer] Iniciando worker del menú SIRE
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [SireImportJobConsumer] Worker del menú SIRE inicializado
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [SireImportJobConsumer] Iniciando worker del menú SIRE
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [SireImportJobConsumer] Worker del menú SIRE inicializado
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [SireImportJobConsumer] Iniciando worker del menú SIRE
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [SireImportJobConsumer] Worker del menú SIRE inicializado
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [SireImportJobConsumer] Reporte SIRE completado (messageId=message-id, ticket=58964806)
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [SireImportJobConsumer] Reporte SIRE completado (messageId=message-id, ticket=12345678)
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [SireReadOnlyPeriodsClient] Iniciando consulta de períodos SIRE (libro=140000)
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [SireReadOnlyPeriodsClient] Solicitando token de acceso a la API SIRE de SUNAT
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 1
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 2
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 3
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 4
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 5
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 6
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 7
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 8
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 9
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 10
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 11
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 12
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 13
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 14
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 15
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 16
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 17
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 18
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 19
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 20
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 21
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 22
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 23
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 24
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 25
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 6
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 1
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 01-F001 reservó el correlativo 42
+PASS test/unit/invoices/ta60-config-series-ruc.spec.ts
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.    WARN [InvoiceConfigService] [TA-60] Certificado no utilizable: No se pudo inspeccionar el certificado
+[Nest] 3348  - 16/12/2026, 10:20:11 a. m.    WARN [InvoiceConfigService] [TA-60] Certificado no utilizable: Sin certificado
+PASS test/unit/inventory/inventoryStocksControllerBranches.spec.ts
+PASS test/unit/customs/importQuotationServiceBranches.spec.ts
+PASS test/unit/auth/authController.spec.ts
+PASS test/unit/sire/sireMenuController.spec.ts
+PASS test/unit/sunat/issuerConfigResolver.spec.ts
+PASS test/unit/invoices/ublAndCdrRules.spec.ts
+PASS test/unit/sire/sireController.spec.ts
+[Nest] 3348  - 16/12/2026, 10:20:16 a. m.    WARN [InvoiceAccountingBridgeService] Puente contable incompleto para F001-00000064: Kardex CEM-001: Stock insuficiente para método FIFO. Existencia disponible: 0, cantidad requerida: 1.
+[Nest] 3348  - 16/12/2026, 10:20:16 a. m.    WARN [InvoiceAccountingBridgeService] Puente contable incompleto para F001-00000064: Kardex CEM-001: Stock insuficiente para método FIFO. Existencia disponible: 0, cantidad requerida: 1.
+PASS test/unit/invoices/m1-reproceso-puente.spec.ts
+PASS test/unit/sire/sireReconciliationPersistence.spec.ts
+[Nest] 3348  - 16/12/2026, 10:20:16 a. m.   ERROR [SummaryEnvioService] Preparación RA: Error: No hay comprobantes 
+incluidos
+[Nest] 3348  - 16/12/2026, 10:20:16 a. m.   ERROR [SummaryEnvioService] [M1 RA-20261109-001] Error: sin certificado
+[Nest] 3348  - 16/12/2026, 10:20:16 a. m.   ERROR [SummaryEnvioService] [M1 RA-20261109-001] Error: SFS no disponible
+[Nest] 3348  - 16/12/2026, 10:20:16 a. m.   ERROR [SummaryEnvioService] Recuperación RC-first: Error: Contexto no 
+disponible
+[Nest] 3348  - 16/12/2026, 10:20:16 a. m.   ERROR [SummaryEnvioService] Preparación RC: Error: contexto no disponible
+[Nest] 3348  - 16/12/2026, 10:20:17 a. m.   ERROR [SummaryEnvioService] Recuperación agregados: Error: base caída
+PASS test/unit/invoices/m1-envio-resumenes-bajas.spec.ts
+PASS test/unit/inventory/inventoryCatalogsServiceBranches.spec.ts
+PASS test/unit/invoices/cueva-sunat-connection.spec.ts
+PASS test/unit/invoices/m1-correcciones-consulta.spec.ts
+PASS test/unit/invoices/m1-incertidumbre-transporte.spec.ts
+[Nest] 3348  - 16/12/2026, 10:20:18 a. m.    WARN [InvoiceRetryService] [HU-04] inv-hu04-001 no se reintenta: rechazo de negocio del CDR
+[Nest] 3348  - 16/12/2026, 10:20:18 a. m.    WARN [InvoiceRetryService] [HU-04] inv-hu04-001 no se reintenta: rechazo de negocio del CDR
+[Nest] 3348  - 16/12/2026, 10:20:18 a. m.    WARN [InvoiceRetryService] [M1] inv-hu04-001: Incertidumbre de transporte: Beta sin CDR; pendiente de conciliación, sin DLQ.
+[Nest] 3348  - 16/12/2026, 10:20:18 a. m.    WARN [InvoiceRetryService] [HU-04] inv-hu04-001 no se reintenta: rechazo de negocio del CDR
+[Nest] 3348  - 16/12/2026, 10:20:18 a. m.    WARN [InvoiceRetryService] [M1] inv-hu04-001: Incertidumbre de transporte: Sin evidencia suficiente; pendiente de conciliación, sin DLQ.
+[Nest] 3348  - 16/12/2026, 10:20:18 a. m.    WARN [InvoiceRetryService] [M1] inv-hu04-001: Incertidumbre de transporte: Timeout de consulta; pendiente de conciliación, sin DLQ.
+[Nest] 3348  - 16/12/2026, 10:20:18 a. m.    WARN [InvoiceRetryService] [M1] inv-hu04-001: Incertidumbre de transporte: SUNAT respondió sin CDR; pendiente de conciliación, sin DLQ.
+[Nest] 3348  - 16/12/2026, 10:20:18 a. m.    WARN [InvoiceRetryService] [M1] inv-hu04-001: Incertidumbre de transporte: No se pudo completar la consulta de estado.; pendiente de conciliación, sin DLQ.
+[Nest] 3348  - 16/12/2026, 10:20:18 a. m.    WARN [InvoiceRetryService] [M1] inv-hu04-001: Incertidumbre de transporte: La consulta respondió sin CDR concluyente.; pendiente de conciliación, sin DLQ.
+[Nest] 3348  - 16/12/2026, 10:20:18 a. m.    WARN [InvoiceRetryService] [M1] inv-hu04-001: Incertidumbre de transporte: La consulta respondió sin CDR concluyente.; pendiente de conciliación, sin DLQ.
+[Nest] 3348  - 16/12/2026, 10:20:18 a. m.    WARN [InvoiceRetryService] [M1] inv-hu04-001: Incertidumbre de transporte: Respuesta de consulta no concluyente.; pendiente de conciliación, sin DLQ.
+[Nest] 3348  - 16/12/2026, 10:20:18 a. m.    WARN [InvoiceRetryService] [HU-04] inv-hu04-001 no se reintenta: El comprobante fue rechazado por SUNAT
+[Nest] 3348  - 16/12/2026, 10:20:18 a. m.    WARN [InvoiceRetryService] [M1] e0796a65-3fca-40a1-8028-7dd59c378f36: Incertidumbre de transporte: Beta sin CDR; pendiente de conciliación, sin DLQ.
+[Nest] 3348  - 16/12/2026, 10:20:18 a. m.    WARN [InvoiceRetryService] [M1] inv-hu04-001: Incertidumbre de transporte: Servicio de consulta no disponible.; pendiente de conciliación, sin DLQ.
+[Nest] 3348  - 16/12/2026, 10:20:18 a. m.    WARN [InvoiceRetryService] [M1] inv-hu04-001: Incertidumbre de transporte: Pendiente; pendiente de conciliación, sin DLQ.
+[Nest] 3348  - 16/12/2026, 10:20:18 a. m.    WARN [InvoiceRetryService] [M1] inv-hu04-001: Incertidumbre de transporte: Pendiente; pendiente de conciliación, sin DLQ.
+PASS test/unit/sire/sireLifecycleUseCases.spec.ts
+PASS test/unit/config/env.validation.spec.ts
+[Nest] 3348  - 16/12/2026, 10:20:20 a. m.   ERROR [CertificateService] Certificado digital no vigente. Vigencia: 
+2026-12-06T15:20:19.000Z a 2026-12-14T15:20:19.000Z
+[Nest] 3348  - 16/12/2026, 10:20:19 a. m.   DEBUG [InvoiceAlertService] Certificado no evaluable; consulte Configuración
+[Nest] 3348  - 16/12/2026, 10:20:19 a. m.    WARN [InvoiceAlertService] No se pudo leer la DLQ
+[Nest] 3348  - 16/12/2026, 10:20:20 a. m.    WARN [CertificateService] Vigencia del certificado: -2 días restantes (2026-12-14T15:20:19.000Z)
+PASS test/unit/invoices/ta69-alertas-certificado-dlq.spec.ts
+PASS test/unit/sire/prismaCompanyConfigurationRepository.spec.ts
+PASS test/unit/collections/collectionsService.spec.ts
+PASS test/unit/sire/sireMenuRepository.spec.ts
+[Nest] 3348  - 16/12/2026, 10:20:21 a. m.   ERROR [PrismaSireConfigurationRepository] No se pudo guardar 
+SireConfiguration (companyId=company-id, error=SolCredentialCipherUnavailableError, prismaCode=n/a).
+[Nest] 3348  - 16/12/2026, 10:20:21 a. m.   ERROR [PrismaSireConfigurationRepository] No se pudo guardar 
+SireConfiguration (companyId=company-id, error=SolCredentialCipherUnavailableError, prismaCode=n/a).
+[Nest] 3348  - 16/12/2026, 10:20:21 a. m.   ERROR [PrismaSireConfigurationRepository] No se pudo guardar 
+SireConfiguration (companyId=company-id, error=object, prismaCode=P2003).
+PASS test/unit/sire/prismaSireConfigurationRepository.spec.ts
+PASS test/unit/invoices/ta32-idempotencia-envio.spec.ts
+  ● Console
+
+    console.error
+      OUTBOX_WRITE_FAILED: no se pudo registrar el comprobante ni su evento
+
+      103 |       }
+      104 |
+    > 105 |       console.error('OUTBOX_WRITE_FAILED: no se pudo registrar el comprobante ni su evento');
+          |               ^
+      106 |
+      107 |       throw new InternalServerErrorException({
+      108 |         code: 'OUTBOX_WRITE_FAILED',
+
+      at PrismaInvoiceRepository.saveWithTransactionalOutbox 
+(src/modules/invoices/infrastructure/persistence/prismaInvoiceRepository.ts:105:15)
+      at Object.<anonymous> (test/unit/invoices/ta32-idempotencia-envio.spec.ts:221:5)
+
+PASS test/unit/auth/prismaUserRepositoryAdapter.spec.ts
+[Nest] 3348  - 16/12/2026, 10:20:22 a. m.   ERROR [SunatBillService] Fallo al enviar factura-unitaria al billService: 
+El billService respondio sin applicationResponse: CDR no encontrado
+PASS test/unit/sunat/sunat-bill.service.spec.ts
+PASS test/unit/invoices/issuerConfigController.spec.ts
+PASS test/unit/inventory/inventoryKardexServiceBranches.spec.ts
+[Nest] 3348  - 16/12/2026, 10:20:24 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:24 a. m.   ERROR [SummaryDispatchService] [RC-20261109-001] BadRequestException: 
+RC_ANULACION_PLAZO: se requiere fecha de aceptación acreditada dentro de los últimos 7 días
+PASS test/unit/invoices/rcCancellation.spec.ts
+PASS test/unit/sire/sireCarIdempotency.spec.ts
+PASS test/unit/sire/sireControllerEndpoints.spec.ts
+[Nest] 3348  - 16/12/2026, 10:20:26 a. m.   ERROR [CertificateService] El certificado no corresponde al RUC 
+configurado: 20614142503
+PASS test/unit/invoices/issuerRucPin.spec.ts
+PASS test/unit/sunat/rucDecolecta.spec.ts
+[Nest] 3348  - 16/12/2026, 10:20:26 a. m.    WARN [CertificateService] Vigencia del certificado: 1 días restantes (2026-12-17T15:20:26.000Z)
+[Nest] 3348  - 16/12/2026, 10:20:26 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: 20601234567
+[Nest] 3348  - 16/12/2026, 10:20:26 a. m.    WARN [CertificateService] Vigencia del certificado: 1 días restantes (2026-12-17T15:20:26.000Z)
+[Nest] 3348  - 16/12/2026, 10:20:26 a. m.    WARN [RucConsultaService] Proveedor RUC no disponible: sin red
+[Nest] 3348  - 16/12/2026, 10:20:26 a. m.    WARN [RucConsultaService] Proveedor RUC respondió HTTP 500.
+PASS test/unit/sire/sireFileStorage.spec.ts
+[Nest] 3348  - 16/12/2026, 10:20:26 a. m.    WARN [ResilientSireFileStorage] No se pudo guardar el archivo en Supabase Storage: bucket no existe. Se continúa con el almacenamiento local.
+[Nest] 3348  - 16/12/2026, 10:20:26 a. m.    WARN [ResilientSireFileStorage] No se pudo guardar el archivo en Supabase Storage: bucket no existe. Se continúa con el almacenamiento local.
+[Nest] 3348  - 16/12/2026, 10:20:26 a. m.    WARN [ResilientSireFileStorage] No se pudo guardar el archivo en Supabase Storage: fallo sin.Error. Se continúa con el almacenamiento local.
+PASS test/unit/invoices/ta58-bypass-demo.spec.ts
+PASS test/unit/sire/sireParserBranchCoverage.spec.ts
+PASS test/unit/sire/prismaSireRepository.spec.ts
+[Nest] 3348  - 16/12/2026, 10:20:27 a. m.   ERROR [PurchasesService] Recepción falló: BadRequestException: Ítem de 
+compra inválido o ya recibido.
+    at C:\Users\Oliver\Documents\Taller\Sistema-gestion-mype-sunat\src\modules\purchases\application\services\purchases
+Service.ts:547:26
+    at PurchasesService.receivePurchase (C:\Users\Oliver\Documents\Taller\Sistema-gestion-mype-sunat\src\modules\purcha
+ses\application\services\purchasesService.ts:525:20)
+    at Object.<anonymous> 
+(C:\Users\Oliver\Documents\Taller\Sistema-gestion-mype-sunat\test\unit\purchases\receivePurchase.spec.ts:83:5)
+[Nest] 3348  - 16/12/2026, 10:20:27 a. m.   ERROR [PurchasesService] Recepción falló: BadRequestException: Cantidad 
+inválida para SKU1. Pendiente: 10.
+    at C:\Users\Oliver\Documents\Taller\Sistema-gestion-mype-sunat\src\modules\purchases\application\services\purchases
+Service.ts:552:17
+    at PurchasesService.receivePurchase (C:\Users\Oliver\Documents\Taller\Sistema-gestion-mype-sunat\src\modules\purcha
+ses\application\services\purchasesService.ts:525:20)
+    at Object.<anonymous> 
+(C:\Users\Oliver\Documents\Taller\Sistema-gestion-mype-sunat\test\unit\purchases\receivePurchase.spec.ts:86:5)
+[Nest] 3348  - 16/12/2026, 10:20:27 a. m.   ERROR [PurchasesService] Recepción falló: BadRequestException: Cantidad 
+inválida para SKU1. Pendiente: 10.
+    at C:\Users\Oliver\Documents\Taller\Sistema-gestion-mype-sunat\src\modules\purchases\application\services\purchases
+Service.ts:552:17
+    at PurchasesService.receivePurchase (C:\Users\Oliver\Documents\Taller\Sistema-gestion-mype-sunat\src\modules\purcha
+ses\application\services\purchasesService.ts:525:20)
+    at Object.<anonymous> 
+(C:\Users\Oliver\Documents\Taller\Sistema-gestion-mype-sunat\test\unit\purchases\receivePurchase.spec.ts:89:5)
+[Nest] 3348  - 16/12/2026, 10:20:27 a. m.   ERROR [PurchasesService] Recepción falló: NotFoundException: Producto SKU1 
+no encontrado.
+    at C:\Users\Oliver\Documents\Taller\Sistema-gestion-mype-sunat\src\modules\purchases\application\services\purchases
+Service.ts:556:29
+    at PurchasesService.receivePurchase (C:\Users\Oliver\Documents\Taller\Sistema-gestion-mype-sunat\src\modules\purcha
+ses\application\services\purchasesService.ts:525:20)
+    at Object.<anonymous> 
+(C:\Users\Oliver\Documents\Taller\Sistema-gestion-mype-sunat\test\unit\purchases\receivePurchase.spec.ts:111:5)
+[Nest] 3348  - 16/12/2026, 10:20:27 a. m.   ERROR [PurchasesService] Recepción COM-1 sin reglas RECEPCION completas; 
+no se genera asiento.
+[Nest] 3348  - 16/12/2026, 10:20:27 a. m.   ERROR [PurchasesService] Recepción COM-1 sin asiento: periodo cerrado
+[Nest] 3348  - 16/12/2026, 10:20:27 a. m.   ERROR [PurchasesService] Recepción falló: BadRequestException: Indique el 
+motivo de la diferencia para SKU1.
+    at C:\Users\Oliver\Documents\Taller\Sistema-gestion-mype-sunat\src\modules\purchases\application\services\purchases
+Service.ts:554:55
+    at PurchasesService.receivePurchase (C:\Users\Oliver\Documents\Taller\Sistema-gestion-mype-sunat\src\modules\purcha
+ses\application\services\purchasesService.ts:525:20)
+    at Object.<anonymous> 
+(C:\Users\Oliver\Documents\Taller\Sistema-gestion-mype-sunat\test\unit\purchases\receivePurchase.spec.ts:142:5)
+PASS test/unit/purchases/receivePurchase.spec.ts
+PASS test/unit/invoices/cueva-connection-http.spec.ts
+PASS test/unit/customs/customsPrismaMapper.spec.ts
+[Nest] 3348  - 16/12/2026, 10:20:28 a. m.   ERROR [SummaryDispatchService] [RC-20261101-001] Error: 
+SUMMARY_CONTEXT_CHANGED
+[Nest] 3348  - 16/12/2026, 10:20:28 a. m.   ERROR [SummaryDispatchService] [RC-20261101-001] Error: 
+ISSUER_CONFIG_DECRYPTION_FAILED
+[Nest] 3348  - 16/12/2026, 10:20:28 a. m.   ERROR [SummaryDispatchService] [RC-20261101-001] Error: 
+SUMMARY_CONTEXT_CHANGED
+[Nest] 3348  - 16/12/2026, 10:20:28 a. m.   ERROR [SummaryDispatchService] [RC-20261101-001] Error: 
+SUMMARY_CONTEXT_CHANGED
+[Nest] 3348  - 16/12/2026, 10:20:28 a. m.   ERROR [SummaryDispatchService] [RC-20261101-001] Error: 
+SUMMARY_CONTEXT_CHANGED
+[Nest] 3348  - 16/12/2026, 10:20:28 a. m.   ERROR [SummaryDispatchService] [RC-20261101-001] Error: consulta fallida
+[Nest] 3348  - 16/12/2026, 10:20:28 a. m.   ERROR [SummaryDispatchService] [RC-20261101-001] Error: consulta fallida
+PASS test/unit/sunat/issuerSummaryContext.spec.ts
+[Nest] 3348  - 16/12/2026, 10:20:29 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:29 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:29 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:30 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:30 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:30 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:31 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:31 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:31 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:31 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:31 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:32 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:32 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:32 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:32 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+PASS test/unit/invoices/notas-icbper.spec.ts
+[Nest] 3348  - 16/12/2026, 10:20:33 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+PASS test/unit/common/httpExceptionFilter.spec.ts
+[Nest] 3348  - 16/12/2026, 10:20:33 a. m.   ERROR [SignatureService] [ERROR_CERTIFICADO_SUNAT] Falla de certificado al 
+intentar firmar: El certificado digital esta vencido
+[Nest] 3348  - 16/12/2026, 10:20:33 a. m.   ERROR [SignatureService] [ERROR_CERTIFICADO_SUNAT] Falla de certificado al 
+intentar firmar: fake-certificate-unavailable
+PASS test/unit/sunat/signature.service.spec.ts
+  ● Console
+
+    console.error
+      [xmldom fatalError]	Error constructing the DOM: NamespaceError: prefix is non-null and namespace is null 
+      @#[line:1,col:10]
+
+      199 |     if (!signedXml || typeof signedXml !== 'string') return false;
+      200 |     try {
+    > 201 |       const doc: Document = new DOMParser().parseFromString(
+          |                                             ^
+      202 |         signedXml,
+      203 |         'text/xml',
+      204 |       );
+
+      at DOMHandler.reportError (node_modules/@xmldom/xmldom/lib/dom-parser.js:469:12)
+      at DOMHandler.fatalError (node_modules/@xmldom/xmldom/lib/dom-parser.js:494:8)
+      at parse (node_modules/@xmldom/xmldom/lib/sax.js:262:25)
+      at XMLReader.parse (node_modules/@xmldom/xmldom/lib/sax.js:35:3)
+      at DOMParser.parseFromString (node_modules/@xmldom/xmldom/lib/dom-parser.js:256:6)
+      at SignatureService.verifySignature (src/modules/sunat/signature.service.ts:201:45)
+      at Object.<anonymous> (test/unit/sunat/signature.service.spec.ts:168:18)
+
+[Nest] 3348  - 09/11/2026, 7:00:00 p. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: Timeout de 90000 ms 
+esperando al billService
+[Nest] 3348  - 09/11/2026, 7:05:00 p. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: Timeout de 90000 ms 
+esperando al billService
+[Nest] 3348  - 09/11/2026, 7:20:00 p. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: Timeout de 90000 ms 
+esperando al billService
+[Nest] 3348  - 09/11/2026, 7:50:00 p. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: Timeout de 90000 ms 
+esperando al billService
+[Nest] 3348  - 09/11/2026, 8:50:00 p. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: Timeout de 90000 ms 
+esperando al billService
+[Nest] 3348  - 09/11/2026, 9:50:00 p. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: Timeout de 90000 ms 
+esperando al billService
+[Nest] 3348  - 09/11/2026, 10:50:00 p. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: Timeout de 90000 
+ms esperando al billService
+[Nest] 3348  - 09/11/2026, 11:50:00 p. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: Timeout de 90000 
+ms esperando al billService
+[Nest] 3348  - 10/11/2026, 12:50:00 a. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: Timeout de 90000 
+ms esperando al billService
+[Nest] 3348  - 10/11/2026, 1:50:00 a. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: Timeout de 90000 ms 
+esperando al billService
+[Nest] 3348  - 10/11/2026, 2:50:00 a. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: Timeout de 90000 ms 
+esperando al billService
+[Nest] 3348  - 10/11/2026, 3:50:00 a. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: Timeout de 90000 ms 
+esperando al billService
+[Nest] 3348  - 10/11/2026, 4:50:00 a. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: Timeout de 90000 ms 
+esperando al billService
+[Nest] 3348  - 10/11/2026, 5:50:00 a. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: Timeout de 90000 ms 
+esperando al billService
+[Nest] 3348  - 10/11/2026, 6:50:00 a. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: Timeout de 90000 ms 
+esperando al billService
+[Nest] 3348  - 10/11/2026, 7:50:00 a. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: Timeout de 90000 ms 
+esperando al billService
+[Nest] 3348  - 10/11/2026, 8:50:00 a. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: Timeout de 90000 ms 
+esperando al billService
+[Nest] 3348  - 10/11/2026, 9:50:00 a. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: Timeout de 90000 ms 
+esperando al billService
+[Nest] 3348  - 10/11/2026, 10:50:00 a. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: Timeout de 90000 
+ms esperando al billService
+[Nest] 3348  - 10/11/2026, 11:50:00 a. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: Timeout de 90000 
+ms esperando al billService
+[Nest] 3348  - 10/11/2026, 12:50:00 p. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: Timeout de 90000 
+ms esperando al billService
+[Nest] 3348  - 10/11/2026, 1:50:00 p. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: Timeout de 90000 ms 
+esperando al billService
+[Nest] 3348  - 10/11/2026, 2:50:00 p. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: Timeout de 90000 ms 
+esperando al billService
+[Nest] 3348  - 10/11/2026, 3:50:00 p. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: Timeout de 90000 ms 
+esperando al billService
+PASS test/unit/invoices/summaryPollingTimeout.spec.ts
+[Nest] 3348  - 09/11/2026, 7:00:00 p. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 2/24 programado para 2026-11-10T00:05:00.000Z
+[Nest] 3348  - 09/11/2026, 7:05:00 p. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 3/24 programado para 2026-11-10T00:20:00.000Z
+[Nest] 3348  - 09/11/2026, 7:20:00 p. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 4/24 programado para 2026-11-10T00:50:00.000Z
+[Nest] 3348  - 09/11/2026, 7:50:00 p. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 5/24 programado para 2026-11-10T01:50:00.000Z
+[Nest] 3348  - 09/11/2026, 8:50:00 p. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 6/24 programado para 2026-11-10T02:50:00.000Z
+[Nest] 3348  - 09/11/2026, 9:50:00 p. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 7/24 programado para 2026-11-10T03:50:00.000Z
+[Nest] 3348  - 09/11/2026, 10:50:00 p. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 8/24 programado para 2026-11-10T04:50:00.000Z
+[Nest] 3348  - 09/11/2026, 11:50:00 p. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 9/24 programado para 2026-11-10T05:50:00.000Z
+[Nest] 3348  - 10/11/2026, 12:50:00 a. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 10/24 programado para 2026-11-10T06:50:00.000Z
+[Nest] 3348  - 10/11/2026, 1:50:00 a. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 11/24 programado para 2026-11-10T07:50:00.000Z
+[Nest] 3348  - 10/11/2026, 2:50:00 a. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 12/24 programado para 2026-11-10T08:50:00.000Z
+[Nest] 3348  - 10/11/2026, 3:50:00 a. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 13/24 programado para 2026-11-10T09:50:00.000Z
+[Nest] 3348  - 10/11/2026, 4:50:00 a. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 14/24 programado para 2026-11-10T10:50:00.000Z
+[Nest] 3348  - 10/11/2026, 5:50:00 a. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 15/24 programado para 2026-11-10T11:50:00.000Z
+[Nest] 3348  - 10/11/2026, 6:50:00 a. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 16/24 programado para 2026-11-10T12:50:00.000Z
+[Nest] 3348  - 10/11/2026, 7:50:00 a. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 17/24 programado para 2026-11-10T13:50:00.000Z
+[Nest] 3348  - 10/11/2026, 8:50:00 a. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 18/24 programado para 2026-11-10T14:50:00.000Z
+[Nest] 3348  - 10/11/2026, 9:50:00 a. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 19/24 programado para 2026-11-10T15:50:00.000Z
+[Nest] 3348  - 10/11/2026, 10:50:00 a. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 20/24 programado para 2026-11-10T16:50:00.000Z
+[Nest] 3348  - 10/11/2026, 11:50:00 a. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 21/24 programado para 2026-11-10T17:50:00.000Z
+[Nest] 3348  - 10/11/2026, 12:50:00 p. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 22/24 programado para 2026-11-10T18:50:00.000Z
+[Nest] 3348  - 10/11/2026, 1:50:00 p. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 23/24 programado para 2026-11-10T19:50:00.000Z
+[Nest] 3348  - 10/11/2026, 2:50:00 p. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 24/24 programado para 2026-11-10T20:50:00.000Z
+[Nest] 3348  - 10/11/2026, 3:50:00 p. m.    WARN [SummaryJobConsumer] [RC-20261109-001] Sondeo automático agotado tras 24 intentos. El agregado permanece en POLLING; consulte el ticket manualmente. Último motivo: Timeout de 90000 ms esperando al billService
+[Nest] 3348  - 09/11/2026, 7:00:00 p. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 2/24 programado para 2026-11-10T00:05:00.000Z
+[Nest] 3348  - 09/11/2026, 7:05:00 p. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 3/24 programado para 2026-11-10T00:20:00.000Z
+[Nest] 3348  - 09/11/2026, 7:20:00 p. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 4/24 programado para 2026-11-10T00:50:00.000Z
+[Nest] 3348  - 09/11/2026, 7:50:00 p. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 5/24 programado para 2026-11-10T01:50:00.000Z
+[Nest] 3348  - 09/11/2026, 8:50:00 p. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 6/24 programado para 2026-11-10T02:50:00.000Z
+[Nest] 3348  - 09/11/2026, 9:50:00 p. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 7/24 programado para 2026-11-10T03:50:00.000Z
+[Nest] 3348  - 09/11/2026, 10:50:00 p. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 8/24 programado para 2026-11-10T04:50:00.000Z
+[Nest] 3348  - 09/11/2026, 11:50:00 p. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 9/24 programado para 2026-11-10T05:50:00.000Z
+[Nest] 3348  - 10/11/2026, 12:50:00 a. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 10/24 programado para 2026-11-10T06:50:00.000Z
+[Nest] 3348  - 10/11/2026, 1:50:00 a. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 11/24 programado para 2026-11-10T07:50:00.000Z
+[Nest] 3348  - 10/11/2026, 2:50:00 a. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 12/24 programado para 2026-11-10T08:50:00.000Z
+[Nest] 3348  - 10/11/2026, 3:50:00 a. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 13/24 programado para 2026-11-10T09:50:00.000Z
+[Nest] 3348  - 10/11/2026, 4:50:00 a. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 14/24 programado para 2026-11-10T10:50:00.000Z
+[Nest] 3348  - 10/11/2026, 5:50:00 a. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 15/24 programado para 2026-11-10T11:50:00.000Z
+[Nest] 3348  - 10/11/2026, 6:50:00 a. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 16/24 programado para 2026-11-10T12:50:00.000Z
+[Nest] 3348  - 10/11/2026, 7:50:00 a. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 17/24 programado para 2026-11-10T13:50:00.000Z
+[Nest] 3348  - 10/11/2026, 8:50:00 a. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 18/24 programado para 2026-11-10T14:50:00.000Z
+[Nest] 3348  - 10/11/2026, 9:50:00 a. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 19/24 programado para 2026-11-10T15:50:00.000Z
+[Nest] 3348  - 10/11/2026, 10:50:00 a. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 20/24 programado para 2026-11-10T16:50:00.000Z
+[Nest] 3348  - 10/11/2026, 11:50:00 a. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 21/24 programado para 2026-11-10T17:50:00.000Z
+[Nest] 3348  - 10/11/2026, 12:50:00 p. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 22/24 programado para 2026-11-10T18:50:00.000Z
+[Nest] 3348  - 10/11/2026, 1:50:00 p. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 23/24 programado para 2026-11-10T19:50:00.000Z
+[Nest] 3348  - 10/11/2026, 2:50:00 p. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 24/24 programado para 2026-11-10T20:50:00.000Z
+[Nest] 3348  - 10/11/2026, 3:50:00 p. m.    WARN [SummaryJobConsumer] [RC-20261109-001] Sondeo automático agotado tras 24 intentos. El agregado permanece en POLLING; consulte el ticket manualmente. Último motivo: SUNAT sigue procesando (código 98)
+[Nest] 3348  - 09/11/2026, 7:00:00 p. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 2/24 programado para 2026-11-10T00:05:00.000Z
+[Nest] 3348  - 09/11/2026, 7:05:00 p. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 3/24 programado para 2026-11-10T00:20:00.000Z
+[Nest] 3348  - 09/11/2026, 7:20:00 p. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 4/24 programado para 2026-11-10T00:50:00.000Z
+[Nest] 3348  - 09/11/2026, 7:50:00 p. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 5/24 programado para 2026-11-10T01:50:00.000Z
+[Nest] 3348  - 09/11/2026, 8:50:00 p. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 6/24 programado para 2026-11-10T02:50:00.000Z
+[Nest] 3348  - 09/11/2026, 9:50:00 p. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 7/24 programado para 2026-11-10T03:50:00.000Z
+[Nest] 3348  - 09/11/2026, 10:50:00 p. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 8/24 programado para 2026-11-10T04:50:00.000Z
+[Nest] 3348  - 09/11/2026, 11:50:00 p. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 9/24 programado para 2026-11-10T05:50:00.000Z
+[Nest] 3348  - 10/11/2026, 12:50:00 a. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 10/24 programado para 2026-11-10T06:50:00.000Z
+[Nest] 3348  - 10/11/2026, 1:50:00 a. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 11/24 programado para 2026-11-10T07:50:00.000Z
+[Nest] 3348  - 10/11/2026, 2:50:00 a. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 12/24 programado para 2026-11-10T08:50:00.000Z
+[Nest] 3348  - 10/11/2026, 3:50:00 a. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 13/24 programado para 2026-11-10T09:50:00.000Z
+[Nest] 3348  - 10/11/2026, 4:50:00 a. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 14/24 programado para 2026-11-10T10:50:00.000Z
+[Nest] 3348  - 10/11/2026, 5:50:00 a. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 15/24 programado para 2026-11-10T11:50:00.000Z
+[Nest] 3348  - 10/11/2026, 6:50:00 a. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 16/24 programado para 2026-11-10T12:50:00.000Z
+[Nest] 3348  - 10/11/2026, 7:50:00 a. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 17/24 programado para 2026-11-10T13:50:00.000Z
+[Nest] 3348  - 10/11/2026, 8:50:00 a. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 18/24 programado para 2026-11-10T14:50:00.000Z
+[Nest] 3348  - 10/11/2026, 9:50:00 a. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 19/24 programado para 2026-11-10T15:50:00.000Z
+[Nest] 3348  - 10/11/2026, 10:50:00 a. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 20/24 programado para 2026-11-10T16:50:00.000Z
+[Nest] 3348  - 10/11/2026, 11:50:00 a. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 21/24 programado para 2026-11-10T17:50:00.000Z
+[Nest] 3348  - 10/11/2026, 12:50:00 p. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 22/24 programado para 2026-11-10T18:50:00.000Z
+[Nest] 3348  - 10/11/2026, 1:50:00 p. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 23/24 programado para 2026-11-10T19:50:00.000Z
+[Nest] 3348  - 10/11/2026, 2:50:00 p. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 24/24 programado para 2026-11-10T20:50:00.000Z
+[Nest] 3348  - 10/11/2026, 3:50:00 p. m.    WARN [SummaryJobConsumer] [RC-20261109-001] Sondeo automático agotado tras 24 intentos. El agregado permanece en POLLING; consulte el ticket manualmente. Último motivo: SUNAT sigue procesando (código 99)
+[Nest] 3348  - 16/12/2026, 10:20:34 a. m.     LOG [SummaryJobConsumer] [RC-20261109-001] sondeo 2/24 programado para 2026-12-16T15:25:34.294Z
+[Nest] 3348  - 16/12/2026, 10:20:34 a. m.     LOG [SummaryJobConsumer] [TA-67] RC-20261109-001: CDR obtenido con estado 0
+PASS test/unit/accounting/CP-CON-01.integridad-catalogo.spec.ts
+[Nest] 3348  - 16/12/2026, 10:20:34 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:35 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:35 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:35 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+PASS test/unit/invoices/m1-nota-debito-ubl.spec.ts
+[Nest] 3348  - 16/12/2026, 10:20:36 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:36 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:36 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:36 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:37 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+PASS test/unit/sire/sireAccountingMappingUseCases.spec.ts
+PASS test/unit/customs/updateShipmentUseCaseBranches.spec.ts
+[Nest] 3348  - 16/12/2026, 10:20:38 a. m.   ERROR [SummaryEnvioService] Preparación RA: Error: 
+ISSUER_CONFIG_DECRYPTION_FAILED
+PASS test/unit/invoices/issuerContextConsumers.spec.ts
+[Nest] 3348  - 16/12/2026, 10:20:38 a. m.   DEBUG [InvoiceAlertService] Certificado no evaluable; consulte Configuración
+[Nest] 3348  - 16/12/2026, 10:20:38 a. m.    WARN [InvoiceDownloadService] Comprobante F001-1 sin XML guardado: se regenera y se firma antes de entregarlo
+[Nest] 3348  - 16/12/2026, 10:20:38 a. m.    WARN [InvoiceDownloadService] Comprobante F001-1 sin XML guardado: se regenera y se firma antes de entregarlo
+PASS test/unit/invoices/summaryPreview.spec.ts
+PASS test/unit/sire/registerSireAccountingEntryUseCase.spec.ts
+[Nest] 3348  - 16/12/2026, 10:20:39 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:40 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:41 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:42 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:43 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:43 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:44 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+PASS test/unit/invoices/servicios-unidades.spec.ts (5.719 s)
+PASS test/unit/sire/sireCarService.spec.ts
+PASS test/unit/sunat/cdr-persistence.service.spec.ts
+PASS test/unit/invoices/invoiceBatchRetry.spec.ts
+PASS test/unit/invoices/m1-firma-descarga-y-cuentas-pcge.spec.ts
+[Nest] 3348  - 16/12/2026, 10:20:46 a. m.   ERROR [PurchasesService] Compra COM-1 sin reglas COMPRA completas; no se 
+genera asiento.
+[Nest] 3348  - 16/12/2026, 10:20:46 a. m.   ERROR [PurchasesService] Compra COM-2 sin reglas COMPRA completas; no se 
+genera asiento.
+[Nest] 3348  - 16/12/2026, 10:20:46 a. m.   ERROR [PurchasesService] Compra COM-3 registrada sin asiento: cuenta 
+inexistente
+[Nest] 3348  - 16/12/2026, 10:20:46 a. m.   ERROR [PurchasesService] Compra COM-000001 sin reglas COMPRA completas; no 
+se genera asiento.
+[Nest] 3348  - 16/12/2026, 10:20:46 a. m.    WARN [SignedXmlStorageService] No se pudo guardar el XML firmado de inv-1: base caída
+PASS test/unit/purchases/purchasesRules.spec.ts
+PASS test/unit/invoices/8b-ter-totales.spec.ts
+[Nest] 3348  - 16/12/2026, 10:20:47 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 07-FC01 reservó el correlativo 17
+[Nest] 3348  - 16/12/2026, 10:20:47 a. m.     LOG [EmitirComprobanteService] [M1] Emitido FC01-00000017 por S/ 118.00 (1 línea(s))
+[Nest] 3348  - 16/12/2026, 10:20:47 a. m.     LOG [InvoiceSeriesService] [TA-60] Serie 07-FC01 reservó el correlativo 17
+[Nest] 3348  - 16/12/2026, 10:20:47 a. m.     LOG [EmitirComprobanteService] [M1] Emitido FC01-00000017 por S/ 118.00 (1 línea(s))
+PASS test/unit/expenses/expensesDistribution.spec.ts
+PASS test/unit/customs/addShipmentEventUseCaseBranches.spec.ts
+PASS test/unit/invoices/m1-ta63-medio-pago.spec.ts
+[Nest] 3348  - 16/12/2026, 10:20:48 a. m.   ERROR [SunatStatusConsultaService] [TA-30] factura (contexto): Error: 
+ISSUER_IDENTITY_MISMATCH: RUC del comprobante 20601234567; RUC de la empresa 20614142503. No se puede consultar con 
+otra identidad emisora.
+PASS test/unit/invoices/m1-consulta-contexto.spec.ts
+[Nest] 3348  - 16/12/2026, 10:20:48 a. m.    WARN [SunatStatusConsultaService] [TA-30] SUNAT no tiene el comprobante factura (0127): se puede reenviar
+[Nest] 3348  - 16/12/2026, 10:20:48 a. m.     LOG [SunatStatusConsultaService] [TA-30] factura recuperado desde SUNAT con CDR 0: ACEPTADO
+[Nest] 3348  - 16/12/2026, 10:20:49 a. m.     LOG [InvoiceJobConsumer] XML firmado de F001-143 guardado (sha256 hash-fixture…)
+[Nest] 3348  - 16/12/2026, 10:20:49 a. m.   DEBUG [PrismaAccountingRepository] Asiento entry-1 guardado (número 1)
+[Nest] 3348  - 16/12/2026, 10:20:49 a. m.     LOG [InvoiceJobConsumer] XML firmado de F001-143 guardado (sha256 hash-fixture…)
+[Nest] 3348  - 16/12/2026, 10:20:49 a. m.    WARN [InvoiceJobConsumer] [TA-68] invoice-uuid: M1_ACCOUNTING_PENDING: el puente no produjo asiento; revise el mapeo y el motivo registrado. No se aplican cuentas de respaldo.
+[Nest] 3348  - 16/12/2026, 10:20:49 a. m.    WARN [InvoiceJobConsumer] [CONTABILIDAD] invoice-uuid: asiento automático omitido; trabajo pendiente recuperable.
+[Nest] 3348  - 16/12/2026, 10:20:49 a. m.     LOG [InvoiceJobConsumer] XML firmado de F001-143 guardado (sha256 hash-fixture…)
+[Nest] 3348  - 16/12/2026, 10:20:49 a. m.   DEBUG [PrismaAccountingRepository] Asiento entry-1 guardado (número 1)
+[Nest] 3348  - 16/12/2026, 10:20:49 a. m.     LOG [InvoiceJobConsumer] XML firmado de F001-143 guardado (sha256 hash-fixture…)
+[Nest] 3348  - 16/12/2026, 10:20:49 a. m.     LOG [InvoiceJobConsumer] XML firmado de F001-143 guardado (sha256 hash-fixture…)
+[Nest] 3348  - 16/12/2026, 10:20:49 a. m.     LOG [InvoiceJobConsumer] XML firmado de F001-143 guardado (sha256 hash-fixture…)
+PASS test/unit/invoices/m1-asiento-duplicado.spec.ts
+[Nest] 3348  - 16/12/2026, 10:20:49 a. m.   ERROR [SireImportJobConsumer] Archivo de importación SIRE inválido 
+(messageId=message-id): No se encontró un RUC de 11 dígitos en el archivo.
+[Nest] 3348  - 16/12/2026, 10:20:49 a. m.   ERROR [SireImportJobConsumer] No se pudo leer el archivo de la importación 
+SIRE message-id: Error: archivo perdido
+[Nest] 3348  - 16/12/2026, 10:20:49 a. m.   ERROR [SireImportJobConsumer] No se pudo completar el trabajo SIRE 
+message-id: Error: fallo de base de datos
+PASS test/unit/sire/sireImportJobConsumer.spec.ts
+[Nest] 3348  - 16/12/2026, 10:20:49 a. m.     LOG [SireImportJobConsumer] Iniciando worker del menú SIRE
+[Nest] 3348  - 16/12/2026, 10:20:49 a. m.     LOG [SireImportJobConsumer] Worker del menú SIRE inicializado
+[Nest] 3348  - 16/12/2026, 10:20:49 a. m.    WARN [SireImportJobConsumer] QueueService sin registerSireImportWorker: el consumidor del menú SIRE no se registra
+[Nest] 3348  - 16/12/2026, 10:20:49 a. m.     LOG [SireImportJobConsumer] Importación SIRE completada (messageId=message-id, ruc=20601030013, periodo=202401, registros=2)
+[Nest] 3348  - 16/12/2026, 10:20:49 a. m.     LOG [SireImportJobConsumer] Importación SIRE completada (messageId=message-id, ruc=20601030013, periodo=202401, registros=1)
+[Nest] 3348  - 16/12/2026, 10:20:49 a. m.     LOG [SireImportJobConsumer] Importación SIRE completada (messageId=message-id, ruc=20601030013, periodo=202401, registros=2)
+[Nest] 3348  - 16/12/2026, 10:20:49 a. m.     LOG [SireImportJobConsumer] Reporte SIRE completado (messageId=message-id, ticket=12345678)
+PASS test/unit/accounting/CP-CON-01.repositorio-catalogo.spec.ts
+PASS test/unit/accounting/CP-CON-06.reportes-periodo.spec.ts
+PASS test/unit/invoices/m1-asiento-descuentos.spec.ts
+[Nest] 3348  - 16/12/2026, 10:20:50 a. m.    WARN [InvoiceAccountingBridgeService] Puente contable incompleto para F001-00000001: Contabilidad: La cuenta PCGE 74 no existe en el catálogo
+[Nest] 3348  - 16/12/2026, 10:20:50 a. m.     LOG [InvoiceJobConsumer] XML firmado de F001-1 guardado (sha256 hash-fixture…)
+[Nest] 3348  - 16/12/2026, 10:20:50 a. m.    WARN [InvoiceJobConsumer] [TA-68] inv-1: M1_ACCOUNTING_REVIEW_REQUIRED
+[Nest] 3348  - 16/12/2026, 10:20:50 a. m.    WARN [InvoiceJobConsumer] [CONTABILIDAD] inv-1: asiento automático omitido; trabajo pendiente recuperable.
+[Nest] 3348  - 16/12/2026, 10:20:50 a. m.     LOG [InvoiceJobConsumer] XML firmado de F001-1 guardado (sha256 hash-fixture…)
+[Nest] 3348  - 16/12/2026, 10:20:50 a. m.    WARN [InvoiceJobConsumer] [TA-68] inv-1: M1_ACCOUNTING_REVIEW_REQUIRED
+[Nest] 3348  - 16/12/2026, 10:20:50 a. m.    WARN [InvoiceJobConsumer] [CONTABILIDAD] inv-1: asiento automático omitido; trabajo pendiente recuperable.
+PASS test/unit/invoices/ta60-modulo11-y-umbral-boleta.spec.ts
+PASS test/unit/resilience/sunat-mock.controller.spec.ts
+PASS test/unit/sire/getSireAccountingPreviewUseCase.spec.ts
+[Nest] 3348  - 16/12/2026, 10:20:52 a. m.   ERROR [InvoiceJobConsumer] [TA-28] inv-1: M1_PREPARATION_DATOS_INVALIDOS 
+(VALIDACION_LOCAL)
+[Nest] 3348  - 16/12/2026, 10:20:52 a. m.   ERROR [InvoiceJobConsumer] [TA-28] inv-1: M1_PREPARATION_DATOS_INVALIDOS 
+(VALIDACION_LOCAL)
+[Nest] 3348  - 16/12/2026, 10:20:52 a. m.   ERROR [InvoiceJobConsumer] [TA-58] inv-1 bloqueado antes de enviar por la 
+validacion XSL: Validación XSL local: 2022: Regla incumplida
+[Nest] 3348  - 16/12/2026, 10:20:52 a. m.   ERROR [InvoiceJobConsumer] [TA-28] inv-1: M1_PREPARATION_INFRAESTRUCTURA 
+(VALIDACION_LOCAL)
+[Nest] 3348  - 16/12/2026, 10:20:52 a. m.   ERROR [InvoiceJobConsumer] [TA-58] inv-1 no se puede validar (Error 
+inesperado del motor XSL): el job se reprograma sin consumir intento SOAP
+[Nest] 3348  - 16/12/2026, 10:20:52 a. m.   ERROR [InvoiceJobConsumer] [TA-58] inv-1 bloqueado antes de enviar por la 
+validacion XSL: Validación XSL local: 2022: Regla incumplida
+[Nest] 3348  - 16/12/2026, 10:20:52 a. m.   ERROR [InvoiceJobConsumer] [TA-28] inv-1: M1_PREPARATION_INFRAESTRUCTURA 
+(VALIDACION_LOCAL)
+[Nest] 3348  - 16/12/2026, 10:20:52 a. m.     LOG [InvoiceJobConsumer] XML firmado de F001-57 guardado (sha256 hash-fixture…)
+[Nest] 3348  - 16/12/2026, 10:20:52 a. m.     LOG [InvoiceJobConsumer] XML firmado de F001-57 guardado (sha256 hash-fixture…)
+[Nest] 3348  - 16/12/2026, 10:20:52 a. m.     LOG [InvoiceJobConsumer] XML firmado de F001-57 guardado (sha256 hash-fixture…)
+[Nest] 3348  - 16/12/2026, 10:20:52 a. m.     LOG [InvoiceJobConsumer] XML firmado de F001-57 guardado (sha256 hash-fixture…)
+[Nest] 3348  - 16/12/2026, 10:20:52 a. m.     LOG [InvoiceJobConsumer] XML firmado de F001-57 guardado (sha256 hash-fixture…)
+[Nest] 3348  - 16/12/2026, 10:20:52 a. m.     LOG [InvoiceJobConsumer] XML firmado de F001-57 guardado (sha256 hash-fixture…)
+[Nest] 3348  - 16/12/2026, 10:20:52 a. m.     LOG [InvoiceJobConsumer] XML firmado de F001-57 guardado (sha256 hash-fixture…)
+[Nest] 3348  - 16/12/2026, 10:20:52 a. m.     LOG [InvoiceJobConsumer] XML firmado de F001-57 guardado (sha256 hash-fixture…)
+[Nest] 3348  - 16/12/2026, 10:20:52 a. m.   ERROR [InvoiceJobConsumer] [TA-58] inv-1 bloqueado antes de enviar por la 
+validacion XSL: Validación XSL local: XSD: Element 
+'{urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2}ExtensionContent': Missing child 
+element(s). Expected is ( ##other{urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2}* ).
+PASS test/unit/invoices/m1-gate-no-concluyente.spec.ts
+[Nest] 3348  - 16/12/2026, 10:20:53 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:54 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:54 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:55 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:55 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:55 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:56 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:56 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:56 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:57 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:57 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:58 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:20:59 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:00 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:00 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+PASS test/unit/invoices/b8-icbper-partition.spec.ts (9.139 s)
+PASS test/unit/accounting/CP-CON-10.reabrir-periodo.spec.ts
+PASS test/unit/invoices/m1-cierre-forzado.spec.ts
+[Nest] 3348  - 16/12/2026, 10:21:04 a. m.   ERROR [CertificateService] Certificado digital no vigente. Vigencia: 
+2026-11-06T15:21:03.000Z a 2026-12-06T15:21:03.000Z
+[Nest] 3348  - 16/12/2026, 10:21:04 a. m.   ERROR [CertificateService] El certificado no corresponde al RUC 
+configurado: 20601234567
+[Nest] 3348  - 16/12/2026, 10:21:02 a. m.    WARN [InvoiceRetryService] [M1] inv-hu04-001: Incertidumbre de transporte: Beta sin CDR; pendiente de conciliación, sin DLQ.
+PASS test/unit/sunat/certificate.service.spec.ts
+PASS test/unit/sunat/soap-envelope.spec.ts
+PASS test/unit/sire/sireWorkflowUseCases.spec.ts
+[Nest] 3348  - 16/12/2026, 10:21:05 a. m.   ERROR [InvoiceJobConsumer] [TA-28] nota: M1_PREPARATION_DATOS_INVALIDOS 
+(GENERACION_UBL)
+PASS test/unit/invoices/preparationFailure.spec.ts
+PASS test/unit/auth/registerUseCase.spec.ts
+[Nest] 3348  - 16/12/2026, 10:21:06 a. m.   ERROR [CertificateService] Certificado digital no vigente. Vigencia: 
+2026-12-17T15:21:06.000Z a 2026-12-18T15:21:06.000Z
+[Nest] 3348  - 16/12/2026, 10:21:06 a. m.   ERROR [CertificateService] Certificado digital no vigente. Vigencia: 
+2026-12-06T15:21:06.000Z a 2026-12-14T15:21:06.000Z
+[Nest] 3348  - 16/12/2026, 10:21:06 a. m.    WARN [CertificateService] Vigencia del certificado: -2 días restantes (2026-12-14T15:21:06.000Z)
+[Nest] 3348  - 16/12/2026, 10:21:06 a. m.    WARN [CertificateService] Vigencia del certificado: 1 días restantes (2026-12-17T15:21:06.000Z)
+PASS test/unit/sunat/issuerCertificateEdges.spec.ts
+PASS test/unit/sire/sireDashboardMetricsService.spec.ts
+[Nest] 3348  - 16/12/2026, 10:21:07 a. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: 
+SUMMARY_ARTIFACT_UNAVAILABLE
+[Nest] 3348  - 16/12/2026, 10:21:07 a. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: 
+SUMMARY_ARTIFACT_UNAVAILABLE
+[Nest] 3348  - 16/12/2026, 10:21:07 a. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: 
+SUMMARY_ARTIFACT_UNAVAILABLE
+[Nest] 3348  - 16/12/2026, 10:21:07 a. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: 
+SUMMARY_ZIP_HASH_MISMATCH
+[Nest] 3348  - 16/12/2026, 10:21:07 a. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: 
+SUMMARY_ZIP_HASH_MISMATCH
+[Nest] 3348  - 16/12/2026, 10:21:07 a. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: 
+SUMMARY_ZIP_HASH_MISMATCH
+[Nest] 3348  - 16/12/2026, 10:21:07 a. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: XSD no concluyente
+[Nest] 3348  - 16/12/2026, 10:21:07 a. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: sendSummary no 
+devolvió ticket
+[Nest] 3348  - 16/12/2026, 10:21:07 a. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: base caída
+[Nest] 3348  - 16/12/2026, 10:21:07 a. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: timeout
+[Nest] 3348  - 16/12/2026, 10:21:07 a. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: base caída
+[Nest] 3348  - 16/12/2026, 10:21:07 a. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: red caída
+PASS test/unit/invoices/summaryDispatchService.spec.ts
+[Nest] 3348  - 08/11/2026, 7:00:00 a. m.    WARN [InvoiceConfigService] [TA-60] Certificado no utilizable: Sin certificado
+[Nest] 3348  - 08/11/2026, 7:00:00 a. m.    WARN [InvoiceConfigService] [TA-60] Certificado no utilizable: Sin certificado
+[Nest] 3348  - 16/12/2026, 10:21:07 a. m.    WARN [InvoiceConfigService] [TA-60] Certificado no utilizable: No se pudo inspeccionar el certificado
+PASS test/unit/invoices/m1-correcciones-configuracion.spec.ts
+PASS test/unit/sire/sireDashboardMetricsController.spec.ts
+[Nest] 3348  - 16/12/2026, 10:21:08 a. m.     LOG [SireDashboardMetricsController] GET /api/v1/sire/dashboard/metrics recibido (companyId=company-from-session)
+[Nest] 3348  - 16/12/2026, 10:21:08 a. m.     LOG [SireDashboardMetricsController] GET /api/v1/sire/dashboard/metrics recibido (companyId=no definido)
+[Nest] 3348  - 16/12/2026, 10:21:08 a. m.     LOG [SireDashboardMetricsController] GET /api/v1/sire/dashboard/metrics recibido (companyId=no definido)
+PASS test/unit/accounting/CP-CON-02.registrar-asiento.spec.ts
+PASS test/unit/invoices/8f-roles.spec.ts
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.040s
+
+OK
+[Nest] 3348  - 16/12/2026, 10:21:15 a. m.   ERROR [SunatXslValidatorService] [TA-31] Validación bloqueada: Ejecutor 
+Python SFS no disponible
+[Nest] 3348  - 16/12/2026, 10:21:15 a. m.   ERROR [SunatXslValidatorService] [TA-31] Validación bloqueada: Ejecutor 
+SFS excedió 100 ms
+PASS test/unit/invoices/ta70-sfs.spec.ts (6.599 s)
+PASS test/unit/customs/foreignSupplierServiceBranches.spec.ts
+PASS test/unit/expenses/expensesService.spec.ts
+PASS test/unit/invoices/prismaInvoiceRepository.spec.ts
+PASS test/unit/accounting/CP-CON-12.repositorio-reglas.spec.ts
+PASS test/unit/sire/companyConfigurationUseCases.spec.ts
+PASS test/unit/invoices/issuerConfigPublicProjection.spec.ts
+[Nest] 3348  - 16/12/2026, 10:21:17 a. m.    WARN [InvoiceConfigService] [TA-60] Certificado no utilizable: Sin certificado
+[Nest] 3348  - 16/12/2026, 10:21:17 a. m.    WARN [InvoiceConfigService] [TA-60] Certificado no utilizable: Sin certificado
+[Nest] 3348  - 16/12/2026, 10:21:17 a. m.    WARN [InvoiceConfigService] [TA-60] Certificado no utilizable: Sin certificado
+PASS test/unit/sire/sireConfigurationController.spec.ts
+PASS test/unit/invoices/invoiceIndividualRetryPolicy.spec.ts
+PASS test/unit/main.spec.ts
+PASS test/unit/accounting/CP-CON-01.cuentas-tesoreria.spec.ts
+PASS test/unit/resilience/invoiceRetryServiceCircuit.spec.ts
+PASS test/unit/sunat/issuerConfigEncryption.spec.ts
+PASS test/unit/invoices/ta61-buscador-clientes.spec.ts
+PASS test/unit/sire/sireAccountingMappingRule.spec.ts
+PASS test/unit/invoices/m1-asiento-descuentos-cobertura.spec.ts
+PASS test/unit/invoices/monitor-real-dlq.spec.ts
+PASS test/unit/sunat/cdr.parser.spec.ts
+PASS test/unit/invoices/ta29-listado.spec.ts
+PASS test/unit/sire/sireRulesBranchCoverage.spec.ts
+PASS test/unit/invoices/m1-precio-almacen.spec.ts
+PASS test/unit/sire/companyConfigurationController.spec.ts
+PASS test/unit/customs/prismaCustomsShipmentRepositoryBranches.spec.ts
+PASS test/unit/invoices/salesReportService.spec.ts
+PASS test/unit/accounting/CP-CON-13.trama-diario.spec.ts
+PASS test/unit/customs/customsControllerBranches.spec.ts
+PASS test/unit/resilience/sunat-fault-injection.spec.ts
+PASS test/unit/invoices/cueva-payment.spec.ts
+PASS test/unit/invoices/ta31-adaptador-xsl.spec.ts
+[Nest] 3348  - 16/12/2026, 10:21:25 a. m.   ERROR [PrismaAccountingRepository] ❌ ERROR AL GUARDAR EN SUPABASE: 
+conexión perdida
+PASS test/unit/accounting/CP-CON-15.concurrencia-numeracion.spec.ts
+[Nest] 3348  - 16/12/2026, 10:21:25 a. m.    WARN [PrismaAccountingRepository] Colisión en el número 7 del período 2026-11; reintento con 8
+[Nest] 3348  - 16/12/2026, 10:21:25 a. m.   DEBUG [PrismaAccountingRepository] Asiento e-8 guardado (número 8)
+[Nest] 3348  - 16/12/2026, 10:21:25 a. m.    WARN [PrismaAccountingRepository] Colisión en el número 7 del período 2026-11; reintento con 1
+[Nest] 3348  - 16/12/2026, 10:21:25 a. m.   DEBUG [PrismaAccountingRepository] Asiento e-1 guardado (número 1)
+[Nest] 3348  - 16/12/2026, 10:21:25 a. m.    WARN [PrismaAccountingRepository] Colisión en el número 7 del período 2026-11; reintento con 8
+[Nest] 3348  - 16/12/2026, 10:21:25 a. m.    WARN [PrismaAccountingRepository] Colisión en el número 8 del período 2026-11; reintento con 8
+[Nest] 3348  - 16/12/2026, 10:21:25 a. m.    WARN [PrismaAccountingRepository] Colisión en el número 7 del período 2026-11; reintento con 8
+[Nest] 3348  - 16/12/2026, 10:21:25 a. m.    WARN [PrismaAccountingRepository] Colisión en el número 8 del período 2026-11; reintento con 8
+[Nest] 3348  - 16/12/2026, 10:21:25 a. m.    WARN [PrismaAccountingRepository] Asiento ya existente para la clave m1:invoice:inv-1; se devuelve el original
+[Nest] 3348  - 16/12/2026, 10:21:25 a. m.   DEBUG [PrismaAccountingRepository] Asiento e-ok guardado (número 7)
+PASS test/unit/sire/manualSireConsultationController.spec.ts
+PASS test/unit/accounting/CP-CON-15.repositorio-asientos.spec.ts
+[Nest] 3348  - 16/12/2026, 10:21:25 a. m.   DEBUG [PrismaAccountingRepository] Asiento entry-uuid-1 guardado (número 1)
+[Nest] 3348  - 16/12/2026, 10:21:25 a. m.    WARN [AccountingRegularizationService] Regularización F001-00000001: puente roto
+PASS test/unit/accounting/CP-CON-14.regularizacion.spec.ts
+PASS test/unit/invoices/pulidosPadronReceptor.spec.ts
+[Nest] 3348  - 16/12/2026, 10:21:26 a. m.    WARN [RucConsultaService] Proveedor RUC respondió HTTP 503.
+PASS test/unit/invoices/invoiceBajaPeriodoDeclarado.spec.ts
+[Nest] 3348  - 16/12/2026, 10:21:26 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:27 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:27 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:27 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:27 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:27 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:27 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:28 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:28 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:28 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:28 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:28 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:28 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:28 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:28 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:28 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:29 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:29 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:29 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:29 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:29 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:29 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:29 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+PASS test/unit/invoices/boleta-gratuita-bolsas.spec.ts
+PASS test/unit/invoices/cueva-payment-bridge.spec.ts
+[Nest] 3348  - 16/12/2026, 10:21:30 a. m.    WARN [InvoiceAccountingBridgeService] Puente contable incompleto para F001-00000001: Contabilidad: cobro de contado pendiente de registrar; reprocese el puente.
+PASS test/unit/customs/CP-IMP-08.registrar-dam.spec.ts
+PASS test/unit/customs/CP-IMP-09.canal-levante.spec.ts
+PASS test/unit/invoices/invoiceDetractionService.spec.ts
+[Nest] 3348  - 16/12/2026, 10:21:30 a. m.   ERROR [ImportCostApprovedEventListener] Error al procesar 
+ImportCostApprovedEvent: Fallo en Kardex
+Error: Fallo en Kardex
+    at Object.<anonymous> (C:\Users\Oliver\Documents\Taller\Sistema-gestion-mype-sunat\test\unit\inventory\CP-INV-11.in
+greso-importacion.spec.ts:102:60)
+    at Promise.finally.completed 
+(C:\Users\Oliver\Documents\Taller\Sistema-gestion-mype-sunat\node_modules\jest-circus\build\jestAdapterInit.js:1834:28)
+    at new Promise (<anonymous>)
+    at callAsyncCircusFn 
+(C:\Users\Oliver\Documents\Taller\Sistema-gestion-mype-sunat\node_modules\jest-circus\build\jestAdapterInit.js:1774:10)
+    at _callCircusTest 
+(C:\Users\Oliver\Documents\Taller\Sistema-gestion-mype-sunat\node_modules\jest-circus\build\jestAdapterInit.js:1167:40)
+    at _runTestInContext 
+(C:\Users\Oliver\Documents\Taller\Sistema-gestion-mype-sunat\node_modules\jest-circus\build\jestAdapterInit.js:1103:3)
+    at runTestWithContext 
+(C:\Users\Oliver\Documents\Taller\Sistema-gestion-mype-sunat\node_modules\jest-circus\build\jestAdapterInit.js:996:5)
+    at _runTestsForDescribeBlockOnce 
+(C:\Users\Oliver\Documents\Taller\Sistema-gestion-mype-sunat\node_modules\jest-circus\build\jestAdapterInit.js:1008:11)
+    at _runTestsForDescribeBlock 
+(C:\Users\Oliver\Documents\Taller\Sistema-gestion-mype-sunat\node_modules\jest-circus\build\jestAdapterInit.js:824:5)
+    at _runTestsForDescribeBlockOnce 
+(C:\Users\Oliver\Documents\Taller\Sistema-gestion-mype-sunat\node_modules\jest-circus\build\jestAdapterInit.js:1003:11)
+    at _runTestsForDescribeBlock 
+(C:\Users\Oliver\Documents\Taller\Sistema-gestion-mype-sunat\node_modules\jest-circus\build\jestAdapterInit.js:824:5)
+    at run 
+(C:\Users\Oliver\Documents\Taller\Sistema-gestion-mype-sunat\node_modules\jest-circus\build\jestAdapterInit.js:789:3)
+    at runAndTransformResultsToJestFormat 
+(C:\Users\Oliver\Documents\Taller\Sistema-gestion-mype-sunat\node_modules\jest-circus\build\jestAdapterInit.js:2300:21)
+    at jestAdapter 
+(C:\Users\Oliver\Documents\Taller\Sistema-gestion-mype-sunat\node_modules\jest-circus\build\runner.js:111:19)
+    at runTestInternal 
+(C:\Users\Oliver\Documents\Taller\Sistema-gestion-mype-sunat\node_modules\jest-runner\build\index.js:247:16)
+    at runTest 
+(C:\Users\Oliver\Documents\Taller\Sistema-gestion-mype-sunat\node_modules\jest-runner\build\index.js:315:7)
+PASS test/unit/inventory/CP-INV-11.ingreso-importacion.spec.ts
+[Nest] 3348  - 16/12/2026, 10:21:30 a. m.     LOG [ProcessImportCostOrderUseCase] Ítem SRV-001 clasificado como ACTIVO_FIJO. Omitido de Kardex comercial.
+[Nest] 3348  - 16/12/2026, 10:21:30 a. m.    WARN [ProcessImportCostOrderUseCase] Movimiento tipo 18 ya registrado para producto LAP-001 en expediente ship-101.
+[Nest] 3348  - 16/12/2026, 10:21:30 a. m.     LOG [ImportCostApprovedEventListener] [EVENT_LISTENER] Consumiendo ImportCostApprovedEvent para shipment ship-1
+PASS test/unit/inventory/prismaInventoryBalanceRepositoryBranches.spec.ts
+PASS test/unit/auth/cookieHelper.spec.ts
+[Nest] 3348  - 16/12/2026, 10:21:31 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:32 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:32 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:32 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+PASS test/unit/invoices/m1-descuento-redondeo.spec.ts
+PASS test/unit/sire/prismaSireAccountingMappingRepository.spec.ts
+PASS test/unit/auth/loginUseCase.spec.ts
+PASS test/unit/accounting/CP-CON-12.mapeo-contable.spec.ts
+PASS test/unit/sire/sireAccountingMappingController.spec.ts
+PASS test/unit/customs/customsSirePurchasesControllerBranches.spec.ts
+PASS test/unit/sunat/cdr-classifier.spec.ts
+PASS test/unit/accounting/CP-CON-01.edicion-cuenta.spec.ts
+PASS test/unit/sire/reconciliationMatcherRule.spec.ts
+PASS test/unit/accounting/CP-CON-11.asiento-cierre.spec.ts
+PASS test/unit/sunat/m1-endpoint-consistency.spec.ts
+PASS test/unit/customs/CP-IMP-02.cotizaciones-proformas.spec.ts
+PASS test/unit/resilience/invoiceRetryService.spec.ts
+[Nest] 3348  - 16/12/2026, 10:21:36 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:37 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:37 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:37 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+PASS test/unit/invoices/8b-bis-notas-descuento.spec.ts
+PASS test/unit/collections/collectionsDistribution.spec.ts
+PASS test/unit/customs/CP-IMP-04.orden-importacion.spec.ts
+[Nest] 3348  - 16/12/2026, 10:21:39 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:39 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+PASS test/unit/invoices/m1-cierre-spot.spec.ts
+PASS test/unit/sire/uploadSireReportUseCase.spec.ts
+PASS test/unit/purchases/supplierCreditNote.spec.ts
+PASS test/unit/accounting/CP-CON-02.trazabilidad.spec.ts
+[Nest] 3348  - 16/12/2026, 10:21:40 a. m.   DEBUG [PrismaAccountingRepository] Asiento entry-1 guardado (número 7)
+[Nest] 3348  - 16/12/2026, 10:21:40 a. m.   DEBUG [PrismaAccountingRepository] Asiento entry-1 guardado (número 7)
+PASS test/unit/auth/securityCatalog.spec.ts
+PASS test/unit/sire/sireConfigurationUseCases.spec.ts
+PASS test/unit/accounting/CP-CON-13.trama-tributaria.spec.ts
+[Nest] 3348  - 16/12/2026, 10:21:41 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:42 a. m.   ERROR [CertificateService] El certificado no corresponde al RUC 
+configurado: 20614142503
+PASS test/unit/invoices/m1-auditoria2-sfs.spec.ts
+[Nest] 3348  - 16/12/2026, 10:21:42 a. m.    WARN [CertificateService] Vigencia del certificado: 1 días restantes (2026-12-17T15:21:42.000Z)
+[Nest] 3348  - 16/12/2026, 10:21:42 a. m.    WARN [CertificateService] Vigencia del certificado: 1 días restantes (2026-12-17T15:21:42.000Z)
+PASS test/unit/invoices/sunatSfsRuntime.spec.ts
+PASS test/unit/invoices/invoices.service.spec.ts
+  ● Console
+
+    console.error
+      OUTBOX_WRITE_FAILED: no se pudo registrar el comprobante ni su evento
+
+      103 |       }
+      104 |
+    > 105 |       console.error('OUTBOX_WRITE_FAILED: no se pudo registrar el comprobante ni su evento');
+          |               ^
+      106 |
+      107 |       throw new InternalServerErrorException({
+      108 |         code: 'OUTBOX_WRITE_FAILED',
+
+      at PrismaInvoiceRepository.saveWithTransactionalOutbox 
+(src/modules/invoices/infrastructure/persistence/prismaInvoiceRepository.ts:105:15)
+      at RegistroEnVuelo.ejecutar (src/modules/invoices/application/services/invoiceIdempotency.ts:98:14)
+      at Object.<anonymous> (test/unit/invoices/invoices.service.spec.ts:123:5)
+
+PASS test/unit/purchases/purchasesController.spec.ts
+[Nest] 3348  - 16/12/2026, 10:21:44 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:44 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+PASS test/unit/invoices/m1-boleta-paymentterms.spec.ts
+PASS test/unit/auth/refreshTokenUseCase.spec.ts
+PASS test/unit/invoices/m1-no-invented-fiscal-data.spec.ts
+PASS test/unit/resilience/ta32-conciliacion.spec.ts
+PASS test/unit/accounting/CP-CON-12.distribucion-importes.spec.ts
+PASS test/unit/inventory/getProductKardexLedgerUseCaseBranches.spec.ts
+PASS test/unit/invoices/m1-correcciones-resumen.spec.ts
+PASS test/unit/auth/warehouseAccessService.spec.ts
+PASS test/unit/customs/CP-IMP-06.transito-arribo.spec.ts
+PASS test/unit/common/paqueteBancos.spec.ts
+PASS test/unit/accounting/CP-CON-12.reglas-por-defecto.spec.ts
+PASS test/unit/auth/changePasswordUseCase.spec.ts
+PASS test/unit/invoices/8b-motivos-importes.spec.ts
+PASS test/unit/invoices/pulidosAntiguedad.spec.ts
+PASS test/unit/sire/sireFileNameRule.spec.ts
+PASS test/unit/invoices/invoiceAcceptedDlq.spec.ts
+PASS test/unit/invoices/m1-rescate-manual.spec.ts
+PASS test/unit/invoices/cueva-configuration-enforcement.spec.ts
+PASS test/unit/customs/CP-IMP-01.proveedores-exterior.spec.ts
+PASS test/unit/invoices/8d-free-creation.spec.ts
+PASS test/unit/auth/roleCatalogService.spec.ts
+PASS test/unit/inventory/inventoryCatalogsControllerBranches.spec.ts
+PASS test/unit/invoices/m1-verificacion-notas-historicas.spec.ts
+PASS test/unit/sire/companyConfigurationDto.spec.ts
+PASS test/unit/invoices/fiscalDate.spec.ts
+PASS test/unit/sire/sireAccountingIntegration.spec.ts
+PASS test/unit/invoices/m1-auditoria2-outbox.spec.ts
+[Nest] 3348  - 13/11/2026, 12:00:00 p. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: 
+RA_DESPACHO_TIPO_INVALIDO: i; las notas de boleta se anulan mediante RC. Agregado no enviado.
+[Nest] 3348  - 13/11/2026, 12:00:00 p. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: 
+RA_DESPACHO_TIPO_INVALIDO: i; las notas de boleta se anulan mediante RC. Agregado no enviado.
+[Nest] 3348  - 16/12/2026, 10:21:51 a. m.    WARN [InvoiceRetryService] [M1] inv-hu04-001: Incertidumbre de transporte: No se pudo completar la consulta de estado.; pendiente de conciliación, sin DLQ.
+[Nest] 3348  - 16/12/2026, 10:21:51 a. m.    WARN [InvoiceRetryService] [HU-04] inv-hu04-001 no se reintenta: rechazo de negocio del CDR
+[Nest] 3348  - 16/12/2026, 10:21:51 a. m.    WARN [InvoiceRetryService] [M1] inv-hu04-001: Incertidumbre de transporte: No se pudo completar la consulta de estado.; pendiente de conciliación, sin DLQ.
+PASS test/unit/invoices/raBoletaNotes.spec.ts
+PASS test/unit/customs/CP-IMP-12.costeo-nic2.spec.ts
+[Nest] 3348  - 16/12/2026, 10:21:52 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:52 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:53 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:53 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:54 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:54 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:54 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:55 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:55 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:56 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:57 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:21:57 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+PASS test/unit/invoices/m1-agregados-rc-xml.spec.ts (5.884 s)
+PASS test/unit/inventory/CP-INV-04.movimiento-manual.spec.ts
+PASS test/unit/purchases/paymentSchedulesService.spec.ts
+PASS test/unit/sales/salesQuotesService.spec.ts
+PASS test/unit/purchases/inventoryPurchasesController.spec.ts
+PASS test/unit/auth/actionPermissionsService.spec.ts
+PASS test/unit/invoices/retencionSinGravada.spec.ts
+PASS test/unit/auth/createUserService.spec.ts
+PASS test/unit/invoices/m1-correcciones-maestro.spec.ts
+PASS test/unit/sire/sireDashboardMetricsRepository.spec.ts
+PASS test/unit/customs/CP-IMP-03.adjudicar-proforma.spec.ts
+PASS test/unit/sunat/dniConsultaService.spec.ts
+[Nest] 3348  - 16/12/2026, 10:22:00 a. m.    WARN [DniConsultaService] Proveedor DNI no disponible: sin red
+PASS test/unit/purchases/purchaseOrdersService.spec.ts
+PASS test/unit/collections/collectionsAnnulByInvoice.spec.ts
+PASS test/unit/sire/sireConfigurationHttp.spec.ts
+[Nest] 3348  - 16/12/2026, 10:22:02 a. m.   ERROR [SunatXslValidatorService] [TA-31] Validación bloqueada: No hay hoja 
+XSL mapeada para el tipo de comprobante '20'
+PASS test/unit/invoices/ta31-xsl-oficial.spec.ts
+PASS test/unit/accounting/CP-CON-13.estructura-trama.spec.ts
+PASS test/unit/invoices/noteDescription.spec.ts
+[Nest] 3348  - 16/12/2026, 10:22:03 a. m.     LOG [InvoiceJobConsumer] XML firmado de FC01-16 guardado (sha256 hash…)
+[Nest] 3348  - 16/12/2026, 10:22:03 a. m.     LOG [InvoiceJobConsumer] XML firmado de FC01-16 guardado (sha256 hash…)
+[Nest] 3348  - 16/12/2026, 10:22:03 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+PASS test/unit/invoices/receptorDireccion.spec.ts
+PASS test/unit/resilience/sunatConsultMockController.spec.ts
+PASS test/unit/invoices/8b-cantidades-saldo.spec.ts
+PASS test/unit/customs/CP-IMP-10.tributos-cda.spec.ts
+PASS test/unit/sire/companyRucValidationController.spec.ts
+PASS test/unit/invoices/m1-retencion-unificada.spec.ts
+[Nest] 3348  - 16/12/2026, 10:22:06 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+PASS test/unit/invoices/otrosConceptosRestringido.spec.ts
+PASS test/unit/invoices/invoiceBatchRetryRoute.spec.ts
+[Nest] 3348  - 16/12/2026, 10:22:07 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:07 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:07 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:08 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:08 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:08 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:09 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:09 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:10 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:10 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:11 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:11 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:11 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:12 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:12 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:12 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:12 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:13 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:13 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:13 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:14 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:14 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:15 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:17 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:17 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:17 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:18 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:18 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+PASS test/unit/invoices/8d-summary-parity.spec.ts (11.608 s)
+PASS test/unit/purchases/manualPayable.spec.ts
+PASS test/unit/inventory/CP-INV-01.catalogo-existencias.spec.ts
+PASS test/unit/inventory/CP-INV-05.transferencias-almacen.spec.ts
+PASS test/unit/sire/reconcileSireUseCase.spec.ts
+PASS test/unit/auth/authSeed.spec.ts
+  ● Console
+
+    console.log
+      --- Iniciando Seeding de Autenticación y MYPE Demo ---
+
+      at seedAuth (prisma/seeds/auth.seed.ts:56:11)
+
+    console.log
+      Empresa MYPE Demo configurada: SYNC-SUNAT DEMO MYPE S.A.C. (RUC: 20601234567) [ID: mocked-company-uuid]
+
+      at seedAuth (prisma/seeds/auth.seed.ts:86:11)
+
+    console.log
+      Usuario demo listo: admin@mype.pe [ADMIN] - Pass: ***
+
+      at seedAuth (prisma/seeds/auth.seed.ts:118:13)
+
+    console.log
+      Usuario demo listo: contador@mype.pe [CONTADOR] - Pass: ***
+
+      at seedAuth (prisma/seeds/auth.seed.ts:118:13)
+
+    console.log
+      Usuario demo listo: facturador@mype.pe [OPERADOR_FACTURACION] - Pass: ***
+
+      at seedAuth (prisma/seeds/auth.seed.ts:118:13)
+
+    console.log
+      Usuario demo listo: aduanas@mype.pe [OPERADOR_ADUANAS] - Pass: ***
+
+      at seedAuth (prisma/seeds/auth.seed.ts:118:13)
+
+    console.log
+      Usuario demo listo: auditor@mype.pe [AUDITOR] - Pass: ***
+
+      at seedAuth (prisma/seeds/auth.seed.ts:118:13)
+
+    console.log
+      --- Seeding de Autenticación Completado con Éxito ---
+
+      at seedAuth (prisma/seeds/auth.seed.ts:123:11)
+
+    console.log
+      --- Iniciando Seeding de Autenticación y MYPE Demo ---
+
+      at seedAuth (prisma/seeds/auth.seed.ts:56:11)
+
+    console.log
+      Empresa MYPE Demo configurada: SYNC-SUNAT DEMO MYPE S.A.C. (RUC: 20601234567) [ID: mocked-company-uuid]
+
+      at seedAuth (prisma/seeds/auth.seed.ts:86:11)
+
+    console.log
+      Usuario demo listo: admin@mype.pe [ADMIN] - Pass: ***
+
+      at seedAuth (prisma/seeds/auth.seed.ts:118:13)
+
+    console.log
+      Usuario demo listo: contador@mype.pe [CONTADOR] - Pass: ***
+
+      at seedAuth (prisma/seeds/auth.seed.ts:118:13)
+
+    console.log
+      Usuario demo listo: facturador@mype.pe [OPERADOR_FACTURACION] - Pass: ***
+
+      at seedAuth (prisma/seeds/auth.seed.ts:118:13)
+
+    console.log
+      Usuario demo listo: aduanas@mype.pe [OPERADOR_ADUANAS] - Pass: ***
+
+      at seedAuth (prisma/seeds/auth.seed.ts:118:13)
+
+    console.log
+      Usuario demo listo: auditor@mype.pe [AUDITOR] - Pass: ***
+
+      at seedAuth (prisma/seeds/auth.seed.ts:118:13)
+
+    console.log
+      --- Seeding de Autenticación Completado con Éxito ---
+
+      at seedAuth (prisma/seeds/auth.seed.ts:123:11)
+
+    console.log
+      --- Iniciando Seeding de Autenticación y MYPE Demo ---
+
+      at seedAuth (prisma/seeds/auth.seed.ts:56:11)
+
+    console.log
+      Empresa MYPE Demo configurada: SYNC-SUNAT DEMO MYPE S.A.C. (RUC: 20601234567) [ID: mocked-company-uuid]
+
+      at seedAuth (prisma/seeds/auth.seed.ts:86:11)
+
+    console.log
+      Usuario demo listo: admin@mype.pe [ADMIN] - Pass: ***
+
+      at seedAuth (prisma/seeds/auth.seed.ts:118:13)
+
+    console.log
+      Usuario demo listo: contador@mype.pe [CONTADOR] - Pass: ***
+
+      at seedAuth (prisma/seeds/auth.seed.ts:118:13)
+
+    console.log
+      Usuario demo listo: facturador@mype.pe [OPERADOR_FACTURACION] - Pass: ***
+
+      at seedAuth (prisma/seeds/auth.seed.ts:118:13)
+
+    console.log
+      Usuario demo listo: aduanas@mype.pe [OPERADOR_ADUANAS] - Pass: ***
+
+      at seedAuth (prisma/seeds/auth.seed.ts:118:13)
+
+    console.log
+      Usuario demo listo: auditor@mype.pe [AUDITOR] - Pass: ***
+
+      at seedAuth (prisma/seeds/auth.seed.ts:118:13)
+
+    console.log
+      --- Seeding de Autenticación Completado con Éxito ---
+
+      at seedAuth (prisma/seeds/auth.seed.ts:123:11)
+
+    console.log
+      --- Iniciando Seeding de Autenticación y MYPE Demo ---
+
+      at seedAuth (prisma/seeds/auth.seed.ts:56:11)
+
+    console.log
+      Empresa MYPE Demo configurada: SYNC-SUNAT DEMO MYPE S.A.C. (RUC: 20601234567) [ID: mocked-company-uuid]
+
+      at seedAuth (prisma/seeds/auth.seed.ts:86:11)
+
+PASS test/unit/purchases/purchaseRucValidation.spec.ts
+PASS test/unit/customs/CP-IMP-11.recepcion-fisica.spec.ts
+[Nest] 3348  - 16/12/2026, 10:22:21 a. m.   ERROR [SignatureService] Error durante el cálculo de la firma XMLDSig: 
+fake-crypto-error
+[Nest] 3348  - 16/12/2026, 10:22:21 a. m.   ERROR [SignatureService] Error durante el cálculo de la firma XMLDSig: 
+fake-crypto-rejection
+[Nest] 3348  - 16/12/2026, 10:22:21 a. m.   ERROR [SignatureService] [ERROR_CERTIFICADO_SUNAT] Falla de certificado al 
+intentar firmar: fake-rejection
+PASS test/unit/sunat/issuerSignatureEdges.spec.ts
+  ● Console
+
+    console.error
+      [xmldom error]	unexpected end of input 
+      @#[line:1,col:1]
+
+      199 |     if (!signedXml || typeof signedXml !== 'string') return false;
+      200 |     try {
+    > 201 |       const doc: Document = new DOMParser().parseFromString(
+          |                                             ^
+      202 |         signedXml,
+      203 |         'text/xml',
+      204 |       );
+
+      at DOMHandler.reportError (node_modules/@xmldom/xmldom/lib/dom-parser.js:469:12)
+      at DOMHandler.error (node_modules/@xmldom/xmldom/lib/dom-parser.js:479:8)
+      at parseElementStartPart (node_modules/@xmldom/xmldom/lib/sax.js:392:18)
+      at parse (node_modules/@xmldom/xmldom/lib/sax.js:221:16)
+      at XMLReader.parse (node_modules/@xmldom/xmldom/lib/sax.js:35:3)
+      at DOMParser.parseFromString (node_modules/@xmldom/xmldom/lib/dom-parser.js:256:6)
+      at SignatureService.verifySignature (src/modules/sunat/signature.service.ts:201:45)
+      at test/unit/sunat/issuerSignatureEdges.spec.ts:91:22
+
+    console.error
+      [xmldom fatalError]	unclosed xml tag(s): bad 
+      @#[line:1,col:1]
+
+      199 |     if (!signedXml || typeof signedXml !== 'string') return false;
+      200 |     try {
+    > 201 |       const doc: Document = new DOMParser().parseFromString(
+          |                                             ^
+      202 |         signedXml,
+      203 |         'text/xml',
+      204 |       );
+
+      at DOMHandler.reportError (node_modules/@xmldom/xmldom/lib/dom-parser.js:469:12)
+      at DOMHandler.fatalError (node_modules/@xmldom/xmldom/lib/dom-parser.js:494:8)
+      at parse (node_modules/@xmldom/xmldom/lib/sax.js:123:26)
+      at XMLReader.parse (node_modules/@xmldom/xmldom/lib/sax.js:35:3)
+      at DOMParser.parseFromString (node_modules/@xmldom/xmldom/lib/dom-parser.js:256:6)
+      at SignatureService.verifySignature (src/modules/sunat/signature.service.ts:201:45)
+      at test/unit/sunat/issuerSignatureEdges.spec.ts:91:22
+
+[Nest] 3348  - 16/12/2026, 10:22:21 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: 20000000001
+[Nest] 3348  - 16/12/2026, 10:22:21 a. m.    WARN [SignatureService] Validación de firma fallida: unclosed xml tag(s): bad
+PASS test/unit/auth/sessionMembershipService.spec.ts
+PASS test/unit/accounting/CP-CON-03.asiento-facturacion.spec.ts
+PASS test/unit/inventory/CP-INV-07.kardex-valorizado.spec.ts
+[Nest] 3348  - 16/12/2026, 10:22:22 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:22 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:23 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:23 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:24 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:24 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+PASS test/unit/invoices/consolidado-note-icbper.spec.ts
+PASS test/unit/accounting/CP-CON-01.catalogo-casos-uso.spec.ts
+PASS test/unit/common/paqueteContactoPrincipal.spec.ts
+PASS test/unit/customs/CP-IMP-14.contabilidad-catalogos.spec.ts
+PASS test/unit/sire/customsSirePurchasesController.spec.ts
+PASS test/unit/sire/supabaseSireFileStorage.spec.ts
+PASS test/unit/invoices/p9-detraction-route.spec.ts
+PASS test/unit/accounting/CP-CON-01.catalogo-cuentas.spec.ts
+PASS test/unit/inventory/CP-INV-03.saldo-inicial.spec.ts
+PASS test/unit/sire/sunatFailureClassifier.spec.ts
+PASS test/unit/inventory/CP-INV-06.ajuste-toma-fisica.spec.ts
+PASS test/unit/invoices/descuentoGlobalEmision.spec.ts
+PASS test/unit/resilience/ta28-worker-registration.spec.ts
+[Nest] 3348  - 16/12/2026, 10:22:29 a. m.     LOG [QueueService] Registrando worker de comprobantes en la cola sunat-invoice-queue
+[Nest] 3348  - 16/12/2026, 10:22:29 a. m.     LOG [QueueService] Registrando worker de comprobantes en la cola sunat-invoice-queue
+[Nest] 3348  - 16/12/2026, 10:22:29 a. m.     LOG [QueueService] [Job recibido] Comprobante: inv-1
+PASS test/unit/invoices/m1-money.spec.ts
+PASS test/unit/invoices/summaryGate.spec.ts
+PASS test/unit/auth/modulePermissionsService.spec.ts
+PASS test/unit/accounting/CP-CON-02.validar-asiento.spec.ts
+PASS test/unit/invoices/8f-validation-inputs.spec.ts
+PASS test/unit/accounting/CP-CON-02.partida-doble.spec.ts
+PASS test/unit/invoices/m1-pulido-presentacion.spec.ts
+[Nest] 3348  - 13/11/2026, 12:00:00 p. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: 
+RA_DESPACHO_FUERA_DE_PLAZO: b, emisión 2026-11-05, despacho 2026-11-13; regla 2957, máximo 7 días. Agregado no enviado.
+[Nest] 3348  - 13/11/2026, 12:00:00 p. m.   ERROR [SummaryDispatchService] [RC-20261109-001] Error: 
+RA_DESPACHO_FUERA_DE_PLAZO: b, emisión 2026-11-14, despacho 2026-11-13; regla 2957, máximo 7 días. Agregado no enviado.
+PASS test/unit/invoices/consolidado-ra-deadline.spec.ts
+[Nest] 3348  - 16/12/2026, 10:22:31 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:32 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+PASS test/unit/invoices/consolidado-note-identity.spec.ts
+PASS test/unit/customs/CP-IMP-05.generar-expediente.spec.ts
+PASS test/unit/resilience/circuitBreaker.spec.ts
+PASS test/unit/sire/sireMockDataRule.spec.ts
+PASS test/unit/invoices/invoicesController.spec.ts
+PASS test/unit/inventory/CP-INV-10.libros-ple.spec.ts
+PASS test/unit/invoices/m1-safe-send-boundary.spec.ts
+[Nest] 3348  - 16/12/2026, 10:22:34 a. m.    WARN [InvoiceJobConsumer] [TA-28] undefined despacho bloqueado: CERT_BASE64 no esta configurado
+PASS test/unit/invoices/paqueteSpotRetencion.spec.ts
+[Nest] 3348  - 16/12/2026, 10:22:35 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:35 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+PASS test/unit/invoices/m1-spot-credito-regresion.spec.ts
+PASS test/unit/sire/sireRedactionUtils.spec.ts
+PASS test/unit/sales/cashClosuresService.spec.ts
+PASS test/unit/invoices/signedXmlStorage.spec.ts
+[Nest] 3348  - 16/12/2026, 10:22:36 a. m.    WARN [SignedXmlStorageService] No se pudo guardar el XML firmado de inv-1: base caída
+PASS test/unit/invoices/isSerieValidDecorator.spec.ts
+PASS test/unit/inventory/CP-INV-02.catalogos-auxiliares.spec.ts
+[Nest] 3348  - 16/12/2026, 10:22:37 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:37 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:38 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:38 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:38 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:39 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:39 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:39 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:40 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:40 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:40 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:40 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:41 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:42 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:43 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:43 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:43 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:43 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:44 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:44 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:45 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:45 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:47 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:47 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:48 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:48 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:49 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:49 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:49 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:50 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:51 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:52 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+PASS test/unit/invoices/8f-alternative-price.spec.ts (15.14 s)
+PASS test/unit/invoices/8b-devolucion-total.spec.ts
+PASS test/unit/customs/CP-IMP-07.simular-tributos.spec.ts
+PASS test/unit/customs/CP-IMP-13.ajuste-costo-tardio.spec.ts
+PASS test/unit/auth/getProfileUseCase.spec.ts
+PASS test/unit/auth/moduleWriteInterceptor.spec.ts
+PASS test/unit/sire/sireTxtAdapters.spec.ts
+PASS test/unit/purchases/cancelPurchase.spec.ts
+[Nest] 3348  - 16/12/2026, 10:22:55 a. m.   ERROR [SunatStatusConsultaService] [TA-30] i (consulta): Error: 
+CDR_REFERENCE_MISMATCH: la constancia no corresponde al comprobante consultado/enviado
+PASS test/unit/sunat/cdrReferenceGuard.spec.ts
+[Nest] 3348  - 16/12/2026, 10:22:55 a. m.    WARN [SunatBillService] Credenciales SOL incompletas (falta: SUNAT_SOL_USER, SUNAT_SOL_PASSWORD). El sobre SOAP se enviara SIN WS-Security; SUNAT lo rechazara con 0101/0102. Valido solo contra el Mock.
+[Nest] 3348  - 16/12/2026, 10:22:56 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:22:57 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+PASS test/unit/invoices/p9-free-bags.spec.ts
+PASS test/unit/sire/sireModuleWiring.spec.ts
+PASS test/unit/invoices/ta28-estados-pipeline.spec.ts
+[Nest] 3348  - 16/12/2026, 10:22:59 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:23:00 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:23:00 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:23:01 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:23:02 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+PASS test/unit/invoices/m1-verificacion-gratuitas.spec.ts
+PASS test/unit/invoices/summaryIndividualClaim.spec.ts
+PASS test/unit/sire/sunatErrors.spec.ts
+PASS test/unit/invoices/m1-retencion-maestro.spec.ts
+[Nest] 3348  - 16/12/2026, 10:23:03 a. m.   ERROR [SunatXslValidatorService] [TA-31] Validación bloqueada: Python 
+ausente
+[Nest] 3348  - 16/12/2026, 10:23:03 a. m.   ERROR [SunatXslValidatorService] [TA-31] Validación bloqueada: Assets SFS 
+ausentes
+[Nest] 3348  - 16/12/2026, 10:23:03 a. m.   ERROR [SunatXslValidatorService] [TA-31] Validación bloqueada: Timeout del 
+motor
+[Nest] 3348  - 16/12/2026, 10:23:03 a. m.   ERROR [SunatXslValidatorService] [TA-31] Validación bloqueada: No hay hoja 
+XSL mapeada para el tipo de comprobante '20'
+PASS test/unit/invoices/ta31-validador-xsl.spec.ts
+PASS test/unit/resilience/invoiceRetryServiceDecision.spec.ts
+PASS test/unit/common/decorators.spec.ts
+PASS test/unit/sire/remainingCustomsCoverage.spec.ts
+PASS test/unit/invoices/m1-lineas-origen.spec.ts
+PASS test/unit/auth/actionPermissionsGuard.spec.ts
+PASS test/unit/resilience/resilienceStateService.spec.ts
+[Nest] 3348  - 16/12/2026, 10:23:06 a. m.    WARN [ResilienceStateService] Modo caos activado: sunatDown=true highLatency=false latencyMs=por defecto
+[Nest] 3348  - 16/12/2026, 10:23:06 a. m.    WARN [ResilienceStateService] Modo caos activado: sunatDown=false highLatency=true latencyMs=500
+[Nest] 3348  - 16/12/2026, 10:23:06 a. m.     LOG [ResilienceStateService] Modo caos desactivado
+[Nest] 3348  - 16/12/2026, 10:23:06 a. m.     LOG [ResilienceStateService] Circuit Breaker paso a OPEN
+[Nest] 3348  - 16/12/2026, 10:23:06 a. m.     LOG [ResilienceStateService] Circuit Breaker paso a CLOSED
+[Nest] 3348  - 16/12/2026, 10:23:06 a. m.     LOG [ResilienceStateService] Circuit Breaker paso a OPEN
+[Nest] 3348  - 16/12/2026, 10:23:06 a. m.     LOG [ResilienceStateService] Circuit Breaker paso a CLOSED
+PASS test/unit/auth/refreshTokenEntity.spec.ts
+PASS test/unit/collections/collectionsController.spec.ts
+PASS test/unit/invoices/m1-consulta-sunat-segura.spec.ts
+PASS test/unit/resilience/invoiceQueueReconciler.spec.ts
+[Nest] 3348  - 16/12/2026, 10:23:08 a. m.     LOG [InvoiceQueueReconciler] Reconciliador: 1 comprobante(s) reencolado(s)
+[Nest] 3348  - 16/12/2026, 10:23:08 a. m.    WARN [InvoiceQueueReconciler] Reconciliador: circuito abierto, no se reencola
+PASS test/unit/invoices/invoiceDepositHistory.spec.ts
+PASS test/unit/invoices/8f-pdf-digest.spec.ts
+PASS test/unit/auth/solCredentialCipher.spec.ts
+PASS test/unit/invoices/createInvoiceUseCase.spec.ts
+PASS test/unit/sire/sirePeriodFailureMessages.spec.ts
+PASS test/unit/sire/sireReportFileParser.spec.ts
+PASS test/unit/invoices/descuentoEmision.spec.ts
+PASS test/unit/sire/sireRceFlatFileWriterAdapter.spec.ts
+PASS test/unit/accounting/CP-CON-01.validacion-tesoreria.spec.ts
+PASS test/unit/invoices/8f-content-lengths.spec.ts
+PASS test/unit/invoices/8e-sale-reversal-description.spec.ts
+PASS test/unit/sire/prismaSireAccountingPreviewRepository.spec.ts
+PASS test/unit/invoices/m1-correcciones-stock.spec.ts
+[Nest] 3348  - 16/12/2026, 10:23:15 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:23:16 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:23:17 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:23:19 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:23:20 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:23:21 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:23:22 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:23:24 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+PASS test/unit/invoices/8d-icbper.spec.ts (11.683 s)
+[Nest] 3348  - 16/12/2026, 10:23:26 a. m.   ERROR [SunatBillService] Fallo al enviar inv-hu04-001 al billService: El 
+billService respondio sin applicationResponse: CDR no encontrado
+PASS test/unit/sunat/m1-inicio-transporte.spec.ts
+[Nest] 3348  - 16/12/2026, 10:23:26 a. m.    WARN [SunatBillService] Credenciales SOL incompletas (falta: SUNAT_SOL_USER, SUNAT_SOL_PASSWORD). El sobre SOAP se enviara SIN WS-Security; SUNAT lo rechazara con 0101/0102. Valido solo contra el Mock.
+PASS test/unit/common/partnerSummary.spec.ts
+PASS test/unit/common/partnerInputValidation.spec.ts
+PASS test/unit/invoices/creditLimit.spec.ts
+PASS test/unit/accounting/CP-CON-13.validar-trama.spec.ts
+PASS test/unit/invoices/importeEnLetras.spec.ts
+PASS test/unit/inventory/CP-INV-09.recalculo-costeo.spec.ts
+PASS test/unit/auth/updateProfileUseCase.spec.ts
+PASS test/unit/sire/sireAccountingMappingDto.spec.ts
+[Nest] 3348  - 16/12/2026, 10:23:36 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+PASS test/unit/invoices/m1-agregados-ra-xml.spec.ts
+PASS test/unit/accounting/CP-CON-09.eliminar-periodo.spec.ts
+PASS test/unit/common/partnerRecordValidation.spec.ts
+PASS test/unit/invoices/8f-retention-seed-source.spec.ts
+PASS test/unit/inventory/CP-INV-08.configuracion-costeo.spec.ts
+PASS test/unit/invoices/invoiceConfigBnAccount.spec.ts
+PASS test/unit/sunat/sunatBillTypes.spec.ts
+PASS test/unit/sire/sireConfigurationDto.spec.ts
+PASS test/unit/auth/logoutUseCase.spec.ts
+PASS test/unit/invoices/parte7-reserva-stock.spec.ts
+PASS test/unit/invoices/p9-note-payment.spec.ts
+PASS test/unit/auth/rolesGuard.spec.ts
+PASS test/unit/accounting/CP-CON-15.controlador-plan-cuentas.spec.ts
+PASS test/unit/auth/companyEntity.spec.ts
+PASS test/unit/sire/simulateManualSireConsultationUseCase.spec.ts
+PASS test/unit/auth/authGuard.spec.ts
+PASS test/unit/invoices/m1-cierre6c-transporte.spec.ts
+PASS test/unit/purchases/purchasePricesIgv.spec.ts
+PASS test/unit/invoices/m1-correcciones-precio-dto.spec.ts
+PASS test/unit/sales/salesQuoteDocument.spec.ts
+PASS test/unit/resilience/backoffPolicy.spec.ts
+PASS test/unit/accounting/CP-CON-14.conciliacion-igv.spec.ts
+PASS test/unit/sire/sireBookType.spec.ts
+PASS test/unit/invoices/cueva-configuration-http.spec.ts
+PASS test/unit/sire/sireJobFailureMessages.spec.ts
+PASS test/unit/sire/sireAccountingPreviewController.spec.ts
+PASS test/unit/auth/nativeJwtAdapter.spec.ts
+PASS test/unit/expenses/expensesController.spec.ts
+PASS test/unit/invoices/parte7-permisos.spec.ts
+PASS test/unit/accounting/CP-CON-02.orden-asientos.spec.ts
+PASS test/unit/common/healthController.spec.ts
+PASS test/unit/auth/authModule.spec.ts
+[Nest] 3348  - 16/12/2026, 10:23:55 a. m.    WARN [AuthModule] SOL_CREDENTIALS_ENCRYPTION_KEY no configurada: no se podrán guardar credenciales SIRE/SOL.
+PASS test/unit/invoices/ta29-retry-atomic.spec.ts
+[Nest] 3348  - 16/12/2026, 10:23:56 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:23:56 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:23:57 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+PASS test/unit/invoices/consolidado-nd-inafecta.spec.ts
+PASS test/unit/invoices/customerCredit.spec.ts
+PASS test/unit/invoices/m1-secret-scanner.spec.ts
+PASS test/unit/accounting/CP-CON-13.nombre-archivo-ple.spec.ts
+PASS test/unit/sire/listCompaniesUseCase.spec.ts
+PASS test/unit/invoices/m1-ta63-catalogo-fechas.spec.ts
+PASS test/unit/accounting/CP-CON-04.libro-diario.spec.ts
+PASS test/unit/auth/passwordStrengthRule.spec.ts
+Loaded Prisma config from prisma7.config.ts.
+
+Prisma schema loaded from ..\.cache\node24-temp\roles-cutover-RZWXDL.
+PASS test/unit/auth/rolesCutoverSchema.spec.ts (14.426 s)
+PASS test/unit/invoices/parte7-stock-sku.spec.ts
+[Nest] 3348  - 16/12/2026, 10:24:14 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:24:15 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:24:16 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:24:16 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:24:17 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:24:17 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:24:18 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+[Nest] 3348  - 16/12/2026, 10:24:18 a. m.     LOG [SignatureService] Comprobante firmado con éxito. Algoritmo: RSA-SHA256 | RUC Emisor: undefined
+PASS test/unit/invoices/8d-exempt-percent.spec.ts
+PASS test/unit/invoices/retentionPadron.spec.ts
+PASS test/unit/invoices/8c-retry-final.spec.ts
+PASS test/unit/invoices/m1-verificacion-stock-agregado.spec.ts
+PASS test/unit/invoices/8f-series-limit.spec.ts
+PASS test/unit/invoices/isRucValidDecorator.spec.ts
+PASS test/unit/accounting/CP-CON-01.alta-cuenta.spec.ts
+PASS test/unit/invoices/m1-pulido-metricas.spec.ts
+PASS test/unit/sunat/soap-xml.util.spec.ts
+PASS test/unit/invoices/m1-redondeo-paridad.spec.ts
+PASS test/unit/invoices/ublDescuentos.spec.ts
+PASS test/unit/accounting/CP-CON-02.fecha-creacion.spec.ts
+PASS test/unit/auth/roleNormalization.spec.ts
+PASS test/unit/common/httpsOnlyMiddleware.spec.ts
+PASS test/unit/sire/sireGatewaySelector.spec.ts
+PASS test/unit/invoices/invoiceBajaEstados.spec.ts
+PASS test/unit/invoices/m1-pulido6b-importes.spec.ts
+PASS test/unit/accounting/CP-CON-11.cierre-anual.spec.ts
+PASS test/unit/auth/rucVo.spec.ts
+PASS test/unit/auth/nativeCryptoHasherAdapter.spec.ts
+PASS test/unit/invoices/p9-note-reference.spec.ts
+PASS test/unit/invoices/validateInvoiceContent.spec.ts
+PASS test/unit/invoices/p9-summary-roles.spec.ts
+PASS test/unit/invoices/m1-cierre-series-admin.spec.ts
+PASS test/unit/invoices/descuentoGlobal.spec.ts
+PASS test/unit/invoices/parte7-cantidades-notas.spec.ts
+PASS test/unit/invoices/invoiceQueryController.spec.ts
+PASS test/unit/sire/unsupportedSireSunatGateway.spec.ts
+PASS test/unit/invoices/salesReportController.spec.ts
+PASS test/unit/invoices/p9-pdf-payment.spec.ts
+PASS test/unit/invoices/rucValidator.spec.ts
+PASS test/unit/sunat/rucController.spec.ts
+PASS test/unit/resilience/sunat-mock.service.spec.ts
+PASS test/unit/accounting/CP-CON-09.abrir-ejercicio.spec.ts
+PASS test/unit/accounting/CP-CON-11.cierre-ejercicio.spec.ts
+PASS test/unit/invoices/catalogo53.spec.ts
+PASS test/unit/invoices/p9-accounting-glosa.spec.ts
+PASS test/unit/database/prismaService.spec.ts
+
+Test Suites: 422 passed, 422 total
+Tests:       4305 passed, 4305 total
+Snapshots:   12 passed, 12 total
+Time:        301.279 s
+Ran all test suites matching test/unit.
+EXIT=0

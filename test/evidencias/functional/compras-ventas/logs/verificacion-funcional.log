@@ -1,0 +1,118 @@
+﻿[3.1] F001-00000134 ACEPTADO; base 100, IGV 18, total 118; XML/CDR/PDF descargados.
+[3.2] HTTP 400: El RUC 1234567890 no supera la validación Módulo 11 de SUNAT (SUNAT lo rechazaría con los códigos 2027 u otro de la serie 2000).
+[3.3] FC01-00000031 ACEPTADO; origen F001-00000134; motivo 07; S/ 82.6; saldo origen S/ 35.4.
+[3.4] XML (7696 B), CDR (3374 B) y PDF (6787 B) descargados.
+[5.1] COM-97409185 REGISTRADA; total S/ 1180; saldo S/ 1180.
+[5.2] Estado de cuenta: total S/ 1180, pagado S/ 0, saldo S/ 1180.
+[contabilidad] Asientos 44, 45 y 46 ASENTADOS.
+{
+  "ok": true,
+  "base": "https://syncsunat.tech",
+  "generadoEn": "2026-12-16T15:21:58.783Z",
+  "duracionMs": 8835,
+  "resultados": {
+    "3.1": {
+      "estatus": "PASE",
+      "factura": "F001-00000134",
+      "estado": "ACEPTADO",
+      "base": 100,
+      "igv": 18,
+      "total": 118,
+      "cdr": {
+        "codigo": "0",
+        "descripcion": "La Factura numero F001-00000134, ha sido aceptada",
+        "fecha_respuesta": "2026-12-16",
+        "observaciones": []
+      },
+      "descargas": {
+        "xml": {
+          "status": 200,
+          "bytes": 7696,
+          "contentType": "application/xml; charset=utf-8"
+        },
+        "cdr": {
+          "status": 200,
+          "bytes": 3374,
+          "contentType": "application/xml; charset=utf-8"
+        },
+        "pdf": {
+          "status": 200,
+          "bytes": 6787,
+          "contentType": "application/pdf"
+        }
+      }
+    },
+    "3.2": {
+      "estatus": "PASE",
+      "httpStatusCode": 400,
+      "detalle": "El RUC 1234567890 no supera la validación Módulo 11 de SUNAT (SUNAT lo rechazaría con los códigos 2027 u otro de la serie 2000)."
+    },
+    "3.3": {
+      "estatus": "PASE",
+      "nota": "FC01-00000031",
+      "estado": "ACEPTADO",
+      "origen": "F001-00000134",
+      "motivo": "07",
+      "total": 82.6,
+      "cdr": {
+        "codigo": "0",
+        "descripcion": "La Nota de Credito numero FC01-00000031, ha sido aceptada",
+        "fecha_respuesta": "2026-12-16",
+        "observaciones": []
+      },
+      "saldoOrigen": 35.4
+    },
+    "3.4": {
+      "estatus": "PASE",
+      "comprobante": "F001-00000134",
+      "archivos": {
+        "xml": {
+          "status": 200,
+          "bytes": 7696,
+          "contentType": "application/xml; charset=utf-8"
+        },
+        "cdr": {
+          "status": 200,
+          "bytes": 3374,
+          "contentType": "application/xml; charset=utf-8"
+        },
+        "pdf": {
+          "status": 200,
+          "bytes": 6787,
+          "contentType": "application/pdf"
+        }
+      }
+    },
+    "5.1": {
+      "estatus": "PASE",
+      "compra": "COM-97409185",
+      "documento": "F001-1234",
+      "total": 1180,
+      "saldo": 1180,
+      "estado": "REGISTRADA"
+    },
+    "5.2": {
+      "estatus": "PASE",
+      "proveedor": "20481234566",
+      "total": 1180,
+      "pagado": 0,
+      "saldo": 1180,
+      "compras": 1
+    },
+    "contabilidad": {
+      "factura": {
+        "entryNumber": 44,
+        "estado": "ASENTADO"
+      },
+      "nota": {
+        "entryNumber": 45,
+        "estado": "ASENTADO"
+      },
+      "compra": {
+        "entryNumber": 46,
+        "estado": "ASENTADO"
+      }
+    }
+  }
+}
+EXIT=0

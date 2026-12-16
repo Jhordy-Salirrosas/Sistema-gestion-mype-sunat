@@ -57,6 +57,25 @@ describe('HttpExceptionFilter (RFC 7807 Problem Details)', () => {
     expect(response).toContain('Ha ocurrido un error inesperado');
     expect(response).not.toContain(secret);
     expect(logs).not.toContain(secret);
+    expect(logs).toContain('tipo=Error');
+    loggerSpy.mockRestore();
+  });
+
+  it('clasifica un fallo técnico con nombre y código sin registrar el mensaje', () => {
+    const secret = 'password=secreto-de-conexion';
+    const exception = new Error(`falló la consulta ${secret}`);
+    Object.assign(exception, { name: 'PrismaClientKnownRequestError', code: 'P2028' });
+    const logger = (filter as unknown as { logger: { error: jest.Mock } })
+      .logger;
+    const loggerSpy = jest.spyOn(logger, 'error').mockImplementation();
+
+    filter.catch(exception, mockHost);
+
+    expect(mockStatus).toHaveBeenCalledWith(500);
+    const logs = JSON.stringify(loggerSpy.mock.calls);
+    expect(logs).toContain('tipo=PrismaClientKnownRequestError');
+    expect(logs).toContain('code=P2028');
+    expect(logs).not.toContain(secret);
     loggerSpy.mockRestore();
   });
 

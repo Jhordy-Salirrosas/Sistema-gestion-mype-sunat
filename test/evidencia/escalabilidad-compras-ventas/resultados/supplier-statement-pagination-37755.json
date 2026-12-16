@@ -1,0 +1,17 @@
+{
+  "before": {
+    "status": 200,
+    "durationMs": 329,
+    "bytes": 10214258,
+    "purchases": 37755
+  },
+  "after": {
+    "status": 200,
+    "durationMs": 41,
+    "bytes": 28274,
+    "purchases": 37755,
+    "limit": 100,
+    "offset": 0
+  },
+  "note": "Misma consulta de estado de cuenta; el total historico sigue calculandose sobre todas las compras. La respuesta paginada incluye 100 compras y sus pagos."
+}

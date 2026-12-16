@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:ext="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2">
+  <ext:UBLExtensions>
+    <ext:UBLExtension>
+      <ext:ExtensionContent><ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#"><ds:SignedInfo><ds:CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/><ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"/><ds:Reference URI=""><ds:Transforms><ds:Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/></ds:Transforms><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>ivXBT+RVltyqoXeoK1KNTrDK/IY360LbAPNgHS8C2vo=</ds:DigestValue></ds:Reference></ds:SignedInfo><ds:SignatureValue>POMsZOulyu64Bo9ffHXBHft/+FOiIYL+5X2jbD5A21bsv3yrZi97ZoJ7aS4YN2aOYCa/Cw2vFUTMqePYAUzVVCHhhr8IibnS7c0g1eHvYkwNH9S24Us9Ez+Ckp/rT6+RiiXaQJJrry7Tloi/qm1eokAar5yqUp1XJcuyX8QfKN/PurK5wx7fg9x5cUnztGfbZAkba3YiBSJywpgKZvD2wjD/QAhn+eYNcrJxd/+RHaBmAFJXwG0kiF4f8dOo0/ESBMgibX2QqXO1mwqyLSOtL0Agxo8ebHfTzCJoFBpHwwbv15LbGQqsGobj9jtgtfrHExalsLaLVtvwDKN6MiDaGQ==</ds:SignatureValue><ds:KeyInfo><ds:X509Data><ds:X509Certificate>MIIFCDCCA/CgAwIBAgIJAJQASWKRBa49MA0GCSqGSIb3DQEBCwUAMIIBDTEbMBkGCgmSJomT8ixkARkWC0xMQU1BLlBFIFNBMQswCQYDVQQGEwJQRTENMAsGA1UECAwETElNQTENMAsGA1UEBwwETElNQTEYMBYGA1UECgwPVFUgRU1QUkVTQSBTLkEuMUUwQwYDVQQLDDxETkkgOTk5OTk5OSBSVUMgMjA2MTQxNDI1MDMgLSBDRVJUSUZJQ0FETyBQQVJBIERFTU9TVFJBQ0nDk04xRDBCBgNVBAMMO05PTUJSRSBSRVBSRVNFTlRBTlRFIExFR0FMIC0gQ0VSVElGSUNBRE8gUEFSQSBERU1PU1RSQUNJw5NOMRwwGgYJKoZIhvcNAQkBFg1kZW1vQGxsYW1hLnBlMB4XDTI2MTExOTExMjczOFoXDTI4MTExODExMjczOFowggENMRswGQYKCZImiZPyLGQBGRYLTExBTUEuUEUgU0ExCzAJBgNVBAYTAlBFMQ0wCwYDVQQIDARMSU1BMQ0wCwYDVQQHDARMSU1BMRgwFgYDVQQKDA9UVSBFTVBSRVNBIFMuQS4xRTBDBgNVBAsMPEROSSA5OTk5OTk5IFJVQyAyMDYxNDE0MjUwMyAtIENFUlRJRklDQURPIFBBUkEgREVNT1NUUkFDScOTTjFEMEIGA1UEAww7Tk9NQlJFIFJFUFJFU0VOVEFOVEUgTEVHQUwgLSBDRVJUSUZJQ0FETyBQQVJBIERFTU9TVFJBQ0nDk04xHDAaBgkqhkiG9w0BCQEWDWRlbW9AbGxhbWEucGUwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDXHjJN6JvXZZAkYTQJaEG2eDvCt8eJok1TYViWLEdiiQk3wkLZhFXhxS0xNWPLPsmVfSnGu6mosnoqv5g5U3gNLRGnNxT+jiH1t+ERw0ZYRyTSGjw/A5yXpWZI2zXVU7KGAszGKqXBVF1fxJxBKEHPK7kXkSVsW3mZCUDZaf1l86Sn4JUY5yMTMHN0MDVRfOnxF9+WbwwNT2GdZUPMGbFnCfEAOy4pCmYMA83SrXrEHM0VqO+p3Jk4D9sV04nlSfNXw+B3TB6+fj78wuhF05tpyW45asGwIXA1NzpBE36VhKvZKjn2KbEm4nT1Usf+ZQVXDJms3H6LPZDlH67xL5bDAgMBAAGjZzBlMB0GA1UdDgQWBBSudsIvK12S9Kpwr7gXQeyHECqByzAfBgNVHSMEGDAWgBSudsIvK12S9Kpwr7gXQeyHECqByzATBgNVHSUEDDAKBggrBgEFBQcDATAOBgNVHQ8BAf8EBAMCB4AwDQYJKoZIhvcNAQELBQADggEBAK8MnysWU54REISBpN2BKHHqHlPvsq5tzTqNWZ27SKlvMLnTzURQ4H9QLGDuP2mP4nlz6pL0syFaERFKMinSOExBEHgwQ/uWQyksZ9fMVo8C2+GspJNt3R88OqbvyhON0S0/KqTYVJ+qCUCTom6EcNMQvlOYxglEbYyPAePq0wbH5p9b7HSfz2l0/Sb4xYZobudhkGZ6Rz7m+pL5M4s4D6ROOG5HjJAMHbqPPEsySuNl/MfFBSGMlo1YHFte6jZ3pJ38T4fmCCgeOvmPAnXSkILUjpdzsWJLuzsz26+K9Cnf643xAu6L5upGIcnVfOwv45GkroBFXLWbDZ0gBzBzlHs=</ds:X509Certificate></ds:X509Data></ds:KeyInfo></ds:Signature></ext:ExtensionContent>
+    </ext:UBLExtension>
+  </ext:UBLExtensions>
+  <cbc:UBLVersionID>2.1</cbc:UBLVersionID>
+  <cbc:CustomizationID>2.0</cbc:CustomizationID>
+  <cbc:ID>F001-00000134</cbc:ID>
+  <cbc:IssueDate>2026-12-16</cbc:IssueDate>
+
+  <cbc:InvoiceTypeCode listID="0101">01</cbc:InvoiceTypeCode>
+  <cbc:DocumentCurrencyCode listID="ISO 4217 Alpha">PEN</cbc:DocumentCurrencyCode>
+  <cac:AccountingSupplierParty>
+    <cac:Party>
+      <cac:PartyIdentification>
+        <cbc:ID schemeID="6">20614142503</cbc:ID>
+      </cac:PartyIdentification>
+      <cac:PartyName>
+        <cbc:Name>DEMO MYPE</cbc:Name>
+      </cac:PartyName>
+      <cac:PartyLegalEntity>
+        <cbc:RegistrationName>SYNC-SUNAT DEMO MYPE S.A.C.</cbc:RegistrationName>
+      <cac:RegistrationAddress>
+        <cbc:ID>150101</cbc:ID>
+        <cbc:AddressTypeCode>0000</cbc:AddressTypeCode>
+        <cbc:CityName>Lima</cbc:CityName>
+        <cbc:CountrySubentity>Lima</cbc:CountrySubentity>
+        <cbc:District>Lima</cbc:District>
+        <cac:AddressLine>
+          <cbc:Line>Domicilio ficticio 123</cbc:Line>
+        </cac:AddressLine>
+        <cac:Country>
+          <cbc:IdentificationCode>PE</cbc:IdentificationCode>
+        </cac:Country>
+      </cac:RegistrationAddress>
+      </cac:PartyLegalEntity>
+    </cac:Party>
+  </cac:AccountingSupplierParty>
+  <cac:AccountingCustomerParty>
+    <cac:Party>
+      <cac:PartyIdentification>
+        <cbc:ID schemeID="6">20481234566</cbc:ID>
+      </cac:PartyIdentification>
+      <cac:PartyLegalEntity>
+        <cbc:RegistrationName>SUPERMERCADOS PERUANOS S.A.</cbc:RegistrationName>
+      </cac:PartyLegalEntity>
+    </cac:Party>
+  </cac:AccountingCustomerParty>
+  <cac:PaymentTerms>
+    <cbc:ID>FormaPago</cbc:ID>
+    <cbc:PaymentMeansID>Contado</cbc:PaymentMeansID>
+  </cac:PaymentTerms>
+  <cac:TaxTotal>
+    <cbc:TaxAmount currencyID="PEN">18.00</cbc:TaxAmount>
+    <cac:TaxSubtotal>
+      <cbc:TaxableAmount currencyID="PEN">100.00</cbc:TaxableAmount>
+      <cbc:TaxAmount currencyID="PEN">18.00</cbc:TaxAmount>
+      <cac:TaxCategory>
+        <cbc:ID schemeID="UN/ECE 5305">S</cbc:ID>
+        <cbc:Percent>18.00</cbc:Percent>
+        <cac:TaxScheme>
+          <cbc:ID>1000</cbc:ID>
+          <cbc:Name>IGV</cbc:Name>
+          <cbc:TaxTypeCode>VAT</cbc:TaxTypeCode>
+        </cac:TaxScheme>
+      </cac:TaxCategory>
+    </cac:TaxSubtotal>
+  </cac:TaxTotal>
+  <cac:LegalMonetaryTotal>
+    <cbc:LineExtensionAmount currencyID="PEN">100.00</cbc:LineExtensionAmount>
+    <cbc:TaxExclusiveAmount currencyID="PEN">100.00</cbc:TaxExclusiveAmount>
+    <cbc:TaxInclusiveAmount currencyID="PEN">118.00</cbc:TaxInclusiveAmount>
+    <cbc:AllowanceTotalAmount currencyID="PEN">0.00</cbc:AllowanceTotalAmount>
+    <cbc:ChargeTotalAmount currencyID="PEN">0.00</cbc:ChargeTotalAmount>
+    <cbc:PrepaidAmount currencyID="PEN">0.00</cbc:PrepaidAmount>
+    <cbc:PayableAmount currencyID="PEN">118.00</cbc:PayableAmount>
+  </cac:LegalMonetaryTotal>
+  <cac:InvoiceLine>
+    <cbc:ID>1</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="ZZ">1</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="PEN">100.00</cbc:LineExtensionAmount>
+    <cac:PricingReference>
+      <cac:AlternativeConditionPrice>
+        <cbc:PriceAmount currencyID="PEN">118.00</cbc:PriceAmount>
+        <cbc:PriceTypeCode>01</cbc:PriceTypeCode>
+      </cac:AlternativeConditionPrice>
+    </cac:PricingReference>
+    <cac:TaxTotal>
+      <cbc:TaxAmount currencyID="PEN">18.00</cbc:TaxAmount>
+      <cac:TaxSubtotal>
+        <cbc:TaxableAmount currencyID="PEN">100.00</cbc:TaxableAmount>
+        <cbc:TaxAmount currencyID="PEN">18.00</cbc:TaxAmount>
+        <cac:TaxCategory>
+          <cbc:ID schemeID="UN/ECE 5305">S</cbc:ID>
+          <cbc:Percent>18.00</cbc:Percent>
+          <cbc:TaxExemptionReasonCode>10</cbc:TaxExemptionReasonCode>
+          <cac:TaxScheme>
+            <cbc:ID>1000</cbc:ID>
+            <cbc:Name>IGV</cbc:Name>
+            <cbc:TaxTypeCode>VAT</cbc:TaxTypeCode>
+          </cac:TaxScheme>
+        </cac:TaxCategory>
+      </cac:TaxSubtotal>
+    </cac:TaxTotal>
+      <cac:Item>
+        <cbc:Description>Servicio gravado de prueba para certificacion M1</cbc:Description>
+        <cac:SellersItemIdentification>
+          <cbc:ID>SRV-GRAV-01</cbc:ID>
+        </cac:SellersItemIdentification>
+      </cac:Item>
+    <cac:Price>
+      <cbc:PriceAmount currencyID="PEN">100.00</cbc:PriceAmount>
+    </cac:Price>
+  </cac:InvoiceLine>
+</Invoice>

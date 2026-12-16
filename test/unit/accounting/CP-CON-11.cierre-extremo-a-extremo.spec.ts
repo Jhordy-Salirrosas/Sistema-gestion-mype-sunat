@@ -61,10 +61,18 @@ const coincide = (fila: Fila, where: Record<string, any> | undefined): boolean =
 
 class PrismaEnMemoria {
   private secuencia = 0;
+  private contadores = new Map<string, number>();
   cuentas: Fila[] = CATALOGO.map((c, i) => ({ id: `acc-${i}`, ...c }));
   asientos: Fila[] = [];
   periodos: Fila[] = [];
   anios: Fila[] = [];
+
+  $queryRaw = async (_strings: TemplateStringsArray, companyId: string, period: string) => {
+    const clave = `${companyId}:${period}`;
+    const siguiente = (this.contadores.get(clave) ?? 0) + 1;
+    this.contadores.set(clave, siguiente);
+    return [{ last_number: siguiente }];
+  };
 
   accountingAccount = {
     findMany: async ({ where }: any = {}) =>

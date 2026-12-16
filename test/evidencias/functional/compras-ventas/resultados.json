@@ -1,0 +1,100 @@
+{
+  "entorno": "producción de pruebas — https://syncsunat.tech",
+  "fecha_ejecucion": "2026-12-16",
+  "empresa": {
+    "ruc": "20614142503",
+    "razon_social": "SYNC-SUNAT DEMO MYPE S.A.C."
+  },
+  "ejecutado_por": "Equipo SYNC-SUNAT (validación automatizada por API y SUNAT)",
+  "casos": {
+    "3.1": {
+      "resultado": "PASE",
+      "factura": "F001-00000134",
+      "invoice_id": "85213dd6-fe64-4d90-91b3-873f64815b72",
+      "cliente_ruc": "20481234566",
+      "cliente": "SUPERMERCADOS PERUANOS S.A.",
+      "fecha_emision": "2026-12-16",
+      "base_imponible": 100.0,
+      "igv": 18.0,
+      "total": 118.0,
+      "estado": "ACEPTADO",
+      "cdr_codigo": "0",
+      "cdr_descripcion": "La Factura numero F001-00000134, ha sido aceptada",
+      "asiento_contable": 44,
+      "nota": "El XML firmado, el CDR y el PDF se descargaron correctamente."
+    },
+    "3.2": {
+      "resultado": "PASE",
+      "peticion": "POST /api/v1/invoices/emitir con RUC 1234567890 e Idempotency-Key",
+      "http_status": 400,
+      "titulo": "BadRequest",
+      "detalle": "El RUC 1234567890 no supera la validación Módulo 11 de SUNAT (SUNAT lo rechazaría con los códigos 2027 u otro de la serie 2000).",
+      "comprobante_generado": false
+    },
+    "3.3": {
+      "resultado": "PASE",
+      "nota": "FC01-00000031",
+      "nota_id": "d44d31c1-c683-45b6-afc2-9fe77a7ff57d",
+      "tipo": "07",
+      "serie": "FC01",
+      "motivo": "07",
+      "monto": 82.6,
+      "estado": "ACEPTADO",
+      "origen": "F001-00000134",
+      "saldo_disponible_origen_despues": 35.4,
+      "cdr_codigo": "0",
+      "cdr_descripcion": "La Nota de Credito numero FC01-00000031, ha sido aceptada",
+      "asiento_contable": 45,
+      "observacion": "El motivo 01 exige devolver el saldo total del origen; para una nota parcial de S/ 82.60 se usó el motivo 07 (devolución parcial)."
+    },
+    "3.4": {
+      "resultado": "PASE",
+      "comprobante": "F001-00000134",
+      "estado": "ACEPTADO",
+      "cdr_codigo": "0",
+      "archivos": [
+        {"nombre": "20614142503-01-F001-00000134.xml", "bytes": 7696, "formato": "XML firmado"},
+        {"nombre": "20614142503-01-F001-00000134.cdr", "bytes": 3374, "formato": "CDR SUNAT"},
+        {"nombre": "20614142503-01-F001-00000134.pdf", "bytes": 6787, "formato": "PDF"}
+      ]
+    },
+    "5.1": {
+      "resultado": "PASE",
+      "compra": "COM-97409185",
+      "purchase_id": "c75e23eb-b945-4df1-9f20-98b7d21771c4",
+      "proveedor_ruc": "20481234566",
+      "proveedor": "SUPERMERCADOS PERUANOS S.A.",
+      "documento": "F001-1234",
+      "neto": 1000.0,
+      "igv": 180.0,
+      "total": 1180.0,
+      "pagado": 0.0,
+      "pendiente": 1180.0,
+      "estado": "REGISTRADA",
+      "asiento_contable": 46,
+      "asiento_estado": "ASENTADO"
+    },
+    "5.2": {
+      "resultado": "PASE",
+      "proveedor_ruc": "20481234566",
+      "total": 1180.0,
+      "pagado": 0.0,
+      "saldo": 1180.0,
+      "compras": [
+        {
+          "numero": "COM-97409185",
+          "documento": "F001-1234",
+          "total": 1180.0,
+          "saldo": 1180.0,
+          "estado": "REGISTRADA"
+        }
+      ],
+      "pagos": []
+    }
+  },
+  "evidencia_archivos": [
+    "20614142503-01-F001-00000134.xml",
+    "20614142503-01-F001-00000134.cdr",
+    "20614142503-01-F001-00000134.pdf"
+  ]
+}

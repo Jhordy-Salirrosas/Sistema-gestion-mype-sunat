@@ -1,4 +1,5 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { randomUUID } from 'node:crypto';
 import { PrismaService } from '../../../../database/prismaService';
 
 const r2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
@@ -73,9 +74,10 @@ export class SalesQuotesService {
     const igv = r2(items.reduce((sum, item) => sum + item.igv_amount, 0));
     const total = r2(items.reduce((sum, item) => sum + item.total_amount, 0));
     const kind = dto.kind ?? 'COTIZACION';
+    const uniqueSuffix = randomUUID().slice(0, 8).toUpperCase();
     const row = await this.prisma.salesQuote.create({
       data: {
-        company_id: companyId, kind, quote_number: `${kind === 'PEDIDO' ? 'PED' : 'COT'}-${Date.now().toString().slice(-9)}`,
+        company_id: companyId, kind, quote_number: `${kind === 'PEDIDO' ? 'PED' : 'COT'}-${Date.now().toString().slice(-9)}-${uniqueSuffix}`,
         customer_doc_type: tipoDoc, customer_doc_number: tipoDoc === '0' ? null : numeroDoc,
         customer_name: dto.customerName.trim(), valid_until: dto.validUntil ? new Date(dto.validUntil) : null,
         notes: dto.notes?.trim() || null, subtotal, igv_amount: igv, total_amount: total,

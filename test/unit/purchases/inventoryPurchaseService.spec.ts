@@ -10,6 +10,7 @@ describe('InventoryPurchaseService (Compras Nacionales - Operación 02)', () => 
   beforeEach(() => {
     mockPrisma = {
       $transaction: jest.fn(async (cb: any) => cb(mockPrisma)),
+      $queryRaw: jest.fn().mockResolvedValue([{ locked: 1 }]),
       inventoryWarehouse: {
         findFirst: jest.fn(),
       },
@@ -17,6 +18,7 @@ describe('InventoryPurchaseService (Compras Nacionales - Operación 02)', () => 
         findFirst: jest.fn(),
         create: jest.fn(),
         findMany: jest.fn(),
+        aggregate: jest.fn(),
         update: jest.fn(),
       },
       treasuryMovement: { create: jest.fn(), findMany: jest.fn() },
@@ -328,10 +330,37 @@ describe('InventoryPurchaseService (Compras Nacionales - Operación 02)', () => 
     ]);
     mockPrisma.treasuryMovement.findMany.mockResolvedValue([
       { id: 'm1', movement_date: new Date('2026-11-05'), amount: 50, payment_method: 'TRANSFERENCIA', source_reference_id: 'COM-1', concept: 'Pago' },
+      { id: 'm2', movement_date: new Date('2026-11-06'), amount: 10, payment_method: 'TRANSFERENCIA', source_reference_id: 'COM-OTRO', concept: 'Otro proveedor' },
     ]);
+    mockPrisma.nationalPurchase.aggregate.mockResolvedValue({
+      _sum: { total_amount: 118, paid_amount: 50, credit_amount: 0 },
+      _count: { _all: 1 },
+    });
     const r = await service.supplierStatement(companyId, '20100070970');
     expect(r.totals).toEqual({ total: 118, paid: 50, credited: 0, balance: 68 });
     expect(r.purchases[0]).toMatchObject({ number: 'COM-1', balance: 68 });
     expect(r.payments).toHaveLength(1);
+    expect(r.pagination).toEqual({ limit: 100, offset: 0, total: 1, hasMore: false });
+    expect(mockPrisma.nationalPurchase.findMany).toHaveBeenCalledWith(expect.objectContaining({ take: 100, skip: 0 }));
+  });
+
+  it('pagina el estado de cuenta y limita el tamaño de la página', async () => {
+    mockPrisma.nationalPurchase.findMany.mockResolvedValue([
+      { id: 'p2', purchase_number: 'COM-2', document_serial: 'F001', document_number: '2', issue_date: new Date('2026-10-01'), total_amount: 118, paid_amount: 0, status: 'REGISTRADA' },
+    ]);
+    mockPrisma.treasuryMovement.findMany.mockResolvedValue([]);
+    mockPrisma.nationalPurchase.aggregate.mockResolvedValue({
+      _sum: { total_amount: 354, paid_amount: 0, credit_amount: 0 },
+      _count: { _all: 3 },
+    });
+
+    const r = await service.supplierStatement(companyId, '20100070970', { limit: 1, offset: 1 });
+
+    expect(r.purchases).toHaveLength(1);
+    expect(r.pagination).toEqual({ limit: 1, offset: 1, total: 3, hasMore: true });
+    expect(mockPrisma.nationalPurchase.findMany).toHaveBeenCalledWith(expect.objectContaining({ take: 1, skip: 1 }));
+    expect(mockPrisma.treasuryMovement.findMany).toHaveBeenCalledWith(expect.objectContaining({
+      where: expect.objectContaining({ source_reference_id: { in: ['COM-2'] } }),
+    }));
   });
 });

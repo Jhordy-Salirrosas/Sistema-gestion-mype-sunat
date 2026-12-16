@@ -97,6 +97,14 @@ export async function bootstrap() {
 
   applyGlobalValidation(app);
 
+  // El balanceador reutiliza conexiones keep-alive. El default de 5 s de
+  // Node cerraba sockets ociosos y el LB recibía ECONNRESET al reutilizarlos;
+  // se reportaba como 502 en peticiones POST. 65 s queda por encima del idle
+  // habitual de un proxy y headersTimeout debe ser mayor.
+  const httpServer = app.getHttpServer();
+  httpServer.keepAliveTimeout = 65_000;
+  httpServer.headersTimeout = 66_000;
+
   const port = process.env.PORT ?? 3000;
   await app.listen(port, '0.0.0.0');
   console.log(`Servidor corriendo en el puerto: ${port}`);

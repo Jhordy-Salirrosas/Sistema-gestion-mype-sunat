@@ -391,8 +391,12 @@ describe('PurchasesService - Import Orders Integration', () => {
       prismaMock.importOrderDocument = { findFirst: jest.fn().mockResolvedValue(null), create: jest.fn().mockResolvedValue({}) };
       prismaMock.$transaction = jest.fn(async (cb) =>
         cb({
+          $queryRaw: jest.fn().mockResolvedValue([{ locked: 1 }]),
           treasuryMovement: { create: jest.fn().mockResolvedValue({ id: 'tm-cda' }) },
-          nationalPurchase: { update: jest.fn().mockResolvedValue({}) },
+          nationalPurchase: {
+            findFirst: jest.fn().mockResolvedValue(purchaseRec),
+            update: jest.fn().mockResolvedValue({}),
+          },
         }),
       );
 

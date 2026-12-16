@@ -1,0 +1,404 @@
+{
+  "root_group": {
+    "checks": {
+      "purchase_lifecycle_create status": {
+        "name": "purchase_lifecycle_create status",
+        "path": "::purchase_lifecycle_create status",
+        "id": "6015ee8b68744dc65aac4c56117da7df",
+        "passes": 673,
+        "fails": 0
+      },
+      "purchase_receive status": {
+        "name": "purchase_receive status",
+        "path": "::purchase_receive status",
+        "id": "0ec53d96efeb8b8c47aed7dc31783581",
+        "passes": 673,
+        "fails": 0
+      },
+      "quotes_list status": {
+        "name": "quotes_list status",
+        "path": "::quotes_list status",
+        "id": "7e33c7a4167abd79df21e28da993ceb5",
+        "passes": 1788,
+        "fails": 0
+      },
+      "cash_summary status": {
+        "path": "::cash_summary status",
+        "id": "36b3c6a484e83d0b611719461b5181a9",
+        "passes": 955,
+        "fails": 0,
+        "name": "cash_summary status"
+      },
+      "purchase_pay status": {
+        "name": "purchase_pay status",
+        "path": "::purchase_pay status",
+        "id": "be4ee4a77e45b57a9b69830178295afc",
+        "passes": 673,
+        "fails": 0
+      },
+      "purchase_orders_list status": {
+        "id": "9bb0a26da55fff5b7586edf1b8cb6475",
+        "passes": 979,
+        "fails": 0,
+        "name": "purchase_orders_list status",
+        "path": "::purchase_orders_list status"
+      },
+      "quote_status status": {
+        "passes": 493,
+        "fails": 0,
+        "name": "quote_status status",
+        "path": "::quote_status status",
+        "id": "8956da480bd3fe8e4ea7af74ce32e799"
+      },
+      "purchases_list status": {
+        "fails": 0,
+        "name": "purchases_list status",
+        "path": "::purchases_list status",
+        "id": "795706eff3cd03777c7e380028a2a809",
+        "passes": 2389
+      },
+      "supplier_statement status": {
+        "path": "::supplier_statement status",
+        "id": "01583432b00bab8cef717d63fb00f974",
+        "passes": 1008,
+        "fails": 0,
+        "name": "supplier_statement status"
+      },
+      "purchases_payables status": {
+        "name": "purchases_payables status",
+        "path": "::purchases_payables status",
+        "id": "0a12753ca7b3552704384faca6c908f8",
+        "passes": 1655,
+        "fails": 0
+      },
+      "purchase_detail status": {
+        "passes": 1442,
+        "fails": 0,
+        "name": "purchase_detail status",
+        "path": "::purchase_detail status",
+        "id": "40e5f2a3f82a09120230dbca091d9504"
+      },
+      "cash_closure_list status": {
+        "name": "cash_closure_list status",
+        "path": "::cash_closure_list status",
+        "id": "714a7c8b57fda6e9ed5881168d014409",
+        "passes": 1017,
+        "fails": 0
+      },
+      "purchase_create status": {
+        "path": "::purchase_create status",
+        "id": "7bea5a34d6c6385dd85f0d3208944425",
+        "passes": 1932,
+        "fails": 0,
+        "name": "purchase_create status"
+      },
+      "quote_create status": {
+        "name": "quote_create status",
+        "path": "::quote_create status",
+        "id": "3da7a6245b56450c906867ecf160b30d",
+        "passes": 431,
+        "fails": 0
+      },
+      "purchase_order_create status": {
+        "name": "purchase_order_create status",
+        "path": "::purchase_order_create status",
+        "id": "96c4aa35973b372aeaac357380c8d8eb",
+        "passes": 914,
+        "fails": 0
+      }
+    },
+    "name": "",
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": {}
+  },
+  "metrics": {
+    "data_sent": {
+      "count": 8819975,
+      "rate": 128794.04154669245
+    },
+    "purchase_receive_duration": {
+      "avg": 2831.3428426448736,
+      "min": 33.079,
+      "med": 2771.97,
+      "max": 12661.0852,
+      "p(90)": 5408.0515,
+      "p(95)": 6585.61958
+    },
+    "data_received": {
+      "count": 2605769541,
+      "rate": 38050855.07891572
+    },
+    "quote_create_duration": {
+      "max": 2444.7528,
+      "p(90)": 1268.5347,
+      "p(95)": 1558.44085,
+      "avg": 678.8316187935034,
+      "min": 9.3601,
+      "med": 664.0518
+    },
+    "quote_status_duration": {
+      "p(90)": 1515.86722,
+      "p(95)": 1908.6719199999989,
+      "avg": 805.205018052739,
+      "min": 6.3113,
+      "med": 740.6272,
+      "max": 2800.2531
+    },
+    "vus": {
+      "value": 65,
+      "min": 4,
+      "max": 496
+    },
+    "checks": {
+      "passes": 17022,
+      "fails": 0,
+      "value": 1
+    },
+    "purchases_payables_duration": {
+      "min": 24.5576,
+      "med": 774.3127,
+      "max": 3329.9188,
+      "p(90)": 1685.49492,
+      "p(95)": 2027.2680899999998,
+      "avg": 854.4414580060421
+    },
+    "purchase_orders_list_duration": {
+      "p(95)": 2480.777399999999,
+      "avg": 980.6665913176715,
+      "min": 6.9879,
+      "med": 880.9391,
+      "max": 3617.5659,
+      "p(90)": 1966.8261200000004
+    },
+    "purchase_order_create_duration": {
+      "avg": 1338.6856957330428,
+      "min": 13.6762,
+      "med": 1319.5608,
+      "max": 3355.961,
+      "p(90)": 2189.32558,
+      "p(95)": 2454.362649999996
+    },
+    "http_req_connecting": {
+      "avg": 0.020737414288225977,
+      "min": 0,
+      "med": 0,
+      "max": 1.3452,
+      "p(90)": 0,
+      "p(95)": 0
+    },
+    "http_req_duration": {
+      "avg": 1266.0806679247544,
+      "min": 4.3678,
+      "med": 1036.4113,
+      "max": 12661.0852,
+      "p(90)": 2702.2212800000007,
+      "p(95)": 3401.2815399999995
+    },
+    "purchase_pay_duration": {
+      "min": 22.3497,
+      "med": 2217.676,
+      "max": 7923.5916,
+      "p(90)": 4904.4192200000025,
+      "p(95)": 6012.37152,
+      "avg": 2406.470359435364
+    },
+    "cash_closure_list_duration": {
+      "med": 751.7463,
+      "max": 3294.1265,
+      "p(90)": 1704.8154,
+      "p(95)": 2187.1828799999994,
+      "avg": 857.4182563421826,
+      "min": 4.3678
+    },
+    "action_requests": {
+      "count": 17022,
+      "rate": 248.56444323343305
+    },
+    "purchases_list_duration": {
+      "avg": 1302.2030233989117,
+      "min": 10.5302,
+      "med": 1170.9934,
+      "max": 4701.4148,
+      "p(90)": 2573.08394,
+      "p(95)": 3144.8893199999998
+    },
+    "purchase_create_duration": {
+      "avg": 1796.3583864906814,
+      "min": 29.793,
+      "med": 1624.17865,
+      "max": 6215.8907,
+      "p(90)": 3445.06131,
+      "p(95)": 4218.228134999999
+    },
+    "http_req_receiving": {
+      "avg": 0.5094497860868553,
+      "min": 0,
+      "med": 0.3598,
+      "max": 23.3388,
+      "p(90)": 0.9594,
+      "p(95)": 2.1701699999999997
+    },
+    "http_req_failed": {
+      "passes": 0,
+      "fails": 17063,
+      "value": 0
+    },
+    "iteration_duration": {
+      "avg": 1378.194607910186,
+      "min": 4.3678,
+      "med": 1013.93055,
+      "max": 18353.8701,
+      "p(90)": 2651.1868999999997,
+      "p(95)": 3626.78205
+    },
+    "http_req_duration{expected_response:true}": {
+      "p(90)": 2702.2212800000007,
+      "p(95)": 3401.2815399999995,
+      "avg": 1266.0806679247544,
+      "min": 4.3678,
+      "med": 1036.4113,
+      "max": 12661.0852
+    },
+    "iterations": {
+      "count": 15676,
+      "rate": 228.9094238119667
+    },
+    "vus_max": {
+      "value": 500,
+      "min": 500,
+      "max": 500
+    },
+    "supplier_statement_duration": {
+      "p(90)": 2125.65954,
+      "p(95)": 2556.16783,
+      "avg": 1060.1848148809513,
+      "min": 49.8144,
+      "med": 926.5074,
+      "max": 3749.8916
+    },
+    "http_req_sending": {
+      "avg": 0.014507237883138952,
+      "min": 0,
+      "med": 0,
+      "max": 1.5418,
+      "p(90)": 0,
+      "p(95)": 0
+    },
+    "http_req_blocked": {
+      "p(90)": 0,
+      "p(95)": 0,
+      "avg": 0.02495806130223288,
+      "min": 0,
+      "med": 0,
+      "max": 9.7254
+    },
+    "http_reqs": {
+      "count": 17063,
+      "rate": 249.1631473911449
+    },
+    "purchase_lifecycle_create_duration": {
+      "avg": 1953.8101705794948,
+      "min": 24.1444,
+      "med": 1839.11,
+      "max": 6181.2455,
+      "p(90)": 3665.233860000002,
+      "p(95)": 4342.29866
+    },
+    "http_req_waiting": {
+      "p(90)": 2702.2212800000007,
+      "p(95)": 3400.732269999999,
+      "avg": 1265.5567109007875,
+      "min": 4.0058,
+      "med": 1035.4489,
+      "max": 12660.489
+    },
+    "purchase_detail_duration": {
+      "avg": 957.8132938973646,
+      "min": 4.8823,
+      "med": 864.33215,
+      "max": 3654.823,
+      "p(90)": 1898.9437500000001,
+      "p(95)": 2324.266015
+    },
+    "cash_summary_duration": {
+      "avg": 857.7445692146595,
+      "min": 4.5268,
+      "med": 800.9471,
+      "max": 3270.4893,
+      "p(90)": 1678.89974,
+      "p(95)": 2064.29123
+    },
+    "http_req_tls_handshaking": {
+      "med": 0,
+      "max": 0,
+      "p(90)": 0,
+      "p(95)": 0,
+      "avg": 0,
+      "min": 0
+    },
+    "action_duration": {
+      "p(95)": 3403.3859449999977,
+      "avg": 1269.094178615914,
+      "min": 4.3678,
+      "med": 1040.39015,
+      "max": 12661.0852,
+      "p(90)": 2704.3845999999994
+    },
+    "quotes_list_duration": {
+      "max": 3710.3031,
+      "p(90)": 1961.5397899999998,
+      "p(95)": 2410.872595,
+      "avg": 980.3038177293068,
+      "min": 9.6594,
+      "med": 876.3475000000001
+    }
+  },
+  "setup_data": {
+    "createdAt": 1797347740553,
+    "purchaseIds": [
+      "4f8340c5-6076-401c-bce7-17728ab8aef7",
+      "0db53bb0-e092-45e8-affa-8a8176323542",
+      "c9257998-d865-49c1-8805-d4872ded2e65",
+      "65ed077a-2212-4fe3-a771-33a7a4d98564",
+      "a0333688-cb55-4988-8451-cdd7a829e4fc",
+      "6c566759-d66a-4950-b89c-25d292ee2e06",
+      "0ab3b195-5374-4787-be0b-cd338c4464f3",
+      "c504c64c-7ac8-499f-a63f-8708d2da4219",
+      "9a7b62f3-3475-4c2f-89d9-e2896c6a5c00",
+      "65dda1c2-5e36-4c81-bad5-25dbc3d1f005",
+      "079773ae-f0d6-4dbb-83c8-0eb624829392",
+      "ae164c93-d34a-4cf0-8363-4f87d4cad06b",
+      "c9447902-74dc-4e32-9d26-12a295e31550",
+      "a1628f79-fd3b-4c0e-9d53-16a6d1594f94",
+      "aa46db7e-b60b-45b6-b68f-2d1e125f88d8",
+      "ac1c0704-b5c5-453e-ac83-dd70c29bd054",
+      "f6dc5a8a-bd23-43b7-b14c-0e31d45d7774",
+      "eb801d19-b0d0-4bfb-a3c7-7d29d62c060a",
+      "2f411cfb-6706-4d6a-95f5-2fc8d90be0f3",
+      "5033de68-cf06-42e3-806e-9e705f656757"
+    ],
+    "quoteIds": [
+      "d8843a68-48d2-47a6-a518-45abb8d3c4e1",
+      "53d75e26-1b8d-4b43-802b-d9e3eb864ea5",
+      "0a33c083-5937-40a1-95ab-45d8c00d30d3",
+      "7376b6b9-e938-4c17-88ed-a0c7484a1542",
+      "87239760-bfb8-4af1-b151-3244eaf4300c",
+      "9f156376-2a9c-4350-b467-91ec60e9a033",
+      "733fb3dc-b5f5-48b4-8a48-9f09e0968884",
+      "38efcec6-4920-44fd-beb4-10bc73ef675d",
+      "1097f793-a4de-4f5b-b412-2c1036e533c9",
+      "97b8e64b-167e-4c45-9019-7f5f70457f25",
+      "15e4d1bd-2c03-43d8-92bd-e5ad087dfd0c",
+      "f52580f6-6710-4475-b933-0c3bef584eb5",
+      "4aa16f3d-4f52-4ab3-b9a6-cc5115fd12ec",
+      "bff5da8d-dc38-4238-bcab-f4427800a042",
+      "64d71d4f-85c7-41fd-a6e4-21fd1860fcf3",
+      "cb3dbd00-95ba-4f21-8820-a0992b15397d",
+      "a174c843-0715-463b-b190-97f681ea5852",
+      "fede8c6b-ee46-4c37-9e0e-288f7bc9e2f4",
+      "3b34cb48-f3e0-4be6-8389-ff3dea37bde8",
+      "9524248b-1f96-4281-95f5-eb1f5072fd9d"
+    ]
+  }
+}

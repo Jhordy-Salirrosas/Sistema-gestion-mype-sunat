@@ -4,6 +4,7 @@ describe('PurchasesService - precios con IGV', () => {
   it('convierte precio final a costo neto y calcula IGV', async () => {
     const prisma: any = {
       $transaction: jest.fn(async (cb: any) => cb(prisma)),
+      $queryRaw: jest.fn().mockResolvedValue([{ locked: 1 }]),
       inventoryWarehouse: { findFirst: jest.fn().mockResolvedValue({ id: 'w1', warehouse_code: 'ALM-01' }) },
       nationalPurchase: {
         findFirst: jest.fn().mockResolvedValue(null),

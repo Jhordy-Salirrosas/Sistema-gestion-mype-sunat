@@ -23,6 +23,18 @@ export interface ProblemDetails {
 export class HttpExceptionFilter implements ExceptionFilter {
   private readonly logger = new Logger(HttpExceptionFilter.name);
 
+  /**
+   * Metadatos seguros para diagnóstico. Nunca se registra el mensaje ni el
+   * stack de la excepción, porque pueden contener credenciales o datos de
+   * conexión. El nombre y el código de Prisma/HTTP sí permiten clasificar el
+   * fallo sin exponer el contenido.
+   */
+  private describeException(exception: unknown): string {
+    if (!(exception instanceof Error)) return 'tipo=desconocido';
+    const code = (exception as { code?: unknown }).code;
+    return `tipo=${exception.name}${code === undefined ? '' : ` code=${String(code)}`}`;
+  }
+
   catch(exception: unknown, host: ArgumentsHost): void {
     const ctx = host.switchToHttp();
     const response = ctx.getResponse<Response>();
@@ -85,7 +97,7 @@ export class HttpExceptionFilter implements ExceptionFilter {
           clientSafe?.clientMessage ??
           'Ha ocurrido un error inesperado en el servidor.';
         rawMessage = clientSafe ? clientSafe.clientMessage : undefined;
-        this.logger.error(`Error HTTP interno (status=${status}).`);
+        this.logger.error(`Error HTTP interno (status=${status}, ${this.describeException(exception)}).`);
       } else if (typeof exceptionResponse === 'string') {
         detail = exceptionResponse;
         rawMessage = exceptionResponse;
@@ -108,7 +120,7 @@ export class HttpExceptionFilter implements ExceptionFilter {
         }
       }
     } else if (exception instanceof Error) {
-      this.logger.error('Error no controlado.');
+      this.logger.error(`Error no controlado (${this.describeException(exception)}).`);
     } else {
       this.logger.error('Error no controlado de tipo desconocido.');
     }
@@ -126,4 +138,3 @@ export class HttpExceptionFilter implements ExceptionFilter {
     };
   }
 }
-

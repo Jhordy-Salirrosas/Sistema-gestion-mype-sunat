@@ -10,6 +10,7 @@ import { PrismaAccountingRepository } from '../../../src/modules/accounting/infr
 // Ambos escritores usan el repositorio y los casos de uso reales.
 function escenario() {
   const entries: any[] = [];
+  let contadorAsientos = 0;
   const matches = (row: any, where: any): boolean =>
     Object.entries(where).every(([key, value]) =>
       key === 'OR'
@@ -41,6 +42,7 @@ function escenario() {
     },
   };
   const prisma = {
+    $queryRaw: jest.fn(async () => [{ last_number: ++contadorAsientos }]),
     invoice: { findUnique: jest.fn(async () => fila), update: jest.fn() },
     accountingPeriod: {
       findUnique: jest.fn(async () => ({ status: 'ABIERTO' })),
