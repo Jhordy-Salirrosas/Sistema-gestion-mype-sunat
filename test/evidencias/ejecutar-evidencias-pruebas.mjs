@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Ejecuta las suites de pruebas funcionales o de integración caso por caso y
  * deja las evidencias separadas en JSON y LOG, por módulo.
  *
@@ -42,7 +42,7 @@ if (!config) {
   process.exit(1);
 }
 
-const modules = ['customs', 'inventory'];
+const modules = ['customs', 'inventory', 'accounting'];
 const resumen = {
   modo,
   fecha: new Date().toISOString(),

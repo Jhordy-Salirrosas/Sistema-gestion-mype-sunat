@@ -1,6 +1,6 @@
 {
   "modo": "functional",
-  "fecha": "2026-12-12T00:02:20.246Z",
+  "fecha": "2026-12-16T06:16:49.674Z",
   "baseDeDatos": "definida",
   "casos": [
     {
@@ -11,7 +11,7 @@
       "aprobadas": 3,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 14.5,
+      "duracionSegundos": 6.2,
       "json": "test/evidencias/functional/customs/json/CF-IMP-01.json",
       "log": "test/evidencias/functional/customs/logs/CF-IMP-01.log"
     },
@@ -23,7 +23,7 @@
       "aprobadas": 3,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 18.5,
+      "duracionSegundos": 5.6,
       "json": "test/evidencias/functional/customs/json/CF-IMP-02.json",
       "log": "test/evidencias/functional/customs/logs/CF-IMP-02.log"
     },
@@ -35,7 +35,7 @@
       "aprobadas": 3,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 15.3,
+      "duracionSegundos": 5.9,
       "json": "test/evidencias/functional/customs/json/CF-IMP-03.json",
       "log": "test/evidencias/functional/customs/logs/CF-IMP-03.log"
     },
@@ -47,7 +47,7 @@
       "aprobadas": 3,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 18.5,
+      "duracionSegundos": 6.1,
       "json": "test/evidencias/functional/customs/json/CF-IMP-04.json",
       "log": "test/evidencias/functional/customs/logs/CF-IMP-04.log"
     },
@@ -59,7 +59,7 @@
       "aprobadas": 3,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 17.7,
+      "duracionSegundos": 5.8,
       "json": "test/evidencias/functional/customs/json/CF-IMP-05.json",
       "log": "test/evidencias/functional/customs/logs/CF-IMP-05.log"
     },
@@ -71,7 +71,7 @@
       "aprobadas": 3,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 17.8,
+      "duracionSegundos": 6.1,
       "json": "test/evidencias/functional/customs/json/CF-IMP-06.json",
       "log": "test/evidencias/functional/customs/logs/CF-IMP-06.log"
     },
@@ -83,7 +83,7 @@
       "aprobadas": 3,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 16.4,
+      "duracionSegundos": 5.2,
       "json": "test/evidencias/functional/customs/json/CF-IMP-07.json",
       "log": "test/evidencias/functional/customs/logs/CF-IMP-07.log"
     },
@@ -95,7 +95,7 @@
       "aprobadas": 3,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 16,
+      "duracionSegundos": 5.8,
       "json": "test/evidencias/functional/customs/json/CF-IMP-08.json",
       "log": "test/evidencias/functional/customs/logs/CF-IMP-08.log"
     },
@@ -107,7 +107,7 @@
       "aprobadas": 3,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 16.1,
+      "duracionSegundos": 5.9,
       "json": "test/evidencias/functional/customs/json/CF-IMP-09.json",
       "log": "test/evidencias/functional/customs/logs/CF-IMP-09.log"
     },
@@ -119,7 +119,7 @@
       "aprobadas": 3,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 15,
+      "duracionSegundos": 5.5,
       "json": "test/evidencias/functional/customs/json/CF-IMP-10.json",
       "log": "test/evidencias/functional/customs/logs/CF-IMP-10.log"
     },
@@ -131,7 +131,7 @@
       "aprobadas": 3,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 15.6,
+      "duracionSegundos": 5.3,
       "json": "test/evidencias/functional/customs/json/CF-IMP-11.json",
       "log": "test/evidencias/functional/customs/logs/CF-IMP-11.log"
     },
@@ -143,7 +143,7 @@
       "aprobadas": 3,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 18.7,
+      "duracionSegundos": 6.1,
       "json": "test/evidencias/functional/customs/json/CF-IMP-12.json",
       "log": "test/evidencias/functional/customs/logs/CF-IMP-12.log"
     },
@@ -155,7 +155,7 @@
       "aprobadas": 3,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 16.5,
+      "duracionSegundos": 5.4,
       "json": "test/evidencias/functional/customs/json/CF-IMP-13.json",
       "log": "test/evidencias/functional/customs/logs/CF-IMP-13.log"
     },
@@ -167,7 +167,7 @@
       "aprobadas": 3,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 17.1,
+      "duracionSegundos": 5.6,
       "json": "test/evidencias/functional/customs/json/CF-IMP-14.json",
       "log": "test/evidencias/functional/customs/logs/CF-IMP-14.log"
     },
@@ -179,7 +179,7 @@
       "aprobadas": 3,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 15.8,
+      "duracionSegundos": 5.4,
       "json": "test/evidencias/functional/inventory/json/CF-INV-01.json",
       "log": "test/evidencias/functional/inventory/logs/CF-INV-01.log"
     },
@@ -191,7 +191,7 @@
       "aprobadas": 3,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 15.3,
+      "duracionSegundos": 5.5,
       "json": "test/evidencias/functional/inventory/json/CF-INV-02.json",
       "log": "test/evidencias/functional/inventory/logs/CF-INV-02.log"
     },
@@ -203,7 +203,7 @@
       "aprobadas": 3,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 16.3,
+      "duracionSegundos": 5.8,
       "json": "test/evidencias/functional/inventory/json/CF-INV-03.json",
       "log": "test/evidencias/functional/inventory/logs/CF-INV-03.log"
     },
@@ -215,7 +215,7 @@
       "aprobadas": 3,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 16.1,
+      "duracionSegundos": 5.5,
       "json": "test/evidencias/functional/inventory/json/CF-INV-04.json",
       "log": "test/evidencias/functional/inventory/logs/CF-INV-04.log"
     },
@@ -227,7 +227,7 @@
       "aprobadas": 3,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 16.5,
+      "duracionSegundos": 5.5,
       "json": "test/evidencias/functional/inventory/json/CF-INV-05.json",
       "log": "test/evidencias/functional/inventory/logs/CF-INV-05.log"
     },
@@ -239,7 +239,7 @@
       "aprobadas": 3,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 16.3,
+      "duracionSegundos": 5.5,
       "json": "test/evidencias/functional/inventory/json/CF-INV-06.json",
       "log": "test/evidencias/functional/inventory/logs/CF-INV-06.log"
     },
@@ -251,7 +251,7 @@
       "aprobadas": 3,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 17.2,
+      "duracionSegundos": 5.5,
       "json": "test/evidencias/functional/inventory/json/CF-INV-07.json",
       "log": "test/evidencias/functional/inventory/logs/CF-INV-07.log"
     },
@@ -263,7 +263,7 @@
       "aprobadas": 3,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 17.1,
+      "duracionSegundos": 5.5,
       "json": "test/evidencias/functional/inventory/json/CF-INV-08.json",
       "log": "test/evidencias/functional/inventory/logs/CF-INV-08.log"
     },
@@ -275,7 +275,7 @@
       "aprobadas": 3,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 16.3,
+      "duracionSegundos": 5.5,
       "json": "test/evidencias/functional/inventory/json/CF-INV-09.json",
       "log": "test/evidencias/functional/inventory/logs/CF-INV-09.log"
     },
@@ -287,7 +287,7 @@
       "aprobadas": 3,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 16.3,
+      "duracionSegundos": 5.6,
       "json": "test/evidencias/functional/inventory/json/CF-INV-10.json",
       "log": "test/evidencias/functional/inventory/logs/CF-INV-10.log"
     },
@@ -299,9 +299,93 @@
       "aprobadas": 3,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 18.4,
+      "duracionSegundos": 6.3,
       "json": "test/evidencias/functional/inventory/json/CF-INV-11.json",
       "log": "test/evidencias/functional/inventory/logs/CF-INV-11.log"
+    },
+    {
+      "modulo": "accounting",
+      "caso": "CF-CON-01",
+      "estado": "APROBADO",
+      "pruebas": 5,
+      "aprobadas": 5,
+      "fallidas": 0,
+      "omitidas": 0,
+      "duracionSegundos": 5.2,
+      "json": "test/evidencias/functional/accounting/json/CF-CON-01.json",
+      "log": "test/evidencias/functional/accounting/logs/CF-CON-01.log"
+    },
+    {
+      "modulo": "accounting",
+      "caso": "CF-CON-02",
+      "estado": "APROBADO",
+      "pruebas": 5,
+      "aprobadas": 5,
+      "fallidas": 0,
+      "omitidas": 0,
+      "duracionSegundos": 5.5,
+      "json": "test/evidencias/functional/accounting/json/CF-CON-02.json",
+      "log": "test/evidencias/functional/accounting/logs/CF-CON-02.log"
+    },
+    {
+      "modulo": "accounting",
+      "caso": "CF-CON-03",
+      "estado": "APROBADO",
+      "pruebas": 3,
+      "aprobadas": 3,
+      "fallidas": 0,
+      "omitidas": 0,
+      "duracionSegundos": 5.2,
+      "json": "test/evidencias/functional/accounting/json/CF-CON-03.json",
+      "log": "test/evidencias/functional/accounting/logs/CF-CON-03.log"
+    },
+    {
+      "modulo": "accounting",
+      "caso": "CF-CON-04",
+      "estado": "APROBADO",
+      "pruebas": 3,
+      "aprobadas": 3,
+      "fallidas": 0,
+      "omitidas": 0,
+      "duracionSegundos": 5.1,
+      "json": "test/evidencias/functional/accounting/json/CF-CON-04.json",
+      "log": "test/evidencias/functional/accounting/logs/CF-CON-04.log"
+    },
+    {
+      "modulo": "accounting",
+      "caso": "CF-CON-05",
+      "estado": "APROBADO",
+      "pruebas": 5,
+      "aprobadas": 5,
+      "fallidas": 0,
+      "omitidas": 0,
+      "duracionSegundos": 5.4,
+      "json": "test/evidencias/functional/accounting/json/CF-CON-05.json",
+      "log": "test/evidencias/functional/accounting/logs/CF-CON-05.log"
+    },
+    {
+      "modulo": "accounting",
+      "caso": "CF-CON-06",
+      "estado": "APROBADO",
+      "pruebas": 4,
+      "aprobadas": 4,
+      "fallidas": 0,
+      "omitidas": 0,
+      "duracionSegundos": 5.3,
+      "json": "test/evidencias/functional/accounting/json/CF-CON-06.json",
+      "log": "test/evidencias/functional/accounting/logs/CF-CON-06.log"
+    },
+    {
+      "modulo": "accounting",
+      "caso": "CF-CON-07",
+      "estado": "APROBADO",
+      "pruebas": 5,
+      "aprobadas": 5,
+      "fallidas": 0,
+      "omitidas": 0,
+      "duracionSegundos": 5.4,
+      "json": "test/evidencias/functional/accounting/json/CF-CON-07.json",
+      "log": "test/evidencias/functional/accounting/logs/CF-CON-07.log"
     }
   ]
 }
