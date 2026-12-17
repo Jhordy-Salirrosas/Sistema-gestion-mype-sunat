@@ -36,7 +36,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Jhordy-Salirrosas/Fronted-sistema-mype-sunat
-          ref: ${{ github.head_ref || 'main' }}
+          ref: ${{ github.head_ref == 'dev' && 'main' || github.head_ref || 'main' }}
           path: frontend-repo
 
       - name: Setup Node.js 24.24.0
