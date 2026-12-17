@@ -90,3 +90,5 @@ Comprueba la existencia y el verde de los JSON de E2E, caja negra, Selenium, Loc
 | Docker/CI y validador | 1–2 h (validador ya hecho; Docker/CI opcional) |
 
 Nota: el incumplimiento de metas (p. ej. p95 ≤ 1 s o escalado 2,2×) se documenta como límite, no se oculta.
+
+- **Docker y CI**: subir `09_docker_reproducibilidad.md`.
