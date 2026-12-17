@@ -1,0 +1,32 @@
+{
+  "validado": true,
+  "commit": "352fad43c43a1856ea09f0fe475b6438c0ccd561",
+  "fecha": "2026-12-17T04:57:09.903Z",
+  "criterios": [
+    "OK   Existe playwright-results.json de E2E de Compras–Ventas",
+    "OK   E2E Playwright: 2 pruebas esperadas, 0 inesperadas",
+    "OK   Existe playwright-results.json de caja negra CN-CV",
+    "OK   Caja negra Playwright: 4 pruebas esperadas, 0 inesperadas",
+    "OK   Existe resultado.json de Selenium",
+    "OK   Selenium: resultado global ok=true",
+    "OK   Selenium: 2/2 flujos PASE",
+    "OK   Existe compras-ventas-carga.json de Locust",
+    "OK   Locust: 6 escenarios PC-CV",
+    "OK   Locust: 0 fallos",
+    "OK   Locust: >= 1000 peticiones",
+    "OK   Existe metrics.json de la corrida TA-15 de MTTR",
+    "OK   MTTR: corrida ok=true",
+    "OK   MTTR <= 60 s",
+    "OK   Recuperación >= 95 %",
+    "OK   Pendientes al cierre = 0",
+    "OK   Existe el índice md de Compras–Ventas",
+    "OK   Existe 01_funcional_compras-ventas.md",
+    "OK   Existe 02_e2e_playwright_compras-ventas.md",
+    "OK   Existe 03_caja_negra_playwright_compras-ventas.md",
+    "OK   Existe 04_e2e_selenium_compras-ventas.md",
+    "OK   Existe 05_carga_locust_compras-ventas.md",
+    "OK   Existe 06_escalabilidad_compras-ventas.md",
+    "OK   Existe 07_mttr_objetivo3.md",
+    "OK   Existe 08_unitaria_integracion_compras-ventas.md"
+  ]
+}

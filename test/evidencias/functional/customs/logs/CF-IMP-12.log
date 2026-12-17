@@ -1,0 +1,60 @@
+(node:18776) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[31m[Nest] 18776  - [39m17/12/2026, 10:21:41 a. m. [31m  ERROR[39m [38;5;3m[ImportCostApprovedEventListener] [39m[31mError al registrar asiento contable de importación EXP-2026-007720: La cuenta PCGE 42122 no existe en el catálogo[39m
+BadRequestException: La cuenta PCGE 42122 no existe en el catálogo
+    at GenerateAccountingEntryUseCase.execute (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\accounting\application\use-cases\generateAccountingEntryUseCase.ts:52:17)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at ImportCostApprovedEventListener.registrarAsientoImportacion (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\inventory\application\listeners\importCostApprovedEventListener.ts:201:5)
+    at C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\inventory\application\listeners\importCostApprovedEventListener.ts:52:15
+    at NestCustomsEventPublisherAdapter.publishCostApproved (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\customs\infrastructure\adapters\nestCustomsEventPublisherAdapter.ts:30:7)
+    at ApproveLandedCostSheetUseCase.execute (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\customs\application\use-cases\approveLandedCostSheetUseCase.ts:143:5)
+[31m[Nest] 18776  - [39m17/12/2026, 10:21:42 a. m. [31m  ERROR[39m [38;5;3m[ImportCostApprovedEventListener] [39m[31mError al registrar asiento contable de importación EXP-2026-021372: La cuenta PCGE 42122 no existe en el catálogo[39m
+BadRequestException: La cuenta PCGE 42122 no existe en el catálogo
+    at GenerateAccountingEntryUseCase.execute (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\accounting\application\use-cases\generateAccountingEntryUseCase.ts:52:17)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at ImportCostApprovedEventListener.registrarAsientoImportacion (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\inventory\application\listeners\importCostApprovedEventListener.ts:201:5)
+    at C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\inventory\application\listeners\importCostApprovedEventListener.ts:52:15
+    at NestCustomsEventPublisherAdapter.publishCostApproved (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\customs\infrastructure\adapters\nestCustomsEventPublisherAdapter.ts:30:7)
+    at ApproveLandedCostSheetUseCase.execute (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\customs\application\use-cases\approveLandedCostSheetUseCase.ts:143:5)
+[31m[Nest] 18776  - [39m17/12/2026, 10:21:42 a. m. [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mPrismaClientValidationError: 
+Invalid `db.companyRole.findUnique()` invocation in
+C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\auth\application\services\roleCatalogService.ts:16:37
+
+  13   return db.companyRole.findMany({ where: { company_id: companyId }, orderBy: [{ is_system: 'desc' }, { code: 'asc' }] });
+  14 }
+  15 export async function requireCompanyRole(db: Pick<Prisma.TransactionClient,'companyRole'>, companyId: string, code: string) {
+→ 16   const role = await db.companyRole.findUnique({
+         where: {
+           company_id_code: {
+             code: "ADMIN",
+       +     company_id: String
+           }
+         }
+       })
+
+Argument `company_id` is missing.
+    at Fr [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4m@prisma\client[24m\src\runtime\core\errorRendering\throwValidationException.ts:46:9[90m)[39m
+    at vn.throwValidationException [as handleRequestError] [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4m@prisma\client[24m\src\runtime\RequestHandler.ts:212:7[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4m@prisma\client[24m\src\runtime\RequestHandler.ts:184:12[90m)[39m
+    at vn.request [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4m@prisma\client[24m\src\runtime\RequestHandler.ts:153:12[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4m@prisma\client[24m\src\runtime\getPrismaClient.ts:1014:24[90m)[39m
+    at requireCompanyRole [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39msrc\modules\auth\application\services\roleCatalogService.ts:16:16[90m)[39m
+    at ModulePermissionsService.forRole [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39msrc\modules\auth\application\services\modulePermissionsService.ts:43:5[90m)[39m
+    at ModulePermissionsService.assertView [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39msrc\modules\auth\application\services\modulePermissionsService.ts:55:10[90m)[39m
+    at ModuleWriteInterceptor.intercept [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39msrc\modules\auth\infrastructure\interceptors\moduleWriteInterceptor.ts:32:18[90m)[39m {
+  clientVersion: [32m'7.10.0'[39m
+}
+PASS test/functional/customs/CF-IMP-12.spec.ts (11.267 s)
+  CF-IMP-12 · Costeo Landed Cost NIC 2
+    √ CF-IMP-12-01 · registra gastos, prorratea el costo NIC 2, aprueba la hoja e ingresa al Kardex (959 ms)
+    √ CF-IMP-12-02 · valida el expediente, el RUC, el IGV y la factura duplicada antes de costear (410 ms)
+    √ CF-IMP-12-03 · exige el acta de recepción antes de aprobar y bloquea la doble aprobación (511 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        11.898 s
+Ran all test suites matching test/functional/customs/CF-IMP-12.spec.ts.
+Test results written to: test\evidencias\functional\customs\json\CF-IMP-12.json
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

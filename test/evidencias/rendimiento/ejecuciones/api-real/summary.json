@@ -1,0 +1,13 @@
+{
+  "completedAt": "2026-12-17T15:49:31.920Z",
+  "scenarios": [
+    "sire"
+  ],
+  "runsPerScenario": 1,
+  "rate": 5,
+  "duration": "5s",
+  "warmupDuration": "1s",
+  "passedRuns": 0,
+  "totalRuns": 1,
+  "passed": false
+}

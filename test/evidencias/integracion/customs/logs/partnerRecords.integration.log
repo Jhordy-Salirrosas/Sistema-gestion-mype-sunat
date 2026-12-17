@@ -1,0 +1,8 @@
+No tests found, exiting with code 1
+Run with `--passWithNoTests` to exit with code 0
+In C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\test
+  605 files checked.
+  testMatch:  - 0 matches
+  testPathIgnorePatterns: \\node_modules\\ - 605 matches
+  testRegex: integration\\(customs|inventory)\\CI-[A-Z]+\.integration\.spec\.ts$ - 0 matches
+Pattern: test/integration/customs/partnerRecords.integration.spec.ts - 0 matches

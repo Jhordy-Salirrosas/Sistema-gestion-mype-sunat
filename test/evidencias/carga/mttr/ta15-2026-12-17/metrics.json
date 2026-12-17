@@ -1,0 +1,18 @@
+{
+  "modo": "smoke",
+  "avgMs": 0.06231297297297296,
+  "p95Ms": 0.5036050000000001,
+  "rate": 9.999931257229317,
+  "mttrMs": 438,
+  "recoveryRate": 1,
+  "ok": true,
+  "breakerState": "CLOSED",
+  "outage": false,
+  "outageStartedAt": 1797482012565,
+  "restoredAt": 1797482042577,
+  "accepted": 416,
+  "failedAttempts": 5,
+  "queued": 0,
+  "processed": 304,
+  "pending": 0
+}

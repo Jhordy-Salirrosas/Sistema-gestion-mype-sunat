@@ -1,0 +1,33 @@
+# Benchmark reproducible de conciliación SIRE
+
+- **Resultado de esta corrida:** PASS
+- **Alcance:** isolated-sire-reconciliation-rule; no incluye NestJS, PostgreSQL, SUNAT Beta ni XML/PLE.
+- **Fecha UTC:** 2026-12-12T05:20:52.341Z
+- **Tasa objetivo:** 5 operaciones/s
+- **Duración medida:** 10s
+- **Calentamiento:** 2s
+- **Registros por lado:** 100
+- **SHA-256 del dataset:** `2259a0c4896e5419a4a5c947b0af89abbd17939ef7722e296b87b735439f9bf9`
+- **k6:** k6.exe v1.2.3 (commit/e4a5a88f7c, go1.24.6, windows/amd64)
+- **Node.js:** v24.19.0
+
+| Métrica medida | Resultado | Umbral |
+|---|---:|---:|
+| Latencia HTTP promedio | 2.17 ms | < 500 ms |
+| Latencia HTTP P95 | 3.47 ms | < 1.000 ms |
+| Throughput HTTP | 5.10 op/s | >= 5 op/s |
+| Procesamiento de la regla promedio | 0.56 ms | < 500 ms |
+| Procesamiento de la regla P95 | 1.01 ms | < 1.000 ms |
+| Solicitudes fallidas | 0.0000 | 0 |
+| Iteraciones descartadas | 0 | 0 |
+| Checks aprobados | 1.0000 | 100 % |
+
+## Evidencia y limitaciones
+
+- `k6-summary.json`: resumen de k6 y thresholds.
+- `k6-raw.json`: puntos de métricas exportados por k6.
+- `node-memory.csv`: muestreo de memoria y CPU del SUT local.
+- `sut.log`, `k6.stdout.log` y `k6.stderr.log`: logs de la ejecución.
+- Esta es una medición aislada de la regla real `ReconciliationMatcherRule` compilada desde `dist/`.
+- No representa la ruta HTTP de NestJS, persistencia Prisma/PostgreSQL, firma XML, PLE ni conexión real con Beta.
+- Un PASS aquí no demuestra por sí solo el cumplimiento integral del Project Charter.

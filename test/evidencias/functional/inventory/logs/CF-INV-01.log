@@ -1,0 +1,15 @@
+(node:2160) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS test/functional/inventory/CF-INV-01.spec.ts (9.759 s)
+  CF-INV-01 · Catálogo de Productos y Existencias
+    √ CF-INV-01-01 · registra un producto nacional, lo lista y expone almacenes y existencias (326 ms)
+    √ CF-INV-01-02 · registra un producto importado con SPN de 10 dígitos, lo actualiza y valida reglas (135 ms)
+    √ CF-INV-01-03 · refleja el saldo inicial en existencias y en el kardex, y rechaza consultas inválidas (279 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        10.439 s
+Ran all test suites matching test/functional/inventory/CF-INV-01.spec.ts.
+Test results written to: test\evidencias\functional\inventory\json\CF-INV-01.json
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

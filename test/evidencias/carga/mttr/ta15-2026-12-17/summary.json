@@ -1,0 +1,148 @@
+{
+    "metrics": {
+        "send_latency": {
+            "max": 0.8583,
+            "p(90)": 0.33522000000000013,
+            "p(95)": 0.5036050000000001,
+            "avg": 0.06231297297297296,
+            "min": 0,
+            "med": 0,
+            "thresholds": {
+                "p(95)<1000": false
+            }
+        },
+        "iterations": {
+            "count": 740,
+            "rate": 9.999931257229317
+        },
+        "http_req_sending": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_connecting": {
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0.0063339189189189175,
+            "min": 0,
+            "med": 0,
+            "max": 1.0286
+        },
+        "vus_max": {
+            "value": 20,
+            "min": 20,
+            "max": 20
+        },
+        "vus": {
+            "value": 0,
+            "min": 0,
+            "max": 0
+        },
+        "checks": {
+            "passes": 740,
+            "fails": 0,
+            "thresholds": {
+                "rate>=0.95": false
+            },
+            "value": 1
+        },
+        "http_reqs": {
+            "rate": 9.999931257229317,
+            "count": 740,
+            "thresholds": {
+                "rate>=5": false
+            }
+        },
+        "http_req_duration{expected_response:true}": {
+            "min": 0,
+            "med": 0,
+            "max": 0.8583,
+            "p(90)": 0.33522000000000013,
+            "p(95)": 0.5036050000000001,
+            "avg": 0.06231297297297296
+        },
+        "data_received": {
+            "rate": 1995.9862789429717,
+            "count": 147704
+        },
+        "iteration_duration": {
+            "avg": 0.11077810810810816,
+            "min": 0,
+            "med": 0,
+            "max": 1.8869,
+            "p(90)": 0.5036,
+            "p(95)": 0.5053
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 740,
+            "value": 0
+        },
+        "http_req_receiving": {
+            "avg": 0.018017567567567564,
+            "min": 0,
+            "med": 0,
+            "max": 0.7161,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_blocked": {
+            "med": 0,
+            "max": 1.0286,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0.0063339189189189175,
+            "min": 0
+        },
+        "http_req_waiting": {
+            "min": 0,
+            "med": 0,
+            "max": 0.7996,
+            "p(90)": 0,
+            "p(95)": 0.5025,
+            "avg": 0.044295405405405414
+        },
+        "data_sent": {
+            "count": 94720,
+            "rate": 1279.9912009253526
+        },
+        "http_req_duration": {
+            "p(95)": 0.5036050000000001,
+            "avg": 0.06231297297297296,
+            "min": 0,
+            "med": 0,
+            "max": 0.8583,
+            "p(90)": 0.33522000000000013,
+            "thresholds": {
+                "avg<500": false,
+                "p(95)<1000": false
+            }
+        }
+    },
+    "root_group": {
+        "groups": {},
+        "checks": {
+            "envio aceptado o encolado": {
+                "name": "envio aceptado o encolado",
+                "path": "::envio aceptado o encolado",
+                "id": "473f9602f4b0d5049be67e6f60750b31",
+                "passes": 740,
+                "fails": 0
+            }
+        },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e"
+    }
+}

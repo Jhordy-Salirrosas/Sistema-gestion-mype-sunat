@@ -164,13 +164,14 @@ describeWithDatabase(
 
       expect(first.status).toBe(201);
       expect(second.status).toBe(201);
-      // Serialización observable: la segunda salida parte de 25 (40 - 15),
-      // así que los saldos resultantes son 5 y 25. Con pérdida de actualización
+      // Serialización observable: si C (15) entra primero los saldos son [5, 25];
+      // si D (20) entra primero los saldos son [5, 20]. Con pérdida de actualización
       // ambas respuestas partirían de 40 y el saldo final no sería 5.
-      expect(
-        [Number(first.body.resultingStock), Number(second.body.resultingStock)]
-          .sort((a, b) => a - b),
-      ).toEqual([5, 25]);
+      const resultingStocks = [
+        Number(first.body.resultingStock),
+        Number(second.body.resultingStock),
+      ].sort((a, b) => a - b);
+      expect([[5, 20], [5, 25]]).toContainEqual(resultingStocks);
 
       const balance = await balanceRow();
       expect(Number(balance.current_stock)).toBe(5);

@@ -1,0 +1,106 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\test\load\rendimiento\k6-sire-reconciliation.js
+        output: json (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\test\evidencias\rendimiento\ejecuciones\local-controlada\sire-reconciliation\corrida-2026-12-17T15-49-41-642Z\k6-raw.json)
+
+     scenarios: (100.00%) 2 scenarios, 51 max VUs, 36s max duration (incl. graceful stop):
+              * warmup: 1.00 iterations/s for 1s (maxVUs: 1, exec: warmup, gracefulStop: 30s)
+              * measured: 5.00 iterations/s for 5s (maxVUs: 10-50, exec: measure, startTime: 1s, gracefulStop: 30s)
+
+
+running (01.0s), 00/11 VUs, 1 complete and 0 interrupted iterations
+warmup     [  99% ] 0/1 VUs  1.0s/1s  1.00 iters/s
+measured • [   0% ] waiting  0.0s    
+
+running (02.0s), 00/11 VUs, 7 complete and 0 interrupted iterations
+warmup   ✓ [ 100% ] 0/1 VUs    1s       1.00 iters/s
+measured   [  20% ] 00/10 VUs  1.0s/5s  5.00 iters/s
+
+running (03.0s), 00/11 VUs, 12 complete and 0 interrupted iterations
+warmup   ✓ [ 100% ] 0/1 VUs    1s       1.00 iters/s
+measured   [  40% ] 00/10 VUs  2.0s/5s  5.00 iters/s
+
+running (04.0s), 00/11 VUs, 17 complete and 0 interrupted iterations
+warmup   ✓ [ 100% ] 0/1 VUs    1s       1.00 iters/s
+measured   [  60% ] 00/10 VUs  3.0s/5s  5.00 iters/s
+
+running (05.0s), 00/11 VUs, 22 complete and 0 interrupted iterations
+warmup   ✓ [ 100% ] 0/1 VUs    1s       1.00 iters/s
+measured   [  80% ] 00/10 VUs  4.0s/5s  5.00 iters/s
+
+running (06.0s), 00/11 VUs, 27 complete and 0 interrupted iterations
+warmup   ✓ [ 100% ] 0/1 VUs    1s       1.00 iters/s
+measured   [ 100% ] 00/10 VUs  5.0s/5s  5.00 iters/s
+
+
+  █ THRESHOLDS 
+
+    checks{phase:measured}
+    ✓ 'rate==1' rate=100.00%
+
+    dropped_iterations{phase:measured}
+    ✓ 'count==0' count=0
+
+    http_req_duration{phase:measured}
+    ✓ 'avg<=500' avg=1.66ms
+    ✓ 'p(95)<=1000' p(95)=2.28ms
+
+    http_req_failed{phase:measured}
+    ✓ 'rate==0' rate=0.00%
+
+    http_reqs{phase:measured}
+    ✓ 'count>=25' count=26
+
+    server_processing_ms{phase:measured}
+    ✓ 'avg<=500' avg=366.2µs
+    ✓ 'p(95)<=1000' p(95)=571.1µs
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 112     18.636022/s
+    checks_succeeded...: 100.00% 112 out of 112
+    checks_failed......: 0.00%   0 out of 112
+
+    ✓ respuesta HTTP 200
+    ✓ cantidad de registros conciliados
+    ✓ coincidencias y discrepancias esperadas
+    ✓ fixture sin cambios
+
+    CUSTOM
+    server_processing_ms...........: avg=384.15µs min=211.29µs med=367.65µs max=793.7µs  p(90)=565.51µs p(95)=609.03µs
+      { phase:measured }...........: avg=366.2µs  min=211.29µs med=360.8µs  max=627.79µs p(90)=548.29µs p(95)=571.1µs 
+
+    HTTP
+    http_req_duration..............: avg=1.66ms   min=0s       med=1.59ms   max=3.91ms   p(90)=2.17ms   p(95)=2.73ms  
+      { expected_response:true }...: avg=1.66ms   min=0s       med=1.59ms   max=3.91ms   p(90)=2.17ms   p(95)=2.73ms  
+      { phase:measured }...........: avg=1.66ms   min=1.04ms   med=1.58ms   max=3.91ms   p(90)=2.13ms   p(95)=2.28ms  
+    http_req_failed................: 0.00%  0 out of 29
+      { phase:measured }...........: 0.00%  0 out of 26
+    http_reqs......................: 29     4.825399/s
+      { phase:measured }...........: 26     4.326219/s
+
+    EXECUTION
+    dropped_iterations.............: 0      0/s
+      { phase:measured }...........: 0      0/s
+    iteration_duration.............: avg=2.89ms   min=617.4µs  med=2.66ms   max=5.21ms   p(90)=4.27ms   p(95)=4.46ms  
+    iterations.....................: 28     4.659006/s
+    vus............................: 0      min=0       max=0 
+    vus_max........................: 11     min=11      max=11
+
+    NETWORK
+    data_received..................: 683 kB 114 kB/s
+    data_sent......................: 3.9 kB 647 B/s
+
+
+
+
+running (06.0s), 00/11 VUs, 28 complete and 0 interrupted iterations
+warmup   ✓ [ 100% ] 0/1 VUs    1s  1.00 iters/s
+measured ✓ [ 100% ] 00/10 VUs  5s  5.00 iters/s

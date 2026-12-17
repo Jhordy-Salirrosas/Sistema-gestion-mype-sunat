@@ -1,6 +1,6 @@
 # Evidencias de pruebas Integración — Importaciones e Inventario / Kardex
 
-Resultado de la corrida: **34/34 pruebas aprobadas** en 13 casos (3.9 min).
+Resultado de la corrida: **34/34 pruebas aprobadas** en 13 casos (~2.7 min).
 
 ## Estructura
 
@@ -12,15 +12,53 @@ test/evidencias/integracion/
 └── resumen-ejecucion.json    Consolidado con estado y duración por caso
 ```
 
-## Cómo se generan
+## Pasos para ejecutar las pruebas de integración
 
+### Opción A: Con Docker Desktop (recomendado)
+
+1. **Levantar PostgreSQL 16 de pruebas con Docker Desktop activo** (si aún no existe el contenedor):
+   ```powershell
+   docker run -d --name ta13_test_pg16 -e POSTGRES_HOST_AUTH_METHOD=trust -e POSTGRES_USER=postgres -e POSTGRES_DB=ta13_test -p 127.0.0.1:5435:5432 postgres:16
+   ```
+   *(Si el contenedor ya fue creado anteriormente, solo ejecútalo con `docker start ta13_test_pg16`).*
+
+2. **Configurar la variable de entorno y aplicar migraciones de Prisma (una sola vez):**
+   ```powershell
+   cd Sistema-gestion-mype-sunat
+   $env:TEST_DATABASE_URL="postgresql://postgres@127.0.0.1:5435/ta13_test?schema=public"
+   $env:DATABASE_URL=$env:TEST_DATABASE_URL
+   $env:DIRECT_URL=$env:TEST_DATABASE_URL
+   npx prisma migrate deploy
+   ```
+
+### Opción B: Sin Docker (usando PostgreSQL local instalado)
+
+Si no cuentas con Docker Desktop, puedes usar una base de datos `ta13_test` en tu PostgreSQL local (puerto `5432` o el que corresponda):
 ```powershell
 cd Sistema-gestion-mype-sunat
-$env:TEST_DATABASE_URL="postgresql://postgres@127.0.0.1:5435/ta13_test?schema=public"
-npm run test:evidencias:integration
+$env:TEST_DATABASE_URL="postgresql://postgres:<TU_PASSWORD>@127.0.0.1:5432/ta13_test?schema=public"
+$env:DATABASE_URL=$env:TEST_DATABASE_URL
+$env:DIRECT_URL=$env:TEST_DATABASE_URL
+npx prisma migrate deploy
 ```
 
-Cada caso se ejecuta por separado con `--json --outputFile`, de modo que el `.json` y el `.log` corresponden exactamente a ese caso.
+---
+
+### Ejecución de las pruebas
+
+> **Importante:** En **cada nueva terminal de PowerShell** debes definir `$env:TEST_DATABASE_URL` antes de correr los comandos; si no está definida, Jest auto-omiten las suites (`skipped`).
+
+* **Ejecutar toda la suite y regenerar evidencias (`.json` y `.log`):**
+  ```powershell
+  $env:TEST_DATABASE_URL="postgresql://postgres@127.0.0.1:5435/ta13_test?schema=public"
+  npm run test:evidencias:integration
+  ```
+
+* **Ejecutar un caso individual (ejemplo `CI-IMP-01`):**
+  ```powershell
+  $env:TEST_DATABASE_URL="postgresql://postgres@127.0.0.1:5435/ta13_test?schema=public"
+  node --experimental-vm-modules node_modules/jest/bin/jest.js --config ./test/jest-integration.json --runInBand test/integration/customs/CI-IMP-01.integration.spec.ts
+  ```
 
 ## Índice de casos
 
@@ -42,7 +80,7 @@ Cada caso se ejecuta por separado con `--json --outputFile`, de modo que el `.js
 
 ## Requisitos del entorno
 
-* PostgreSQL 16 local con la base de pruebas migrada (96 migraciones).
+* PostgreSQL 16 en Docker (`ta13_test_pg16` en `127.0.0.1:5435/ta13_test`) con las 97 migraciones aplicadas.
 * `TEST_DATABASE_URL` apuntando a esa base; sin la variable las suites se auto-omiten.
 * Si aparece `ColumnNotFound`/P2022, ejecutar `node test/functional/support/alignTestSchema.cjs` (alinea el esquema con `prisma/schema`).
 * Las suites crean y eliminan su propia empresa; si una corrida se interrumpe, `node test/functional/support/purgeTestCompanies.cjs` borra los restos de empresas de prueba.
