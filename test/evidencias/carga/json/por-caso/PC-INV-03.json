@@ -1,0 +1,38 @@
+{
+  "codigo": "PC-INV-03",
+  "parametros": {
+    "usuarios": 10,
+    "spawn_rate": 5,
+    "duracion": "20s",
+    "wait_time": "constant(0.5)"
+  },
+  "resumen": {
+    "requests": 110,
+    "failures": 0,
+    "rps": 5.93,
+    "avg_ms": 965.0,
+    "min_ms": 754.6,
+    "max_ms": 2845.7,
+    "p50_ms": 790,
+    "p95_ms": 2800,
+    "p99_ms": 2800
+  },
+  "endpoints": [
+    {
+      "nombre": "[PC-INV-03] GET adjustments",
+      "reqs": 50,
+      "fails": 0,
+      "avg_ms": 778.0,
+      "p95_ms": 800,
+      "rps": 2.69
+    },
+    {
+      "nombre": "[PC-INV-03] GET transfers",
+      "reqs": 60,
+      "fails": 0,
+      "avg_ms": 1120.8,
+      "p95_ms": 2800,
+      "rps": 3.23
+    }
+  ]
+}

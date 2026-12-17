@@ -1,0 +1,38 @@
+{
+  "codigo": "PC-IMP-03",
+  "parametros": {
+    "usuarios": 10,
+    "spawn_rate": 5,
+    "duracion": "20s",
+    "wait_time": "constant(0.5)"
+  },
+  "resumen": {
+    "requests": 94,
+    "failures": 0,
+    "rps": 4.9,
+    "avg_ms": 1220.7,
+    "min_ms": 790.0,
+    "max_ms": 3856.7,
+    "p50_ms": 960,
+    "p95_ms": 3500,
+    "p99_ms": 3900
+  },
+  "endpoints": [
+    {
+      "nombre": "[PC-IMP-03] GET orders",
+      "reqs": 50,
+      "fails": 0,
+      "avg_ms": 1472.7,
+      "p95_ms": 3700,
+      "rps": 2.6
+    },
+    {
+      "nombre": "[PC-IMP-03] GET shipments",
+      "reqs": 44,
+      "fails": 0,
+      "avg_ms": 934.4,
+      "p95_ms": 1100,
+      "rps": 2.29
+    }
+  ]
+}

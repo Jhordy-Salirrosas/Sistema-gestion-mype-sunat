@@ -1,0 +1,38 @@
+{
+  "codigo": "PC-INV-04",
+  "parametros": {
+    "usuarios": 10,
+    "spawn_rate": 5,
+    "duracion": "20s",
+    "wait_time": "constant(0.5)"
+  },
+  "resumen": {
+    "requests": 86,
+    "failures": 0,
+    "rps": 4.45,
+    "avg_ms": 1380.0,
+    "min_ms": 866.2,
+    "max_ms": 3533.2,
+    "p50_ms": 1200,
+    "p95_ms": 3500,
+    "p99_ms": 3500
+  },
+  "endpoints": [
+    {
+      "nombre": "[PC-INV-04] GET kardex",
+      "reqs": 46,
+      "fails": 0,
+      "avg_ms": 1775.5,
+      "p95_ms": 3500,
+      "rps": 2.38
+    },
+    {
+      "nombre": "[PC-INV-04] GET kardex/consolidated",
+      "reqs": 40,
+      "fails": 0,
+      "avg_ms": 925.1,
+      "p95_ms": 1000,
+      "rps": 2.07
+    }
+  ]
+}

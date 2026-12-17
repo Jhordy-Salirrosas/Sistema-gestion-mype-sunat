@@ -1,0 +1,273 @@
+{
+  "modulo": "Inventario y Kardex",
+  "escenarios": [
+    {
+      "codigo": "PC-INV-01",
+      "parametros": {
+        "usuarios": 10,
+        "spawn_rate": 5,
+        "duracion": "20s",
+        "wait_time": "constant(0.5)"
+      },
+      "resumen": {
+        "requests": 110,
+        "failures": 0,
+        "rps": 5.79,
+        "avg_ms": 993.4,
+        "min_ms": 544.6,
+        "max_ms": 3307.8,
+        "p50_ms": 710,
+        "p95_ms": 3300,
+        "p99_ms": 3300
+      },
+      "endpoints": [
+        {
+          "nombre": "[PC-INV-01] GET catalogs/brands",
+          "reqs": 10,
+          "fails": 0,
+          "avg_ms": 671.7,
+          "p95_ms": 690,
+          "rps": 0.53
+        },
+        {
+          "nombre": "[PC-INV-01] GET catalogs/categories",
+          "reqs": 10,
+          "fails": 0,
+          "avg_ms": 668.0,
+          "p95_ms": 680,
+          "rps": 0.53
+        },
+        {
+          "nombre": "[PC-INV-01] GET catalogs/units",
+          "reqs": 20,
+          "fails": 0,
+          "avg_ms": 667.6,
+          "p95_ms": 680,
+          "rps": 1.05
+        },
+        {
+          "nombre": "[PC-INV-01] GET existence-types",
+          "reqs": 10,
+          "fails": 0,
+          "avg_ms": 560.6,
+          "p95_ms": 570,
+          "rps": 0.53
+        },
+        {
+          "nombre": "[PC-INV-01] GET products",
+          "reqs": 20,
+          "fails": 0,
+          "avg_ms": 748.1,
+          "p95_ms": 850,
+          "rps": 1.05
+        },
+        {
+          "nombre": "[PC-INV-01] GET stocks",
+          "reqs": 20,
+          "fails": 0,
+          "avg_ms": 1094.8,
+          "p95_ms": 1200,
+          "rps": 1.05
+        },
+        {
+          "nombre": "[PC-INV-01] GET warehouses",
+          "reqs": 20,
+          "fails": 0,
+          "avg_ms": 2003.3,
+          "p95_ms": 3300,
+          "rps": 1.05
+        }
+      ]
+    },
+    {
+      "codigo": "PC-INV-02",
+      "parametros": {
+        "usuarios": 10,
+        "spawn_rate": 5,
+        "duracion": "20s",
+        "wait_time": "constant(0.5)"
+      },
+      "resumen": {
+        "requests": 92,
+        "failures": 0,
+        "rps": 4.85,
+        "avg_ms": 1200.9,
+        "min_ms": 774.8,
+        "max_ms": 3683.1,
+        "p50_ms": 930,
+        "p95_ms": 3600,
+        "p99_ms": 3700
+      },
+      "endpoints": [
+        {
+          "nombre": "[PC-INV-02] GET movements",
+          "reqs": 42,
+          "fails": 0,
+          "avg_ms": 913.9,
+          "p95_ms": 1000,
+          "rps": 2.21
+        },
+        {
+          "nombre": "[PC-INV-02] GET movements (Op. 16)",
+          "reqs": 50,
+          "fails": 0,
+          "avg_ms": 1442.0,
+          "p95_ms": 3600,
+          "rps": 2.64
+        }
+      ]
+    },
+    {
+      "codigo": "PC-INV-03",
+      "parametros": {
+        "usuarios": 10,
+        "spawn_rate": 5,
+        "duracion": "20s",
+        "wait_time": "constant(0.5)"
+      },
+      "resumen": {
+        "requests": 110,
+        "failures": 0,
+        "rps": 5.93,
+        "avg_ms": 965.0,
+        "min_ms": 754.6,
+        "max_ms": 2845.7,
+        "p50_ms": 790,
+        "p95_ms": 2800,
+        "p99_ms": 2800
+      },
+      "endpoints": [
+        {
+          "nombre": "[PC-INV-03] GET adjustments",
+          "reqs": 50,
+          "fails": 0,
+          "avg_ms": 778.0,
+          "p95_ms": 800,
+          "rps": 2.69
+        },
+        {
+          "nombre": "[PC-INV-03] GET transfers",
+          "reqs": 60,
+          "fails": 0,
+          "avg_ms": 1120.8,
+          "p95_ms": 2800,
+          "rps": 3.23
+        }
+      ]
+    },
+    {
+      "codigo": "PC-INV-04",
+      "parametros": {
+        "usuarios": 10,
+        "spawn_rate": 5,
+        "duracion": "20s",
+        "wait_time": "constant(0.5)"
+      },
+      "resumen": {
+        "requests": 86,
+        "failures": 0,
+        "rps": 4.45,
+        "avg_ms": 1380.0,
+        "min_ms": 866.2,
+        "max_ms": 3533.2,
+        "p50_ms": 1200,
+        "p95_ms": 3500,
+        "p99_ms": 3500
+      },
+      "endpoints": [
+        {
+          "nombre": "[PC-INV-04] GET kardex",
+          "reqs": 46,
+          "fails": 0,
+          "avg_ms": 1775.5,
+          "p95_ms": 3500,
+          "rps": 2.38
+        },
+        {
+          "nombre": "[PC-INV-04] GET kardex/consolidated",
+          "reqs": 40,
+          "fails": 0,
+          "avg_ms": 925.1,
+          "p95_ms": 1000,
+          "rps": 2.07
+        }
+      ]
+    },
+    {
+      "codigo": "PC-INV-05",
+      "parametros": {
+        "usuarios": 10,
+        "spawn_rate": 5,
+        "duracion": "20s",
+        "wait_time": "constant(0.5)"
+      },
+      "resumen": {
+        "requests": 120,
+        "failures": 0,
+        "rps": 6.21,
+        "avg_ms": 876.3,
+        "min_ms": 648.0,
+        "max_ms": 3037.3,
+        "p50_ms": 680,
+        "p95_ms": 3000,
+        "p99_ms": 3000
+      },
+      "endpoints": [
+        {
+          "nombre": "[PC-INV-05] GET ple/obligation/2026",
+          "reqs": 120,
+          "fails": 0,
+          "avg_ms": 876.3,
+          "p95_ms": 3000,
+          "rps": 6.21
+        }
+      ]
+    },
+    {
+      "codigo": "PC-INV-06",
+      "parametros": {
+        "usuarios": 10,
+        "spawn_rate": 5,
+        "duracion": "20s",
+        "wait_time": "constant(0.5)"
+      },
+      "resumen": {
+        "requests": 79,
+        "failures": 0,
+        "rps": 4.36,
+        "avg_ms": 1437.4,
+        "min_ms": 647.7,
+        "max_ms": 3188.9,
+        "p50_ms": 1000,
+        "p95_ms": 3100,
+        "p99_ms": 3200
+      },
+      "endpoints": [
+        {
+          "nombre": "[PC-INV-06] GET kardex/config",
+          "reqs": 30,
+          "fails": 0,
+          "avg_ms": 1616.2,
+          "p95_ms": 3200,
+          "rps": 1.66
+        },
+        {
+          "nombre": "[PC-INV-06] GET purchases",
+          "reqs": 29,
+          "fails": 0,
+          "avg_ms": 1785.2,
+          "p95_ms": 1900,
+          "rps": 1.6
+        },
+        {
+          "nombre": "[PC-INV-06] GET purchases/payables",
+          "reqs": 20,
+          "fails": 0,
+          "avg_ms": 664.8,
+          "p95_ms": 680,
+          "rps": 1.1
+        }
+      ]
+    }
+  ]
+}

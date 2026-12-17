@@ -1,0 +1,78 @@
+{
+  "codigo": "PC-INV-01",
+  "parametros": {
+    "usuarios": 10,
+    "spawn_rate": 5,
+    "duracion": "20s",
+    "wait_time": "constant(0.5)"
+  },
+  "resumen": {
+    "requests": 110,
+    "failures": 0,
+    "rps": 5.79,
+    "avg_ms": 993.4,
+    "min_ms": 544.6,
+    "max_ms": 3307.8,
+    "p50_ms": 710,
+    "p95_ms": 3300,
+    "p99_ms": 3300
+  },
+  "endpoints": [
+    {
+      "nombre": "[PC-INV-01] GET catalogs/brands",
+      "reqs": 10,
+      "fails": 0,
+      "avg_ms": 671.7,
+      "p95_ms": 690,
+      "rps": 0.53
+    },
+    {
+      "nombre": "[PC-INV-01] GET catalogs/categories",
+      "reqs": 10,
+      "fails": 0,
+      "avg_ms": 668.0,
+      "p95_ms": 680,
+      "rps": 0.53
+    },
+    {
+      "nombre": "[PC-INV-01] GET catalogs/units",
+      "reqs": 20,
+      "fails": 0,
+      "avg_ms": 667.6,
+      "p95_ms": 680,
+      "rps": 1.05
+    },
+    {
+      "nombre": "[PC-INV-01] GET existence-types",
+      "reqs": 10,
+      "fails": 0,
+      "avg_ms": 560.6,
+      "p95_ms": 570,
+      "rps": 0.53
+    },
+    {
+      "nombre": "[PC-INV-01] GET products",
+      "reqs": 20,
+      "fails": 0,
+      "avg_ms": 748.1,
+      "p95_ms": 850,
+      "rps": 1.05
+    },
+    {
+      "nombre": "[PC-INV-01] GET stocks",
+      "reqs": 20,
+      "fails": 0,
+      "avg_ms": 1094.8,
+      "p95_ms": 1200,
+      "rps": 1.05
+    },
+    {
+      "nombre": "[PC-INV-01] GET warehouses",
+      "reqs": 20,
+      "fails": 0,
+      "avg_ms": 2003.3,
+      "p95_ms": 3300,
+      "rps": 1.05
+    }
+  ]
+}

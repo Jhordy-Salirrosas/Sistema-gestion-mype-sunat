@@ -1,0 +1,46 @@
+{
+  "codigo": "PC-IMP-04",
+  "parametros": {
+    "usuarios": 10,
+    "spawn_rate": 5,
+    "duracion": "20s",
+    "wait_time": "constant(0.5)"
+  },
+  "resumen": {
+    "requests": 96,
+    "failures": 0,
+    "rps": 5.06,
+    "avg_ms": 1153.4,
+    "min_ms": 765.9,
+    "max_ms": 3531.0,
+    "p50_ms": 800,
+    "p95_ms": 3400,
+    "p99_ms": 3500
+  },
+  "endpoints": [
+    {
+      "nombre": "[PC-IMP-04] GET declarations",
+      "reqs": 36,
+      "fails": 0,
+      "avg_ms": 1757.0,
+      "p95_ms": 3500,
+      "rps": 1.9
+    },
+    {
+      "nombre": "[PC-IMP-04] GET settlements",
+      "reqs": 30,
+      "fails": 0,
+      "avg_ms": 796.9,
+      "p95_ms": 860,
+      "rps": 1.58
+    },
+    {
+      "nombre": "[PC-IMP-04] GET settlements/pending",
+      "reqs": 30,
+      "fails": 0,
+      "avg_ms": 785.6,
+      "p95_ms": 800,
+      "rps": 1.58
+    }
+  ]
+}

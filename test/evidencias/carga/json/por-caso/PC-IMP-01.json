@@ -1,0 +1,86 @@
+{
+  "codigo": "PC-IMP-01",
+  "parametros": {
+    "usuarios": 10,
+    "spawn_rate": 5,
+    "duracion": "20s",
+    "wait_time": "constant(0.5)"
+  },
+  "resumen": {
+    "requests": 121,
+    "failures": 0,
+    "rps": 6.29,
+    "avg_ms": 803.2,
+    "min_ms": 440.1,
+    "max_ms": 4020.2,
+    "p50_ms": 460,
+    "p95_ms": 3800,
+    "p99_ms": 4000
+  },
+  "endpoints": [
+    {
+      "nombre": "[PC-IMP-01] GET authorized-banks",
+      "reqs": 10,
+      "fails": 0,
+      "avg_ms": 454.8,
+      "p95_ms": 470,
+      "rps": 0.52
+    },
+    {
+      "nombre": "[PC-IMP-01] GET countries",
+      "reqs": 20,
+      "fails": 0,
+      "avg_ms": 452.5,
+      "p95_ms": 460,
+      "rps": 1.04
+    },
+    {
+      "nombre": "[PC-IMP-01] GET currencies",
+      "reqs": 20,
+      "fails": 0,
+      "avg_ms": 477.9,
+      "p95_ms": 760,
+      "rps": 1.04
+    },
+    {
+      "nombre": "[PC-IMP-01] GET customs-brokers",
+      "reqs": 10,
+      "fails": 0,
+      "avg_ms": 571.3,
+      "p95_ms": 590,
+      "rps": 0.52
+    },
+    {
+      "nombre": "[PC-IMP-01] GET customs-offices",
+      "reqs": 10,
+      "fails": 0,
+      "avg_ms": 454.5,
+      "p95_ms": 470,
+      "rps": 0.52
+    },
+    {
+      "nombre": "[PC-IMP-01] GET declarations",
+      "reqs": 20,
+      "fails": 0,
+      "avg_ms": 2474.8,
+      "p95_ms": 4000,
+      "rps": 1.04
+    },
+    {
+      "nombre": "[PC-IMP-01] GET incoterms",
+      "reqs": 11,
+      "fails": 0,
+      "avg_ms": 476.5,
+      "p95_ms": 710,
+      "rps": 0.57
+    },
+    {
+      "nombre": "[PC-IMP-01] GET ports",
+      "reqs": 20,
+      "fails": 0,
+      "avg_ms": 451.9,
+      "p95_ms": 460,
+      "rps": 1.04
+    }
+  ]
+}

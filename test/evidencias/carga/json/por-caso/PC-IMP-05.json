@@ -1,0 +1,46 @@
+{
+  "codigo": "PC-IMP-05",
+  "parametros": {
+    "usuarios": 10,
+    "spawn_rate": 5,
+    "duracion": "20s",
+    "wait_time": "constant(0.5)"
+  },
+  "resumen": {
+    "requests": 107,
+    "failures": 0,
+    "rps": 5.56,
+    "avg_ms": 1014.7,
+    "min_ms": 659.2,
+    "max_ms": 2868.1,
+    "p50_ms": 800,
+    "p95_ms": 2900,
+    "p99_ms": 2900
+  },
+  "endpoints": [
+    {
+      "nombre": "[PC-IMP-05] GET eligible-invoices",
+      "reqs": 30,
+      "fails": 0,
+      "avg_ms": 683.3,
+      "p95_ms": 720,
+      "rps": 1.56
+    },
+    {
+      "nombre": "[PC-IMP-05] GET eligible-shipments",
+      "reqs": 37,
+      "fails": 0,
+      "avg_ms": 971.9,
+      "p95_ms": 1200,
+      "rps": 1.92
+    },
+    {
+      "nombre": "[PC-IMP-05] GET goods-receipt",
+      "reqs": 40,
+      "fails": 0,
+      "avg_ms": 1303.0,
+      "p95_ms": 2900,
+      "rps": 2.08
+    }
+  ]
+}

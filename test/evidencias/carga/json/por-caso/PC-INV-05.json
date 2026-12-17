@@ -1,0 +1,30 @@
+{
+  "codigo": "PC-INV-05",
+  "parametros": {
+    "usuarios": 10,
+    "spawn_rate": 5,
+    "duracion": "20s",
+    "wait_time": "constant(0.5)"
+  },
+  "resumen": {
+    "requests": 120,
+    "failures": 0,
+    "rps": 6.21,
+    "avg_ms": 876.3,
+    "min_ms": 648.0,
+    "max_ms": 3037.3,
+    "p50_ms": 680,
+    "p95_ms": 3000,
+    "p99_ms": 3000
+  },
+  "endpoints": [
+    {
+      "nombre": "[PC-INV-05] GET ple/obligation/2026",
+      "reqs": 120,
+      "fails": 0,
+      "avg_ms": 876.3,
+      "p95_ms": 3000,
+      "rps": 6.21
+    }
+  ]
+}
