@@ -1,0 +1,121 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\test\load\rendimiento\k6-api-routes.js
+        output: json (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\test\evidencias\rendimiento\ejecuciones\api-real\ple\corrida-01-2026-12-12T07-10-09-220Z\k6-raw.json)
+
+     scenarios: (100.00%) 2 scenarios, 51 max VUs, 42s max duration (incl. graceful stop):
+              * warmup: 1.00 iterations/s for 2s (maxVUs: 1, exec: warmupPle, gracefulStop: 30s)
+              * measured: 5.00 iterations/s for 10s (maxVUs: 10-50, exec: measurePle, startTime: 2s, gracefulStop: 30s)
+
+
+running (01.0s), 00/11 VUs, 1 complete and 0 interrupted iterations
+warmup     [  36% ] 0/1 VUs  0.7s/2s  1.00 iters/s
+measured • [   0% ] waiting  1.3s    
+
+running (02.0s), 00/11 VUs, 2 complete and 0 interrupted iterations
+warmup     [  86% ] 0/1 VUs  1.7s/2s  1.00 iters/s
+measured • [   0% ] waiting  0.3s    
+
+running (03.0s), 00/11 VUs, 7 complete and 0 interrupted iterations
+warmup   ✓ [ 100% ] 0/1 VUs    2s         1.00 iters/s
+measured   [   7% ] 00/10 VUs  00.7s/10s  5.00 iters/s
+
+running (04.0s), 00/11 VUs, 12 complete and 0 interrupted iterations
+warmup   ✓ [ 100% ] 0/1 VUs    2s         1.00 iters/s
+measured   [  17% ] 00/10 VUs  01.7s/10s  5.00 iters/s
+
+running (05.0s), 00/11 VUs, 17 complete and 0 interrupted iterations
+warmup   ✓ [ 100% ] 0/1 VUs    2s         1.00 iters/s
+measured   [  27% ] 00/10 VUs  02.7s/10s  5.00 iters/s
+
+running (06.0s), 00/11 VUs, 22 complete and 0 interrupted iterations
+warmup   ✓ [ 100% ] 0/1 VUs    2s         1.00 iters/s
+measured   [  37% ] 00/10 VUs  03.7s/10s  5.00 iters/s
+
+running (07.0s), 00/11 VUs, 27 complete and 0 interrupted iterations
+warmup   ✓ [ 100% ] 0/1 VUs    2s         1.00 iters/s
+measured   [  47% ] 00/10 VUs  04.7s/10s  5.00 iters/s
+
+running (08.0s), 00/11 VUs, 32 complete and 0 interrupted iterations
+warmup   ✓ [ 100% ] 0/1 VUs    2s         1.00 iters/s
+measured   [  57% ] 00/10 VUs  05.7s/10s  5.00 iters/s
+
+running (09.0s), 00/11 VUs, 37 complete and 0 interrupted iterations
+warmup   ✓ [ 100% ] 0/1 VUs    2s         1.00 iters/s
+measured   [  67% ] 00/10 VUs  06.7s/10s  5.00 iters/s
+
+running (10.0s), 00/11 VUs, 42 complete and 0 interrupted iterations
+warmup   ✓ [ 100% ] 0/1 VUs    2s         1.00 iters/s
+measured   [  77% ] 00/10 VUs  07.7s/10s  5.00 iters/s
+
+running (11.0s), 00/11 VUs, 47 complete and 0 interrupted iterations
+warmup   ✓ [ 100% ] 0/1 VUs    2s         1.00 iters/s
+measured   [  87% ] 00/10 VUs  08.7s/10s  5.00 iters/s
+
+running (12.0s), 00/11 VUs, 52 complete and 0 interrupted iterations
+warmup   ✓ [ 100% ] 0/1 VUs    2s         1.00 iters/s
+measured   [  97% ] 00/10 VUs  09.7s/10s  5.00 iters/s
+
+
+  █ THRESHOLDS 
+
+    checks{phase:measured}
+    ✗ 'rate==1' rate=50.00%
+
+    dropped_iterations{phase:measured}
+    ✓ 'count==0' count=0
+
+    http_req_duration{phase:measured}
+    ✓ 'avg<=500' avg=26.89ms
+    ✓ 'p(95)<=1000' p(95)=44.56ms
+
+    http_req_failed{phase:measured}
+    ✓ 'rate==0' rate=0.00%
+
+    http_reqs{phase:measured}
+    ✓ 'count>=50' count=50
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 106    8.650276/s
+    checks_succeeded...: 50.00% 53 out of 106
+    checks_failed......: 50.00% 53 out of 106
+
+    ✓ PLE responde HTTP 200
+    ✗ PLE exporta fixture estable
+      ↳  0% — ✓ 0 / ✗ 53
+
+    HTTP
+    http_req_duration..............: avg=31.07ms min=6.96ms med=22.44ms max=242.41ms p(90)=42.75ms p(95)=51.08ms
+      { expected_response:true }...: avg=31.07ms min=6.96ms med=22.44ms max=242.41ms p(90)=42.75ms p(95)=51.08ms
+      { phase:measured }...........: avg=26.89ms min=18ms   med=22.08ms max=108.18ms p(90)=36.7ms  p(95)=44.56ms
+    http_req_failed................: 0.00%  0 out of 55
+      { phase:measured }...........: 0.00%  0 out of 50
+    http_reqs......................: 55     4.488351/s
+      { phase:measured }...........: 50     4.080319/s
+
+    EXECUTION
+    dropped_iterations.............: 0      0/s
+      { phase:measured }...........: 0      0/s
+    iteration_duration.............: avg=28.09ms min=18ms   med=22.62ms max=108.75ms p(90)=43.22ms p(95)=45.3ms 
+    iterations.....................: 53     4.325138/s
+    vus............................: 0      min=0       max=0 
+    vus_max........................: 11     min=11      max=11
+
+    NETWORK
+    data_received..................: 129 kB 11 kB/s
+    data_sent......................: 33 kB  2.7 kB/s
+
+
+
+
+running (12.3s), 00/11 VUs, 53 complete and 0 interrupted iterations
+warmup   ✓ [ 100% ] 0/1 VUs    2s   1.00 iters/s
+measured ✓ [ 100% ] 00/10 VUs  10s  5.00 iters/s

@@ -1,0 +1,6 @@
+[2026-12-11 21:32:24,547] DESKTOP-F4GV1J3/INFO/locust.main: Starting Locust 2.46.0
+[2026-12-11 21:32:24,550] DESKTOP-F4GV1J3/INFO/locust.main: Run time limit set to 20 seconds
+[2026-12-11 21:32:24,552] DESKTOP-F4GV1J3/INFO/locust.runners: Ramping to 10 users at a rate of 5.00 per second
+[2026-12-11 21:32:25,564] DESKTOP-F4GV1J3/INFO/locust.runners: All users spawned: {"Usuario_PC_INV_05": 10} (10 total users)
+[2026-12-11 21:32:43,640] DESKTOP-F4GV1J3/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-11 21:32:43,953] DESKTOP-F4GV1J3/INFO/locust.main: Shutting down (exit code 0)

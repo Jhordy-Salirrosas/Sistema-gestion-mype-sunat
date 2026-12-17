@@ -1,0 +1,15 @@
+(node:14620) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS test/integration/inventory/CI-INV-07.integration.spec.ts (16.637 s)
+  CI-INV-07 · PLE con datos reales (Art. 35 LIR, 12.1 / 13.1)
+    √ CI-INV-07-01 · evalúa los tramos del Art. 35 LIR y persiste una única decisión por año (upsert) (190 ms)
+    √ CI-INV-07-02 · exporta 12.1 y 13.1 desde los movimientos persistidos, en orden cronológico y sin el archivado (172 ms)
+    √ CI-INV-07-03 · un mes sin movimientos devuelve un archivo vacío (indicador 0) sin inventar registros (74 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        17.655 s
+Ran all test suites matching test/integration/inventory/CI-INV-07.integration.spec.ts.
+Test results written to: test\evidencias\integracion\inventory\json\CI-INV-07.integration.json
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

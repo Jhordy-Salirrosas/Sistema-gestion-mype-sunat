@@ -1,0 +1,5 @@
+time="2026-12-12T02:19:10-05:00" level=info msg="PLE_RESPONSE_DEBUG {\"status\":200,\"recordsCount\":20,\"fileName\":\"LE2000000000120261100050100001111.txt\",\"contentLength\":2000}" source=console
+time="2026-12-12T02:19:11-05:00" level=info msg="PLE_RESPONSE_DEBUG {\"status\":200,\"recordsCount\":20,\"fileName\":\"LE2000000000120261100050100001111.txt\",\"contentLength\":2000}" source=console
+time="2026-12-12T02:19:12-05:00" level=info msg="PLE_RESPONSE_DEBUG {\"status\":200,\"recordsCount\":20,\"fileName\":\"LE2000000000120261100050100001111.txt\",\"contentLength\":2000}" source=console
+time="2026-12-12T02:19:13-05:00" level=info msg="PLE_RESPONSE_DEBUG {\"status\":200,\"recordsCount\":20,\"fileName\":\"LE2000000000120261100050100001111.txt\",\"contentLength\":2000}" source=console
+time="2026-12-12T02:19:13-05:00" level=error msg="thresholds on metrics 'checks{phase:measured}' have been crossed"

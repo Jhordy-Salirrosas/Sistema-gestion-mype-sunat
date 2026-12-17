@@ -1,0 +1,355 @@
+Test database reset started 2026-12-13T19:01:34.659Z
+28.4.0
+ Container mype-performance-test-database-1  Stopping
+ Container mype-performance-test-database-1  Stopped
+ Container mype-performance-test-database-1  Removing
+ Container mype-performance-test-database-1  Removed
+ Network mype-performance-test_isolated  Removing
+ Network mype-performance-test_isolated  Removed
+ Network mype-performance-test_isolated  Creating
+ Network mype-performance-test_isolated  Created
+ Container mype-performance-test-database-1  Creating
+ Container mype-performance-test-database-1  Created
+ Container mype-performance-test-database-1  Starting
+ Container mype-performance-test-database-1  Started
+ Container mype-performance-test-database-1  Waiting
+ Container mype-performance-test-database-1  Healthy
+
+✔ Generated Prisma Client (7.10.0) to .\src\generated\client in 2.25s
+
+Loaded Prisma config from prisma7.config.ts.
+
+Prisma schema loaded from prisma\schema.
+Datasource "db": PostgreSQL database "performance_test", schema "public" at "127.0.0.1:55432"
+
+97 migrations found in prisma/migrations
+
+Applying migration `20261003024737_init_invoice_resilience_models`
+Applying migration `20261016144319_ta19_modelo_datos_integral`
+Applying migration `20261017023053_ta19_campos_faltantes`
+Applying migration `20261017031706_ta19_company_id_obligatorio`
+Applying migration `20261018170000_sire_duplicate_key_conflicts`
+Applying migration `20261018173000_sire_history_and_export_data`
+Applying migration `20261029170000_resilience_history_query_index`
+Applying migration `20261030000000_ta28_estados_pipeline_cola_observado`
+Applying migration `20261030130000_sire_report_uploads`
+Applying migration `20261030150000_ta32_idempotencia_envio`
+Applying migration `20261101030000_inventory_tables_aditivas`
+Applying migration `20261101040000_company_detraction_account`
+Applying migration `20261102090000_sire_period_workflow`
+Applying migration `20261104130000_accounting_pcge_periods`
+Applying migration `20261105090000_master_data_and_inventory_fields`
+Applying migration `20261105100000_inventory_transfers_adjustments`
+Applying migration `20261105110000_inventory_national_purchases`
+Applying migration `20261105113000_customs_core_tables`
+Applying migration `20261105120000_customs_import_orders`
+Applying migration `20261105130000_customs_import_order_documents`
+Applying migration `20261105140000_import_order_supplier_fields`
+Applying migration `20261105150000_treasury_movements`
+Applying migration `20261106000100_issuer_config_persistence`
+Applying migration `20261106120000_partner_tax_status`
+Applying migration `20261106130000_issuer_config_group_activation`
+Applying migration `20261106130000_padron_ruc_cache`
+Applying migration `20261106150000_accounting_entry_idempotency`
+Applying migration `20261107010000_foreign_supplier_company`
+Applying migration `20261107070000_inventory_cost_layers`
+Applying migration `20261107213000_partner_has_credit`
+Applying migration `20261107214000_partner_allows_discount`
+Applying migration `20261107220000_company_commercial_profile`
+Applying migration `20261108130000_purchase_payment`
+Applying migration `20261108180000_sire_period_queries`
+Applying migration `20261108210000_m1_creation_requests`
+Applying migration `20261108211000_m1_note_origin_integrity`
+Applying migration `20261109000000_purchase_partial_payments`
+Applying migration `20261109010000_customs_countries_ports_and_documents`
+Applying migration `20261109020000_inventory_product_catalog_phase2`
+Applying migration `20261109040000_m1_issuer_fiscal_address`
+Applying migration `20261109043000_m1_transport_uncertainty`
+Applying migration `20261110000000_m1_invoice_aggregates`
+Applying migration `20261110010000_inventory_product_variants`
+Applying migration `20261110090000_accounting_fiscal_rules`
+Applying migration `20261110140000_expenses`
+Applying migration `20261110160000_expense_payments`
+Applying migration `20261110180000_collections`
+Applying migration `20261110190000_collection_invoice`
+Applying migration `20261111120000_entry_journal_code`
+Applying migration `20261111150000_detraction_deposit`
+Applying migration `20261112190000_m1_issuer_ruc`
+Applying migration `20261113090000_cost_layer_entry_order`
+Applying migration `20261113100000_purchase_reception`
+Applying migration `20261113120000_user_warehouses`
+Applying migration `20261113160000_sire_importaciones_conciliaciones`
+Applying migration `20261114100000_sales_quotes`
+Applying migration `20261114110000_sales_orders`
+Applying migration `20261114120000_cash_closures`
+Applying migration `20261114130000_accounting_treasury_accounts`
+Applying migration `20261114130000_purchase_prices_igv`
+Applying migration `20261114140000_accounting_distributions`
+Applying migration `20261114140000_role_module_permissions`
+Applying migration `20261115100000_accounting_source_reference_indexes`
+Applying migration `20261115120000_sire_configuration`
+Applying migration `20261115150000_purchase_orders`
+Applying migration `20261115200000_reception_differences`
+Applying migration `20261115210000_supplier_credit_notes`
+Applying migration `20261116100000_invoice_detraction_deposits`
+Applying migration `20261116110000_role_action_permissions`
+Applying migration `20261116120000_users_email_global`
+Applying migration `20261116130000_add_company_config`
+Applying migration `20261116140000_add_sire_accounting_mapping`
+Applying migration `20261116150000_add_company_config_sunat_fields`
+Applying migration `20261116160000_accounting_entry_traceability`
+Applying migration `20261116190000_product_detraction_and_discount`
+Applying migration `20261117130000_fix_chart_of_accounts`
+Applying migration `20261117140000_fix_chart_of_accounts_2`
+Applying migration `20261117150000_period_audit`
+Applying migration `20261117160000_account_audit`
+Applying migration `20261117170000_rule_audit`
+Applying migration `20261118000100_roles_expansion_adoption`
+Applying migration `20261118000200_roles_text_cutover`
+Applying migration `20261119090000_add_company_details`
+Applying migration `20261119170000_payment_schedules`
+Applying migration `20261119180000_multi_ruc_sire`
+Applying migration `20261124120000_sire_credentials_menu`
+Applying migration `20261124150000_default_accounting_mappings`
+Applying migration `20261127181500_customs_master_data`
+Applying migration `20261127190000_invoice_commercial_defaults`
+Applying migration `20261127190100_drop_tablas_huerfanas`
+Applying migration `20261127190500_revocar_privilegios_anon`
+Applying migration `20261209000000_quotation_award_reason_and_proforma_doc`
+Applying migration `20261209010000_import_order_pending_purchase_sync`
+Applying migration `20261209010100_import_order_purchase_confirmation_fields`
+Applying migration `20261209020000_treasury_account_bank_metadata`
+Applying migration `20261210011500_goods_receipts_sync_columns`
+Applying migration `20261212000000_customs_declarations_items_sync_columns`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261003024737_init_invoice_resilience_models/
+    └─ migration.sql
+  └─ 20261016144319_ta19_modelo_datos_integral/
+    └─ migration.sql
+  └─ 20261017023053_ta19_campos_faltantes/
+    └─ migration.sql
+  └─ 20261017031706_ta19_company_id_obligatorio/
+    └─ migration.sql
+  └─ 20261018170000_sire_duplicate_key_conflicts/
+    └─ migration.sql
+  └─ 20261018173000_sire_history_and_export_data/
+    └─ migration.sql
+  └─ 20261029170000_resilience_history_query_index/
+    └─ migration.sql
+  └─ 20261030000000_ta28_estados_pipeline_cola_observado/
+    └─ migration.sql
+  └─ 20261030130000_sire_report_uploads/
+    └─ migration.sql
+  └─ 20261030150000_ta32_idempotencia_envio/
+    └─ migration.sql
+  └─ 20261101030000_inventory_tables_aditivas/
+    └─ migration.sql
+  └─ 20261101040000_company_detraction_account/
+    └─ migration.sql
+  └─ 20261102090000_sire_period_workflow/
+    └─ migration.sql
+  └─ 20261104130000_accounting_pcge_periods/
+    └─ migration.sql
+  └─ 20261105090000_master_data_and_inventory_fields/
+    └─ migration.sql
+  └─ 20261105100000_inventory_transfers_adjustments/
+    └─ migration.sql
+  └─ 20261105110000_inventory_national_purchases/
+    └─ migration.sql
+  └─ 20261105113000_customs_core_tables/
+    └─ migration.sql
+  └─ 20261105120000_customs_import_orders/
+    └─ migration.sql
+  └─ 20261105130000_customs_import_order_documents/
+    └─ migration.sql
+  └─ 20261105140000_import_order_supplier_fields/
+    └─ migration.sql
+  └─ 20261105150000_treasury_movements/
+    └─ migration.sql
+  └─ 20261106000100_issuer_config_persistence/
+    └─ migration.sql
+  └─ 20261106120000_partner_tax_status/
+    └─ migration.sql
+  └─ 20261106130000_issuer_config_group_activation/
+    └─ migration.sql
+  └─ 20261106130000_padron_ruc_cache/
+    └─ migration.sql
+  └─ 20261106150000_accounting_entry_idempotency/
+    └─ migration.sql
+  └─ 20261107010000_foreign_supplier_company/
+    └─ migration.sql
+  └─ 20261107070000_inventory_cost_layers/
+    └─ migration.sql
+  └─ 20261107213000_partner_has_credit/
+    └─ migration.sql
+  └─ 20261107214000_partner_allows_discount/
+    └─ migration.sql
+  └─ 20261107220000_company_commercial_profile/
+    └─ migration.sql
+  └─ 20261108130000_purchase_payment/
+    └─ migration.sql
+  └─ 20261108180000_sire_period_queries/
+    └─ migration.sql
+  └─ 20261108210000_m1_creation_requests/
+    └─ migration.sql
+  └─ 20261108211000_m1_note_origin_integrity/
+    └─ migration.sql
+  └─ 20261109000000_purchase_partial_payments/
+    └─ migration.sql
+  └─ 20261109010000_customs_countries_ports_and_documents/
+    └─ migration.sql
+  └─ 20261109020000_inventory_product_catalog_phase2/
+    └─ migration.sql
+  └─ 20261109040000_m1_issuer_fiscal_address/
+    └─ migration.sql
+  └─ 20261109043000_m1_transport_uncertainty/
+    └─ migration.sql
+  └─ 20261110000000_m1_invoice_aggregates/
+    └─ migration.sql
+  └─ 20261110010000_inventory_product_variants/
+    └─ migration.sql
+  └─ 20261110090000_accounting_fiscal_rules/
+    └─ migration.sql
+  └─ 20261110140000_expenses/
+    └─ migration.sql
+  └─ 20261110160000_expense_payments/
+    └─ migration.sql
+  └─ 20261110180000_collections/
+    └─ migration.sql
+  └─ 20261110190000_collection_invoice/
+    └─ migration.sql
+  └─ 20261111120000_entry_journal_code/
+    └─ migration.sql
+  └─ 20261111150000_detraction_deposit/
+    └─ migration.sql
+  └─ 20261112190000_m1_issuer_ruc/
+    └─ migration.sql
+  └─ 20261113090000_cost_layer_entry_order/
+    └─ migration.sql
+  └─ 20261113100000_purchase_reception/
+    └─ migration.sql
+  └─ 20261113120000_user_warehouses/
+    └─ migration.sql
+  └─ 20261113160000_sire_importaciones_conciliaciones/
+    └─ migration.sql
+  └─ 20261114100000_sales_quotes/
+    └─ migration.sql
+  └─ 20261114110000_sales_orders/
+    └─ migration.sql
+  └─ 20261114120000_cash_closures/
+    └─ migration.sql
+  └─ 20261114130000_accounting_treasury_accounts/
+    └─ migration.sql
+  └─ 20261114130000_purchase_prices_igv/
+    └─ migration.sql
+  └─ 20261114140000_accounting_distributions/
+    └─ migration.sql
+  └─ 20261114140000_role_module_permissions/
+    └─ migration.sql
+  └─ 20261115100000_accounting_source_reference_indexes/
+    └─ migration.sql
+  └─ 20261115120000_sire_configuration/
+    └─ migration.sql
+  └─ 20261115150000_purchase_orders/
+    └─ migration.sql
+  └─ 20261115200000_reception_differences/
+    └─ migration.sql
+  └─ 20261115210000_supplier_credit_notes/
+    └─ migration.sql
+  └─ 20261116100000_invoice_detraction_deposits/
+    └─ migration.sql
+  └─ 20261116110000_role_action_permissions/
+    └─ migration.sql
+  └─ 20261116120000_users_email_global/
+    └─ migration.sql
+  └─ 20261116130000_add_company_config/
+    └─ migration.sql
+  └─ 20261116140000_add_sire_accounting_mapping/
+    └─ migration.sql
+  └─ 20261116150000_add_company_config_sunat_fields/
+    └─ migration.sql
+  └─ 20261116160000_accounting_entry_traceability/
+    └─ migration.sql
+  └─ 20261116190000_product_detraction_and_discount/
+    └─ migration.sql
+  └─ 20261117130000_fix_chart_of_accounts/
+    └─ migration.sql
+  └─ 20261117140000_fix_chart_of_accounts_2/
+    └─ migration.sql
+  └─ 20261117150000_period_audit/
+    └─ migration.sql
+  └─ 20261117160000_account_audit/
+    └─ migration.sql
+  └─ 20261117170000_rule_audit/
+    └─ migration.sql
+  └─ 20261118000100_roles_expansion_adoption/
+    └─ migration.sql
+  └─ 20261118000200_roles_text_cutover/
+    └─ migration.sql
+  └─ 20261119090000_add_company_details/
+    └─ migration.sql
+  └─ 20261119170000_payment_schedules/
+    └─ migration.sql
+  └─ 20261119180000_multi_ruc_sire/
+    └─ migration.sql
+  └─ 20261124120000_sire_credentials_menu/
+    └─ migration.sql
+  └─ 20261124150000_default_accounting_mappings/
+    └─ migration.sql
+  └─ 20261127181500_customs_master_data/
+    └─ migration.sql
+  └─ 20261127190000_invoice_commercial_defaults/
+    └─ migration.sql
+  └─ 20261127190100_drop_tablas_huerfanas/
+    └─ migration.sql
+  └─ 20261127190500_revocar_privilegios_anon/
+    └─ migration.sql
+  └─ 20261209000000_quotation_award_reason_and_proforma_doc/
+    └─ migration.sql
+  └─ 20261209010000_import_order_pending_purchase_sync/
+    └─ migration.sql
+  └─ 20261209010100_import_order_purchase_confirmation_fields/
+    └─ migration.sql
+  └─ 20261209020000_treasury_account_bank_metadata/
+    └─ migration.sql
+  └─ 20261210011500_goods_receipts_sync_columns/
+    └─ migration.sql
+  └─ 20261212000000_customs_declarations_items_sync_columns/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+Loaded Prisma config from prisma7.config.ts.
+
+Prisma schema loaded from prisma\schema.
+Iniciando orquestador maestro de semillas (seed.ts)...
+--- Iniciando Seeding de Autenticación y MYPE Demo ---
+Empresa MYPE Demo configurada: SYNC-SUNAT DEMO MYPE S.A.C. (RUC: 20601234567) [ID: 5eaccb4e-a6ec-4f23-9909-85fe7fc9a87e]
+Usuario demo listo: admin@mype.pe [ADMIN] - Pass: [REDACTED]
+Usuario demo listo: contador@mype.pe [CONTADOR] - Pass: [REDACTED]
+Usuario demo listo: facturador@mype.pe [OPERADOR_FACTURACION] - Pass: [REDACTED]
+Usuario demo listo: aduanas@mype.pe [OPERADOR_ADUANAS] - Pass: [REDACTED]
+Usuario demo listo: auditor@mype.pe [AUDITOR] - Pass: [REDACTED]
+--- Seeding de Autenticación Completado con Éxito ---
+--- Iniciando Seeding de Inventario y Kardex (Productos de Construcción e Importados) ---
+Poblando catálogo y almacén para empresa 20601234567 - SYNC-SUNAT DEMO MYPE S.A.C....
+✓ Empresa 20601234567: 26 productos asegurados y 26 saldos en Kardex.
+--- Seeding de Inventario y Kardex completado con éxito. ---
+--- Iniciando Seeding de Módulo 3 (Aduanas e Importaciones) ---
+✓ 10 agencias de aduanas principales persistidas en customs_brokers.
+✓ Catálogo de países verificado y persistido en countries.
+✓ Catálogo de puertos verificado y persistido en ports.
+✓ Proveedores internacionales sincronizados en foreign_suppliers y business_partners.
+✓ Expediente Demo EXP-2026-00042 (100 Laptops) creado con bitácora de eventos.
+--- Seeding de Módulo 3 Completado con Éxito ---
+PCGE: 1704 cuentas aseguradas.
+Reglas contables: 26 aseguradas.
+Proceso de seed finalizado exitosamente.
+Fixtures deterministas listos: emisor, almacén, servicio, serie fiscal y 10 asientos balanceados para PLE (periodo 2026-11).
+     database     | tables 
+------------------+--------
+ performance_test |    111
+(1 row)
+

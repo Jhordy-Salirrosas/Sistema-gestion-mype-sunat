@@ -1,0 +1,15 @@
+[32m[Nest] 25448  - [39m12/12/2026, 2:04:52 a. m. [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[31m[Nest] 25448  - [39m12/12/2026, 2:04:52 a. m. [31m  ERROR[39m [38;5;3m[ExceptionHandler] [39mError: 
+❌ Error de configuración. Faltan variables de entorno obligatorias:
+ - SUNAT_ENV: SUNAT_ENV must be one of the following values: beta, produccion
+
+    at Object.validate (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\dist\config\env.validation.js:227:15)
+    at ConfigModule.forRoot (file:///C:/Users/Carlos%20Ahumada%20Soles/OneDrive/Documentos/taller-integrador/Sistema-gestion-mype-sunat/node_modules/[4m@nestjs/config[24m/dist/config.module.js:53:45)
+    at Object.<anonymous> (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\dist\appModule.js:35:35)
+[90m    at Module._compile (node:internal/modules/cjs/loader:1872:14)[39m
+[90m    at Object..js (node:internal/modules/cjs/loader:2003:10)[39m
+[90m    at Module.load (node:internal/modules/cjs/loader:1594:32)[39m
+[90m    at Module._load (node:internal/modules/cjs/loader:1396:12)[39m
+[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)[39m
+[90m    at Module.require (node:internal/modules/cjs/loader:1617:12)[39m
+[90m    at require (node:internal/modules/helpers:153:16)[39m

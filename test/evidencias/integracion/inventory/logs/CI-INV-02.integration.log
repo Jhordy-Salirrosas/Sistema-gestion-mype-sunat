@@ -1,0 +1,14 @@
+(node:11192) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS test/integration/inventory/CI-INV-02.integration.spec.ts (15.391 s)
+  CI-INV-02 · Concurrencia de salidas sobre el mismo SKU
+    √ CI-INV-02-01 · dos salidas simultáneas que exceden el disponible: una falla y el stock no queda negativo (210 ms)
+    √ CI-INV-02-02 · dos salidas simultáneas que caben se serializan sin actualización perdida (124 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       2 passed, 2 total
+Snapshots:   0 total
+Time:        16.673 s
+Ran all test suites matching test/integration/inventory/CI-INV-02.integration.spec.ts.
+Test results written to: test\evidencias\integracion\inventory\json\CI-INV-02.integration.json
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

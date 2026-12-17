@@ -1,0 +1,55 @@
+(node:9404) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[Nest] 9404  - 11/12/2026, 7:11:43 p. m.   ERROR [ImportCostApprovedEventListener] Error al registrar asiento contable de importación EXP-2026-006751: La cuenta PCGE 40151 no existe en el catálogo
+BadRequestException: La cuenta PCGE 40151 no existe en el catálogo
+    at GenerateAccountingEntryUseCase.execute (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\accounting\application\use-cases\generateAccountingEntryUseCase.ts:52:17)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at ImportCostApprovedEventListener.registrarAsientoImportacion (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\inventory\application\listeners\importCostApprovedEventListener.ts:201:5)
+    at C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\inventory\application\listeners\importCostApprovedEventListener.ts:52:15
+    at NestCustomsEventPublisherAdapter.publishCostApproved (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\customs\infrastructure\adapters\nestCustomsEventPublisherAdapter.ts:30:7)
+    at ApproveLandedCostSheetUseCase.execute (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\customs\application\use-cases\approveLandedCostSheetUseCase.ts:143:5)
+[Nest] 9404  - 11/12/2026, 7:11:43 p. m.   ERROR [ImportCostApprovedEventListener] Error al registrar asiento contable de importación EXP-2026-006752: La cuenta PCGE 40151 no existe en el catálogo
+BadRequestException: La cuenta PCGE 40151 no existe en el catálogo
+    at GenerateAccountingEntryUseCase.execute (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\accounting\application\use-cases\generateAccountingEntryUseCase.ts:52:17)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at ImportCostApprovedEventListener.registrarAsientoImportacion (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\inventory\application\listeners\importCostApprovedEventListener.ts:201:5)
+    at C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\inventory\application\listeners\importCostApprovedEventListener.ts:52:15
+    at NestCustomsEventPublisherAdapter.publishCostApproved (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\customs\infrastructure\adapters\nestCustomsEventPublisherAdapter.ts:30:7)
+    at ApproveLandedCostSheetUseCase.execute (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\customs\application\use-cases\approveLandedCostSheetUseCase.ts:143:5)
+[Nest] 9404  - 11/12/2026, 7:11:43 p. m.   ERROR [ImportCostApprovedEventListener] Error al registrar asiento contable de importación EXP-2026-006752: La cuenta PCGE 40151 no existe en el catálogo
+BadRequestException: La cuenta PCGE 40151 no existe en el catálogo
+    at GenerateAccountingEntryUseCase.execute (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\accounting\application\use-cases\generateAccountingEntryUseCase.ts:52:17)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at ImportCostApprovedEventListener.registrarAsientoImportacion (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\inventory\application\listeners\importCostApprovedEventListener.ts:201:5)
+    at C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\inventory\application\listeners\importCostApprovedEventListener.ts:52:15
+    at NestCustomsEventPublisherAdapter.publishCostApproved (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\customs\infrastructure\adapters\nestCustomsEventPublisherAdapter.ts:30:7)
+    at Object.<anonymous> (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\test\integration\customs\CI-IMP-03.integration.spec.ts:380:5)
+[Nest] 9404  - 11/12/2026, 7:11:43 p. m.   ERROR [ImportCostApprovedEventListener] Error al registrar asiento contable de importación EXP-2026-006752: La cuenta PCGE 40151 no existe en el catálogo
+BadRequestException: La cuenta PCGE 40151 no existe en el catálogo
+    at GenerateAccountingEntryUseCase.execute (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\accounting\application\use-cases\generateAccountingEntryUseCase.ts:52:17)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at ImportCostApprovedEventListener.registrarAsientoImportacion (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\inventory\application\listeners\importCostApprovedEventListener.ts:201:5)
+    at C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\inventory\application\listeners\importCostApprovedEventListener.ts:52:15
+    at NestCustomsEventPublisherAdapter.publishCostApproved (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\customs\infrastructure\adapters\nestCustomsEventPublisherAdapter.ts:30:7)
+    at Object.<anonymous> (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\test\integration\customs\CI-IMP-03.integration.spec.ts:381:5)
+[Nest] 9404  - 11/12/2026, 7:11:44 p. m.   ERROR [ImportCostApprovedEventListener] Error al registrar asiento contable de importación EXP-2026-006753: La cuenta PCGE 40151 no existe en el catálogo
+BadRequestException: La cuenta PCGE 40151 no existe en el catálogo
+    at GenerateAccountingEntryUseCase.execute (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\accounting\application\use-cases\generateAccountingEntryUseCase.ts:52:17)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at ImportCostApprovedEventListener.registrarAsientoImportacion (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\inventory\application\listeners\importCostApprovedEventListener.ts:201:5)
+    at C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\inventory\application\listeners\importCostApprovedEventListener.ts:52:15
+    at NestCustomsEventPublisherAdapter.publishCostApproved (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\customs\infrastructure\adapters\nestCustomsEventPublisherAdapter.ts:30:7)
+    at ApproveLandedCostSheetUseCase.execute (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\customs\application\use-cases\approveLandedCostSheetUseCase.ts:143:5)
+PASS test/integration/customs/CI-IMP-03.integration.spec.ts (17.655 s)
+  CI-IMP-03 · Costeo aprobado → evento → Kardex Op.18
+    √ CI-IMP-03-01 · aprobar la hoja publica el evento y el listener registra Op.18 / Tipo 50 en el Kardex (1488 ms)
+    √ CI-IMP-03-02 · IDEMPOTENCIA: reprocesar el mismo evento dos veces no duplica stock ni movimientos (623 ms)
+    √ CI-IMP-03-03 · el ítem marcado ACTIVO_FIJO no ingresa al Kardex comercial al aprobar (441 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        18.862 s
+Ran all test suites matching test/integration/customs/CI-IMP-03.integration.spec.ts.
+Test results written to: test\evidencias\integracion\customs\json\CI-IMP-03.integration.json
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
