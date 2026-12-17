@@ -1,0 +1,44 @@
+(node:20708) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[31m[Nest] 20708  - [39m17/12/2026, 10:23:17 a. m. [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mPrismaClientValidationError: 
+Invalid `db.companyRole.findUnique()` invocation in
+C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\auth\application\services\roleCatalogService.ts:16:37
+
+  13   return db.companyRole.findMany({ where: { company_id: companyId }, orderBy: [{ is_system: 'desc' }, { code: 'asc' }] });
+  14 }
+  15 export async function requireCompanyRole(db: Pick<Prisma.TransactionClient,'companyRole'>, companyId: string, code: string) {
+→ 16   const role = await db.companyRole.findUnique({
+         where: {
+           company_id_code: {
+             code: "ADMIN",
+       +     company_id: String
+           }
+         }
+       })
+
+Argument `company_id` is missing.
+    at Fr [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4m@prisma\client[24m\src\runtime\core\errorRendering\throwValidationException.ts:46:9[90m)[39m
+    at vn.throwValidationException [as handleRequestError] [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4m@prisma\client[24m\src\runtime\RequestHandler.ts:212:7[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4m@prisma\client[24m\src\runtime\RequestHandler.ts:184:12[90m)[39m
+    at vn.request [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4m@prisma\client[24m\src\runtime\RequestHandler.ts:153:12[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4m@prisma\client[24m\src\runtime\getPrismaClient.ts:1014:24[90m)[39m
+    at requireCompanyRole [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39msrc\modules\auth\application\services\roleCatalogService.ts:16:16[90m)[39m
+    at ModulePermissionsService.forRole [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39msrc\modules\auth\application\services\modulePermissionsService.ts:43:5[90m)[39m
+    at ModulePermissionsService.assertView [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39msrc\modules\auth\application\services\modulePermissionsService.ts:55:10[90m)[39m
+    at ModuleWriteInterceptor.intercept [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39msrc\modules\auth\infrastructure\interceptors\moduleWriteInterceptor.ts:32:18[90m)[39m {
+  clientVersion: [32m'7.10.0'[39m
+}
+PASS test/functional/inventory/CF-INV-06.spec.ts (9.997 s)
+  CF-INV-06 · Ajuste y Toma Física (Op. 28)
+    √ CF-INV-06-01 · registra un sobrante (ENTRADA) y actualiza el saldo del almacén (152 ms)
+    √ CF-INV-06-02 · registra un faltante (SALIDA) y lista ambos ajustes (145 ms)
+    √ CF-INV-06-03 · impide stock negativo, número duplicado, almacén inexistente y empresa ausente (184 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        10.871 s
+Ran all test suites matching test/functional/inventory/CF-INV-06.spec.ts.
+Test results written to: test\evidencias\functional\inventory\json\CF-INV-06.json
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

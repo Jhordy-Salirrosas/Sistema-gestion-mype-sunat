@@ -1,0 +1,15 @@
+(node:10664) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS test/integration/inventory/CI-INV-05.integration.spec.ts (11.513 s)
+  CI-INV-05 · Saldo inicial Op. 16 atómico (saldo + capa + asiento)
+    √ CI-INV-05-01 · una apertura deja movimiento 16, saldo, capa y asiento de apertura en una sola transacción (206 ms)
+    √ CI-INV-05-02 · un SKU inexistente revierte el ítem válido ya escrito y no deja saldo, capa ni asiento parciales (92 ms)
+    √ CI-INV-05-03 · cantidad cero y duplicado de la misma fecha/almacén no dejan saldo ni capas parciales (196 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        12.124 s
+Ran all test suites matching test/integration/inventory/CI-INV-05.integration.spec.ts.
+Test results written to: test\evidencias\integracion\inventory\json\CI-INV-05.integration.json
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

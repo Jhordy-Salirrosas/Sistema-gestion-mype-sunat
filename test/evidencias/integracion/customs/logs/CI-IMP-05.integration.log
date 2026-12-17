@@ -1,0 +1,16 @@
+(node:1080) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1080) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+PASS test/integration/customs/CI-IMP-05.integration.spec.ts (11.691 s)
+  CI-IMP-05 · Multitenencia de Aduanas (integración)
+    √ CI-IMP-05-01 · cada listado de aduanas solo expone los datos de la empresa del token (280 ms)
+    √ CI-IMP-05-02 · consultar por id un recurso de otra empresa responde 404 (270 ms)
+    √ CI-IMP-05-03 · las liquidaciones se aíslan por declaración y no se pueden pagar desde otra empresa (122 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        12.516 s
+Ran all test suites matching test/integration/customs/CI-IMP-05.integration.spec.ts.
+Test results written to: test\evidencias\integracion\customs\json\CI-IMP-05.integration.json
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

@@ -1,0 +1,3 @@
+Test database reset started 2026-12-13T18:49:18.795Z
+
+error during connect: Get "http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v1.51/info": open //./pipe/dockerDesktopLinuxEngine: El sistema no puede encontrar el archivo especificado.

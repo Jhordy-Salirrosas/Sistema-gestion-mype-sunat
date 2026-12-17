@@ -1,0 +1,30 @@
+(node:21884) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[31m[Nest] 21884  - [39m17/12/2026, 10:18:59 a. m. [31m  ERROR[39m [38;5;3m[ImportCostApprovedEventListener] [39m[31mError al registrar asiento contable de importación EXP-2026-393300: La cuenta PCGE 42122 no existe en el catálogo[39m
+BadRequestException: La cuenta PCGE 42122 no existe en el catálogo
+    at GenerateAccountingEntryUseCase.execute (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\accounting\application\use-cases\generateAccountingEntryUseCase.ts:52:17)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at ImportCostApprovedEventListener.registrarAsientoImportacion (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\inventory\application\listeners\importCostApprovedEventListener.ts:201:5)
+    at C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\inventory\application\listeners\importCostApprovedEventListener.ts:52:15
+    at NestCustomsEventPublisherAdapter.publishCostApproved (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\customs\infrastructure\adapters\nestCustomsEventPublisherAdapter.ts:30:7)
+    at ApproveLandedCostSheetUseCase.execute (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\customs\application\use-cases\approveLandedCostSheetUseCase.ts:143:5)
+[31m[Nest] 21884  - [39m17/12/2026, 10:19:00 a. m. [31m  ERROR[39m [38;5;3m[ImportCostApprovedEventListener] [39m[31mError al registrar asiento contable de importación EXP-2026-393300: La cuenta PCGE 42122 no existe en el catálogo[39m
+BadRequestException: La cuenta PCGE 42122 no existe en el catálogo
+    at GenerateAccountingEntryUseCase.execute (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\accounting\application\use-cases\generateAccountingEntryUseCase.ts:52:17)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at ImportCostApprovedEventListener.registrarAsientoImportacion (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\inventory\application\listeners\importCostApprovedEventListener.ts:201:5)
+    at C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\inventory\application\listeners\importCostApprovedEventListener.ts:52:15
+    at NestCustomsEventPublisherAdapter.publishCostApproved (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\customs\infrastructure\adapters\nestCustomsEventPublisherAdapter.ts:30:7)
+    at Object.<anonymous> (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\test\integration\inventory\CI-INV-06.integration.spec.ts:351:7)
+PASS test/integration/inventory/CI-INV-06.integration.spec.ts (9.841 s)
+  CI-INV-06 · Ingreso por importación Op. 18 idempotente
+    √ CI-INV-06-01 · aprobar el costeo genera un único movimiento Op. 18 / documento 50 con el stock correcto (700 ms)
+    √ CI-INV-06-02 · reprocesar el mismo evento (y reejecutar el caso de uso) no duplica stock, capas ni movimientos (101 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       2 passed, 2 total
+Snapshots:   0 total
+Time:        10.483 s
+Ran all test suites matching test/integration/inventory/CI-INV-06.integration.spec.ts.
+Test results written to: test\evidencias\integracion\inventory\json\CI-INV-06.integration.json
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

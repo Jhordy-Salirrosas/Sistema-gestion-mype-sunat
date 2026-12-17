@@ -1,0 +1,15 @@
+(node:16976) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS test/functional/inventory/CF-INV-10.spec.ts (10.049 s)
+  CF-INV-10 · Libros Electrónicos PLE y Art. 35 LIR
+    √ CF-INV-10-01 · evalúa los tramos del Art. 35 LIR, el RER y persiste la decisión por año (147 ms)
+    √ CF-INV-10-02 · exporta el libro 12.1 y el 13.1 en formato PLE con el nombre oficial (94 ms)
+    √ CF-INV-10-03 · valida régimen, UIT, año, libro y mes; aísla la decisión por empresa (714 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        10.916 s
+Ran all test suites matching test/functional/inventory/CF-INV-10.spec.ts.
+Test results written to: test\evidencias\functional\inventory\json\CF-INV-10.json
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
