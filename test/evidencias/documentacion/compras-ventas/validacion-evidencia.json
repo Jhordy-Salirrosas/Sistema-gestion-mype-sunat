@@ -1,7 +1,7 @@
 {
   "validado": true,
-  "commit": "f199af524e62cb74e980041df5295bc4e86ad4ee",
-  "fecha": "2026-12-17T04:41:05.292Z",
+  "commit": "352fad43c43a1856ea09f0fe475b6438c0ccd561",
+  "fecha": "2026-12-17T04:57:09.903Z",
   "criterios": [
     "OK   Existe playwright-results.json de E2E de Compras–Ventas",
     "OK   E2E Playwright: 2 pruebas esperadas, 0 inesperadas",
