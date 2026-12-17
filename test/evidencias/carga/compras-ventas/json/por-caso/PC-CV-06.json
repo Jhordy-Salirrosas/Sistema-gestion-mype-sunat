@@ -1,0 +1,44 @@
+{
+  "codigo": "PC-CV-06",
+  "parametros": {
+    "usuarios": 10,
+    "spawn_rate": 5,
+    "duracion": "20s",
+    "wait_time": "constant(0.5)"
+  },
+  "resumen": {
+    "requests": 300,
+    "failures": 0,
+    "rps": 15.72,
+    "avg_ms": 76.7,
+    "min_ms": 6.8,
+    "max_ms": 2028.7,
+    "p50_ms": 10.0,
+    "p95_ms": 12.0,
+    "p99_ms": 2000.0
+  },
+  "endpoints": [
+    {
+      "nombre": "[PC-CV-06] GET collections",
+      "metodo": "GET",
+      "reqs": 150,
+      "fails": 0,
+      "avg_ms": 8.4,
+      "p50_ms": 8.0,
+      "p95_ms": 12.0,
+      "max_ms": 12.8,
+      "rps": 7.86
+    },
+    {
+      "nombre": "[PC-CV-06] GET invoices/reports/sales",
+      "metodo": "GET",
+      "reqs": 150,
+      "fails": 0,
+      "avg_ms": 144.9,
+      "p50_ms": 10.0,
+      "p95_ms": 2000.0,
+      "max_ms": 2028.7,
+      "rps": 7.86
+    }
+  ]
+}

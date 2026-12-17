@@ -1,0 +1,33 @@
+{
+  "codigo": "PC-CV-02",
+  "parametros": {
+    "usuarios": 10,
+    "spawn_rate": 5,
+    "duracion": "20s",
+    "wait_time": "constant(0.5)"
+  },
+  "resumen": {
+    "requests": 300,
+    "failures": 0,
+    "rps": 15.73,
+    "avg_ms": 77.7,
+    "min_ms": 4.8,
+    "max_ms": 2034.1,
+    "p50_ms": 11.0,
+    "p95_ms": 17.0,
+    "p99_ms": 2000.0
+  },
+  "endpoints": [
+    {
+      "nombre": "[PC-CV-02] GET purchases/payables",
+      "metodo": "GET",
+      "reqs": 300,
+      "fails": 0,
+      "avg_ms": 77.7,
+      "p50_ms": 11.0,
+      "p95_ms": 17.0,
+      "max_ms": 2034.1,
+      "rps": 15.73
+    }
+  ]
+}
