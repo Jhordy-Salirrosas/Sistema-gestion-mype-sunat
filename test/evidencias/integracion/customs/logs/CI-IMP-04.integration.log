@@ -1,15 +1,15 @@
-(node:7856) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(node:10516) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
-PASS test/integration/customs/CI-IMP-04.integration.spec.ts (15.15 s)
+PASS test/integration/customs/CI-IMP-04.integration.spec.ts (10.085 s)
   CI-IMP-04 · CDA → Cuentas por Pagar (integración)
-    √ CI-IMP-04-01 · enviar el CDA a CxP crea la obligación y su asiento, y lo deja GARANTIZADA (504 ms)
-    √ CI-IMP-04-02 · pagar la CxP en Compras pasa el CDA a PAGADA sin duplicar la obligación (238 ms)
-    √ CI-IMP-04-03 · reenviar el CDA no duplica obligaciones y cada cuota crea la suya (168 ms)
+    √ CI-IMP-04-01 · enviar el CDA a CxP crea la obligación y su asiento, y lo deja GARANTIZADA (426 ms)
+    √ CI-IMP-04-02 · pagar la CxP en Compras pasa el CDA a PAGADA sin duplicar la obligación (254 ms)
+    √ CI-IMP-04-03 · reenviar el CDA no duplica obligaciones y cada cuota crea la suya (218 ms)
 
 Test Suites: 1 passed, 1 total
 Tests:       3 passed, 3 total
 Snapshots:   0 total
-Time:        16.275 s
+Time:        10.769 s, estimated 11 s
 Ran all test suites matching test/integration/customs/CI-IMP-04.integration.spec.ts.
 Test results written to: test\evidencias\integracion\customs\json\CI-IMP-04.integration.json
 Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

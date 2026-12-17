@@ -1,6 +1,6 @@
-(node:22100) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(node:10292) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
-[Nest] 22100  - 11/12/2026, 7:07:32 p. m.   ERROR [ExceptionsHandler] PrismaClientValidationError: 
+[31m[Nest] 10292  - [39m17/12/2026, 10:23:05 a. m. [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mPrismaClientValidationError: 
 Invalid `db.companyRole.findUnique()` invocation in
 C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\auth\application\services\roleCatalogService.ts:16:37
 
@@ -17,28 +17,28 @@ C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gest
        })
 
 Argument `company_id` is missing.
-    at Fr (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client\src\runtime\core\errorRendering\throwValidationException.ts:46:9)
-    at vn.throwValidationException [as handleRequestError] (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client\src\runtime\RequestHandler.ts:212:7)
-    at vn.handleAndLogRequestError (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client\src\runtime\RequestHandler.ts:184:12)
-    at vn.request (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client\src\runtime\RequestHandler.ts:153:12)
-    at processTicksAndRejections (node:internal/process/task_queues:104:5)
-    at a (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client\src\runtime\getPrismaClient.ts:1014:24)
-    at requireCompanyRole (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\auth\application\services\roleCatalogService.ts:16:16)
-    at ModulePermissionsService.forRole (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\auth\application\services\modulePermissionsService.ts:43:5)
-    at ModulePermissionsService.assertView (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\auth\application\services\modulePermissionsService.ts:55:10)
-    at ModuleWriteInterceptor.intercept (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\auth\infrastructure\interceptors\moduleWriteInterceptor.ts:32:18) {
-  clientVersion: '7.10.0'
+    at Fr [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4m@prisma\client[24m\src\runtime\core\errorRendering\throwValidationException.ts:46:9[90m)[39m
+    at vn.throwValidationException [as handleRequestError] [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4m@prisma\client[24m\src\runtime\RequestHandler.ts:212:7[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4m@prisma\client[24m\src\runtime\RequestHandler.ts:184:12[90m)[39m
+    at vn.request [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4m@prisma\client[24m\src\runtime\RequestHandler.ts:153:12[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4m@prisma\client[24m\src\runtime\getPrismaClient.ts:1014:24[90m)[39m
+    at requireCompanyRole [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39msrc\modules\auth\application\services\roleCatalogService.ts:16:16[90m)[39m
+    at ModulePermissionsService.forRole [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39msrc\modules\auth\application\services\modulePermissionsService.ts:43:5[90m)[39m
+    at ModulePermissionsService.assertView [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39msrc\modules\auth\application\services\modulePermissionsService.ts:55:10[90m)[39m
+    at ModuleWriteInterceptor.intercept [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39msrc\modules\auth\infrastructure\interceptors\moduleWriteInterceptor.ts:32:18[90m)[39m {
+  clientVersion: [32m'7.10.0'[39m
 }
-PASS test/functional/inventory/CF-INV-05.spec.ts (14.273 s)
+PASS test/functional/inventory/CF-INV-05.spec.ts (9.996 s)
   CF-INV-05 · Transferencia entre Almacenes
-    √ CF-INV-05-01 · transfiere stock entre almacenes, actualiza saldos y genera los movimientos 22/21 (278 ms)
-    √ CF-INV-05-02 · rechaza duplicar el número de transferencia (125 ms)
-    √ CF-INV-05-03 · rechaza almacenes iguales o inexistentes, stock insuficiente y empresa ausente (211 ms)
+    √ CF-INV-05-01 · transfiere stock entre almacenes, actualiza saldos y genera los movimientos 22/21 (228 ms)
+    √ CF-INV-05-02 · rechaza duplicar el número de transferencia (146 ms)
+    √ CF-INV-05-03 · rechaza almacenes iguales o inexistentes, stock insuficiente y empresa ausente (185 ms)
 
 Test Suites: 1 passed, 1 total
 Tests:       3 passed, 3 total
 Snapshots:   0 total
-Time:        15.401 s
+Time:        10.752 s
 Ran all test suites matching test/functional/inventory/CF-INV-05.spec.ts.
 Test results written to: test\evidencias\functional\inventory\json\CF-INV-05.json
 Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

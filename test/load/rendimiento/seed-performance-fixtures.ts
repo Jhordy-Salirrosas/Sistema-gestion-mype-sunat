@@ -10,12 +10,14 @@ if (!DATABASE_URL) {
 }
 
 const database = new URL(DATABASE_URL);
-if (
-  database.hostname !== '127.0.0.1' ||
-  database.port !== '55432' ||
-  database.pathname !== '/performance_test'
-) {
-  throw new Error('Los fixtures solo se permiten en performance_test local.');
+const isLoopback =
+  database.hostname === '127.0.0.1' || database.hostname === 'localhost';
+const isTestDb =
+  database.pathname === '/performance_test' || database.pathname === '/ta13_test';
+if (!isLoopback || !isTestDb) {
+  throw new Error(
+    'Los fixtures solo se permiten en una base local de pruebas (performance_test o ta13_test).',
+  );
 }
 
 const prisma = new PrismaClient({

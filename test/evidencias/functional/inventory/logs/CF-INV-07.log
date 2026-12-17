@@ -1,15 +1,15 @@
-(node:12064) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(node:18424) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
-PASS test/functional/inventory/CF-INV-07.spec.ts (14.617 s)
+PASS test/functional/inventory/CF-INV-07.spec.ts (10.314 s)
   CF-INV-07 · Kardex Valorizado y Reportes
-    √ CF-INV-07-01 · devuelve el kardex valorizado con saldo inicial, totales y saldo corriente (553 ms)
-    √ CF-INV-07-02 · reporta Caja y Bancos con saldo corriente y filtra por sentido y fechas (199 ms)
-    √ CF-INV-07-03 · consolida el inventario y expone el kardex por SKU en PROMEDIO y FIFO (259 ms)
+    √ CF-INV-07-01 · devuelve el kardex valorizado con saldo inicial, totales y saldo corriente (406 ms)
+    √ CF-INV-07-02 · reporta Caja y Bancos con saldo corriente y filtra por sentido y fechas (148 ms)
+    √ CF-INV-07-03 · consolida el inventario y expone el kardex por SKU en PROMEDIO y FIFO (190 ms)
 
 Test Suites: 1 passed, 1 total
 Tests:       3 passed, 3 total
 Snapshots:   0 total
-Time:        16.058 s
+Time:        10.964 s
 Ran all test suites matching test/functional/inventory/CF-INV-07.spec.ts.
 Test results written to: test\evidencias\functional\inventory\json\CF-INV-07.json
 Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

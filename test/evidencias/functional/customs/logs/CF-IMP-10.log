@@ -1,15 +1,15 @@
-(node:8864) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(node:12708) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
-PASS test/functional/customs/CF-IMP-10.spec.ts (12.8 s)
+PASS test/functional/customs/CF-IMP-10.spec.ts (9.896 s)
   CF-IMP-10 · Liquidar y Pagar Tributos CDA
-    √ CF-IMP-10-01 · lista las liquidaciones CDA generadas, pendientes y por DAM (453 ms)
-    √ CF-IMP-10-02 · paga una liquidación, sale de pendientes y rechaza el doble pago (151 ms)
-    √ CF-IMP-10-03 · envía la liquidación a Cuentas por Pagar y bloquea el reenvío (241 ms)
+    √ CF-IMP-10-01 · lista las liquidaciones CDA generadas, pendientes y por DAM (328 ms)
+    √ CF-IMP-10-02 · paga una liquidación, sale de pendientes y rechaza el doble pago (155 ms)
+    √ CF-IMP-10-03 · envía la liquidación a Cuentas por Pagar y bloquea el reenvío (210 ms)
 
 Test Suites: 1 passed, 1 total
 Tests:       3 passed, 3 total
 Snapshots:   0 total
-Time:        13.894 s, estimated 15 s
+Time:        10.557 s
 Ran all test suites matching test/functional/customs/CF-IMP-10.spec.ts.
 Test results written to: test\evidencias\functional\customs\json\CF-IMP-10.json
 Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

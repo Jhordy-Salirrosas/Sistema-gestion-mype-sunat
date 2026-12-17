@@ -1,15 +1,15 @@
-(node:14636) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(node:24920) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
-PASS test/functional/inventory/CF-INV-08.spec.ts (14.626 s)
+PASS test/functional/inventory/CF-INV-08.spec.ts (9.668 s)
   CF-INV-08 · Configurar Método de Costeo
-    √ CF-INV-08-01 · devuelve la configuración actual con las métricas reales del inventario (204 ms)
-    √ CF-INV-08-02 · cambia el método a FIFO y lo vuelve a PROMEDIO persistiendo en la empresa (170 ms)
-    √ CF-INV-08-03 · rechaza métodos inválidos y no altera la configuración vigente (107 ms)
+    √ CF-INV-08-01 · devuelve la configuración actual con las métricas reales del inventario (69 ms)
+    √ CF-INV-08-02 · cambia el método a FIFO y lo vuelve a PROMEDIO persistiendo en la empresa (90 ms)
+    √ CF-INV-08-03 · rechaza métodos inválidos y no altera la configuración vigente (57 ms)
 
 Test Suites: 1 passed, 1 total
 Tests:       3 passed, 3 total
 Snapshots:   0 total
-Time:        15.926 s, estimated 16 s
+Time:        10.325 s
 Ran all test suites matching test/functional/inventory/CF-INV-08.spec.ts.
 Test results written to: test\evidencias\functional\inventory\json\CF-INV-08.json
 Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

@@ -30,13 +30,24 @@ El runner `test:load:api` mide las rutas NestJS reales de exportación PLE y con
 
 Para una comprobación corta del runner real (no válida como aceptación):
 
-```powershell
-$env:SCENARIOS = 'ple,sire,mixed'
-$env:RUNS = '1'
-$env:DURATION = '10s'
-$env:WARMUP_DURATION = '2s'
-npm run test:load:api
-```
+* **Opción A (Con Docker Desktop abierto — por defecto):**
+  ```powershell
+  $env:SCENARIOS = 'ple,sire,mixed'
+  $env:RUNS = '1'
+  $env:DURATION = '10s'
+  $env:WARMUP_DURATION = '2s'
+  npm run test:load:api
+  ```
+
+* **Opción B (Sin Docker — usando PostgreSQL local existente):**
+  ```powershell
+  $env:TEST_DATABASE_URL = 'postgresql://postgres:<TU_PASSWORD>@127.0.0.1:5432/ta13_test?schema=public'
+  $env:SCENARIOS = 'ple,sire,mixed'
+  $env:RUNS = '1'
+  $env:DURATION = '10s'
+  $env:WARMUP_DURATION = '2s'
+  npm run test:load:api
+  ```
 
 La ejecución de aceptación usa por defecto tres repeticiones por escenario, 5 op/s durante 10 minutos y 60 segundos de calentamiento. Para ejecutarla, omite los overrides de smoke anteriores.
 

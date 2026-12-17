@@ -1,14 +1,14 @@
-(node:21528) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(node:18416) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
-PASS test/integration/inventory/CI-INV-04.integration.spec.ts (15.135 s)
+PASS test/integration/inventory/CI-INV-04.integration.spec.ts (9.549 s)
   CI-INV-04 · Recálculo de costeo idempotente
-    √ CI-INV-04-01 · recalcular dos veces en PROMEDIO no altera valuación ni duplica capas (183 ms)
-    √ CI-INV-04-02 · cambiar a FIFO revalúa y volver a recalcular el mismo método es idempotente (216 ms)
+    √ CI-INV-04-01 · recalcular dos veces en PROMEDIO no altera valuación ni duplica capas (173 ms)
+    √ CI-INV-04-02 · cambiar a FIFO revalúa y volver a recalcular el mismo método es idempotente (210 ms)
 
 Test Suites: 1 passed, 1 total
 Tests:       2 passed, 2 total
 Snapshots:   0 total
-Time:        16.219 s
+Time:        10.266 s, estimated 11 s
 Ran all test suites matching test/integration/inventory/CI-INV-04.integration.spec.ts.
 Test results written to: test\evidencias\integracion\inventory\json\CI-INV-04.integration.json
 Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

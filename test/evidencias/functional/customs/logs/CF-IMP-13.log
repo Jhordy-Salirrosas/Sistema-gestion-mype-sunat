@@ -1,15 +1,15 @@
-(node:1984) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(node:5132) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
-PASS test/functional/customs/CF-IMP-13.spec.ts (14.389 s)
+PASS test/functional/customs/CF-IMP-13.spec.ts (9.603 s)
   CF-IMP-13 · Ajustar Costo Tardío
-    √ CF-IMP-13-01 · registra el gasto extemporáneo y marca la hoja existente para recálculo (880 ms)
-    √ CF-IMP-13-02 · registra el gasto sin hoja previa, respeta no capitalizable y el método de prorrateo (151 ms)
-    √ CF-IMP-13-03 · rechaza expediente inexistente, importes negativos y petición sin empresa (138 ms)
+    √ CF-IMP-13-01 · registra el gasto extemporáneo y marca la hoja existente para recálculo (359 ms)
+    √ CF-IMP-13-02 · registra el gasto sin hoja previa, respeta no capitalizable y el método de prorrateo (102 ms)
+    √ CF-IMP-13-03 · rechaza expediente inexistente, importes negativos y petición sin empresa (90 ms)
 
 Test Suites: 1 passed, 1 total
 Tests:       3 passed, 3 total
 Snapshots:   0 total
-Time:        15.431 s
+Time:        10.308 s
 Ran all test suites matching test/functional/customs/CF-IMP-13.spec.ts.
 Test results written to: test\evidencias\functional\customs\json\CF-IMP-13.json
 Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

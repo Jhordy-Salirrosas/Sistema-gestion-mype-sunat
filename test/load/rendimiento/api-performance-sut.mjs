@@ -28,16 +28,17 @@ for (const key of [
 ]) {
   if (process.env[key] !== undefined) inherited[key] = process.env[key];
 }
+const EXTERNAL_DATABASE_URL = process.env.TEST_DATABASE_URL?.trim() || '';
+const DB_URL =
+  EXTERNAL_DATABASE_URL ||
+  'postgresql://performance_test@127.0.0.1:55432/performance_test?schema=public';
 for (const key of Object.keys(process.env)) delete process.env[key];
 Object.assign(process.env, inherited, {
   NODE_ENV: 'test',
   PORT: String(PORT),
-  DATABASE_URL:
-    'postgresql://performance_test@127.0.0.1:55432/performance_test?schema=public',
-  DIRECT_URL:
-    'postgresql://performance_test@127.0.0.1:55432/performance_test?schema=public',
-  PG_BOSS_URL:
-    'postgresql://performance_test@127.0.0.1:55432/performance_test?schema=public',
+  DATABASE_URL: DB_URL,
+  DIRECT_URL: DB_URL,
+  PG_BOSS_URL: DB_URL,
   PGSSLMODE: 'disable',
   API_KEY: 'performance-test-only-key',
   JWT_SECRET: 'performance-test-only-jwt-secret-32-chars',

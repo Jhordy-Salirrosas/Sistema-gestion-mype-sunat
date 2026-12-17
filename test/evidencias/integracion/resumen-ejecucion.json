@@ -1,6 +1,6 @@
 {
   "modo": "integration",
-  "fecha": "2026-12-12T00:10:48.400Z",
+  "fecha": "2026-12-17T15:16:39.222Z",
   "baseDeDatos": "definida",
   "casos": [
     {
@@ -11,7 +11,7 @@
       "aprobadas": 3,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 18.7,
+      "duracionSegundos": 11.4,
       "json": "test/evidencias/integracion/customs/json/CI-IMP-01.integration.json",
       "log": "test/evidencias/integracion/customs/logs/CI-IMP-01.integration.log"
     },
@@ -23,7 +23,7 @@
       "aprobadas": 3,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 17.7,
+      "duracionSegundos": 11.4,
       "json": "test/evidencias/integracion/customs/json/CI-IMP-02.integration.json",
       "log": "test/evidencias/integracion/customs/logs/CI-IMP-02.integration.log"
     },
@@ -35,7 +35,7 @@
       "aprobadas": 3,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 20.6,
+      "duracionSegundos": 12.6,
       "json": "test/evidencias/integracion/customs/json/CI-IMP-03.integration.json",
       "log": "test/evidencias/integracion/customs/logs/CI-IMP-03.integration.log"
     },
@@ -47,7 +47,7 @@
       "aprobadas": 3,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 17.4,
+      "duracionSegundos": 11.7,
       "json": "test/evidencias/integracion/customs/json/CI-IMP-04.integration.json",
       "log": "test/evidencias/integracion/customs/logs/CI-IMP-04.integration.log"
     },
@@ -59,7 +59,7 @@
       "aprobadas": 3,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 18.5,
+      "duracionSegundos": 13.5,
       "json": "test/evidencias/integracion/customs/json/CI-IMP-05.integration.json",
       "log": "test/evidencias/integracion/customs/logs/CI-IMP-05.integration.log"
     },
@@ -71,7 +71,7 @@
       "aprobadas": 3,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 18.3,
+      "duracionSegundos": 12.2,
       "json": "test/evidencias/integracion/customs/json/CI-IMP-06.integration.json",
       "log": "test/evidencias/integracion/customs/logs/CI-IMP-06.integration.log"
     },
@@ -83,7 +83,7 @@
       "aprobadas": 2,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 17.3,
+      "duracionSegundos": 11.2,
       "json": "test/evidencias/integracion/inventory/json/CI-INV-01.integration.json",
       "log": "test/evidencias/integracion/inventory/logs/CI-INV-01.integration.log"
     },
@@ -95,7 +95,7 @@
       "aprobadas": 2,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 17.9,
+      "duracionSegundos": 11.2,
       "json": "test/evidencias/integracion/inventory/json/CI-INV-02.integration.json",
       "log": "test/evidencias/integracion/inventory/logs/CI-INV-02.integration.log"
     },
@@ -107,7 +107,7 @@
       "aprobadas": 2,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 17.5,
+      "duracionSegundos": 11,
       "json": "test/evidencias/integracion/inventory/json/CI-INV-03.integration.json",
       "log": "test/evidencias/integracion/inventory/logs/CI-INV-03.integration.log"
     },
@@ -119,7 +119,7 @@
       "aprobadas": 2,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 17.3,
+      "duracionSegundos": 11.2,
       "json": "test/evidencias/integracion/inventory/json/CI-INV-04.integration.json",
       "log": "test/evidencias/integracion/inventory/logs/CI-INV-04.integration.log"
     },
@@ -131,7 +131,7 @@
       "aprobadas": 3,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 17.9,
+      "duracionSegundos": 13,
       "json": "test/evidencias/integracion/inventory/json/CI-INV-05.integration.json",
       "log": "test/evidencias/integracion/inventory/logs/CI-INV-05.integration.log"
     },
@@ -143,7 +143,7 @@
       "aprobadas": 2,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 18.4,
+      "duracionSegundos": 11.4,
       "json": "test/evidencias/integracion/inventory/json/CI-INV-06.integration.json",
       "log": "test/evidencias/integracion/inventory/logs/CI-INV-06.integration.log"
     },
@@ -155,7 +155,7 @@
       "aprobadas": 3,
       "fallidas": 0,
       "omitidas": 0,
-      "duracionSegundos": 18.9,
+      "duracionSegundos": 11.3,
       "json": "test/evidencias/integracion/inventory/json/CI-INV-07.integration.json",
       "log": "test/evidencias/integracion/inventory/logs/CI-INV-07.integration.log"
     }

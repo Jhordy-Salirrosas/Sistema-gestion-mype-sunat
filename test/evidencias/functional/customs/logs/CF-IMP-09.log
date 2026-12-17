@@ -1,15 +1,15 @@
-(node:20804) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(node:19028) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
-PASS test/functional/customs/CF-IMP-09.spec.ts (13.986 s)
+PASS test/functional/customs/CF-IMP-09.spec.ts (10.252 s)
   CF-IMP-09 · Control de Canal SUNAT y Levante
-    √ CF-IMP-09-01 · asigna Canal VERDE a la DAM y lo persiste sin otorgar levante (431 ms)
-    √ CF-IMP-09-02 · exige canal y CDA pagados, y otorga el levante con expediente vinculado (870 ms)
-    √ CF-IMP-09-03 · rechaza canal inválido, DAM inexistente, DAM ajena y petición sin empresa (685 ms)
+    √ CF-IMP-09-01 · asigna Canal VERDE a la DAM y lo persiste sin otorgar levante (289 ms)
+    √ CF-IMP-09-02 · exige canal y CDA pagados, y otorga el levante con expediente vinculado (522 ms)
+    √ CF-IMP-09-03 · rechaza canal inválido, DAM inexistente, DAM ajena y petición sin empresa (525 ms)
 
 Test Suites: 1 passed, 1 total
 Tests:       3 passed, 3 total
 Snapshots:   0 total
-Time:        15.085 s, estimated 16 s
+Time:        10.866 s
 Ran all test suites matching test/functional/customs/CF-IMP-09.spec.ts.
 Test results written to: test\evidencias\functional\customs\json\CF-IMP-09.json
 Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

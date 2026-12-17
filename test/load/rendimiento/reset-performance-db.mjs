@@ -18,7 +18,9 @@ const COMPOSE_CLI = join(
   process.env.ProgramFiles ?? 'C:/Program Files',
   'Docker/cli-plugins/docker-compose.exe',
 );
+const EXTERNAL_DATABASE_URL = process.env.TEST_DATABASE_URL?.trim() || '';
 const DATABASE_URL =
+  EXTERNAL_DATABASE_URL ||
   'postgresql://performance_test@127.0.0.1:55432/performance_test?schema=public';
 const EVIDENCE_DIRECTORY = join(
   PROJECT_ROOT,
@@ -119,13 +121,15 @@ async function main() {
   ];
 
   try {
-    run('docker', ['info', '--format', '{{.ServerVersion}}'], environment);
-    run(COMPOSE_CLI, [...compose, 'down', '--remove-orphans'], environment);
-    run(
-      COMPOSE_CLI,
-      [...compose, 'up', '--detach', '--wait', '--wait-timeout', '120'],
-      environment,
-    );
+    if (!EXTERNAL_DATABASE_URL) {
+      run('docker', ['info', '--format', '{{.ServerVersion}}'], environment);
+      run(COMPOSE_CLI, [...compose, 'down', '--remove-orphans'], environment);
+      run(
+        COMPOSE_CLI,
+        [...compose, 'up', '--detach', '--wait', '--wait-timeout', '120'],
+        environment,
+      );
+    }
 
     const prismaCli = join(PROJECT_ROOT, 'node_modules/prisma/build/index.js');
     const tsxCli = join(PROJECT_ROOT, 'node_modules/tsx/dist/cli.mjs');
@@ -138,26 +142,30 @@ async function main() {
       environment,
     );
 
-    run(
-      COMPOSE_CLI,
-      [
-        ...compose,
-        'exec',
-        '--no-TTY',
-        'database',
-        'psql',
-        '-U',
-        'performance_test',
-        '-d',
-        'performance_test',
-        '-c',
-        'SELECT current_database() AS database, COUNT(*) AS tables FROM information_schema.tables WHERE table_schema = \'public\';',
-      ],
-      environment,
-    );
+    if (!EXTERNAL_DATABASE_URL) {
+      run(
+        COMPOSE_CLI,
+        [
+          ...compose,
+          'exec',
+          '--no-TTY',
+          'database',
+          'psql',
+          '-U',
+          'performance_test',
+          '-d',
+          'performance_test',
+          '-c',
+          'SELECT current_database() AS database, COUNT(*) AS tables FROM information_schema.tables WHERE table_schema = \'public\';',
+        ],
+        environment,
+      );
+    }
 
     process.stdout.write(
-      'PostgreSQL de pruebas recreado: PostgreSQL 16, loopback:55432, sin volumen persistente.\n' +
+      (EXTERNAL_DATABASE_URL
+        ? 'PostgreSQL externo de pruebas preparado (TEST_DATABASE_URL).\n'
+        : 'PostgreSQL de pruebas recreado: PostgreSQL 16, loopback:55432, sin volumen persistente.\n') +
         'Migraciones aplicadas y seed base finalizado; el log de seed tiene contraseñas redactadas.\n' +
         `Evidencia de preparación: ${logPath}\n`,
     );

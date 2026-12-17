@@ -1,15 +1,15 @@
-(node:14008) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(node:22220) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
-PASS test/integration/customs/CI-IMP-02.integration.spec.ts (14.385 s)
+PASS test/integration/customs/CI-IMP-02.integration.spec.ts (9.867 s)
   CI-IMP-02 · Tributos con Decimal real de PostgreSQL
-    √ CI-IMP-02-01 · CIF, Ad Valorem, IGV, IPM y percepción persistidos cuadran exactamente en numeric (295 ms)
-    √ CI-IMP-02-02 · las cuotas CDA 0010/0026 cuadran con los tributos y con el total de la DAM (52 ms)
-    √ CI-IMP-02-03 · prorrateo por ítems sin pérdida de decimales (4 decimales en el costo unitario) (112 ms)
+    √ CI-IMP-02-01 · CIF, Ad Valorem, IGV, IPM y percepción persistidos cuadran exactamente en numeric (235 ms)
+    √ CI-IMP-02-02 · las cuotas CDA 0010/0026 cuadran con los tributos y con el total de la DAM (59 ms)
+    √ CI-IMP-02-03 · prorrateo por ítems sin pérdida de decimales (4 decimales en el costo unitario) (80 ms)
 
 Test Suites: 1 passed, 1 total
 Tests:       3 passed, 3 total
 Snapshots:   0 total
-Time:        15.339 s
+Time:        10.52 s, estimated 12 s
 Ran all test suites matching test/integration/customs/CI-IMP-02.integration.spec.ts.
 Test results written to: test\evidencias\integracion\customs\json\CI-IMP-02.integration.json
 Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

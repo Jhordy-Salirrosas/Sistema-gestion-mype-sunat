@@ -1,6 +1,6 @@
-(node:19712) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(node:23768) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
-[Nest] 19712  - 11/12/2026, 7:11:05 p. m.   ERROR [ExceptionsHandler] PrismaClientKnownRequestError: 
+[31m[Nest] 23768  - [39m17/12/2026, 10:16:50 a. m. [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mPrismaClientKnownRequestError: 
 Invalid `tx.customsDeclaration.create()` invocation in
 C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\customs\infrastructure\persistence\prismaCustomsRepository.ts:23:62
 
@@ -9,70 +9,70 @@ C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gest
   22     // 1. Insertar cabecera de la DAM
 → 23     const createdDeclaration = await tx.customsDeclaration.create(
 Unique constraint failed on the constraint: `customs_declarations_company_id_dua_number_key`
-    at vn.handleRequestError (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client\src\runtime\RequestHandler.ts:238:13)
-    at vn.handleAndLogRequestError (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client\src\runtime\RequestHandler.ts:184:12)
-    at vn.request (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client\src\runtime\RequestHandler.ts:153:12)
-    at processTicksAndRejections (node:internal/process/task_queues:104:5)
-    at a (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client\src\runtime\getPrismaClient.ts:1014:24)
-    at C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\customs\infrastructure\persistence\prismaCustomsRepository.ts:23:34
-    at Proxy._transactionWithCallback (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client\src\runtime\getPrismaClient.ts:861:18)
-    at RegisterDuaWizardUseCase.execute (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\src\modules\customs\application\use-cases\registerDuaWizardUseCase.ts:213:30) {
-  code: 'P2002',
+    at vn.handleRequestError [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4m@prisma\client[24m\src\runtime\RequestHandler.ts:238:13[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4m@prisma\client[24m\src\runtime\RequestHandler.ts:184:12[90m)[39m
+    at vn.request [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4m@prisma\client[24m\src\runtime\RequestHandler.ts:153:12[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4m@prisma\client[24m\src\runtime\getPrismaClient.ts:1014:24[90m)[39m
+    at [90mC:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39msrc\modules\customs\infrastructure\persistence\prismaCustomsRepository.ts:23:34
+    at Proxy._transactionWithCallback [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4m@prisma\client[24m\src\runtime\getPrismaClient.ts:861:18[90m)[39m
+    at RegisterDuaWizardUseCase.execute [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39msrc\modules\customs\application\use-cases\registerDuaWizardUseCase.ts:213:30[90m)[39m {
+  code: [32m'P2002'[39m,
   meta: {
     driverAdapterError: DriverAdapterError: UniqueConstraintViolation
-        at PgTransaction.onError (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\adapter-pg\dist\index.js:702:11)
-        at PgTransaction.performIO (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\adapter-pg\dist\index.js:697:12)
-        at processTicksAndRejections (node:internal/process/task_queues:104:5)
-        at PgTransaction.queryRaw (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\adapter-pg\dist\index.js:631:30)
-        at C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client-engine-runtime\src\interpreter\query-interpreter.ts:200:28
-        at e.interpretNode (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client-engine-runtime\src\interpreter\query-interpreter.ts:228:41)
-        at e.interpretNode (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client-engine-runtime\src\interpreter\query-interpreter.ts:273:41)
-        at e.run (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client-engine-runtime\src\interpreter\query-interpreter.ts:121:23)
-        at execute (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client\src\runtime\core\engines\client\LocalExecutor.ts:81:12)
-        at yr.request (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client\src\runtime\core\engines\client\ClientEngine.ts:510:22)
-        at Object.singleLoader (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\@prisma\client\src\runtime\RequestHandler.ts:113:26) {
+        at PgTransaction.onError [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4m@prisma\adapter-pg[24m\dist\index.js:702:11[90m)[39m
+        at PgTransaction.performIO [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4m@prisma\adapter-pg[24m\dist\index.js:697:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PgTransaction.queryRaw [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4m@prisma\adapter-pg[24m\dist\index.js:631:30[90m)[39m
+        at [90mC:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4m@prisma\client-engine-runtime[24m\src\interpreter\query-interpreter.ts:200:28
+        at e.interpretNode [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4m@prisma\client-engine-runtime[24m\src\interpreter\query-interpreter.ts:228:41[90m)[39m
+        at e.interpretNode [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4m@prisma\client-engine-runtime[24m\src\interpreter\query-interpreter.ts:273:41[90m)[39m
+        at e.run [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4m@prisma\client-engine-runtime[24m\src\interpreter\query-interpreter.ts:121:23[90m)[39m
+        at execute [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4m@prisma\client[24m\src\runtime\core\engines\client\LocalExecutor.ts:81:12[90m)[39m
+        at yr.request [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4m@prisma\client[24m\src\runtime\core\engines\client\ClientEngine.ts:510:22[90m)[39m
+        at Object.singleLoader [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4m@prisma\client[24m\src\runtime\RequestHandler.ts:113:26[90m)[39m {
       cause: {
-        originalCode: '23505',
-        originalMessage: 'duplicate key value violates unique constraint "customs_declarations_company_id_dua_number_key"',
-        kind: 'UniqueConstraintViolation',
+        originalCode: [32m'23505'[39m,
+        originalMessage: [32m'duplicate key value violates unique constraint "customs_declarations_company_id_dua_number_key"'[39m,
+        kind: [32m'UniqueConstraintViolation'[39m,
         constraint: {
-          index: 'customs_declarations_company_id_dua_number_key'
+          index: [32m'customs_declarations_company_id_dua_number_key'[39m
         },
-        table: 'customs_declarations'
+        table: [32m'customs_declarations'[39m
       }
     },
-    modelName: 'CustomsDeclaration'
+    modelName: [32m'CustomsDeclaration'[39m
   },
-  clientVersion: '7.10.0'
+  clientVersion: [32m'7.10.0'[39m
 }
-[Nest] 19712  - 11/12/2026, 7:11:05 p. m.   ERROR [ExceptionsHandler] Error: fallo inducido al generar cuotas CDA
-    at Object.<anonymous> (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\test\integration\customs\CI-IMP-01.integration.spec.ts:248:9)
-    at Promise.finally.completed (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\jest-circus\build\jestAdapterInit.js:1834:28)
+[31m[Nest] 23768  - [39m17/12/2026, 10:16:50 a. m. [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: fallo inducido al generar cuotas CDA
+    at Object.<anonymous> [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mtest\integration\customs\CI-IMP-01.integration.spec.ts:248:9[90m)[39m
+    at Promise.finally.completed [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4mjest-circus[24m\build\jestAdapterInit.js:1834:28[90m)[39m
     at new Promise (<anonymous>)
-    at callAsyncCircusFn (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\jest-circus\build\jestAdapterInit.js:1774:10)
-    at _callCircusTest (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\jest-circus\build\jestAdapterInit.js:1167:40)
-    at processTicksAndRejections (node:internal/process/task_queues:104:5)
-    at _runTestInContext (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\jest-circus\build\jestAdapterInit.js:1103:3)
-    at runTestWithContext (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\jest-circus\build\jestAdapterInit.js:996:5)
-    at _runTestsForDescribeBlockOnce (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\jest-circus\build\jestAdapterInit.js:1008:11)
-    at _runTestsForDescribeBlock (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\jest-circus\build\jestAdapterInit.js:824:5)
-    at _runTestsForDescribeBlockOnce (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\jest-circus\build\jestAdapterInit.js:1003:11)
-    at _runTestsForDescribeBlock (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\jest-circus\build\jestAdapterInit.js:824:5)
-    at run (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\jest-circus\build\jestAdapterInit.js:789:3)
-    at runAndTransformResultsToJestFormat (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\jest-circus\build\jestAdapterInit.js:2300:21)
-    at jestAdapter (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\jest-circus\build\runner.js:111:19)
-    at runTestInternal (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\jest-runner\build\index.js:247:16)
-    at runTest (C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\node_modules\jest-runner\build\index.js:315:7)
-PASS test/integration/customs/CI-IMP-01.integration.spec.ts (16.089 s)
+    at callAsyncCircusFn [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4mjest-circus[24m\build\jestAdapterInit.js:1774:10[90m)[39m
+    at _callCircusTest [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4mjest-circus[24m\build\jestAdapterInit.js:1167:40[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at _runTestInContext [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4mjest-circus[24m\build\jestAdapterInit.js:1103:3[90m)[39m
+    at runTestWithContext [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4mjest-circus[24m\build\jestAdapterInit.js:996:5[90m)[39m
+    at _runTestsForDescribeBlockOnce [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4mjest-circus[24m\build\jestAdapterInit.js:1008:11[90m)[39m
+    at _runTestsForDescribeBlock [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4mjest-circus[24m\build\jestAdapterInit.js:824:5[90m)[39m
+    at _runTestsForDescribeBlockOnce [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4mjest-circus[24m\build\jestAdapterInit.js:1003:11[90m)[39m
+    at _runTestsForDescribeBlock [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4mjest-circus[24m\build\jestAdapterInit.js:824:5[90m)[39m
+    at run [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4mjest-circus[24m\build\jestAdapterInit.js:789:3[90m)[39m
+    at runAndTransformResultsToJestFormat [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4mjest-circus[24m\build\jestAdapterInit.js:2300:21[90m)[39m
+    at jestAdapter [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4mjest-circus[24m\build\runner.js:111:19[90m)[39m
+    at runTestInternal [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4mjest-runner[24m\build\index.js:247:16[90m)[39m
+    at runTest [90m(C:\Users\Carlos Ahumada Soles\OneDrive\Documentos\taller-integrador\Sistema-gestion-mype-sunat\[39mnode_modules\[4mjest-runner[24m\build\index.js:315:7[90m)[39m
+PASS test/integration/customs/CI-IMP-01.integration.spec.ts (9.561 s)
   CI-IMP-01 · Numeración DAM y cuotas CDA
-    √ CI-IMP-01-01 · numera la DAM con su correlativo y genera exactamente las cuotas TIPO_0010 y TIPO_0026 (814 ms)
-    √ CI-IMP-01-02 · una DAM repetida no duplica cuotas: la transacción de la DAM revierte y conserva 2 cuotas (319 ms)
-    √ CI-IMP-01-03 · un fallo al crear las cuotas no deja cuotas huérfanas (hallazgo: la DAM queda sin cuotas) (46 ms)
+    √ CI-IMP-01-01 · numera la DAM con su correlativo y genera exactamente las cuotas TIPO_0010 y TIPO_0026 (230 ms)
+    √ CI-IMP-01-02 · una DAM repetida no duplica cuotas: la transacción de la DAM revierte y conserva 2 cuotas (154 ms)
+    √ CI-IMP-01-03 · un fallo al crear las cuotas no deja cuotas huérfanas (hallazgo: la DAM queda sin cuotas) (38 ms)
 
 Test Suites: 1 passed, 1 total
 Tests:       3 passed, 3 total
 Snapshots:   0 total
-Time:        17.511 s, estimated 31 s
+Time:        10.33 s, estimated 20 s
 Ran all test suites matching test/integration/customs/CI-IMP-01.integration.spec.ts.
 Test results written to: test\evidencias\integracion\customs\json\CI-IMP-01.integration.json
 Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

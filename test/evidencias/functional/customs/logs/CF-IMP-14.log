@@ -1,15 +1,15 @@
-(node:20768) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(node:22096) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
-PASS test/functional/customs/CF-IMP-14.spec.ts (14.699 s)
+PASS test/functional/customs/CF-IMP-14.spec.ts (10.33 s)
   CF-IMP-14 · Contabilidad y Catálogos
-    √ CF-IMP-14-01 · lee las reglas PCGE por defecto y persiste el mapeo contable de importación (518 ms)
-    √ CF-IMP-14-02 · resume los 6 asientos NIC 2, sincroniza al Libro Diario y es idempotente (788 ms)
-    √ CF-IMP-14-03 · expone los catálogos maestros y rechaza expedientes contables inexistentes (284 ms)
+    √ CF-IMP-14-01 · lee las reglas PCGE por defecto y persiste el mapeo contable de importación (299 ms)
+    √ CF-IMP-14-02 · resume los 6 asientos NIC 2, sincroniza al Libro Diario y es idempotente (927 ms)
+    √ CF-IMP-14-03 · expone los catálogos maestros y rechaza expedientes contables inexistentes (333 ms)
 
 Test Suites: 1 passed, 1 total
 Tests:       3 passed, 3 total
 Snapshots:   0 total
-Time:        15.894 s, estimated 16 s
+Time:        11.127 s
 Ran all test suites matching test/functional/customs/CF-IMP-14.spec.ts.
 Test results written to: test\evidencias\functional\customs\json\CF-IMP-14.json
 Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

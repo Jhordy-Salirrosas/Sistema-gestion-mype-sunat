@@ -1,16 +1,16 @@
-(node:11408) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(node:10684) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:11408) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
-PASS test/integration/customs/CI-IMP-06.integration.spec.ts (16.137 s)
+(node:10684) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+PASS test/integration/customs/CI-IMP-06.integration.spec.ts (10.571 s)
   CI-IMP-06 · Sincronización OC ↔ expediente (integración)
-    √ CI-IMP-06-01 · el arribo avanza la orden a Arribo y deja el expediente ARRIBADO (1495 ms)
-    √ CI-IMP-06-02 · repetir el arribo no duplica el hito ni retrocede la etapa (583 ms)
-    √ CI-IMP-06-03 · el término de descarga avanza a Almacén Aduanero sin desmarcar el arribo (442 ms)
+    √ CI-IMP-06-01 · el arribo avanza la orden a Arribo y deja el expediente ARRIBADO (742 ms)
+    √ CI-IMP-06-02 · repetir el arribo no duplica el hito ni retrocede la etapa (453 ms)
+    √ CI-IMP-06-03 · el término de descarga avanza a Almacén Aduanero sin desmarcar el arribo (431 ms)
 
 Test Suites: 1 passed, 1 total
 Tests:       3 passed, 3 total
 Snapshots:   0 total
-Time:        17.218 s
+Time:        11.239 s
 Ran all test suites matching test/integration/customs/CI-IMP-06.integration.spec.ts.
 Test results written to: test\evidencias\integracion\customs\json\CI-IMP-06.integration.json
 Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
