@@ -1,0 +1,112 @@
+name: E2E Compras–Ventas
+
+on:
+  pull_request:
+    paths:
+      - 'docker-compose.e2e.yml'
+      - 'Dockerfile.e2e'
+      - '.dockerignore'
+      - '.github/workflows/e2e-compras-ventas.yml'
+      - 'scripts/validar-evidencia-compras-ventas.mjs'
+      - 'test/load/locust_compras_ventas.py'
+      - 'test/evidencias/documentacion/compras-ventas/**'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'docker-compose.e2e.yml'
+      - 'Dockerfile.e2e'
+      - '.github/workflows/e2e-compras-ventas.yml'
+
+jobs:
+  e2e-compras-ventas:
+    name: E2E Compras–Ventas (Docker + Playwright)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      E2E_FRONTEND_CONTEXT: ./frontend-repo
+      E2E_FRONTEND_PORT: '5180'
+      E2E_BACKEND_PORT: '3010'
+      E2E_PG_PORT: '5436'
+    steps:
+      - name: Checkout backend
+        uses: actions/checkout@v4
+
+      - name: Checkout frontend (misma rama del PR)
+        uses: actions/checkout@v4
+        with:
+          repository: Jhordy-Salirrosas/Fronted-sistema-mype-sunat
+          ref: ${{ github.head_ref || 'main' }}
+          path: frontend-repo
+
+      - name: Setup Node.js 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.24.0
+          cache: npm
+          cache-dependency-path: frontend-repo/package-lock.json
+
+      - name: Instalar dependencias del frontend
+        working-directory: frontend-repo
+        run: npm ci
+
+      - name: Instalar Chromium de Playwright
+        working-directory: frontend-repo
+        run: npx playwright install --with-deps chromium
+
+      - name: Levantar stack Docker (PostgreSQL + API + Vite)
+        run: docker compose -f docker-compose.e2e.yml up -d --build
+
+      - name: Esperar a que el frontend responda
+        run: |
+          for i in $(seq 1 90); do
+            if curl -fsS http://127.0.0.1:5180/ >/dev/null; then echo 'frontend listo'; exit 0; fi
+            sleep 5
+          done
+          docker compose -f docker-compose.e2e.yml logs --no-color
+          exit 1
+
+      - name: Playwright E2E (E2E-CV-01 y E2E-CV-02)
+        working-directory: frontend-repo
+        env:
+          PLAYWRIGHT_BASE_URL: http://127.0.0.1:5180
+        run: npx playwright test -c playwright.compras-ventas.config.ts
+
+      - name: Playwright caja negra (CN-CV-01 a CN-CV-04)
+        working-directory: frontend-repo
+        env:
+          PLAYWRIGHT_BASE_URL: http://127.0.0.1:5180
+        run: npx playwright test -c playwright.blackbox.compras-ventas.config.ts
+
+      - name: Validar paquete de evidencia
+        env:
+          FRONTEND_REPO_PATH: ./frontend-repo
+        run: npm run test:evidencias:compras-ventas:validar
+
+      - name: Publicar evidencia de Playwright
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compras-ventas-evidencia-playwright
+          if-no-files-found: warn
+          path: |
+            frontend-repo/test/evidencias/e2e/compras-ventas/playwright-results.json
+            frontend-repo/test/evidencias/e2e/compras-ventas/*.png
+            frontend-repo/test/evidencias/blackbox/compras-ventas/playwright-results.json
+            frontend-repo/test/evidencias/blackbox/compras-ventas/*.png
+
+      - name: Guardar logs del stack
+        if: failure()
+        run: docker compose -f docker-compose.e2e.yml logs --no-color > docker-e2e-failure.log
+
+      - name: Publicar logs del stack
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compras-ventas-docker-logs
+          path: docker-e2e-failure.log
+          if-no-files-found: ignore
+
+      - name: Apagar stack Docker
+        if: always()
+        run: docker compose -f docker-compose.e2e.yml down -v --remove-orphans
