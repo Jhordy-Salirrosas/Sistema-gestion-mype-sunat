@@ -50,7 +50,8 @@
     "prestart": "prisma generate",
     "prestart:dev": "prisma generate",
     "prebuild": "prisma generate && node scripts/render-prisma-migrate.mjs",
-    "seed:retencion": "npx tsx scripts/seed-retention-agents.ts"
+    "seed:retencion": "npx tsx scripts/seed-retention-agents.ts",
+    "test:evidencias:compras-ventas:validar": "node scripts/validar-evidencia-compras-ventas.mjs"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",
