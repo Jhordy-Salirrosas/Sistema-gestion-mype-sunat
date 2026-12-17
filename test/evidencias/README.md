@@ -37,3 +37,10 @@ npm test
 Los logros y límites de las últimas corridas de Compras y Ventas están en
 [`test/evidencias/escalabilidad/compras-ventas/README.md`](escalabilidad/compras-ventas/README.md)
 y en [`test/evidencia/escalabilidad-compras-ventas/CORRECCIONES.md`](../evidencia/escalabilidad-compras-ventas/CORRECCIONES.md).
+
+## Cierre Compras–Ventas, escalabilidad y MTTR (17/12/2026)
+
+- [Índice de documentos para Notion](documentacion/compras-ventas/README.md).
+- [Carga Locust de Compras y Ventas](documentacion/compras-ventas/05_carga_locust_compras-ventas.md).
+- [Escalabilidad](documentacion/compras-ventas/06_escalabilidad_compras-ventas.md) y [MTTR — Objetivo 3](documentacion/compras-ventas/07_mttr_objetivo3.md).
+
