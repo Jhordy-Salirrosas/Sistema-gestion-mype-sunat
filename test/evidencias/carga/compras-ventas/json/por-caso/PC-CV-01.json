@@ -1,0 +1,44 @@
+{
+  "codigo": "PC-CV-01",
+  "parametros": {
+    "usuarios": 10,
+    "spawn_rate": 5,
+    "duracion": "20s",
+    "wait_time": "constant(0.5)"
+  },
+  "resumen": {
+    "requests": 290,
+    "failures": 0,
+    "rps": 15.44,
+    "avg_ms": 86.2,
+    "min_ms": 6.4,
+    "max_ms": 2044.6,
+    "p50_ms": 17.0,
+    "p95_ms": 19.0,
+    "p99_ms": 2000.0
+  },
+  "endpoints": [
+    {
+      "nombre": "[PC-CV-01] GET purchases",
+      "metodo": "GET",
+      "reqs": 150,
+      "fails": 0,
+      "avg_ms": 151.2,
+      "p50_ms": 17.0,
+      "p95_ms": 2000.0,
+      "max_ms": 2044.6,
+      "rps": 7.98
+    },
+    {
+      "nombre": "[PC-CV-01] GET purchases?limit&offset",
+      "metodo": "GET",
+      "reqs": 140,
+      "fails": 0,
+      "avg_ms": 16.7,
+      "p50_ms": 17.0,
+      "p95_ms": 19.0,
+      "max_ms": 21.3,
+      "rps": 7.45
+    }
+  ]
+}

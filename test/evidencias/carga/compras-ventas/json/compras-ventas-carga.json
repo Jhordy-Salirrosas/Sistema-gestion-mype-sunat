@@ -1,0 +1,263 @@
+{
+  "modulo": "Compras y Ventas",
+  "herramienta": "Locust 2.46.0",
+  "escenarios": [
+    {
+      "codigo": "PC-CV-01",
+      "parametros": {
+        "usuarios": 10,
+        "spawn_rate": 5,
+        "duracion": "20s",
+        "wait_time": "constant(0.5)"
+      },
+      "resumen": {
+        "requests": 290,
+        "failures": 0,
+        "rps": 15.44,
+        "avg_ms": 86.2,
+        "min_ms": 6.4,
+        "max_ms": 2044.6,
+        "p50_ms": 17.0,
+        "p95_ms": 19.0,
+        "p99_ms": 2000.0
+      },
+      "endpoints": [
+        {
+          "nombre": "[PC-CV-01] GET purchases",
+          "metodo": "GET",
+          "reqs": 150,
+          "fails": 0,
+          "avg_ms": 151.2,
+          "p50_ms": 17.0,
+          "p95_ms": 2000.0,
+          "max_ms": 2044.6,
+          "rps": 7.98
+        },
+        {
+          "nombre": "[PC-CV-01] GET purchases?limit&offset",
+          "metodo": "GET",
+          "reqs": 140,
+          "fails": 0,
+          "avg_ms": 16.7,
+          "p50_ms": 17.0,
+          "p95_ms": 19.0,
+          "max_ms": 21.3,
+          "rps": 7.45
+        }
+      ]
+    },
+    {
+      "codigo": "PC-CV-02",
+      "parametros": {
+        "usuarios": 10,
+        "spawn_rate": 5,
+        "duracion": "20s",
+        "wait_time": "constant(0.5)"
+      },
+      "resumen": {
+        "requests": 300,
+        "failures": 0,
+        "rps": 15.73,
+        "avg_ms": 77.7,
+        "min_ms": 4.8,
+        "max_ms": 2034.1,
+        "p50_ms": 11.0,
+        "p95_ms": 17.0,
+        "p99_ms": 2000.0
+      },
+      "endpoints": [
+        {
+          "nombre": "[PC-CV-02] GET purchases/payables",
+          "metodo": "GET",
+          "reqs": 300,
+          "fails": 0,
+          "avg_ms": 77.7,
+          "p50_ms": 11.0,
+          "p95_ms": 17.0,
+          "max_ms": 2034.1,
+          "rps": 15.73
+        }
+      ]
+    },
+    {
+      "codigo": "PC-CV-03",
+      "parametros": {
+        "usuarios": 10,
+        "spawn_rate": 5,
+        "duracion": "20s",
+        "wait_time": "constant(0.5)"
+      },
+      "resumen": {
+        "requests": 300,
+        "failures": 0,
+        "rps": 15.7,
+        "avg_ms": 78.8,
+        "min_ms": 4.2,
+        "max_ms": 2060.3,
+        "p50_ms": 12.0,
+        "p95_ms": 15.0,
+        "p99_ms": 2000.0
+      },
+      "endpoints": [
+        {
+          "nombre": "[PC-CV-03] GET supplier statement",
+          "metodo": "GET",
+          "reqs": 150,
+          "fails": 0,
+          "avg_ms": 147.6,
+          "p50_ms": 13.0,
+          "p95_ms": 2000.0,
+          "max_ms": 2060.3,
+          "rps": 7.85
+        },
+        {
+          "nombre": "[PC-CV-03] GET supplier statement offset 100",
+          "metodo": "GET",
+          "reqs": 150,
+          "fails": 0,
+          "avg_ms": 10.0,
+          "p50_ms": 10.0,
+          "p95_ms": 13.0,
+          "max_ms": 13.5,
+          "rps": 7.85
+        }
+      ]
+    },
+    {
+      "codigo": "PC-CV-04",
+      "parametros": {
+        "usuarios": 10,
+        "spawn_rate": 5,
+        "duracion": "20s",
+        "wait_time": "constant(0.5)"
+      },
+      "resumen": {
+        "requests": 300,
+        "failures": 0,
+        "rps": 15.68,
+        "avg_ms": 79.9,
+        "min_ms": 9.6,
+        "max_ms": 2047.9,
+        "p50_ms": 12.0,
+        "p95_ms": 16.0,
+        "p99_ms": 2000.0
+      },
+      "endpoints": [
+        {
+          "nombre": "[PC-CV-04] GET sales/quotes?kind=COTIZACION",
+          "metodo": "GET",
+          "reqs": 150,
+          "fails": 0,
+          "avg_ms": 147.7,
+          "p50_ms": 12.0,
+          "p95_ms": 2000.0,
+          "max_ms": 2047.9,
+          "rps": 7.84
+        },
+        {
+          "nombre": "[PC-CV-04] GET sales/quotes?kind=PEDIDO",
+          "metodo": "GET",
+          "reqs": 150,
+          "fails": 0,
+          "avg_ms": 12.2,
+          "p50_ms": 12.0,
+          "p95_ms": 15.0,
+          "max_ms": 16.4,
+          "rps": 7.84
+        }
+      ]
+    },
+    {
+      "codigo": "PC-CV-05",
+      "parametros": {
+        "usuarios": 10,
+        "spawn_rate": 5,
+        "duracion": "20s",
+        "wait_time": "constant(0.5)"
+      },
+      "resumen": {
+        "requests": 300,
+        "failures": 0,
+        "rps": 15.72,
+        "avg_ms": 78.6,
+        "min_ms": 7.4,
+        "max_ms": 2041.4,
+        "p50_ms": 11.0,
+        "p95_ms": 15.0,
+        "p99_ms": 2000.0
+      },
+      "endpoints": [
+        {
+          "nombre": "[PC-CV-05] GET cash-closures/summary",
+          "metodo": "GET",
+          "reqs": 150,
+          "fails": 0,
+          "avg_ms": 11.9,
+          "p50_ms": 12.0,
+          "p95_ms": 14.0,
+          "max_ms": 17.4,
+          "rps": 7.86
+        },
+        {
+          "nombre": "[PC-CV-05] GET sales/cash-closures",
+          "metodo": "GET",
+          "reqs": 150,
+          "fails": 0,
+          "avg_ms": 145.2,
+          "p50_ms": 10.0,
+          "p95_ms": 2000.0,
+          "max_ms": 2041.4,
+          "rps": 7.86
+        }
+      ]
+    },
+    {
+      "codigo": "PC-CV-06",
+      "parametros": {
+        "usuarios": 10,
+        "spawn_rate": 5,
+        "duracion": "20s",
+        "wait_time": "constant(0.5)"
+      },
+      "resumen": {
+        "requests": 300,
+        "failures": 0,
+        "rps": 15.72,
+        "avg_ms": 76.7,
+        "min_ms": 6.8,
+        "max_ms": 2028.7,
+        "p50_ms": 10.0,
+        "p95_ms": 12.0,
+        "p99_ms": 2000.0
+      },
+      "endpoints": [
+        {
+          "nombre": "[PC-CV-06] GET collections",
+          "metodo": "GET",
+          "reqs": 150,
+          "fails": 0,
+          "avg_ms": 8.4,
+          "p50_ms": 8.0,
+          "p95_ms": 12.0,
+          "max_ms": 12.8,
+          "rps": 7.86
+        },
+        {
+          "nombre": "[PC-CV-06] GET invoices/reports/sales",
+          "metodo": "GET",
+          "reqs": 150,
+          "fails": 0,
+          "avg_ms": 144.9,
+          "p50_ms": 10.0,
+          "p95_ms": 2000.0,
+          "max_ms": 2028.7,
+          "rps": 7.86
+        }
+      ]
+    }
+  ],
+  "total": {
+    "requests": 1790,
+    "failures": 0
+  }
+}
