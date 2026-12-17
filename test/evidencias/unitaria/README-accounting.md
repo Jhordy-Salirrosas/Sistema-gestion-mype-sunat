@@ -12,6 +12,15 @@ test/evidencias/unitaria/
 └── README.md
 ```
 
+## Cómo ejecutar
+
+```powershell
+cd Sistema-gestion-mype-sunat
+npm test -- test/unit/accounting
+```
+
+Resultado esperado: **40 suites y 294 pruebas aprobadas**. No requiere base de datos.
+
 ## Cómo se generan
 
 ```powershell

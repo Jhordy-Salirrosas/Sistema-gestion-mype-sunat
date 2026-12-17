@@ -12,11 +12,21 @@ test/evidencias/functional/
 └── resumen-ejecucion.json   Consolidado con estado y duración por caso
 ```
 
+## Cómo ejecutar
+
+```powershell
+cd Sistema-gestion-mype-sunat
+$env:TEST_DATABASE_URL="postgresql://postgres@127.0.0.1:5435/ta13_test?schema=public"
+npm test -- test/functional/accounting
+```
+
+Resultado esperado: **7 suites y 30 pruebas aprobadas**.
+
 ## Cómo se generan
 
 ```powershell
 cd Sistema-gestion-mype-sunat
-$env:TEST_DATABASE_URL="postgresql://postgres@127.0.0.1:55432/mype_test"
+$env:TEST_DATABASE_URL="postgresql://postgres@127.0.0.1:5435/ta13_test?schema=public"
 npm run test:evidencias:functional
 ```
 
@@ -38,8 +48,10 @@ incluye el módulo `accounting`.
 
 ## Requisitos del entorno
 
-* PostgreSQL 16 local con la base de pruebas migrada.
-* Catálogo PCGE sembrado (1700+ cuentas).
-* Variables de entorno de pruebas (`API_KEY`, `JWT_SECRET`, `SOL_CREDENTIALS_ENCRYPTION_KEY`,
-  `RUC_EMISOR`, `CERT_PASSWORD`, `CERT_BASE64`, `SUPABASE_URL`, `SUPABASE_KEY`), o el `.env` del
-  repositorio.
+* PostgreSQL 16 local con la base de pruebas migrada (`npx prisma migrate deploy`).
+* La variable `TEST_DATABASE_URL` debe apuntar a esa base; sin ella las suites se omiten.
+* No hace falta ejecutar el seed del PCGE: cada suite siembra las cuentas que usa y las limpia al
+  terminar.
+* Para regenerar las evidencias, además, las variables de entorno de pruebas (`API_KEY`, `JWT_SECRET`,
+  `SOL_CREDENTIALS_ENCRYPTION_KEY`, `RUC_EMISOR`, `CERT_PASSWORD`, `CERT_BASE64`, `SUPABASE_URL`,
+  `SUPABASE_KEY`) o el `.env` del repositorio.

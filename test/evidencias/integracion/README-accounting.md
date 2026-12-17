@@ -12,11 +12,21 @@ test/evidencias/integracion/
 └── resumen-ejecucion.json   Consolidado con estado y duración por caso
 ```
 
+## Cómo ejecutar
+
+```powershell
+cd Sistema-gestion-mype-sunat
+$env:TEST_DATABASE_URL="postgresql://postgres@127.0.0.1:5435/ta13_test?schema=public"
+npm test -- test/integration/accounting
+```
+
+Resultado esperado: **8 suites y 22 pruebas aprobadas**.
+
 ## Cómo se generan
 
 ```powershell
 cd Sistema-gestion-mype-sunat
-$env:TEST_DATABASE_URL="postgresql://postgres@127.0.0.1:55432/mype_test"
+$env:TEST_DATABASE_URL="postgresql://postgres@127.0.0.1:5435/ta13_test?schema=public"
 npm run test:evidencias:integration
 ```
 
@@ -43,6 +53,8 @@ npm run test:evidencias:integration
 
 ## Requisitos del entorno
 
-* PostgreSQL 16 local con la base de pruebas migrada.
-* Catálogo PCGE sembrado (1700+ cuentas).
+* PostgreSQL 16 local con la base de pruebas migrada (`npx prisma migrate deploy`).
+* La variable `TEST_DATABASE_URL` debe apuntar a esa base; sin ella las suites se omiten.
+* No hace falta ejecutar el seed del PCGE: cada suite siembra las cuentas que usa y las limpia al
+  terminar.
 * `test/jest-integration.json` incluye `accounting` en su `testRegex`.

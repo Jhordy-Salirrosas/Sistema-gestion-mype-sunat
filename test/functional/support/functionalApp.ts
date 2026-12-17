@@ -1,3 +1,4 @@
+import { randomInt } from 'node:crypto';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import { AppModule } from '../../../src/appModule';
@@ -98,7 +99,10 @@ export async function resolveActiveOriginPort(
 }
 
 /** Empresa nueva por corrida para no chocar con datos existentes. */export async function createTestCompany(prisma: PrismaService, tag: string) {
-  const suffix = `${Date.now()}`.slice(-9);
+  // RUC único: 9 dígitos aleatorios tras el prefijo 20. Antes se usaba
+  // `Date.now()`, y dos suites en paralelo que creaban su empresa en el mismo
+  // milisegundo chocaban en la restricción UNIQUE de `companies.ruc`.
+  const suffix = String(randomInt(0, 1_000_000_000)).padStart(9, '0');
   const company = await prisma.company.create({
     data: {
       ruc: `20${suffix}`,
