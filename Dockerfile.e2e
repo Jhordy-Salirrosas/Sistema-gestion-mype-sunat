@@ -4,7 +4,14 @@ WORKDIR /app
 ENV NODE_ENV=development
 COPY package.json package-lock.json ./
 RUN npm ci --ignore-scripts --no-audit --no-fund
-COPY . .
+COPY tsconfig.json tsconfig.build.json nest-cli.json prisma7.config.ts ./
+COPY src ./src
+COPY prisma ./prisma
+COPY scripts ./scripts
+COPY assets ./assets
+COPY fixtures ./fixtures
 RUN npx prisma generate && npm run build
+RUN chown -R node:node /app
+USER node
 EXPOSE 3000
 CMD ["sh", "-c", "npx prisma migrate deploy && npm run seed && node dist/main.js"]
