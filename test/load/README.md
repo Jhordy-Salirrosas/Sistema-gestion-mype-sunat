@@ -72,20 +72,43 @@ Todos los comandos deben ejecutarse desde la carpeta del backend:
 cd Sistema-gestion-mype-sunat
 ```
 
-### 4.1. Preparación del entorno virtual (si aún no existe `test/load/.venv`)
+### 4.1. Requisitos previos y preparación del entorno (paso a paso)
 
-```powershell
-python -m venv test/load/.venv
-.\test\load\.venv\Scripts\pip.exe install -r test/load/requirements.txt
-```
+Antes de ejecutar los comandos de Locust, realiza estos **3 pasos** desde `Sistema-gestion-mype-sunat`:
 
-> **Requisito previo:** El backend NestJS debe estar levantado en `http://localhost:3000` (o configurar `LOCUST_HOST`, `LOCUST_EMAIL`, `LOCUST_PASSWORD`, `LOCUST_TOKEN`, `LOCUST_COMPANY_ID` si se usan credenciales distintas).
+1. **Crear el entorno virtual e instalar Locust** (la carpeta `test/load/.venv/` está en `.gitignore`, por lo que al clonar o cambiar de rama no existe hasta crearla):
+   ```powershell
+   python -m venv test/load/.venv
+   .\test\load\.venv\Scripts\pip.exe install --no-cache-dir --prefer-binary -r test/load/requirements.txt
+   ```
+   *(Opcional) Si deseas usar `locust` directamente sin anteponer la ruta completa, activa el entorno en tu terminal:*
+   ```powershell
+   .\test\load\.venv\Scripts\Activate.ps1
+   ```
 
-### 4.2. Verificación rápida de escenarios disponibles (sin enviar carga)
+2. **Levantar el backend NestJS en otra terminal** (`http://localhost:3000`):
+   * Asegúrate de tener el archivo `.env` configurado con acceso a PostgreSQL.
+   * En una segunda terminal dentro de `Sistema-gestion-mype-sunat`, ejecuta:
+     ```powershell
+     npm run start
+     ```
+   * Espera a que en consola aparezca el mensaje: **`Servidor corriendo en el puerto: 3000`**.
+   * Si el servidor no está levantado, las pruebas `--headless` fallarán por timeout al intentar autenticarse contra `POST /api/v1/auth/login`.
 
+3. **Variables opcionales:** Si usas otro host o credenciales distintas a `admin@mype.pe`, configura `LOCUST_HOST`, `LOCUST_EMAIL`, `LOCUST_PASSWORD`, `LOCUST_TOKEN` o `LOCUST_COMPANY_ID`.
+
+### 4.2. Verificación rápida (sin sobrescribir evidencias)
+
+**Listar escenarios disponibles (sin enviar carga):**
 ```powershell
 .\test\load\.venv\Scripts\locust.exe -f test/load/locust_customs.py --list
 .\test\load\.venv\Scripts\locust.exe -f test/load/locust_inventory.py --list
+```
+
+**Prueba rápida contra `http://localhost:3000` (sin modificar `test/evidencias/carga/`):**
+```powershell
+.\test\load\.venv\Scripts\locust.exe -f test/load/locust_customs.py Usuario_PC_IMP_01 --headless -H http://localhost:3000 -u 5 -r 5 -t 8s --only-summary
+.\test\load\.venv\Scripts\locust.exe -f test/load/locust_inventory.py Usuario_PC_INV_01 --headless -H http://localhost:3000 -u 5 -r 5 -t 8s --only-summary
 ```
 
 ### 4.3. Ejecutar pruebas del Módulo de Importaciones (`PC-IMP-01` a `PC-IMP-06`)
