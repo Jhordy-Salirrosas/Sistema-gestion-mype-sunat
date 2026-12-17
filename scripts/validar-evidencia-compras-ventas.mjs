@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const FRONT = resolve(ROOT, '..', 'Fronted-sistema-mype-sunat');
+const FRONT = process.env.FRONTEND_REPO_PATH ? resolve(ROOT, process.env.FRONTEND_REPO_PATH) : resolve(ROOT, '..', 'Fronted-sistema-mype-sunat');
 const errors = [];
 const lines = [];
 const must = (condition, message) => { lines.push((condition ? 'OK   ' : 'FAIL ') + message); if (!condition) errors.push(message); };
