@@ -1,0 +1,14 @@
+node_modules
+dist
+coverage
+.git
+.github
+.cache
+.tmp-docs
+.env
+.env.*
+*.log
+*.tsbuildinfo
+test/evidencias
+test/evidencia
+docs

@@ -1,0 +1,71 @@
+name: sync-sunat-e2e
+
+# Stack reproducible para las pruebas de Compras–Ventas.
+# Uso (desde este repo, con el repo frontend hermano ../Fronted-sistema-mype-sunat):
+#   docker compose -f docker-compose.e2e.yml up -d --build
+#   PLAYWRIGHT_BASE_URL=http://127.0.0.1:5173 npm run test:e2e:compras-ventas  # en el repo frontend
+#   docker compose -f docker-compose.e2e.yml down
+#
+# Los valores de entorno son SOLO de laboratorio local; no son secretos reales.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: localpass
+      POSTGRES_DB: cierre_e2e
+    ports:
+      - "${E2E_PG_PORT:-5436}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d cierre_e2e"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.e2e
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      DATABASE_URL: postgresql://postgres:localpass@db:5432/cierre_e2e
+      DIRECT_URL: postgresql://postgres:localpass@db:5432/cierre_e2e
+      PGSSLMODE: disable
+      PGSSL: "false"
+      JWT_SECRET: local-e2e-jwt-secret-not-for-production-0123456789
+      API_KEY: local-e2e-api-key-not-for-production
+      CERT_PASSWORD: local-e2e-cert-pass
+      CERT_BASE64: bG9jYWwtZTJlLWRldi1jZXJ0
+      RUC_EMISOR: "20601234567"
+      SUNAT_ENV: beta
+      SUNAT_SIRE_ENV: mock
+      SUNAT_SIRE_INTEGRATION_ENABLED: "false"
+      SOL_CREDENTIALS_ENCRYPTION_KEY: MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
+      ROLES_CUSTOM_ENABLED: "false"
+      COOKIE_SAME_SITE: lax
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${E2E_BACKEND_PORT:-3010}:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  frontend:
+    build:
+      context: ${E2E_FRONTEND_CONTEXT:-../Fronted-sistema-mype-sunat}
+      dockerfile: Dockerfile.e2e
+    environment:
+      VITE_PROXY_TARGET: http://backend:3000
+      VITE_SUNAT_ENV: BETA
+      VITE_APP_NAME: SYNC-SUNAT
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${E2E_FRONTEND_PORT:-5173}:5173"
