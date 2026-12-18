@@ -541,6 +541,20 @@ export const MENU_CATALOG: readonly MenuDefinition[] = [
     "reservedAdmin": false
   },
   {
+    "code": "MENU_PURCHASES_PAYMENT_SCHEDULE",
+    "moduleCode": "M8",
+    "path": "/purchases/payment-schedule",
+    "roles": [
+      "ADMIN",
+      "OPERADOR_ADUANAS",
+      "CONTADOR",
+      "AUDITOR"
+    ],
+    "parentCode": "MENU_PURCHASES",
+    "sourceLine": 465,
+    "reservedAdmin": false
+  },
+  {
     "code": "MENU_INVENTORY_DASHBOARD",
     "moduleCode": "M6",
     "path": "/inventory/dashboard",
